@@ -53,9 +53,22 @@
       "abnt_basis": {
         "status": "not_established",
         "norm": null,
-        "location": null,
+        "edition": null,
+        "section": null,
+        "page_printed": {
+          "status": "pending",
+          "value": null,
+          "note": null
+        },
+        "page_pdf": {
+          "status": "pending",
+          "value": null,
+          "note": null
+        },
         "excerpt": null,
         "excerpt_verified": false,
+        "verified_by": null,
+        "verified_at": null,
         "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "high",
@@ -124,9 +137,22 @@
       "abnt_basis": {
         "status": "not_established",
         "norm": null,
-        "location": null,
+        "edition": null,
+        "section": null,
+        "page_printed": {
+          "status": "pending",
+          "value": null,
+          "note": null
+        },
+        "page_pdf": {
+          "status": "pending",
+          "value": null,
+          "note": null
+        },
         "excerpt": null,
         "excerpt_verified": false,
+        "verified_by": null,
+        "verified_at": null,
         "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "high",
@@ -196,9 +222,22 @@
       "abnt_basis": {
         "status": "not_established",
         "norm": null,
-        "location": null,
+        "edition": null,
+        "section": null,
+        "page_printed": {
+          "status": "pending",
+          "value": null,
+          "note": null
+        },
+        "page_pdf": {
+          "status": "pending",
+          "value": null,
+          "note": null
+        },
         "excerpt": null,
         "excerpt_verified": false,
+        "verified_by": null,
+        "verified_at": null,
         "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "high",
@@ -267,9 +306,22 @@
       "abnt_basis": {
         "status": "not_established",
         "norm": null,
-        "location": null,
+        "edition": null,
+        "section": null,
+        "page_printed": {
+          "status": "pending",
+          "value": null,
+          "note": null
+        },
+        "page_pdf": {
+          "status": "pending",
+          "value": null,
+          "note": null
+        },
         "excerpt": null,
         "excerpt_verified": false,
+        "verified_by": null,
+        "verified_at": null,
         "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "high",
@@ -338,9 +390,22 @@
       "abnt_basis": {
         "status": "not_established",
         "norm": null,
-        "location": null,
+        "edition": null,
+        "section": null,
+        "page_printed": {
+          "status": "pending",
+          "value": null,
+          "note": null
+        },
+        "page_pdf": {
+          "status": "pending",
+          "value": null,
+          "note": null
+        },
         "excerpt": null,
         "excerpt_verified": false,
+        "verified_by": null,
+        "verified_at": null,
         "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "high",
@@ -404,9 +469,22 @@
       "abnt_basis": {
         "status": "not_established",
         "norm": null,
-        "location": null,
+        "edition": null,
+        "section": null,
+        "page_printed": {
+          "status": "pending",
+          "value": null,
+          "note": null
+        },
+        "page_pdf": {
+          "status": "pending",
+          "value": null,
+          "note": null
+        },
         "excerpt": null,
         "excerpt_verified": false,
+        "verified_by": null,
+        "verified_at": null,
         "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "high",
@@ -465,9 +543,22 @@
       "abnt_basis": {
         "status": "not_applicable",
         "norm": null,
-        "location": null,
+        "edition": null,
+        "section": null,
+        "page_printed": {
+          "status": "not_applicable",
+          "value": null,
+          "note": "Verificação técnica, sem norma."
+        },
+        "page_pdf": {
+          "status": "not_applicable",
+          "value": null,
+          "note": "Verificação técnica, sem norma."
+        },
         "excerpt": null,
         "excerpt_verified": false,
+        "verified_by": null,
+        "verified_at": null,
         "note": "Verificação técnica do NORMALIZA; não corresponde a norma."
       },
       "confidence": "high",

@@ -65,7 +65,9 @@ def abnt_label(rule: dict) -> str:
     basis = rule.get("abnt_basis") or {}
     status = basis.get("status")
     if status == "verified":
-        return f"Corresponde a {basis['norm']} ({basis['location']}), conferido"
+        where = "; ".join([f"seção {basis['section']}"] + page_labels(basis))
+        return (f"Corresponde a {basis['norm']}:{basis['edition']} ({where}), "
+                f"conferido por {basis['verified_by']} em {basis['verified_at']}")
     if status == "not_applicable":
         return "Não se aplica (verificação técnica)"
     return "Correspondência com norma ABNT não estabelecida (pendente de conferência)"

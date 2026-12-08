@@ -166,7 +166,8 @@ def test_new_requirement_added_to_shared_list_reaches_both_flows(model, monkeypa
 # ------------------------------- 4. nenhuma cópia local da lógica nos dois fluxos
 GATED_FIELD_NAMES = {path.split(".")[-1] for path in REQUIRED_FOR_EXECUTION}
 # Leituras permitidas: só para exibir a fonte no relatório, nunca para decidir.
-DISPLAY_ONLY = {"engine.py": {"excerpt", "document", "edition", "year", "section", "page_printed", "page_pdf", "source"}}
+DISPLAY_ONLY = {"engine.py": {"excerpt", "document", "edition", "year", "section", "page_printed", "page_pdf", "source",
+                              "verified_by"}}  # verified_by: só no rótulo da correspondência ABNT já conferida
 
 
 def _string_constants(module) -> set[str]:
@@ -213,13 +214,14 @@ def test_implementation_registry_is_the_engines_registry():
 # ------------------- 6. origem determinada e sem norma presumida fazem parte do contrato
 CONTRACT_LAYERS = frozenset({"abnt_requirement", "ufmg_guideline", "course_unit_specific", "normaliza_technical", "undetermined"})
 CONTRACT_ABNT_STATUSES = frozenset({"not_established", "verified", "not_applicable"})
-CONTRACT_ABNT_EVIDENCE = frozenset({"norm", "location", "excerpt"})
+CONTRACT_ABNT_EVIDENCE = frozenset({"norm", "edition", "section", "page_printed", "page_pdf", "excerpt",
+                                    "excerpt_verified", "verified_by", "verified_at"})
 
 
 def test_provenance_vocabulary_matches_contract():
     assert verification.NORMATIVE_LAYERS == CONTRACT_LAYERS
     assert verification.ABNT_BASIS_STATUSES == CONTRACT_ABNT_STATUSES
-    assert set(verification.ABNT_VERIFIED_RECORD) == CONTRACT_ABNT_EVIDENCE
+    assert {key for key, _, _ in verification.ABNT_VERIFIED_RECORD} == CONTRACT_ABNT_EVIDENCE
 
 
 @pytest.mark.parametrize("change", ["layer_undetermined", "norm_presumida", "source_norm", "sem_abnt_basis"])

@@ -162,26 +162,45 @@ NORMATIVE_LAYERS = {
 }
 # Correspondência com norma ABNT. Só "verified" permite citar a norma.
 ABNT_BASIS_STATUSES = {"not_established", "verified", "not_applicable"}
-ABNT_VERIFIED_RECORD = ("norm", "location", "excerpt")
+# Evidência exigida para afirmar que uma regra corresponde a uma norma ABNT:
+# (campo, rótulo, teste). Sem tudo isso, a correspondência fica "not_established".
+ABNT_VERIFIED_RECORD: list[tuple[str, str, callable]] = [
+    ("norm", "identificação da norma (abnt_basis.norm)", _present),
+    ("edition", "edição da norma (abnt_basis.edition)", _present),
+    ("section", "seção ou subseção da norma (abnt_basis.section)", _present),
+    ("page_printed", "página impressa determinada, quando houver (abnt_basis.page_printed)", _page_resolved),
+    ("page_pdf", "página do PDF registrada (abnt_basis.page_pdf)", lambda p: isinstance(p, dict) and p.get("status") == "recorded" and not page_problems(p, "p")),
+    ("excerpt", "trecho literal da norma (abnt_basis.excerpt)", _present),
+    ("excerpt_verified", "confirmação humana do trecho (abnt_basis.excerpt_verified)", _is_true),
+    ("verified_by", "quem conferiu (abnt_basis.verified_by)", _present),
+    ("verified_at", "data da conferência (abnt_basis.verified_at)", _present),
+]
+ABNT_EVIDENCE_FIELDS = ("norm", "edition", "section", "excerpt", "verified_by", "verified_at")
 
 
 def abnt_basis_problems(rule: dict) -> list[str]:
     """Nenhuma norma ABNT é associada a uma regra sem evidência conferida."""
-    problems = []
     basis = rule.get("abnt_basis")
     if not isinstance(basis, dict):
-        return problems + ["abnt_basis ausente"]
+        return ["abnt_basis ausente"]
+    if "location" in basis:
+        return ["abnt_basis.location não é aceito: use section, page_printed e page_pdf"]
     status = basis.get("status")
     if status not in ABNT_BASIS_STATUSES:
-        return problems + [f"abnt_basis.status inválido ({status})"]
+        return [f"abnt_basis.status inválido ({status})"]
+    problems = []
+    for key in ("page_printed", "page_pdf"):
+        problems += page_problems(basis.get(key), f"abnt_basis.{key}")
     if status == "verified":
-        missing = [k for k in ABNT_VERIFIED_RECORD if not _present(basis.get(k))]
-        if basis.get("excerpt_verified") is not True:
-            missing.append("excerpt_verified")
+        missing = [label for key, label, ok in ABNT_VERIFIED_RECORD if not ok(basis.get(key))]
         if missing:
-            problems.append("correspondência ABNT marcada como conferida sem: " + ", ".join(f"abnt_basis.{k}" for k in missing))
-    elif _present(basis.get("norm")):
-        problems.append(f"norma ABNT associada sem evidência conferida (abnt_basis.status = {status})")
+            problems.append("correspondência ABNT marcada como conferida sem: " + "; ".join(missing))
+    else:
+        filled = [k for k in ABNT_EVIDENCE_FIELDS if _present(basis.get(k))]
+        if "norm" in filled:
+            problems.append(f"norma ABNT associada sem evidência conferida (abnt_basis.status = {status})")
+        elif filled or basis.get("excerpt_verified"):
+            problems.append(f"evidência ABNT parcial com status {status}: complete e marque verified, ou deixe vazio")
     return problems
 
 

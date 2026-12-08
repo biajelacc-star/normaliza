@@ -32,7 +32,8 @@ LAYER = {
 
 def _abnt(basis: dict) -> str:
     if basis["status"] == "verified":
-        return f"{basis['norm']}, {basis['location']} (conferida)"
+        return (f"{basis['norm']}:{basis['edition']}, seção {basis['section']}, página impressa {_page(basis['page_printed'])}, "
+                f"página do PDF {_page(basis['page_pdf'])} (conferida por {basis['verified_by']} em {basis['verified_at']})")
     if basis["status"] == "not_applicable":
         return "não se aplica"
     return "não estabelecida. " + (basis.get("note") or "Pendente de conferência.")
