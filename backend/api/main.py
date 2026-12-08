@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import json
 import os
-import shutil
 import stat
 import threading
 import uuid
@@ -26,6 +25,7 @@ from export_engine.report import build_markdown
 from pipeline import analyze_bytes, correct_bytes
 from rules_engine.loader import RuleConfigError, list_profiles, load_profile
 from security.limits import ProcessingLimitExceeded
+from security.privacy import PRIVACY_HEADERS, install_log_redaction, purge_expired, remove_document_tree
 from security.rate_limit import RateLimiter, client_key
 from security.upload_validation import MAX_UPLOAD_BYTES, UploadRejected
 
@@ -39,6 +39,16 @@ _PROCESSING_SLOTS = threading.BoundedSemaphore(int(os.environ.get("NORMALIZA_PRO
 PROCESSING_QUEUE_WAIT_S = float(os.environ.get("NORMALIZA_PROCESSING_QUEUE_WAIT_S", 30))
 
 app = FastAPI(title="NORMALIZA API", version="0.2.0-rc1")
+install_log_redaction()
+purge_expired(STORAGE)  # retenção: documentos vencidos saem ao iniciar
+
+
+@app.middleware("http")
+async def privacy_headers(request: Request, call_next):
+    response = await call_next(request)
+    for k, v in PRIVACY_HEADERS.items():
+        response.headers.setdefault(k, v)
+    return response
 app.add_middleware(
     CORSMiddleware,
     allow_origins=os.environ.get("NORMALIZA_CORS", "http://localhost:3000").split(","),
@@ -90,7 +100,8 @@ def _write_json(path: Path, data) -> None:
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "external_processing": False}
+    from security.privacy import retention_hours
+    return {"status": "ok", "external_processing": False, "retention_hours": retention_hours()}
 
 
 @app.get("/api/profiles")
@@ -109,6 +120,7 @@ def profile_rules(profile_id: str):
 
 @app.post("/api/documents", dependencies=[Depends(rate_limited)])
 async def upload(file: UploadFile = File(...), profile_id: str = Form("UFMG_TCC_GRADUACAO")):
+    await run_in_threadpool(purge_expired, STORAGE)
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     try:
         result = await run_in_threadpool(
@@ -234,8 +246,5 @@ def download(doc_id: str, rev_id: str, kind: str):
 @app.delete("/api/documents/{doc_id}")
 def delete(doc_id: str):
     d = _doc_dir(doc_id)
-    original = d / "original.docx"
-    if original.exists():
-        original.chmod(stat.S_IRUSR | stat.S_IWUSR)
-    shutil.rmtree(d)
+    remove_document_tree(d)
     return {"deleted": doc_id}
