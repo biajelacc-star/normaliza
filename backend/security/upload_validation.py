@@ -1,0 +1,128 @@
+"""Validação de upload antes de qualquer processamento.
+
+Nada aqui executa macros, carrega conteúdo externo ou envia o arquivo a
+serviços de terceiros.
+"""
+from __future__ import annotations
+
+import io
+import zipfile
+from dataclasses import dataclass
+
+MAX_UPLOAD_BYTES = 30 * 1024 * 1024          # 30 MB enviados
+MAX_UNCOMPRESSED_BYTES = 300 * 1024 * 1024   # 300 MB descompactados
+MAX_COMPRESSION_RATIO = 200                  # por entrada XML/texto
+MAX_ENTRIES = 5000
+
+DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+ACCEPTED_MIMES = {DOCX_MIME, "application/octet-stream", "application/zip", ""}
+OLE_MAGIC = bytes.fromhex("D0CF11E0A1B11AE1")
+REQUIRED_PARTS = ("[Content_Types].xml", "word/document.xml")
+
+
+class UploadRejected(Exception):
+    def __init__(self, code: str, message: str):
+        super().__init__(message)
+        self.code = code
+        self.message = message
+
+
+@dataclass
+class UploadInfo:
+    filename: str
+    size_bytes: int
+    entries: int
+    uncompressed_bytes: int
+    has_macros: bool
+    has_comments: bool
+    has_tracked_changes_part: bool
+    warnings: list[str]
+
+
+def validate_upload(filename: str, data: bytes, content_type: str | None = None) -> UploadInfo:
+    warnings: list[str] = []
+    name = (filename or "").strip()
+    lower = name.lower()
+
+    if not lower.endswith(".docx"):
+        if lower.endswith((".doc", ".docm", ".odt", ".pdf", ".rtf")):
+            raise UploadRejected(
+                "unsupported_format",
+                "Nesta versão o NORMALIZA aceita apenas .docx. Abra o arquivo no Word ou LibreOffice e salve como .docx.",
+            )
+        raise UploadRejected("bad_extension", "Envie um arquivo com extensão .docx.")
+
+    if content_type and content_type.split(";")[0].strip() not in ACCEPTED_MIMES:
+        raise UploadRejected("bad_mime", f"Tipo de arquivo inesperado ({content_type}).")
+
+    if len(data) == 0:
+        raise UploadRejected("empty", "O arquivo está vazio.")
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise UploadRejected("too_large", "O arquivo ultrapassa o limite de 30 MB.")
+
+    if data[:8] == OLE_MAGIC:
+        raise UploadRejected(
+            "protected_or_legacy",
+            "O arquivo está protegido por senha (criptografado) ou é um .doc antigo renomeado. Remova a senha e salve novamente como .docx.",
+        )
+    if data[:2] != b"PK":
+        raise UploadRejected("not_zip", "O arquivo não é um DOCX válido (assinatura ZIP ausente).")
+
+    try:
+        zf = zipfile.ZipFile(io.BytesIO(data))
+    except zipfile.BadZipFile:
+        raise UploadRejected("corrupted", "O arquivo está corrompido e não pôde ser aberto.")
+
+    with zf:
+        infos = zf.infolist()
+        if len(infos) > MAX_ENTRIES:
+            raise UploadRejected("too_many_entries", "O pacote tem entradas demais para um documento.")
+        total = 0
+        names = set()
+        for info in infos:
+            if info.filename.startswith("/") or ".." in info.filename.split("/"):
+                raise UploadRejected("unsafe_path", "O pacote contém caminhos inválidos.")
+            if info.flag_bits & 0x1:
+                raise UploadRejected("encrypted_zip", "O pacote ZIP está criptografado.")
+            total += info.file_size
+            names.add(info.filename)
+            if info.compress_size and info.file_size / max(info.compress_size, 1) > MAX_COMPRESSION_RATIO and info.file_size > 10 * 1024 * 1024:
+                raise UploadRejected("zip_bomb", "Taxa de compressão anômala; o arquivo foi recusado por segurança.")
+        if total > MAX_UNCOMPRESSED_BYTES:
+            raise UploadRejected("zip_bomb", "Conteúdo descompactado grande demais; o arquivo foi recusado por segurança.")
+
+        for part in REQUIRED_PARTS:
+            if part not in names:
+                raise UploadRejected("not_docx", f"Pacote sem a parte obrigatória {part}; não é um documento Word.")
+
+        ctypes = zf.read("[Content_Types].xml")
+        if b"macroEnabled" in ctypes:
+            raise UploadRejected("macro_enabled", "Documento com macros (.docm) não é aceito.")
+        if b"<!DOCTYPE" in ctypes.upper():
+            raise UploadRejected("dtd", "Pacote com DTD não é aceito.")
+        try:
+            zf.testzip()
+        except Exception:
+            raise UploadRejected("corrupted", "O arquivo está corrompido (falha de CRC).")
+
+        has_macros = any(n.lower().endswith("vbaproject.bin") for n in names)
+        if has_macros:
+            warnings.append("O pacote contém um projeto de macros; ele será preservado, mas nunca executado.")
+        has_comments = "word/comments.xml" in names
+        if has_comments:
+            warnings.append("O documento tem comentários; eles são preservados.")
+        doc_xml = zf.read("word/document.xml")
+        has_tracked = b"<w:ins " in doc_xml or b"<w:del " in doc_xml
+        if has_tracked:
+            warnings.append("O documento tem alterações controladas pendentes; o texto é avaliado como está, sem aceitar ou rejeitar marcas.")
+
+    return UploadInfo(
+        filename=name,
+        size_bytes=len(data),
+        entries=len(infos),
+        uncompressed_bytes=total,
+        has_macros=has_macros,
+        has_comments=has_comments,
+        has_tracked_changes_part=has_tracked,
+        warnings=warnings,
+    )

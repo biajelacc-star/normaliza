@@ -1,0 +1,21 @@
+{
+  "category": "pagination",
+  "category_label": "Paginação",
+  "rules": [
+    {
+      "id": "UFMG-NUM-001",
+      "title": "Número de página automático",
+      "description": "A numeração deve usar campo automático (PAGE) em algarismos arábicos, no canto superior direito, exibida a partir da primeira página textual. Esta versão verifica a existência do campo no cabeçalho e o alinhamento; a página inicial exibida só é confirmável após renderização.",
+      "check": "pagination.page_field",
+      "expected_value": {"field": "PAGE", "position": "header", "alignment": "right", "format": "decimal"},
+      "severity": "attention",
+      "automation": "none",
+      "conditions": {"document_types": ["tcc", "monograph"]},
+      "exceptions": ["Número digitado como texto fixo é sinalizado; o sistema não insere números como texto."],
+      "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 14724:2024", "location": "seção 2.2, p. 8"},
+      "confidence": "medium",
+      "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial.", "tests": ["tests/formatting/test_pagination_rules.py"]},
+      "enabled": true
+    }
+  ]
+}

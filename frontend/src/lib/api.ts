@@ -1,0 +1,129 @@
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+
+export type Severity = "critical" | "error" | "attention" | "suggestion";
+
+export interface ParagraphLoc {
+  index: number;
+  excerpt: string;
+  section: number;
+  region: string;
+}
+
+export interface Finding {
+  id: string;
+  rule_id: string;
+  rule_title: string;
+  category: string;
+  category_label: string;
+  severity: Severity;
+  confidence: string;
+  location: {
+    paragraphs?: ParagraphLoc[];
+    sections?: number[];
+    footnotes?: { id: string; excerpt: string }[];
+    headers?: string[];
+    document?: boolean;
+  };
+  affected_count: number;
+  detected_value: string;
+  expected_value: string;
+  explanation: string;
+  source_label: string;
+  validation_status: string;
+  suggested_action: string;
+  automation: "safe" | "assisted" | "none";
+  fix: { action: string; params: Record<string, unknown> } | null;
+  unverifiable: boolean;
+}
+
+export interface RuleResult {
+  rule_id: string;
+  title: string;
+  category_label: string;
+  status: string;
+  validation_status: string;
+}
+
+export interface Summary {
+  rules_total: number;
+  rules_evaluated: number;
+  rules_conform: number;
+  rules_nonconform: number;
+  rules_unverifiable: number;
+  rules_not_applicable: number;
+  rules_disabled: number;
+  findings_by_severity: Record<Severity, number>;
+  auto_fixable: number;
+  note: string;
+}
+
+export interface AnalysisResult {
+  meta: { id: string; filename: string; sha256: string; warnings: string[]; profile_id: string };
+  structure: {
+    inventory: Record<string, number | boolean>;
+    landmarks: { introducao: number | null; referencias: number | null; textual_region_confident: boolean };
+    outline: { index: number; level: number; text: string; region: string }[];
+  };
+  diagnosis: { summary: Summary; findings: Finding[]; rule_results: RuleResult[]; profile_id: string; profile_version: string };
+}
+
+export interface Revision {
+  id: string;
+  finding_ids: string[];
+  changelog: { finding_id: string; rule_id: string; rule_title: string; before: string; after: string; targets: unknown[] }[];
+  integrity: { ok: boolean; checks: { name: string; ok: boolean; detail: string }[] };
+  render: { ok: boolean; pages?: number; text_coverage?: number; text_coverage_ok?: boolean; error?: string } | null;
+  files: { docx: string; pdf: string | null; report: string };
+}
+
+export interface ProfileSummary {
+  id: string;
+  name: string;
+  version: string;
+  normalization_style: string;
+}
+
+async function parseError(res: Response): Promise<never> {
+  let message = `Erro ${res.status}`;
+  try {
+    const body = await res.json();
+    message = body?.detail?.message ?? body?.detail ?? message;
+  } catch {
+    /* resposta sem JSON */
+  }
+  throw new Error(typeof message === "string" ? message : JSON.stringify(message));
+}
+
+export async function getProfiles(): Promise<ProfileSummary[]> {
+  const res = await fetch(`${API_URL}/api/profiles`);
+  if (!res.ok) return parseError(res);
+  return res.json();
+}
+
+export async function uploadDocument(file: File, profileId: string): Promise<AnalysisResult> {
+  const form = new FormData();
+  form.append("file", file);
+  form.append("profile_id", profileId);
+  const res = await fetch(`${API_URL}/api/documents`, { method: "POST", body: form });
+  if (!res.ok) return parseError(res);
+  return res.json();
+}
+
+export async function createRevision(docId: string, findingIds: string[]): Promise<Revision> {
+  const res = await fetch(`${API_URL}/api/documents/${docId}/revisions`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ finding_ids: findingIds, render_pdf: true }),
+  });
+  if (!res.ok) return parseError(res);
+  return res.json();
+}
+
+export async function deleteDocument(docId: string): Promise<void> {
+  const res = await fetch(`${API_URL}/api/documents/${docId}`, { method: "DELETE" });
+  if (!res.ok) return parseError(res);
+}
+
+export function downloadUrl(docId: string, revId: string, kind: "docx" | "pdf" | "report" | "changelog") {
+  return `${API_URL}/api/documents/${docId}/revisions/${revId}/${kind}`;
+}

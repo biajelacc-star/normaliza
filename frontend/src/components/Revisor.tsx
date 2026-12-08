@@ -1,0 +1,381 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import {
+  AnalysisResult,
+  Finding,
+  ProfileSummary,
+  Revision,
+  Severity,
+  createRevision,
+  deleteDocument,
+  downloadUrl,
+  getProfiles,
+  uploadDocument,
+} from "../lib/api";
+
+const SEV: Record<Severity, { label: string; cls: string }> = {
+  critical: { label: "Crítico", cls: "bg-error text-white" },
+  error: { label: "Erro", cls: "bg-error-soft text-error" },
+  attention: { label: "Atenção", cls: "bg-attention-soft text-attention" },
+  suggestion: { label: "Sugestão", cls: "bg-suggestion-soft text-suggestion" },
+};
+const AUTOMATION: Record<string, string> = {
+  safe: "Correção segura disponível",
+  assisted: "Correção assistida disponível",
+  none: "Ação manual",
+};
+const CONFIDENCE: Record<string, string> = { high: "alta", medium: "média", low: "baixa" };
+const VALIDATION: Record<string, string> = {
+  source_located: "Fonte localizada · conferência humana recomendada",
+  human_verified: "Fonte conferida",
+  auxiliary_check: "Verificação técnica auxiliar",
+  pending_source_verification: "Fonte pendente",
+};
+
+function SeverityTag({ s }: { s: Severity }) {
+  return <span className={`rounded px-1.5 py-0.5 text-[11px] font-medium uppercase tracking-wide ${SEV[s].cls}`}>{SEV[s].label}</span>;
+}
+
+function locationText(f: Finding) {
+  const l = f.location;
+  if (l.sections) return `Seção ${l.sections.join(", ")}`;
+  if (l.paragraphs) return `${l.paragraphs.length} parágrafo${l.paragraphs.length > 1 ? "s" : ""}`;
+  if (l.footnotes) return `${l.footnotes.length} nota(s) de rodapé`;
+  if (l.headers) return "Cabeçalho";
+  return "Documento";
+}
+
+export default function Revisor() {
+  const [profiles, setProfiles] = useState<ProfileSummary[]>([]);
+  const [profileId, setProfileId] = useState("UFMG_TCC_GRADUACAO");
+  const [file, setFile] = useState<File | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [result, setResult] = useState<AnalysisResult | null>(null);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [active, setActive] = useState<string | null>(null);
+  const [filterSev, setFilterSev] = useState<Severity | "all">("all");
+  const [filterCat, setFilterCat] = useState<string>("all");
+  const [onlyFixable, setOnlyFixable] = useState(false);
+  const [revision, setRevision] = useState<Revision | null>(null);
+
+  useEffect(() => {
+    getProfiles()
+      .then(setProfiles)
+      .catch(() => setError("Não foi possível conectar ao servidor do NORMALIZA. Verifique se a API está em execução."));
+  }, []);
+
+  const findings = useMemo(() => result?.diagnosis.findings ?? [], [result]);
+  const categories = useMemo(() => Array.from(new Set(findings.map((f) => f.category_label))), [findings]);
+  const visible = findings.filter(
+    (f) =>
+      (filterSev === "all" || f.severity === filterSev) &&
+      (filterCat === "all" || f.category_label === filterCat) &&
+      (!onlyFixable || f.fix),
+  );
+  const activeFinding = findings.find((f) => f.id === active) ?? null;
+
+  async function analyze() {
+    if (!file) return;
+    setBusy("Analisando o documento…");
+    setError(null);
+    setRevision(null);
+    try {
+      const r = await uploadDocument(file, profileId);
+      setResult(r);
+      setSelected(new Set());
+      setActive(r.diagnosis.findings[0]?.id ?? null);
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function apply() {
+    if (!result || selected.size === 0) return;
+    setBusy("Gerando cópia corrigida e conferindo integridade…");
+    setError(null);
+    try {
+      setRevision(await createRevision(result.meta.id, Array.from(selected)));
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function discard() {
+    if (!result) return;
+    if (!window.confirm("Excluir do servidor o original, as cópias e os relatórios deste documento?")) return;
+    await deleteDocument(result.meta.id).catch(() => undefined);
+    setResult(null);
+    setRevision(null);
+    setFile(null);
+  }
+
+  function toggle(id: string) {
+    setRevision(null);
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  function selectSafe() {
+    setRevision(null);
+    setSelected(new Set(findings.filter((f) => f.fix && f.automation === "safe").map((f) => f.id)));
+  }
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <header className="border-b border-rule bg-surface">
+        <div className="mx-auto flex max-w-[1400px] items-baseline justify-between gap-6 px-6 py-4">
+          <div className="flex items-baseline gap-3">
+            <h1 className="font-serif text-2xl tracking-[0.18em]">NORMALIZA</h1>
+            <span className="hidden text-sm text-muted sm:inline">revisão técnica de trabalhos acadêmicos</span>
+          </div>
+          {result && (
+            <div className="flex items-center gap-4 text-sm">
+              <span className="max-w-[260px] truncate text-muted" title={result.meta.filename}>{result.meta.filename}</span>
+              <button onClick={discard} className="text-muted underline-offset-4 hover:text-error hover:underline">Excluir do servidor</button>
+            </div>
+          )}
+        </div>
+      </header>
+
+      {error && (
+        <div role="alert" className="mx-auto mt-4 w-full max-w-[1400px] px-6">
+          <p className="rounded border border-error/30 bg-error-soft px-4 py-3 text-sm text-error">{error}</p>
+        </div>
+      )}
+
+      {!result ? (
+        <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16">
+          <h2 className="font-serif text-3xl leading-tight">Envie o trabalho já escrito.</h2>
+          <p className="mt-3 text-muted">
+            O NORMALIZA verifica a apresentação, explica cada ocorrência com a fonte normativa e aplica só as correções que você autorizar.
+            O texto e as ideias continuam seus; o arquivo original nunca é alterado.
+          </p>
+
+          <div className="mt-10 space-y-6">
+            <label className="block">
+              <span className="text-sm font-medium">Perfil de normalização</span>
+              <select
+                value={profileId}
+                onChange={(e) => setProfileId(e.target.value)}
+                className="mt-2 block w-full rounded border border-rule bg-surface px-3 py-2"
+              >
+                {(profiles.length ? profiles : [{ id: "UFMG_TCC_GRADUACAO", name: "UFMG — TCC / Monografia de graduação", version: "", normalization_style: "" }]).map((p) => (
+                  <option key={p.id} value={p.id}>{p.name}</option>
+                ))}
+              </select>
+              <span className="mt-1 block text-xs text-muted">ABNT + Diretrizes UFMG (3. ed., 2025). Curso não informado: requisitos de curso aparecem como Atenção.</span>
+            </label>
+
+            <label className="block rounded border border-dashed border-muted/40 bg-surface px-6 py-10 text-center hover:border-accent">
+              <span className="text-sm font-medium">{file ? file.name : "Escolher arquivo .docx"}</span>
+              <span className="mt-1 block text-xs text-muted">Até 30 MB. Processado no servidor do NORMALIZA, sem envio a serviços de IA externos nesta versão.</span>
+              <input type="file" accept=".docx" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+            </label>
+
+            <button
+              onClick={analyze}
+              disabled={!file || !!busy}
+              className="w-full rounded bg-accent px-4 py-3 font-medium text-white disabled:opacity-40"
+            >
+              {busy ?? "Confirmar perfil e analisar"}
+            </button>
+          </div>
+        </main>
+      ) : (
+        <main className="mx-auto grid w-full max-w-[1400px] flex-1 grid-cols-1 gap-0 lg:grid-cols-[240px_1fr_420px]">
+          {/* Esquerda: estrutura */}
+          <nav aria-label="Estrutura do documento" className="border-r border-rule px-5 py-6 text-sm">
+            <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">Estrutura</h2>
+            <ul className="space-y-1.5">
+              {result.structure.outline.map((h) => (
+                <li key={h.index} style={{ paddingLeft: (h.level - 1) * 12 }} className={h.region === "pretextual" ? "text-muted" : ""}>
+                  {h.text}
+                </li>
+              ))}
+              {result.structure.outline.length === 0 && <li className="text-muted">Nenhum título com estilo encontrado.</li>}
+            </ul>
+            <dl className="mt-6 grid grid-cols-2 gap-y-1 text-xs text-muted">
+              {(["tables", "images", "footnotes", "hyperlinks", "sections"] as const).map((k) => (
+                <div key={k} className="contents">
+                  <dt>{{ tables: "Tabelas", images: "Imagens", footnotes: "Notas", hyperlinks: "Links", sections: "Seções" }[k]}</dt>
+                  <dd className="text-right">{String(result.structure.inventory[k])}</dd>
+                </div>
+              ))}
+            </dl>
+          </nav>
+
+          {/* Centro: detalhe */}
+          <section className="border-r border-rule px-8 py-6">
+            <Summary result={result} />
+            {activeFinding ? <FindingDetail f={activeFinding} /> : <p className="mt-10 text-muted">Selecione uma ocorrência.</p>}
+            {revision && <RevisionPanel docId={result.meta.id} rev={revision} />}
+          </section>
+
+          {/* Direita: diagnóstico */}
+          <aside className="flex max-h-screen flex-col px-5 py-6 lg:sticky lg:top-0">
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              <select aria-label="Gravidade" value={filterSev} onChange={(e) => setFilterSev(e.target.value as Severity | "all")} className="rounded border border-rule bg-surface px-2 py-1">
+                <option value="all">Todas as gravidades</option>
+                <option value="error">Erros</option>
+                <option value="attention">Atenções</option>
+                <option value="suggestion">Sugestões</option>
+              </select>
+              <select aria-label="Categoria" value={filterCat} onChange={(e) => setFilterCat(e.target.value)} className="rounded border border-rule bg-surface px-2 py-1">
+                <option value="all">Todas as categorias</option>
+                {categories.map((c) => <option key={c}>{c}</option>)}
+              </select>
+              <label className="flex items-center gap-1.5 text-muted">
+                <input type="checkbox" checked={onlyFixable} onChange={(e) => setOnlyFixable(e.target.checked)} /> com correção
+              </label>
+            </div>
+
+            <ul className="mt-4 flex-1 space-y-2 overflow-y-auto pr-1">
+              {visible.map((f) => (
+                <li key={f.id}>
+                  <div
+                    className={`flex gap-3 rounded border px-3 py-2.5 ${active === f.id ? "border-accent bg-accent-soft/50" : "border-rule bg-surface"}`}
+                  >
+                    <input
+                      type="checkbox"
+                      aria-label={`Autorizar correção ${f.id}`}
+                      disabled={!f.fix}
+                      checked={selected.has(f.id)}
+                      onChange={() => toggle(f.id)}
+                      className="mt-1 disabled:opacity-20"
+                    />
+                    <button onClick={() => setActive(f.id)} className="flex-1 text-left">
+                      <div className="flex items-center gap-2">
+                        <SeverityTag s={f.severity} />
+                        <span className="text-[11px] text-muted">{f.rule_id}</span>
+                      </div>
+                      <div className="mt-1 text-sm font-medium">{f.rule_title}</div>
+                      <div className="text-xs text-muted">
+                        {f.detected_value} · {locationText(f)}
+                      </div>
+                    </button>
+                  </div>
+                </li>
+              ))}
+              {visible.length === 0 && <li className="text-sm text-muted">Nenhuma ocorrência com esses filtros.</li>}
+            </ul>
+
+            <div className="mt-4 space-y-2 border-t border-rule pt-4">
+              <button onClick={selectSafe} className="w-full rounded border border-accent px-3 py-2 text-sm text-accent">
+                Selecionar todas as correções seguras
+              </button>
+              <button
+                onClick={apply}
+                disabled={selected.size === 0 || !!busy}
+                className="w-full rounded bg-accent px-3 py-2.5 text-sm font-medium text-white disabled:opacity-40"
+              >
+                {busy ?? `Gerar cópia corrigida (${selected.size} autorizada${selected.size === 1 ? "" : "s"})`}
+              </button>
+              <p className="text-[11px] leading-snug text-muted">
+                Cada cópia parte do original intacto. Para desfazer uma correção, desmarque-a e gere outra cópia.
+              </p>
+            </div>
+          </aside>
+        </main>
+      )}
+    </div>
+  );
+}
+
+function Summary({ result }: { result: AnalysisResult }) {
+  const s = result.diagnosis.summary;
+  const items = [
+    ["Regras avaliadas", s.rules_evaluated],
+    ["Conformes", s.rules_conform],
+    ["Erros", s.findings_by_severity.error],
+    ["Atenções", s.findings_by_severity.attention],
+    ["Não verificáveis", s.rules_unverifiable],
+    ["Desativadas", s.rules_disabled],
+  ];
+  return (
+    <div>
+      <div className="grid grid-cols-3 gap-px overflow-hidden rounded border border-rule bg-rule sm:grid-cols-6">
+        {items.map(([k, v]) => (
+          <div key={k as string} className="bg-surface px-3 py-2">
+            <div className="font-serif text-xl">{v}</div>
+            <div className="text-[11px] text-muted">{k}</div>
+          </div>
+        ))}
+      </div>
+      <p className="mt-2 text-[11px] text-muted">{s.note}</p>
+      {result.meta.warnings.map((w) => (
+        <p key={w} className="mt-2 rounded bg-attention-soft px-3 py-2 text-xs text-attention">{w}</p>
+      ))}
+    </div>
+  );
+}
+
+function FindingDetail({ f }: { f: Finding }) {
+  return (
+    <article className="mt-8">
+      <div className="flex items-center gap-2">
+        <SeverityTag s={f.severity} />
+        <span className="text-xs text-muted">{f.category_label} · {f.rule_id} · confiança {CONFIDENCE[f.confidence] ?? f.confidence}</span>
+      </div>
+      <h2 className="mt-2 font-serif text-2xl">{f.rule_title}</h2>
+      <dl className="mt-5 grid grid-cols-[110px_1fr] gap-x-4 gap-y-2 text-sm">
+        <dt className="text-muted">Encontrado</dt><dd>{f.detected_value}</dd>
+        <dt className="text-muted">Esperado</dt><dd>{f.expected_value}</dd>
+        <dt className="text-muted">Por quê</dt><dd>{f.explanation}</dd>
+        <dt className="text-muted">Fonte</dt><dd>{f.source_label}<span className="block text-xs text-muted">{VALIDATION[f.validation_status] ?? f.validation_status}</span></dd>
+        <dt className="text-muted">Ação</dt><dd>{f.suggested_action}<span className="block text-xs text-muted">{AUTOMATION[f.automation]}</span></dd>
+      </dl>
+      {f.location.paragraphs && (
+        <div className="mt-6">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">Trechos afetados</h3>
+          <ol className="mt-2 space-y-2">
+            {f.location.paragraphs.slice(0, 30).map((p) => (
+              <li key={p.index} className="rounded border-l-2 border-rule bg-surface px-3 py-2 font-serif text-[15px]">
+                {p.excerpt || <em className="text-muted">(sem texto)</em>}
+                <span className="ml-2 font-sans text-[11px] text-muted">§{p.index} · seção {p.section}</span>
+              </li>
+            ))}
+          </ol>
+          {f.location.paragraphs.length > 30 && <p className="mt-2 text-xs text-muted">+{f.location.paragraphs.length - 30} trechos</p>}
+        </div>
+      )}
+    </article>
+  );
+}
+
+function RevisionPanel({ docId, rev }: { docId: string; rev: Revision }) {
+  return (
+    <section className="mt-10 rounded border border-accent/40 bg-accent-soft/40 p-5" aria-live="polite">
+      <h2 className="font-serif text-xl">Cópia corrigida gerada</h2>
+      <p className="mt-1 text-sm text-muted">{rev.changelog.length} correção(ões) aplicada(s). O original continua intacto.</p>
+      <ul className="mt-4 space-y-1 text-sm">
+        {rev.integrity.checks.map((c) => (
+          <li key={c.name}>
+            <span className={c.ok ? "text-accent" : "text-error"}>{c.ok ? "✔" : "✘"}</span> {c.name}
+          </li>
+        ))}
+        {rev.render && (
+          <li>
+            <span className={rev.render.ok ? "text-accent" : "text-error"}>{rev.render.ok ? "✔" : "✘"}</span>{" "}
+            {rev.render.ok ? `PDF renderizado: ${rev.render.pages} páginas, texto conferido (${((rev.render.text_coverage ?? 0) * 100).toFixed(1)}%)` : rev.render.error}
+          </li>
+        )}
+      </ul>
+      <div className="mt-5 flex flex-wrap gap-2 text-sm">
+        <a className="rounded bg-accent px-3 py-2 text-white" href={downloadUrl(docId, rev.id, "docx")}>Baixar DOCX</a>
+        {rev.files.pdf && <a className="rounded border border-accent px-3 py-2 text-accent" href={downloadUrl(docId, rev.id, "pdf")}>PDF para conferência</a>}
+        <a className="rounded border border-accent px-3 py-2 text-accent" href={downloadUrl(docId, rev.id, "report")}>Relatório</a>
+        <a className="rounded border border-accent px-3 py-2 text-accent" href={downloadUrl(docId, rev.id, "changelog")}>Histórico</a>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,35 @@
+{
+  "id": "UFMG_TCC_GRADUACAO",
+  "name": "UFMG — TCC / Monografia de graduação",
+  "version": "0.1.0",
+  "effective_from": "2026-12-08",
+  "institution": "Universidade Federal de Minas Gerais",
+  "academic_unit": null,
+  "course": null,
+  "level": "graduacao",
+  "document_type": "tcc",
+  "normalization_style": "ABNT + Diretrizes UFMG, 3. ed., 2025",
+  "language": "pt-BR",
+  "teacher_instructions": false,
+  "correction_mode": "assisted",
+  "rule_files": [
+    "rules/institutions/ufmg/tcc_graduacao/pagina.json",
+    "rules/institutions/ufmg/tcc_graduacao/tipografia.json",
+    "rules/institutions/ufmg/tcc_graduacao/titulos.json",
+    "rules/institutions/ufmg/tcc_graduacao/citacoes.json",
+    "rules/institutions/ufmg/tcc_graduacao/paginacao.json",
+    "rules/institutions/ufmg/tcc_graduacao/estrutura.json",
+    "rules/institutions/ufmg/tcc_graduacao/referencias.json"
+  ],
+  "layers": [
+    {"layer": "abnt", "description": "Normas nacionais ABNT (edições conferidas em 08/12/2026: NBR 14724:2024 versão corrigida 2025, NBR 10520:2023, NBR 6023:2025, NBR 6024:2012, NBR 6027:2012, NBR 6028:2021)."},
+    {"layer": "institution", "description": "Diretrizes para normalização de trabalhos acadêmicos da UFMG, 3. ed., 2025."},
+    {"layer": "course", "description": "Não informado. Requisitos dependentes de curso são sinalizados como Atenção."},
+    {"layer": "assignment", "description": "Sem instruções de professor cadastradas."}
+  ],
+  "notes": [
+    "Curso e unidade não informados: o perfil aplica apenas regras gerais com fonte localizada.",
+    "Ficha catalográfica não é presumida obrigatória para TCC de graduação (Diretrizes UFMG, p. 10, remete às normas de cada curso).",
+    "Regras com validation.status = pending_source_verification permanecem desativadas."
+  ]
+}

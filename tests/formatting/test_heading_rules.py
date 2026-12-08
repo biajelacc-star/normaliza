@@ -1,0 +1,31 @@
+from conftest import findings
+
+
+def test_primary_heading_issues(problem):
+    fs = findings(problem, "UFMG-TIT-001")
+    by_text = {p["excerpt"]: f["detected_value"] for f in fs for p in f["location"]["paragraphs"]}
+    assert "sem caixa alta" in by_text["1 Introdução"]
+    assert "tamanho 14" in by_text["REFERÊNCIAS"]
+
+
+def test_pretextual_titles_not_evaluated(problem):
+    texts = [p["excerpt"] for f in findings(problem, "UFMG-TIT-001") for p in f["location"]["paragraphs"]]
+    assert "RESUMO" not in texts
+
+
+def test_secondary_heading_bold_flagged_and_case_only_signalled(problem):
+    (f,) = findings(problem, "UFMG-TIT-002")
+    assert "em negrito" in f["detected_value"]
+    (case,) = findings(problem, "UFMG-TIT-003")
+    assert case["fix"] is None and case["severity"] == "attention"
+
+
+def test_disabled_rule_never_produces_findings(problem):
+    assert findings(problem, "UFMG-TIT-004") == []
+    status = {r["rule_id"]: r["status"] for r in problem["diagnosis"]["rule_results"]}
+    assert status["UFMG-TIT-004"] == "disabled"
+
+
+def test_conforming_headings(conform):
+    for rid in ("UFMG-TIT-001", "UFMG-TIT-002", "UFMG-TIT-003"):
+        assert findings(conform, rid) == []
