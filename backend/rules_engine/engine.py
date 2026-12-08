@@ -31,8 +31,18 @@ def diagnose(model: DocumentModel, profile: dict) -> dict:
     rule_results = []
     for rule in profile["rules"]:
         base = {"rule_id": rule["id"], "title": rule["title"], "category_label": rule["category_label"], "validation_status": rule["validation"]["status"]}
-        if not rule["enabled"]:
-            rule_results.append({**base, "status": "disabled", "reason": "Fonte pendente de verificação; regra não aplicada."})
+        validation_status = rule["validation"]["status"]
+        # "source_located" significa que a fonte foi encontrada, não que a regra
+        # foi conferida por uma pessoa. Somente regras human_verified podem gerar
+        # não conformidades ou correções normativas. auxiliary_check é reservado
+        # a verificações técnicas próprias do NORMALIZA, não a afirmações ABNT.
+        if not rule["enabled"] or validation_status not in {"human_verified", "auxiliary_check"}:
+            reason = (
+                "Regra ainda não validada por conferência humana; fonte apenas localizada."
+                if rule["enabled"] and validation_status == "source_located"
+                else "Regra desativada ou sem validação suficiente; não aplicada."
+            )
+            rule_results.append({**base, "status": "disabled", "reason": reason})
             continue
         fn = CHECKS.get(rule["check"])
         if fn is None:
