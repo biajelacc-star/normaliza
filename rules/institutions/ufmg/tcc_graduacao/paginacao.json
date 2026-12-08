@@ -15,7 +15,7 @@
       "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 14724:2024", "location": "seção 2.2, p. 8"},
       "confidence": "medium",
       "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial.", "tests": ["tests/formatting/test_pagination_rules.py"]},
-      "enabled": true
+      "enabled": false
     }
   ]
 }

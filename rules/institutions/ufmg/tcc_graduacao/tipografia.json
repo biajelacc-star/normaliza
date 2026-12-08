@@ -15,7 +15,7 @@
       "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 14724:2024", "location": "seção 2.2, p. 8 (\"sugere-se\")"},
       "confidence": "high",
       "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.", "tests": ["tests/formatting/test_typography_rules.py"]},
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "UFMG-TIP-002",
@@ -30,7 +30,7 @@
       "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 14724:2024", "location": "seção 2.2, p. 8"},
       "confidence": "high",
       "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.", "tests": ["tests/formatting/test_typography_rules.py"]},
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "UFMG-TIP-003",
@@ -45,7 +45,7 @@
       "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 14724:2024", "location": "seção 2.2, p. 8"},
       "confidence": "high",
       "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.", "tests": ["tests/formatting/test_typography_rules.py"]},
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "UFMG-TIP-004",
@@ -60,7 +60,7 @@
       "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 14724:2024", "location": "seção 2.2, p. 8"},
       "confidence": "high",
       "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.", "tests": ["tests/formatting/test_typography_rules.py"]},
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "UFMG-TIP-005",
@@ -75,7 +75,7 @@
       "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 14724:2024", "location": "seção 2.2, p. 8"},
       "confidence": "medium",
       "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial; o texto não diz explicitamente \"primeira linha\". Conferência humana recomendada.", "tests": ["tests/formatting/test_typography_rules.py"]},
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "UFMG-TIP-006",
@@ -90,7 +90,7 @@
       "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 14724:2024", "location": "seção 2.2, p. 8"},
       "confidence": "high",
       "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.", "tests": ["tests/formatting/test_typography_rules.py"]},
-      "enabled": true
+      "enabled": false
     }
   ]
 }

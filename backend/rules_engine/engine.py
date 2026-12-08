@@ -39,7 +39,7 @@ def diagnose(model: DocumentModel, profile: dict) -> dict:
         if not rule["enabled"] or validation_status not in {"human_verified", "auxiliary_check"}:
             reason = (
                 "Regra ainda não validada por conferência humana; fonte apenas localizada."
-                if rule["enabled"] and validation_status == "source_located"
+                if validation_status == "source_located"
                 else "Regra desativada ou sem validação suficiente; não aplicada."
             )
             rule_results.append({**base, "status": "disabled", "reason": reason})

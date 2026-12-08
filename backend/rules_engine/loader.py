@@ -14,6 +14,7 @@ REQUIRED_RULE_KEYS = {
 SEVERITIES = {"critical", "error", "attention", "suggestion"}
 AUTOMATIONS = {"safe", "assisted", "none"}
 VALIDATION_STATUSES = {"pending_source_verification", "source_located", "human_verified", "auxiliary_check"}
+ENABLED_STATUSES = {"human_verified", "auxiliary_check"}
 
 
 class RuleConfigError(Exception):
@@ -31,11 +32,23 @@ def validate_rule(rule: dict) -> None:
     status = rule["validation"].get("status")
     if status not in VALIDATION_STATUSES:
         raise RuleConfigError(f"Regra {rule['id']}: status de validação inválido {status}")
-    # Princípio: regra sem fonte localizada não pode estar ativa.
-    if rule["enabled"] and status == "pending_source_verification":
-        raise RuleConfigError(f"Regra {rule['id']} está ativa sem fonte verificada.")
-    if rule["enabled"] and status != "auxiliary_check" and not rule["source"].get("location"):
-        raise RuleConfigError(f"Regra {rule['id']} está ativa sem localização da fonte.")
+    src = rule["source"] or {}
+    validation = rule["validation"]
+
+    # auxiliary_check é só para verificações técnicas do próprio NORMALIZA,
+    # nunca para afirmações ABNT/institucionais.
+    if status == "auxiliary_check" and (src.get("institution") != "NORMALIZA" or src.get("norm")):
+        raise RuleConfigError(f"Regra {rule['id']}: auxiliary_check só vale para verificação técnica do NORMALIZA, sem norma.")
+    # Conferência humana exige localização precisa, data e registro de como foi feita.
+    if status == "human_verified":
+        missing = [k for k, v in (("source.location", src.get("location")), ("validation.last_verified_at", validation.get("last_verified_at")), ("validation.method", validation.get("method"))) if not v]
+        if missing:
+            raise RuleConfigError(f"Regra {rule['id']} marcada human_verified sem: {', '.join(missing)}.")
+    if status == "source_located" and not src.get("location"):
+        raise RuleConfigError(f"Regra {rule['id']}: source_located exige a localização da fonte.")
+    # Princípio: só regra conferida por pessoa (ou verificação técnica auxiliar) pode estar ativa.
+    if rule["enabled"] and status not in ENABLED_STATUSES:
+        raise RuleConfigError(f"Regra {rule['id']} está ativa com status {status}; só {sorted(ENABLED_STATUSES)} podem ser ativados.")
 
 
 def list_profiles() -> list[dict]:
