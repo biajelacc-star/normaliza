@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .verification import EXECUTABLE_STATUSES, auxiliary_check_problem, execution_gaps
+from .verification import EXECUTABLE_STATUSES, execution_gaps, status_record_gaps
 
 ROOT = Path(__file__).resolve().parents[2]
 PROFILES_DIR = ROOT / "profiles"
@@ -46,20 +46,15 @@ def validate_rule(rule: dict) -> None:
     # Requisito condicional não é erro sem confirmação da condição.
     if force == "conditional" and rule["severity"] in {"error", "critical"}:
         raise RuleConfigError(f"Regra {rule['id']} (conditional) não pode ter gravidade de erro.")
-    src = rule["source"] or {}
-    validation = rule["validation"]
 
-    # auxiliary_check é só para verificações técnicas do próprio NORMALIZA,
-    # nunca para afirmações ABNT/institucionais (critério em verification.py).
-    if status == "auxiliary_check" and auxiliary_check_problem(rule):
-        raise RuleConfigError(f"Regra {rule['id']}: auxiliary_check só vale para verificação técnica do NORMALIZA, sem norma.")
-    # Conferência humana exige localização precisa, data e registro de como foi feita.
-    if status == "human_verified":
-        missing = [k for k, v in (("source.location", src.get("location")), ("validation.last_verified_at", validation.get("last_verified_at")), ("validation.method", validation.get("method"))) if not v]
-        if missing:
-            raise RuleConfigError(f"Regra {rule['id']} marcada human_verified sem: {', '.join(missing)}.")
-    if status == "source_located" and not src.get("location"):
-        raise RuleConfigError(f"Regra {rule['id']}: source_located exige a localização da fonte.")
+    # Coerência mínima por status (critério em verification.py, sem cópia local).
+    status_gaps = status_record_gaps(rule)
+    if status_gaps:
+        if status == "auxiliary_check":
+            raise RuleConfigError(f"Regra {rule['id']}: auxiliary_check só vale para verificação técnica do NORMALIZA, sem norma.")
+        if status == "human_verified":
+            raise RuleConfigError(f"Regra {rule['id']} marcada human_verified sem: {'; '.join(status_gaps)}.")
+        raise RuleConfigError(f"Regra {rule['id']}: {status} exige a localização da fonte ({'; '.join(status_gaps)}).")
     # Princípio: só regra conferida por pessoa (ou verificação técnica auxiliar),
     # com registro completo, pode estar ativa. Critério único em verification.py,
     # o mesmo que o motor aplica.

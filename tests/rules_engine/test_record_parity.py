@@ -122,7 +122,7 @@ def test_engine_blocks_incomplete_record_in_memory(model, case):
 
 
 def test_every_record_field_is_covered_by_a_case():
-    labels = {label for label, _, _ in HUMAN_RECORD}
+    labels = {label for _, label, _ in HUMAN_RECORD}
     covered = {reason for _, reason in CASES.values()}
     assert all(any(c in label for c in covered) for label in labels), labels
 

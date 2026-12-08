@@ -54,7 +54,9 @@ Quando há regras travadas, o diagnóstico traz o aviso: *a ausência de ocorrê
 | Exceções e observações | `exceptions` |
 | Comportamento esperado do motor | `engine_behavior` |
 
-O critério está numa função única, `rules_engine/verification.py` (`execution_gaps`), usada pelo carregador (recusa `enabled: true` com lacunas) e pelo motor (não executa regra desligada ou com lacunas, inclusive em perfis montados em memória). Os dois não podem divergir: `tests/rules_engine/test_record_parity.py` remove cada item do registro, um por vez, e confirma que o carregador recusa e o motor bloqueia, sem ocorrência nem correção. Também bloqueia regra normativa marcada como `auxiliary_check`. O registro legível de cada regra está em `documentation/VERIFICACAO_HUMANA.md`.
+O critério está numa função única, `rules_engine/verification.py` (`execution_gaps`), usada pelo carregador (recusa `enabled: true` com lacunas) e pelo motor (não executa regra desligada ou com lacunas, inclusive em perfis montados em memória). Os dois não podem divergir: `tests/rules_engine/test_record_parity.py` remove cada item do registro, um por vez, e confirma que o carregador recusa e o motor bloqueia, sem ocorrência nem correção. Também bloqueia regra normativa marcada como `auxiliary_check`.
+
+Proteção contra regressão (`tests/rules_engine/test_verification_contract.py`): o teste guarda uma cópia independente da lista de exigências, do mínimo para `human_verified` e dos status executáveis; remover, renomear ou afrouxar um item quebra o teste. Também confirma que carregador e motor usam o mesmo objeto de função, que uma exigência nova acrescentada só em `verification.py` passa a valer nos dois fluxos, e que nenhum dos dois testa campos do registro por conta própria. Quatro sabotagens deliberadas (remover a exigência de método, afrouxar a conferência literal, recolocar cópia local no motor, embrulhar a função) foram detectadas pela suíte antes do commit. O registro legível de cada regra está em `documentation/VERIFICACAO_HUMANA.md`.
 
 ## Estado atual das regras (08/12/2026)
 

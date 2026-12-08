@@ -1,34 +1,80 @@
 """Critério único para uma regra poder executar.
 
 Usado pelo carregador (ao ler os arquivos) e pelo motor (ao diagnosticar,
-inclusive com perfis montados em memória). Mudar o critério aqui muda os dois
-lugares; não há segunda cópia da lógica.
+inclusive com perfis montados em memória). Nenhum dos dois testa esses campos
+por conta própria: mudar o critério aqui muda os dois lugares.
+
+Proteção contra regressão: tests/rules_engine/test_verification_contract.py
+guarda uma cópia independente da lista de exigências. Remover ou renomear um
+item aqui quebra esse teste, então a mudança só passa se for intencional e
+revisada.
 """
 from __future__ import annotations
 
 EXECUTABLE_STATUSES = {"human_verified", "auxiliary_check"}
 
-# Campos do registro de conferência humana: (rótulo legível, como obter o valor, teste de presença).
-_present = lambda v: bool(v.strip()) if isinstance(v, str) else v not in (None, "", [], {})  # noqa: E731
-HUMAN_RECORD = [
-    ("trecho literal da fonte (source.excerpt)", lambda r: r["source"].get("excerpt"), _present),
-    ("conferência literal do trecho (source.excerpt_verified)", lambda r: r["source"].get("excerpt_verified"), lambda v: v is True),
-    ("página (source.page)", lambda r: r["source"].get("page"), _present),
-    ("seção (source.section)", lambda r: r["source"].get("section"), _present),
-    ("localização da fonte (source.location)", lambda r: r["source"].get("location"), _present),
-    ("classificação normativa confirmada (normative_force_confirmed)", lambda r: r.get("normative_force_confirmed"), lambda v: v is True),
-    ("quem conferiu (validation.verified_by)", lambda r: r["validation"].get("verified_by"), _present),
-    ("data da conferência (validation.last_verified_at)", lambda r: r["validation"].get("last_verified_at"), _present),
-    ("método da conferência (validation.method)", lambda r: r["validation"].get("method"), _present),
+
+def _get(rule: dict, path: str):
+    obj = rule
+    for key in path.split("."):
+        if not isinstance(obj, dict):
+            return None
+        obj = obj.get(key)
+    return obj
+
+
+def _present(value) -> bool:
+    if isinstance(value, str):
+        return bool(value.strip())
+    return value not in (None, "", [], {})
+
+
+def _is_true(value) -> bool:
+    return value is True
+
+
+# Registro completo de conferência humana exigido para executar: (campo, rótulo, teste).
+HUMAN_RECORD: list[tuple[str, str, callable]] = [
+    ("source.excerpt", "trecho literal da fonte (source.excerpt)", _present),
+    ("source.excerpt_verified", "conferência literal do trecho (source.excerpt_verified)", _is_true),
+    ("source.page", "página (source.page)", _present),
+    ("source.section", "seção (source.section)", _present),
+    ("source.location", "localização da fonte (source.location)", _present),
+    ("normative_force_confirmed", "classificação normativa confirmada (normative_force_confirmed)", _is_true),
+    ("validation.verified_by", "quem conferiu (validation.verified_by)", _present),
+    ("validation.last_verified_at", "data da conferência (validation.last_verified_at)", _present),
+    ("validation.method", "método da conferência (validation.method)", _present),
 ]
+
+# Mínimo exigido de qualquer regra marcada human_verified, mesmo desligada
+# (subconjunto de HUMAN_RECORD; o resto pode faltar enquanto ela não roda).
+HUMAN_VERIFIED_MINIMUM = ("source.location", "validation.last_verified_at", "validation.method")
+# Mínimo de uma regra com fonte apenas localizada.
+SOURCE_LOCATED_MINIMUM = ("source.location",)
+
+
+def _gaps(rule: dict, paths) -> list[str]:
+    return [label for path, label, ok in HUMAN_RECORD if path in paths and not ok(_get(rule, path))]
 
 
 def auxiliary_check_problem(rule: dict) -> str | None:
     """auxiliary_check só vale para verificação técnica do próprio NORMALIZA, sem norma."""
-    src = rule.get("source") or {}
-    if src.get("institution") != "NORMALIZA" or src.get("norm"):
+    if _get(rule, "source.institution") != "NORMALIZA" or _get(rule, "source.norm"):
         return "auxiliary_check com fonte normativa (só vale para verificação técnica do NORMALIZA, sem norma)"
     return None
+
+
+def status_record_gaps(rule: dict) -> list[str]:
+    """Coerência mínima do registro conforme o status, independente de `enabled`."""
+    status = _get(rule, "validation.status")
+    if status == "human_verified":
+        return _gaps(rule, HUMAN_VERIFIED_MINIMUM)
+    if status == "source_located":
+        return _gaps(rule, SOURCE_LOCATED_MINIMUM)
+    if status == "auxiliary_check":
+        problem = auxiliary_check_problem(rule)
+        return [problem] if problem else []
+    return []
 
 
 def execution_gaps(rule: dict) -> list[str]:
@@ -36,14 +82,13 @@ def execution_gaps(rule: dict) -> list[str]:
 
     Não olha `enabled`: quem chama decide (o carregador recusa `enabled: true`
     com lacunas; o motor não executa regra desligada nem com lacunas)."""
-    rule = {**rule, "source": rule.get("source") or {}, "validation": rule.get("validation") or {}}
-    status = rule["validation"].get("status")
+    status = _get(rule, "validation.status")
     if status == "auxiliary_check":
         problem = auxiliary_check_problem(rule)
         return [problem] if problem else []
     if status != "human_verified":
         return [f"conferência humana (status atual: {status})"]
-    return [label for label, get, ok in HUMAN_RECORD if not ok(get(rule))]
+    return _gaps(rule, {path for path, _, _ in HUMAN_RECORD})
 
 
 def can_execute(rule: dict) -> bool:

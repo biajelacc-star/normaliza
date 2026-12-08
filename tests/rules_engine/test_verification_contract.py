@@ -1,0 +1,179 @@
+"""Contrato da função compartilhada de execução (verification.py).
+
+Protege contra regressão: se alguém remover, renomear ou afrouxar uma exigência,
+ou reintroduzir uma cópia local da lógica no carregador ou no motor, estes
+testes falham.
+
+ATENÇÃO: a lista abaixo é uma cópia INDEPENDENTE e proposital do código.
+Alterá-la exige decisão explícita e revisão (não é para "sincronizar" com o
+código quando o teste falhar).
+"""
+import ast
+import inspect
+from copy import deepcopy
+from pathlib import Path
+
+import pytest
+
+import rules_engine.engine as engine_mod
+import rules_engine.loader as loader_mod
+import rules_engine.verification as verification
+from document_analyzer.structure import analyze
+from document_processor.ooxml import DocxPackage
+from rules_engine.engine import diagnose
+from rules_engine.loader import RuleConfigError, load_profile, validate_rule
+
+# Contrato do registro completo exigido para uma regra normativa executar.
+REQUIRED_FOR_EXECUTION = frozenset({
+    "source.excerpt",
+    "source.excerpt_verified",
+    "source.page",
+    "source.section",
+    "source.location",
+    "normative_force_confirmed",
+    "validation.verified_by",
+    "validation.last_verified_at",
+    "validation.method",
+})
+# Mínimo para uma regra estar marcada human_verified, mesmo desligada.
+REQUIRED_FOR_HUMAN_VERIFIED = frozenset({"source.location", "validation.last_verified_at", "validation.method"})
+# Únicos status que podem executar.
+EXECUTABLE = frozenset({"human_verified", "auxiliary_check"})
+
+# Valores que NÃO podem contar como preenchidos, por campo.
+EMPTY_VALUES = {
+    "source.excerpt_verified": [None, False, "true", 1],
+    "normative_force_confirmed": [None, False, "true", 1],
+}
+DEFAULT_EMPTY = [None, "", "   ", [], {}]
+
+TARGET = "UFMG-PAG-002"
+
+
+def _complete():
+    rule = deepcopy(next(r for r in load_profile("UFMG_TCC_GRADUACAO")["rules"] if r["id"] == TARGET))
+    rule["validation"].update(status="human_verified", verified_by="Bianca", last_verified_at="2026-12-08",
+                              method="Conferido no PDF oficial, seção 2.2, p. 8")
+    rule["source"].update(excerpt="(trecho literal de teste)", excerpt_verified=True, page=8, section="2.2",
+                          location="seção 2.2, p. 8")
+    rule["normative_force_confirmed"] = True
+    rule["enabled"] = True
+    return rule
+
+
+def _set(rule, path, value):
+    *parents, last = path.split(".")
+    obj = rule
+    for key in parents:
+        obj = obj[key]
+    obj[last] = value
+    return rule
+
+
+def _delete(rule, path):
+    *parents, last = path.split(".")
+    obj = rule
+    for key in parents:
+        obj = obj[key]
+    obj.pop(last, None)
+    return rule
+
+
+def _only(rule):
+    profile = deepcopy(load_profile("UFMG_TCC_GRADUACAO"))
+    profile["rules"] = [dict(r, enabled=False) for r in profile["rules"] if r["id"] != rule["id"]] + [rule]
+    return profile
+
+
+@pytest.fixture(scope="module")
+def model(problem_bytes):
+    return analyze(DocxPackage.from_bytes(problem_bytes))
+
+
+def _executes(model, rule) -> bool:
+    res = diagnose(model, _only(rule))
+    return any(f["rule_id"] == TARGET for f in res["findings"])
+
+
+# ------------------------------------------------------------ 1. contrato fixo
+def test_required_fields_match_contract_exactly():
+    """Remover, renomear ou acrescentar exigência quebra aqui."""
+    assert {path for path, _, _ in verification.HUMAN_RECORD} == REQUIRED_FOR_EXECUTION
+
+
+def test_minimum_for_human_verified_matches_contract():
+    assert set(verification.HUMAN_VERIFIED_MINIMUM) == REQUIRED_FOR_HUMAN_VERIFIED
+    assert REQUIRED_FOR_HUMAN_VERIFIED <= REQUIRED_FOR_EXECUTION
+
+
+def test_executable_statuses_match_contract():
+    assert set(verification.EXECUTABLE_STATUSES) == EXECUTABLE
+
+
+def test_complete_record_still_executes(model):
+    """Controle positivo: sem ele, os bloqueios abaixo não provariam nada."""
+    rule = _complete()
+    validate_rule(rule)
+    assert _executes(model, rule)
+
+
+# ------------------------------------- 2. cada exigência do contrato é aplicada
+CASES = [(path, "ausente") for path in sorted(REQUIRED_FOR_EXECUTION)] + [
+    (path, value) for path in sorted(REQUIRED_FOR_EXECUTION) for value in EMPTY_VALUES.get(path, DEFAULT_EMPTY)
+]
+
+
+@pytest.mark.parametrize("path,value", CASES, ids=[f"{p}={v!r}" for p, v in CASES])
+def test_each_contract_field_blocks_both_flows(model, path, value):
+    rule = _complete()
+    rule = _delete(rule, path) if value == "ausente" else _set(rule, path, value)
+    assert verification.execution_gaps(rule), "a função compartilhada deixou passar"
+    with pytest.raises(RuleConfigError):
+        validate_rule(rule)
+    assert not _executes(model, rule), "o motor executou uma regra incompleta"
+
+
+# --------------------------- 3. os dois fluxos passam pela MESMA função, em execução
+def test_loader_and_engine_use_the_shared_function_objects():
+    assert loader_mod.execution_gaps is verification.execution_gaps
+    assert engine_mod.execution_gaps is verification.execution_gaps
+    assert loader_mod.status_record_gaps is verification.status_record_gaps
+
+
+def test_new_requirement_added_to_shared_list_reaches_both_flows(model, monkeypatch):
+    """Uma exigência nova, só na função compartilhada, passa a bloquear o carregador e o motor."""
+    extra = ("validation.reviewed_by_second_person", "segunda conferência (teste)", verification._present)
+    monkeypatch.setattr(verification, "HUMAN_RECORD", verification.HUMAN_RECORD + [extra])
+    rule = _complete()
+    with pytest.raises(RuleConfigError, match="segunda conferência"):
+        validate_rule(rule)
+    assert not _executes(model, rule)
+
+
+# ------------------------------- 4. nenhuma cópia local da lógica nos dois fluxos
+GATED_FIELD_NAMES = {path.split(".")[-1] for path in REQUIRED_FOR_EXECUTION}
+# Leituras permitidas: só para exibir a fonte no relatório, nunca para decidir.
+DISPLAY_ONLY = {"engine.py": {"excerpt", "location"}}
+
+
+def _string_constants(module) -> set[str]:
+    tree = ast.parse(Path(inspect.getfile(module)).read_text(encoding="utf-8"))
+    return {n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str)}
+
+
+@pytest.mark.parametrize("module", [loader_mod, engine_mod], ids=["loader.py", "engine.py"])
+def test_flows_do_not_test_record_fields_themselves(module):
+    name = Path(inspect.getfile(module)).name
+    used = (_string_constants(module) & GATED_FIELD_NAMES) - DISPLAY_ONLY.get(name, set())
+    # normative_force_confirmed aparece no carregador só na lista de campos obrigatórios do esquema
+    if name == "loader.py":
+        used -= {"normative_force_confirmed"}
+    assert not used, f"{name} referencia campos do registro diretamente: {sorted(used)}; use verification.py"
+
+
+def test_engine_display_reads_do_not_gate_execution(model):
+    """O motor lê 'excerpt'/'location' só para mostrar a fonte; uma regra com eles mas sem o resto não roda."""
+    rule = _complete()
+    rule["validation"]["method"] = None
+    assert rule["source"]["excerpt"] and rule["source"]["location"]
+    assert not _executes(model, rule)
