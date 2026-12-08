@@ -40,7 +40,10 @@ def render_pdf(docx_bytes: bytes, timeout: int = 180) -> dict:
         text = ""
         if shutil.which("pdftotext"):
             text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True).stdout
-        return {"ok": True, "pdf_bytes": data, "pages": pages, "text": text}
+        page_texts = text.split("\f")
+        if page_texts and not page_texts[-1].strip():
+            page_texts = page_texts[:-1]
+        return {"ok": True, "pdf_bytes": data, "pages": pages, "text": text, "page_texts": page_texts}
 
 
 def text_coverage(doc_paragraph_texts: list[str], pdf_text: str) -> float:

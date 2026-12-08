@@ -11,6 +11,7 @@ import {
   deleteDocument,
   downloadUrl,
   getProfiles,
+  originalPdfUrl,
   uploadDocument,
 } from "../lib/api";
 
@@ -40,7 +41,12 @@ function SeverityTag({ s }: { s: Severity }) {
 function locationText(f: Finding) {
   const l = f.location;
   if (l.sections) return `Seção ${l.sections.join(", ")}`;
-  if (l.paragraphs) return `${l.paragraphs.length} parágrafo${l.paragraphs.length > 1 ? "s" : ""}`;
+  if (l.paragraphs) {
+    const pages = Array.from(new Set(l.paragraphs.map((p) => p.page).filter((p): p is number => !!p))).sort((a, b) => a - b);
+    const n = `${l.paragraphs.length} parágrafo${l.paragraphs.length > 1 ? "s" : ""}`;
+    if (!pages.length) return n;
+    return `${n} · p. ${pages.length > 4 ? `${pages[0]}–${pages[pages.length - 1]}` : pages.join(", ")}`;
+  }
   if (l.footnotes) return `${l.footnotes.length} nota(s) de rodapé`;
   if (l.headers) return "Cabeçalho";
   return "Documento";
@@ -141,6 +147,11 @@ export default function Revisor() {
           {result && (
             <div className="flex items-center gap-4 text-sm">
               <span className="max-w-[260px] truncate text-muted" title={result.meta.filename}>{result.meta.filename}</span>
+              {result.structure.pages ? (
+                <a href={originalPdfUrl(result.meta.id)} target="_blank" rel="noreferrer" className="text-accent underline-offset-4 hover:underline">
+                  Ver original em PDF ({result.structure.pages} p.)
+                </a>
+              ) : null}
               <button onClick={discard} className="text-muted underline-offset-4 hover:text-error hover:underline">Excluir do servidor</button>
             </div>
           )}
@@ -198,12 +209,16 @@ export default function Revisor() {
             <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">Estrutura</h2>
             <ul className="space-y-1.5">
               {result.structure.outline.map((h) => (
-                <li key={h.index} style={{ paddingLeft: (h.level - 1) * 12 }} className={h.region === "pretextual" ? "text-muted" : ""}>
-                  {h.text}
+                <li key={h.index} style={{ paddingLeft: (h.level - 1) * 12 }} className={`flex justify-between gap-2 ${h.region === "pretextual" ? "text-muted" : ""}`}>
+                  <span>{h.text}</span>
+                  {h.page ? <span className="shrink-0 text-xs text-muted">{h.page}</span> : null}
                 </li>
               ))}
               {result.structure.outline.length === 0 && <li className="text-muted">Nenhum título com estilo encontrado.</li>}
             </ul>
+            {result.structure.pages ? (
+              <p className="mt-3 text-[11px] leading-snug text-muted">Páginas = folhas do PDF gerado pelo LibreOffice; podem diferir do Word.</p>
+            ) : null}
             <dl className="mt-6 grid grid-cols-2 gap-y-1 text-xs text-muted">
               {(["tables", "images", "footnotes", "hyperlinks", "sections"] as const).map((k) => (
                 <div key={k} className="contents">
@@ -341,7 +356,7 @@ function FindingDetail({ f }: { f: Finding }) {
             {f.location.paragraphs.slice(0, 30).map((p) => (
               <li key={p.index} className="rounded border-l-2 border-rule bg-surface px-3 py-2 font-serif text-[15px]">
                 {p.excerpt || <em className="text-muted">(sem texto)</em>}
-                <span className="ml-2 font-sans text-[11px] text-muted">§{p.index} · seção {p.section}</span>
+                <span className="ml-2 font-sans text-[11px] text-muted">{p.page ? `p. ${p.page} · ` : ""}§{p.index} · seção {p.section}</span>
               </li>
             ))}
           </ol>

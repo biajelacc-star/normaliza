@@ -51,7 +51,12 @@ def test_profile_rules_are_valid_and_pending_rules_disabled():
 def test_enabling_unverified_rule_is_refused():
     profile = load_profile("UFMG_TCC_GRADUACAO")
     rule = json.loads(json.dumps(next(r for r in profile["rules"] if r["id"] == "UFMG-TIT-004")))
+    rule["validation"]["status"] = "pending_source_verification"
     rule["enabled"] = True
+    with pytest.raises(RuleConfigError):
+        validate_rule(rule)
+    rule["validation"]["status"] = "source_located"
+    rule["source"]["location"] = None
     with pytest.raises(RuleConfigError):
         validate_rule(rule)
 

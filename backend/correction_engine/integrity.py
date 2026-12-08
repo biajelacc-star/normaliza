@@ -51,7 +51,7 @@ def verify(original: bytes, revised: bytes, modified_parts: set[str]) -> dict:
                          "" if names_o == names_r else f"diferença: {sorted(set(names_o) ^ set(names_r))}"))
 
     changed_unexpected = [n for n in names_o if n in names_r and n not in modified_parts and zo.read(n) != zr.read(n)]
-    checks.append(_check("Partes não editadas idênticas byte a byte (imagens, estilos, notas, cabeçalhos…)",
+    checks.append(_check("Partes não editadas idênticas byte a byte (imagens, estilos, cabeçalhos…)",
                          not changed_unexpected, ", ".join(changed_unexpected)))
 
     try:
@@ -91,6 +91,21 @@ def verify(original: bytes, revised: bytes, modified_parts: set[str]) -> dict:
         return c
 
     checks.append(_check("Referências a relações (imagens, links, cabeçalhos) preservadas", rel_refs(do) == rel_refs(dr)))
+
+    # Outras partes XML editadas (ex.: notas de rodapé): mesmas garantias.
+    for part in sorted(modified_parts - {"word/document.xml"}):
+        label = {"word/footnotes.xml": "notas de rodapé", "word/endnotes.xml": "notas finais"}.get(part, part)
+        try:
+            xo, xr = parse_xml(zo.read(part)), parse_xml(zr.read(part))
+        except Exception as exc:  # noqa: BLE001
+            checks.append(_check(f"{label}: XML bem formado", False, str(exc)))
+            continue
+        to = [paragraph_text(p) for p in xo.iter(w("p"))]
+        tr = [paragraph_text(p) for p in xr.iter(w("p"))]
+        checks.append(_check(f"{label}: texto idêntico", to == tr, f"{len(to)} parágrafos conferidos"))
+        miss = [lbl for lbl, tag in COUNTED_TAGS if sum(1 for _ in xo.iter(tag)) != sum(1 for _ in xr.iter(tag))]
+        miss += ["marcas de nota"] if sum(1 for _ in xo.iter(w("footnoteRef"))) != sum(1 for _ in xr.iter(w("footnoteRef"))) else []
+        checks.append(_check(f"{label}: estrutura preservada", not miss and rel_refs(xo) == rel_refs(xr), "; ".join(miss)))
 
     try:
         import docx  # python-docx: abre como o Word abriria o pacote

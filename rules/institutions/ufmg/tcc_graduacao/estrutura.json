@@ -7,14 +7,40 @@
       "title": "Partes textual e pós-textual identificáveis",
       "description": "O sistema procura os títulos INTRODUÇÃO e REFERÊNCIAS para delimitar as partes do trabalho. Sem eles, as regras do texto principal são aplicadas com confiança reduzida.",
       "check": "structure.landmarks",
-      "expected_value": {"landmarks": ["INTRODUÇÃO", "REFERÊNCIAS"]},
+      "expected_value": {
+        "landmarks": [
+          "INTRODUÇÃO",
+          "REFERÊNCIAS"
+        ]
+      },
       "severity": "attention",
       "automation": "none",
-      "conditions": {"document_types": ["tcc", "monograph"]},
-      "exceptions": ["Trabalhos que usam outro título para a introdução devem marcá-lo com estilo de título de nível 1."],
-      "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 14724:2024", "location": "seção sobre estrutura do trabalho"},
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ]
+      },
+      "exceptions": [
+        "Trabalhos que usam outro título para a introdução devem marcá-lo com estilo de título de nível 1."
+      ],
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 14724:2024",
+        "location": "seção sobre estrutura do trabalho"
+      },
       "confidence": "medium",
-      "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial.", "tests": ["tests/formatting/test_structure_rules.py"]},
+      "validation": {
+        "status": "source_located",
+        "last_verified_at": "2026-12-08",
+        "method": "Leitura automatizada do PDF oficial.",
+        "tests": [
+          "tests/formatting/test_structure_rules.py"
+        ]
+      },
       "enabled": true
     },
     {
@@ -22,30 +48,123 @@
       "title": "Ficha catalográfica em TCC",
       "description": "As Diretrizes exigem ficha catalográfica para teses e dissertações e remetem monografias às normas de cada curso. Para TCC de graduação, consulte a regra do seu curso; o sistema não marca ausência como erro.",
       "check": "structure.catalog_card_notice",
-      "expected_value": {"required": "depende do curso"},
+      "expected_value": {
+        "required": "depende do curso"
+      },
       "severity": "attention",
       "automation": "none",
-      "conditions": {"document_types": ["tcc"]},
+      "conditions": {
+        "document_types": [
+          "tcc"
+        ]
+      },
       "exceptions": [],
-      "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 14724:2024", "location": "p. 10"},
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 14724:2024",
+        "location": "p. 10"
+      },
       "confidence": "high",
-      "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial.", "tests": ["tests/formatting/test_structure_rules.py"]},
+      "validation": {
+        "status": "source_located",
+        "last_verified_at": "2026-12-08",
+        "method": "Leitura automatizada do PDF oficial.",
+        "tests": [
+          "tests/formatting/test_structure_rules.py"
+        ]
+      },
       "enabled": true
     },
     {
       "id": "UFMG-SUM-001",
       "title": "Sumário automático e correspondente aos títulos",
-      "description": "Hipótese de validação para a Fase 3 (NBR 6027:2012): sumário gerado por campo e correspondente aos títulos. Desativada até implementação e conferência.",
+      "description": "O sumário lista as seções na mesma sequência e grafia do texto, com a página de cada uma. O sistema compara as entradas com os títulos marcados por estilo e recomenda sumário automático.",
       "check": "toc.consistency",
       "expected_value": null,
       "severity": "attention",
       "automation": "none",
-      "conditions": {"document_types": ["tcc", "monograph"]},
-      "exceptions": [],
-      "source": {"institution": "ABNT", "document": "ABNT NBR 6027", "edition": "2012", "year": 2012, "norm": "ABNT NBR 6027:2012", "location": null},
-      "confidence": "low",
-      "validation": {"status": "pending_source_verification", "last_verified_at": null, "method": null, "tests": []},
-      "enabled": false
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ]
+      },
+      "exceptions": [
+        "Só avalia documentos com ao menos duas seções primárias.",
+        "Títulos de nível 4 ou mais não são exigidos no sumário por esta verificação.",
+        "Os números de página do sumário não são conferidos nesta versão."
+      ],
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 6027:2012",
+        "location": "p. 26"
+      },
+      "confidence": "medium",
+      "validation": {
+        "status": "source_located",
+        "last_verified_at": "2026-12-08",
+        "method": "Leitura automatizada do PDF oficial das Diretrizes (p. 26).",
+        "tests": [
+          "tests/formatting/test_phase3_rules.py"
+        ]
+      },
+      "enabled": true,
+      "params": {
+        "max_level": 3
+      }
+    },
+    {
+      "id": "UFMG-EST-003",
+      "title": "Natureza do trabalho na folha de rosto",
+      "description": "A nota de natureza do trabalho (\"Trabalho de Conclusão de Curso apresentado ao…\") vai com recuo de 8 cm à esquerda, espaço simples, justificada, tamanho 10.",
+      "check": "structure.nature_note",
+      "expected_value": {
+        "left_indent_cm": 8.0,
+        "sizes_pt": [
+          10
+        ],
+        "line_spacing": 1.0,
+        "alignment": "both",
+        "tolerance_cm": 0.1
+      },
+      "severity": "attention",
+      "automation": "assisted",
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ],
+        "paragraph_roles": [
+          "nature_note"
+        ]
+      },
+      "exceptions": [
+        "A identificação é feita pelo texto (\"… apresentado ao/à …\"), por isso a gravidade é Atenção."
+      ],
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 14724:2024",
+        "location": "p. 14"
+      },
+      "confidence": "medium",
+      "validation": {
+        "status": "source_located",
+        "last_verified_at": "2026-12-08",
+        "method": "Leitura automatizada do PDF oficial das Diretrizes (p. 14).",
+        "tests": [
+          "tests/formatting/test_phase3_rules.py"
+        ]
+      },
+      "enabled": true
     }
   ]
 }

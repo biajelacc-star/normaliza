@@ -2,13 +2,14 @@
 OOXML (pPr, rPr, sectPr) e nunca texto, relações, imagens ou campos."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from typing import Optional
 
 from lxml import etree
 
 from document_analyzer.structure import own_runs, run_text
 from document_processor.ooxml import (
-    PPR_ORDER, RPR_ORDER, SECTPR_ORDER, cm_to_twips, ensure_ppr, ensure_rpr, get_or_create, w,
+    PPR_ORDER, RPR_ORDER, SECTPR_ORDER, DocxPackage, cm_to_twips, ensure_ppr, ensure_rpr, get_or_create, w,
 )
 from document_processor.styles import StyleResolver
 
@@ -22,6 +23,15 @@ class FixContext:
     paragraphs: list[etree._Element]
     sect_prs: list[etree._Element]
     resolver: StyleResolver
+    pkg: Optional[DocxPackage] = None
+    modified_parts: set = field(default_factory=set)
+
+    def part(self, name: str) -> etree._Element:
+        """Árvore de outra parte XML (ex.: notas); marca a parte como alterada."""
+        if self.pkg is None or not self.pkg.has(name):
+            raise FixError(f"Parte {name} ausente no original.")
+        self.modified_parts.add(name)
+        return self.pkg.xml(name)
 
     def paragraph(self, idx: int) -> etree._Element:
         if idx < 0 or idx >= len(self.paragraphs):
@@ -191,7 +201,50 @@ def format_reference(ctx, params):
     return [{"paragraph": i} for i in params["paragraphs"]]
 
 
+def set_page_break_before(ctx, params):
+    for idx in params["paragraphs"]:
+        el = get_or_create(ensure_ppr(ctx.paragraph(idx)), "pageBreakBefore", PPR_ORDER)
+        el.attrib.pop(w("val"), None)
+    return [{"paragraph": i} for i in params["paragraphs"]]
+
+
+def format_nature_note(ctx, params):
+    for idx in params["paragraphs"]:
+        p = ctx.paragraph(idx)
+        _set_indent(p, left_cm=params["left_cm"], first_line_cm=0)
+        _set_spacing_line(p, 1.0)
+        _set_jc(p, "both")
+        for r in _text_runs(p):
+            _set_size(r, params["size_pt"])
+    return [{"paragraph": i} for i in params["paragraphs"]]
+
+
+def format_footnotes(ctx, params):
+    root = ctx.part("word/footnotes.xml")
+    wanted = set(params["footnote_ids"])
+    keep = set(params.get("keep_sizes", []))
+    touched = []
+    for fn in root.findall(w("footnote")):
+        if fn.get(w("id")) not in wanted:
+            continue
+        for p in fn.iter(w("p")):
+            _set_spacing_line(p, 1.0)
+            for r in _text_runs(p):
+                current = ctx.resolver.run_props(r, p)
+                if current["vert_align"] in ("superscript", "subscript"):
+                    continue  # número da nota
+                if current["size_pt"] not in keep:
+                    _set_size(r, params["size_pt"])
+        touched.append({"footnote": fn.get(w("id"))})
+    if len(touched) != len(wanted):
+        raise FixError("Nota de rodapé do diagnóstico não encontrada no original.")
+    return touched
+
+
 FIXERS = {
+    "set_page_break_before": set_page_break_before,
+    "format_nature_note": format_nature_note,
+    "format_footnotes": format_footnotes,
     "set_page_size": set_page_size,
     "set_margin": set_margin,
     "set_run_font": set_run_font,

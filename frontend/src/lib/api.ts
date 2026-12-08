@@ -7,6 +7,7 @@ export interface ParagraphLoc {
   excerpt: string;
   section: number;
   region: string;
+  page?: number | null;
 }
 
 export interface Finding {
@@ -62,7 +63,8 @@ export interface AnalysisResult {
   structure: {
     inventory: Record<string, number | boolean>;
     landmarks: { introducao: number | null; referencias: number | null; textual_region_confident: boolean };
-    outline: { index: number; level: number; text: string; region: string }[];
+    outline: { index: number; level: number; text: string; region: string; page?: number | null }[];
+    pages?: number | null;
   };
   diagnosis: { summary: Summary; findings: Finding[]; rule_results: RuleResult[]; profile_id: string; profile_version: string };
 }
@@ -122,6 +124,10 @@ export async function createRevision(docId: string, findingIds: string[]): Promi
 export async function deleteDocument(docId: string): Promise<void> {
   const res = await fetch(`${API_URL}/api/documents/${docId}`, { method: "DELETE" });
   if (!res.ok) return parseError(res);
+}
+
+export function originalPdfUrl(docId: string) {
+  return `${API_URL}/api/documents/${docId}/original.pdf`;
 }
 
 export function downloadUrl(docId: string, revId: string, kind: "docx" | "pdf" | "report" | "changelog") {

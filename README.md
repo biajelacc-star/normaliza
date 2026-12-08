@@ -2,7 +2,7 @@
 
 Plataforma de revisão técnica e normalização de trabalhos acadêmicos. O estudante envia um DOCX já escrito; o sistema diagnostica a apresentação, explica cada ocorrência com a fonte normativa e aplica, numa cópia, só as correções autorizadas. O texto e as ideias continuam do estudante.
 
-**Versão 0.1** — primeiro fluxo vertical, perfil `UFMG_TCC_GRADUACAO` (ABNT + Diretrizes UFMG, 3. ed., 2025).
+**Versão 0.2** — primeiro fluxo vertical + etapa 2 da Fase 3, perfil `UFMG_TCC_GRADUACAO` (ABNT + Diretrizes UFMG, 3. ed., 2025).
 
 ## Rodar
 
@@ -31,8 +31,10 @@ Testes: `python -m pytest` na raiz.
 
 - Recusa com mensagem clara: .doc, .docm, arquivo com senha, corrompido, ZIP bomb, XML com DTD.
 - Lê a estrutura sem reconstruir o documento: seções, estilos efetivos, títulos, regiões pré-textual/textual/pós-textual, tabelas, imagens, notas, links, campos.
-- Avalia 21 regras ativas (página, margens, tipografia, parágrafo, títulos, citação longa, paginação, estrutura, apresentação das referências); 2 regras ficam desativadas por fonte pendente.
-- Gera cópia corrigida só com as ocorrências marcadas, confere integridade (texto, imagens, relações, tabelas, notas, seções) e renderiza PDF para conferência.
+- Avalia 24 regras ativas (página, margens, tipografia, parágrafo, notas, títulos, seção em nova página, citação longa, paginação, sumário, natureza do trabalho, estrutura, apresentação das referências).
+- Informa a página de cada ocorrência (PDF do original renderizado) e oferece o PDF do original na interface.
+- Extensão de Design de Moda (EBA) criada e desativada até haver fonte do curso.
+- Gera cópia corrigida só com as ocorrências marcadas (inclusive notas de rodapé), confere integridade (texto, imagens, relações, tabelas, notas, seções) e renderiza PDF para conferência.
 - Exporta DOCX, PDF, relatório em Markdown e histórico em JSON.
 
 ## O que não faz (por princípio)

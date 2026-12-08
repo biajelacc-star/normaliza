@@ -1,13 +1,13 @@
 # Plano de testes
 
-Rodar tudo: `python -m pytest` na raiz (60 testes em cerca de 5 s, incluindo renderização com LibreOffice).
+Rodar tudo: `python -m pytest` na raiz (75 testes em cerca de 7 s, incluindo renderização com LibreOffice).
 
 ## Documentos de teste
 
 Gerados em tempo de execução por `tests/fixtures/builders.py` (nenhum trabalho real de estudante no repositório):
 
-- **TCC com problemas**: papel Carta, margens 2,5 cm, Calibri 11, entrelinha 1,15, alinhamento à esquerda, títulos fora do padrão, citação com recuo 3 cm em 12 pt, tabela, imagem, legenda, fonte, hyperlink, nota de rodapé em 12 pt, item de lista, seção em paisagem com quadro, cabeçalho com campo PAGE centralizado, referências justificadas em 1,5.
-- **TCC conforme**: atende às regras objetivas ativas.
+- **TCC com problemas**: papel Carta, margens 2,5 cm, Calibri 11, entrelinha 1,15, alinhamento à esquerda, títulos fora do padrão, citação com recuo 3 cm em 12 pt, tabela, imagem, legenda, fonte, hyperlink, nota de rodapé em 12 pt, item de lista, seção em paisagem com quadro, cabeçalho com campo PAGE centralizado, referências justificadas em 1,5, natureza do trabalho centralizada em 11 pt, sumário automático desatualizado (falta uma subseção), títulos primários sem quebra de página.
+- **TCC conforme**: atende às regras objetivas ativas (inclui sumário automático, natureza do trabalho e nota de rodapé em 10 pt).
 - **Mesmo TCC regravado pelo LibreOffice**: XML de outro editor, para garantir diagnóstico equivalente.
 
 ## Cobertura por critério obrigatório da especificação
@@ -30,6 +30,10 @@ Gerados em tempo de execução por `tests/fixtures/builders.py` (nenhum trabalho
 ## Regressão
 
 `tests/regression/test_regression.py`: corrigir página não muda parágrafos; corrigir corpo não muda títulos, citações, legendas, células, pré-textuais nem referências; correção de título preserva o texto; diagnóstico determinístico.
+
+## Etapa 2 (v0.2)
+
+`tests/formatting/test_phase3_rules.py`: seção primária em nova página (detecção, quebra manual, quebra de seção, correção), sumário (desatualizado, digitado, ausente, correto), natureza do trabalho, correção de notas sem alterar texto nem chamada. `tests/rendering/test_page_mapping.py`: todo parágrafo com texto localizado, páginas em ordem, página nas ocorrências. `tests/regression/test_extensions.py`: extensão de curso desativada.
 
 ## Segurança
 

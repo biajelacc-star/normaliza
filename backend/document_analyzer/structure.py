@@ -22,6 +22,12 @@ CAPTION_RE = re.compile(
     re.IGNORECASE,
 )
 SOURCE_RE = re.compile(r"^fonte\s*:", re.IGNORECASE)
+# Natureza do trabalho na folha de rosto ("Trabalho de Conclusão de Curso apresentado ao…")
+NATURE_RE = re.compile(
+    r"(trabalho de conclus|monografia|disserta[cç][aã]o|tese|relat[oó]rio)\b.{0,120}\bapresentad"
+    r"|\bapresentad[oa]\b.{0,200}\b(requisito|obten[cç][aã]o|t[ií]tulo de|grau de)",
+    re.IGNORECASE | re.DOTALL,
+)
 HEADING_STYLE_RE = re.compile(r"^(heading|t[ií]tulo|ttulo)\s*([1-9])$", re.IGNORECASE)
 TOC_STYLE_RE = re.compile(r"^(toc|sum[aá]rio|sumrio)\s*\d*$|^toc heading$", re.IGNORECASE)
 QUOTE_STYLE_RE = re.compile(r"cita|quote", re.IGNORECASE)
@@ -64,6 +70,9 @@ class ParagraphInfo:
     heading_level: Optional[int] = None
     role: str = "other"
     region: str = "unknown"
+    page_break: bool = False          # contém quebra de página manual (w:br type=page)
+    in_toc_field: bool = False        # dentro do resultado de um campo TOC ou de um controle de sumário
+    page: Optional[int] = None        # página no PDF renderizado do original (1 = primeira folha)
 
     def excerpt(self, n: int = 70) -> str:
         t = re.sub(r"\s+", " ", self.text).strip()
@@ -83,6 +92,7 @@ class SectionInfo:
     title_page: bool
     first_paragraph: Optional[int] = None
     last_paragraph: Optional[int] = None
+    start_type: str = "nextPage"      # como a seção começa: nextPage, oddPage, evenPage, continuous
 
 
 @dataclass
@@ -112,6 +122,8 @@ class DocumentModel:
     inventory: dict
     landmarks: dict
     styles_used: list[str]
+    pages: Optional[int] = None
+    page_mapping: Optional[dict] = None
 
     def to_dict(self) -> dict:
         return {
@@ -122,11 +134,13 @@ class DocumentModel:
             "landmarks": self.landmarks,
             "styles_used": self.styles_used,
             "outline": [
-                {"index": p.index, "level": p.heading_level, "text": p.excerpt(90), "region": p.region}
+                {"index": p.index, "level": p.heading_level, "text": p.excerpt(90), "region": p.region, "page": p.page}
                 for p in self.paragraphs
                 if p.role == "heading"
             ],
             "roles": _count([p.role for p in self.paragraphs]),
+            "pages": self.pages,
+            "page_mapping": self.page_mapping,
         }
 
 
@@ -197,7 +211,9 @@ def _section_from_sectpr(idx: int, sp: etree._Element) -> SectionInfo:
     ]
     pnt = sp.find(w("pgNumType"))
     start = pnt.get(w("start")) if pnt is not None else None
+    stype = sp.find(w("type"))
     return SectionInfo(
+        start_type=(stype.get(w("val")) if stype is not None else None) or "nextPage",
         index=idx,
         width_cm=twips_to_cm(wid),
         height_cm=twips_to_cm(hei),
@@ -247,8 +263,29 @@ def analyze(pkg: DocxPackage) -> DocumentModel:
     paragraphs: list[ParagraphInfo] = []
     section_idx = 0
     textbox_tags = {w("txbxContent"), f"{{{MC_NS}}}Fallback"}
+    field_stack: list[str] = []  # instruções dos campos abertos (atravessam parágrafos)
     for idx, p in enumerate(iter_body_paragraphs(body)):
         in_textbox = _has_ancestor(p, textbox_tags)
+        in_toc = any("TOC" in f.upper().split() for f in field_stack) or _in_toc_sdt(p)
+        page_break = False
+        if not in_textbox:
+            for r in own_runs(p):
+                for child in r:
+                    if child.tag == w("fldChar"):
+                        kind = child.get(w("fldCharType"))
+                        if kind == "begin":
+                            field_stack.append("")
+                        elif kind == "end" and field_stack:
+                            field_stack.pop()
+                    elif child.tag == w("instrText") and field_stack:
+                        field_stack[-1] += child.text or ""
+                        if "TOC" in field_stack[-1].upper().split():
+                            in_toc = True
+                    elif child.tag == w("br") and child.get(w("type")) == "page":
+                        page_break = True
+            for fs in p.iter(w("fldSimple")):
+                if "TOC" in (fs.get(w("instr")) or "").upper().split():
+                    in_toc = True
         in_table = _has_ancestor(p, {w("tbl")})
         sid = resolver.para_style_id(p)
         runs = []
@@ -269,6 +306,8 @@ def analyze(pkg: DocxPackage) -> DocumentModel:
             has_drawing=any(True for _ in p.iter(w("drawing"))) or any(True for _ in p.iter(w("pict"))),
             props=resolver.paragraph_props(p),
             runs=runs,
+            page_break=page_break,
+            in_toc_field=in_toc,
         )
         paragraphs.append(info)
         sec = sections[info.section_index] if sections else None
@@ -339,6 +378,17 @@ def analyze(pkg: DocxPackage) -> DocumentModel:
     return DocumentModel(sections, paragraphs, list(headers.values()), footnotes, inventory, landmarks, styles_used)
 
 
+def _in_toc_sdt(p: etree._Element) -> bool:
+    cur = p.getparent()
+    while cur is not None:
+        if cur.tag == w("sdt"):
+            gal = cur.find(f"{w('sdtPr')}/{w('docPartObj')}/{w('docPartGallery')}")
+            if gal is not None and "contents" in (gal.get(w("val")) or "").lower():
+                return True
+        cur = cur.getparent()
+    return False
+
+
 def _count_notes(pkg: DocxPackage, part: str, tag: str) -> int:
     if not pkg.has(part):
         return 0
@@ -360,7 +410,7 @@ def _heading_level(p: ParagraphInfo) -> Optional[int]:
 
 def _classify(paragraphs: list[ParagraphInfo]) -> None:
     for p in paragraphs:
-        p.heading_level = _heading_level(p) if p.text.strip() else None
+        p.heading_level = _heading_level(p) if p.text.strip() and not p.in_toc_field else None
         if p.heading_level:
             p.role = "heading"
 
@@ -394,7 +444,7 @@ def _classify(paragraphs: list[ParagraphInfo]) -> None:
             p.role = "textbox"
         elif p.in_table:
             p.role = "table_cell"
-        elif TOC_STYLE_RE.match(style.strip()):
+        elif p.in_toc_field or TOC_STYLE_RE.match(style.strip()):
             p.role = "toc"
         elif not text:
             p.role = "image_holder" if p.has_drawing else "empty"
@@ -406,6 +456,8 @@ def _classify(paragraphs: list[ParagraphInfo]) -> None:
             p.role = "reference"
         elif p.region == "posttextual":
             p.role = "posttextual"
+        elif p.region == "pretextual" and NATURE_RE.search(text):
+            p.role = "nature_note"
         elif p.region == "pretextual":
             p.role = "pretextual"
         elif QUOTE_STYLE_RE.search(style) or p.props["left_indent_twips"] >= 1701:  # >= 3 cm

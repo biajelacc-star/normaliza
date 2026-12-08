@@ -32,7 +32,7 @@ def _fmt(n: float) -> str:
 
 
 def _ploc(p: ParagraphInfo) -> dict:
-    return {"index": p.index, "excerpt": p.excerpt(), "section": p.section_index + 1, "region": p.region}
+    return {"index": p.index, "excerpt": p.excerpt(), "section": p.section_index + 1, "region": p.region, "page": p.page}
 
 
 def _targets(model: DocumentModel, rule: dict) -> list[ParagraphInfo]:
@@ -292,8 +292,8 @@ def check_footnotes(rule, model):
         "expected": "10 ou 11 pt, espaçamento simples",
         "locations": {"footnotes": bad},
         "explanation": "Notas de rodapé fora do tamanho ou do espaçamento previstos.",
-        "suggested_action": "Ajustar o estilo \"Texto de nota de rodapé\" no Word para 10 ou 11 pt, espaçamento simples. Correção automática prevista para etapa posterior.",
-        "fix": None,
+        "suggested_action": f"Aplicar {exp['default_fix_size_pt']} pt (mantém 10 ou 11 onde já estiver) e espaçamento simples às notas indicadas. O número da nota não é alterado.",
+        "fix": {"action": "format_footnotes", "params": {"footnote_ids": [b["id"] for b in bad], "size_pt": exp["default_fix_size_pt"], "keep_sizes": exp["sizes_pt"]}},
     }]
 
 
@@ -516,7 +516,155 @@ def check_references_layout(rule, model):
     ]
 
 
+# ------------------------------------------------- seção primária em nova página
+def _starts_new_page(model: DocumentModel, p: ParagraphInfo) -> bool:
+    if p.props.get("page_break_before") or p.page_break or p.index == 0:
+        return True
+    paras = model.paragraphs
+    j = p.index - 1
+    while j >= 0:
+        prev = paras[j]
+        if prev.in_textbox or prev.in_table:
+            j -= 1
+            continue
+        if prev.section_index < p.section_index:
+            sec = model.sections[p.section_index]
+            return sec.start_type != "continuous"
+        if prev.page_break:
+            return True
+        if prev.text.strip() or prev.has_drawing:
+            return False
+        j -= 1
+    return True  # nada antes: primeira página
+
+
+def check_primary_new_page(rule, model):
+    ps = [p for p in _targets(model, rule) if not _starts_new_page(model, p)]
+    if not ps:
+        return []
+    return [{
+        "detected": "título primário na mesma página do conteúdo anterior",
+        "expected": "seção primária iniciando em nova página",
+        "locations": {"paragraphs": [_ploc(p) for p in ps]},
+        "explanation": "A NBR 14724:2024 determina que seções primárias comecem em nova página. Não foi encontrada quebra de página, quebra de seção nem a opção \"quebra de página antes\" nesses títulos.",
+        "suggested_action": "Ativar \"Quebra de página antes\" nos títulos indicados (formatação de parágrafo; o texto não muda).",
+        "fix": {"action": "set_page_break_before", "params": {"paragraphs": [p.index for p in ps]}},
+    }]
+
+
+# ------------------------------------------------------------------- sumário
+TOC_PAGE_RE = re.compile(r"[\s.·…_\-]*\d+\s*$")
+
+
+def _toc_entry_title(text: str) -> str:
+    t = text.rstrip()
+    if "\t" in t:
+        head, _, tail = t.rpartition("\t")
+        if tail.strip().isdigit() or not tail.strip():
+            t = head
+    else:
+        t = TOC_PAGE_RE.sub("", t)
+    return re.sub(r"[\s.·…_]+$", "", t).strip()
+
+
+def check_toc(rule, model):
+    from document_analyzer.structure import normalize_title
+
+    headings = [p for p in model.paragraphs if p.role == "heading" and p.region in ("textual", "posttextual") and (p.heading_level or 9) <= rule["params"]["max_level"]]
+    if len([h for h in headings if h.heading_level == 1]) < 2:
+        return [{"not_applicable": True}]
+    entries = [p for p in model.paragraphs if p.role == "toc"]
+    from_field = any(p.in_toc_field for p in entries)
+    toc_heading = next((p for p in model.paragraphs if p.role == "heading" and normalize_title(p.text) == "SUMARIO"), None)
+    out = []
+    if not entries and toc_heading is not None:
+        # sumário digitado: parágrafos entre o título SUMÁRIO e o próximo título
+        nxt = next((p.index for p in model.paragraphs if p.index > toc_heading.index and p.role == "heading"), len(model.paragraphs))
+        entries = [p for p in model.paragraphs[toc_heading.index + 1:nxt] if p.text.strip() and not p.in_table]
+    if not entries:
+        return [{
+            "detected": "sumário não encontrado",
+            "expected": "sumário com as seções e a página de cada uma",
+            "locations": {"document": True},
+            "explanation": "Não foi encontrado campo de sumário nem título SUMÁRIO com entradas.",
+            "suggested_action": "Inserir sumário automático do Word (Referências > Sumário) depois dos elementos pré-textuais.",
+            "fix": None,
+        }]
+    if not from_field:
+        out.append({
+            "detected": "sumário digitado manualmente",
+            "expected": "sumário automático, atualizável",
+            "locations": {"paragraphs": [_ploc(p) for p in entries]},
+            "explanation": "Sumário digitado não acompanha mudanças de título e de página.",
+            "suggested_action": "Substituir por sumário automático do Word, gerado a partir dos estilos de título.",
+            "fix": None,
+            "severity": "suggestion",
+        })
+    toc_titles = [normalize_title(_toc_entry_title(p.text)) for p in entries]
+    head_titles = [normalize_title(h.text) for h in headings]
+    missing = [h for h, t in zip(headings, head_titles) if t not in toc_titles]
+    extra = [p for p, t in zip(entries, toc_titles) if t and t not in head_titles and t not in {normalize_title(x.text) for x in model.paragraphs if x.role == "heading"}]
+    matched = [t for t in toc_titles if t in head_titles]
+    order_ok = matched == [t for t in head_titles if t in matched]
+    if missing or extra or not order_ok:
+        parts = []
+        if missing:
+            parts.append(f"{len(missing)} título(s) ausente(s)")
+        if extra:
+            parts.append(f"{len(extra)} entrada(s) sem título correspondente")
+        if not order_ok:
+            parts.append("ordem diferente da do texto")
+        locs = [_ploc(h) for h in missing] + [_ploc(p) for p in extra]
+        out.append({
+            "detected": "; ".join(parts),
+            "expected": "mesmos títulos, na mesma ordem e grafia do texto",
+            "locations": {"paragraphs": locs} if locs else {"document": True},
+            "explanation": "O sumário diverge dos títulos do documento. Em sumário automático, isso costuma significar que o campo não foi atualizado.",
+            "suggested_action": "No Word: clicar no sumário > Atualizar sumário > Atualizar o índice inteiro. Se persistir, conferir o estilo dos títulos listados.",
+            "fix": None,
+        })
+    return out
+
+
+# ------------------------------------------------------- natureza do trabalho
+def check_nature_note(rule, model):
+    exp = rule["expected_value"]
+    targets = _targets(model, rule)
+    if not targets:
+        return [{"not_applicable": True}]
+    pairs = []
+    for p in targets:
+        issues = []
+        left = _cm(p.props["left_indent_twips"])
+        if abs(left - exp["left_indent_cm"]) > exp["tolerance_cm"]:
+            issues.append(f"recuo {_fmt(left)} cm")
+        sizes = sorted({r.size_pt for r in _run_filter(p.runs)})
+        if any(s not in exp["sizes_pt"] for s in sizes):
+            issues.append("tamanho " + "/".join(_fmt(s) for s in sizes) + " pt")
+        m = p.props["line_multiple"]
+        if m is None or abs(m - 1.0) > 0.01:
+            issues.append("entrelinha " + _line_label(p.props))
+        if p.props["alignment"] != "both":
+            issues.append(ALIGN_LABEL.get(p.props["alignment"], p.props["alignment"]))
+        if issues:
+            pairs.append((p, "; ".join(issues)))
+    return [
+        {
+            "detected": det,
+            "expected": "recuo de 8 cm à esquerda, 10 pt, espaço simples, justificado",
+            "locations": {"paragraphs": [_ploc(p) for p in ps]},
+            "explanation": "Parágrafo identificado como natureza do trabalho na folha de rosto (\"… apresentado ao…\"). Confirme a identificação.",
+            "suggested_action": "Aplicar recuo de 8 cm, tamanho 10, espaço simples e alinhamento justificado.",
+            "fix": {"action": "format_nature_note", "params": {"paragraphs": [p.index for p in ps], "left_cm": exp["left_indent_cm"], "size_pt": exp["sizes_pt"][0]}},
+        }
+        for det, ps in _group(pairs).items()
+    ]
+
+
 CHECKS: dict[str, Callable] = {
+    "title.primary_new_page": check_primary_new_page,
+    "toc.consistency": check_toc,
+    "structure.nature_note": check_nature_note,
     "page.size": check_page_size,
     "page.margin": check_page_margin,
     "page.orientation": check_page_orientation,

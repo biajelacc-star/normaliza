@@ -21,9 +21,22 @@ def test_secondary_heading_bold_flagged_and_case_only_signalled(problem):
 
 
 def test_disabled_rule_never_produces_findings(problem):
-    assert findings(problem, "UFMG-TIT-004") == []
-    status = {r["rule_id"]: r["status"] for r in problem["diagnosis"]["rule_results"]}
-    assert status["UFMG-TIT-004"] == "disabled"
+    from copy import deepcopy
+
+    from document_analyzer.structure import analyze
+    from document_processor.ooxml import DocxPackage
+    from rules_engine.engine import diagnose
+    from rules_engine.loader import load_profile
+
+    profile = deepcopy(load_profile("UFMG_TCC_GRADUACAO"))
+    rule = next(r for r in profile["rules"] if r["id"] == "UFMG-TIT-004")
+    rule["enabled"] = False
+    rule["validation"]["status"] = "pending_source_verification"
+    from conftest import build_problem_tcc
+
+    res = diagnose(analyze(DocxPackage.from_bytes(build_problem_tcc())), profile)
+    assert not [f for f in res["findings"] if f["rule_id"] == "UFMG-TIT-004"]
+    assert {r["rule_id"]: r["status"] for r in res["rule_results"]}["UFMG-TIT-004"] == "disabled"
 
 
 def test_conforming_headings(conform):

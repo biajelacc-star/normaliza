@@ -79,7 +79,7 @@ def profile_rules(profile_id: str):
 async def upload(file: UploadFile = File(...), profile_id: str = Form("UFMG_TCC_GRADUACAO")):
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     try:
-        result = analyze_bytes(file.filename or "", data, profile_id, file.content_type)
+        result = analyze_bytes(file.filename or "", data, profile_id, file.content_type, locate_pages=True)
     except UploadRejected as exc:
         raise HTTPException(422, {"code": exc.code, "message": exc.message})
     except RuleConfigError as exc:
@@ -93,6 +93,9 @@ async def upload(file: UploadFile = File(...), profile_id: str = Form("UFMG_TCC_
     original = d / "original.docx"
     original.write_bytes(data)
     original.chmod(stat.S_IRUSR | stat.S_IRGRP)  # somente leitura
+    original_pdf = result.pop("_original_pdf", None)
+    if original_pdf:
+        (d / "original.pdf").write_bytes(original_pdf)
     result["meta"]["id"] = doc_id
     result["meta"]["uploaded_at"] = datetime.now(timezone.utc).isoformat()
     _write_json(d / "meta.json", result["meta"])
@@ -114,6 +117,14 @@ def get_document(doc_id: str):
         "diagnosis": _read_json(d / "diagnosis.json"),
         "revisions": revisions,
     }
+
+
+@app.get("/api/documents/{doc_id}/original.pdf")
+def original_pdf(doc_id: str):
+    d = _doc_dir(doc_id)
+    if not (d / "original.pdf").exists():
+        raise HTTPException(404, "PDF do original não disponível.")
+    return FileResponse(d / "original.pdf", media_type="application/pdf")
 
 
 @app.get("/api/documents/{doc_id}/report", response_class=PlainTextResponse)

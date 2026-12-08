@@ -1,0 +1,17 @@
+{
+  "id": "UFMG_EBA_DESIGN_MODA",
+  "name": "Extensão — Design de Moda (EBA/UFMG)",
+  "version": "0.0.1",
+  "extends": "UFMG_TCC_GRADUACAO",
+  "enabled": false,
+  "academic_unit": "Escola de Belas Artes",
+  "course": "Design de Moda",
+  "status_note": "Desativada. Nenhuma regra do curso foi localizada em fonte oficial. Ativar regra a regra, só depois de obter norma do colegiado, manual do curso ou instrução escrita do orientador.",
+  "rule_files": ["rules/institutions/ufmg/eba_design_moda/visual.json"],
+  "pending_questions": [
+    "O curso exige ficha catalográfica no TCC? (Diretrizes UFMG, p. 10, remetem ao curso)",
+    "Há modelo próprio de capa ou folha de rosto da EBA?",
+    "Há exigência de resolução mínima ou formato para imagens, croquis e fichas técnicas?",
+    "Como o curso quer a identificação de imagens de pesquisa (moodboards, painéis) e suas fontes?"
+  ]
+}

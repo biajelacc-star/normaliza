@@ -20,7 +20,9 @@ def _loc(loc: dict) -> str:
         return "seções " + ", ".join(map(str, loc["sections"]))
     if "paragraphs" in loc:
         items = loc["paragraphs"]
-        head = "; ".join(f"§{p['index']} \"{p['excerpt']}\"" for p in items[:5])
+        head = "; ".join(
+            f"§{p['index']}{(' (p. ' + str(p['page']) + ')') if p.get('page') else ''} \"{p['excerpt']}\"" for p in items[:5]
+        )
         more = f" (+{len(items) - 5})" if len(items) > 5 else ""
         return f"{len(items)} parágrafo(s): {head}{more}"
     if "footnotes" in loc:

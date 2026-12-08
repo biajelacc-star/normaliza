@@ -28,10 +28,10 @@ def test_integrity_report_all_green(revised):
     assert revised["integrity"]["ok"], revised["integrity"]
 
 
-def test_only_document_xml_changes(problem_bytes, revised):
+def test_only_document_and_footnotes_change(problem_bytes, revised):
     zo, zr = zipfile.ZipFile(io.BytesIO(problem_bytes)), zipfile.ZipFile(io.BytesIO(revised["revised_bytes"]))
     changed = [n for n in zo.namelist() if zo.read(n) != zr.read(n)]
-    assert changed == ["word/document.xml"]
+    assert changed == ["word/document.xml", "word/footnotes.xml"]
 
 
 def test_text_images_tables_notes_links_preserved(problem_bytes, revised):

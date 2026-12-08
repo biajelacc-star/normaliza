@@ -48,7 +48,12 @@ def apply_corrections(original: bytes, diagnosis: dict, finding_ids: list[str]) 
     sect_prs = [p.find(f"{w('pPr')}/{w('sectPr')}") for p in body.iter(w("p")) if p.find(f"{w('pPr')}/{w('sectPr')}") is not None]
     if body.find(w("sectPr")) is not None:
         sect_prs.append(body.find(w("sectPr")))
-    ctx = FixContext(paragraphs=iter_body_paragraphs(body), sect_prs=sect_prs, resolver=StyleResolver(DocxPackage.from_bytes(original)))
+    ctx = FixContext(
+        paragraphs=iter_body_paragraphs(body),
+        sect_prs=sect_prs,
+        resolver=StyleResolver(DocxPackage.from_bytes(original)),
+        pkg=pkg,
+    )
 
     changelog = []
     for fid in sorted(finding_ids):
@@ -72,8 +77,9 @@ def apply_corrections(original: bytes, diagnosis: dict, finding_ids: list[str]) 
             "applied_at": datetime.now(timezone.utc).isoformat(),
         })
 
-    modified = {"word/document.xml"}
-    revised = pkg.to_bytes({"word/document.xml": serialize_xml(doc)})
+    modified = {"word/document.xml"} | ctx.modified_parts
+    replacements = {name: serialize_xml(pkg.xml(name)) for name in modified}
+    revised = pkg.to_bytes(replacements)
     integrity = verify(original, revised, modified)
     if not integrity["ok"]:
         raise CorrectionRejected("A verificação de integridade falhou; a cópia corrigida não foi gerada.", integrity)

@@ -7,14 +7,51 @@
       "title": "Títulos de seções primárias",
       "description": "Seções primárias em tamanho 12, caixa alta, negrito e sem recuo.",
       "check": "title.primary",
-      "expected_value": {"size_pt": 12, "bold": true, "caps": true, "indent_cm": 0},
+      "expected_value": {
+        "size_pt": 12,
+        "bold": true,
+        "caps": true,
+        "indent_cm": 0
+      },
       "severity": "error",
       "automation": "assisted",
-      "conditions": {"document_types": ["tcc", "monograph"], "paragraph_roles": ["heading"], "heading_levels": [1], "regions": ["textual", "posttextual"]},
-      "exceptions": ["Títulos pré-textuais (RESUMO, SUMÁRIO, listas) não são avaliados por esta regra.", "A caixa alta é aplicada como formatação (propriedade de caracteres), sem reescrever o texto."],
-      "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 6024:2012", "location": "seção 2.2, p. 8"},
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ],
+        "paragraph_roles": [
+          "heading"
+        ],
+        "heading_levels": [
+          1
+        ],
+        "regions": [
+          "textual",
+          "posttextual"
+        ]
+      },
+      "exceptions": [
+        "Títulos pré-textuais (RESUMO, SUMÁRIO, listas) não são avaliados por esta regra.",
+        "A caixa alta é aplicada como formatação (propriedade de caracteres), sem reescrever o texto."
+      ],
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 6024:2012",
+        "location": "seção 2.2, p. 8"
+      },
       "confidence": "high",
-      "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.", "tests": ["tests/formatting/test_heading_rules.py"]},
+      "validation": {
+        "status": "source_located",
+        "last_verified_at": "2026-12-08",
+        "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.",
+        "tests": [
+          "tests/formatting/test_heading_rules.py"
+        ]
+      },
       "enabled": true
     },
     {
@@ -22,14 +59,50 @@
       "title": "Títulos de seções secundárias e seguintes",
       "description": "Seções secundárias em diante no mesmo tamanho das primárias, sem negrito e sem recuo.",
       "check": "title.secondary",
-      "expected_value": {"size_pt": 12, "bold": false, "indent_cm": 0},
+      "expected_value": {
+        "size_pt": 12,
+        "bold": false,
+        "indent_cm": 0
+      },
       "severity": "error",
       "automation": "assisted",
-      "conditions": {"document_types": ["tcc", "monograph"], "paragraph_roles": ["heading"], "heading_levels": [2, 3, 4, 5], "regions": ["textual", "posttextual"]},
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ],
+        "paragraph_roles": [
+          "heading"
+        ],
+        "heading_levels": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "regions": [
+          "textual",
+          "posttextual"
+        ]
+      },
       "exceptions": [],
-      "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 6024:2012", "location": "seção 2.2, p. 8"},
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 6024:2012",
+        "location": "seção 2.2, p. 8"
+      },
       "confidence": "high",
-      "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.", "tests": ["tests/formatting/test_heading_rules.py"]},
+      "validation": {
+        "status": "source_located",
+        "last_verified_at": "2026-12-08",
+        "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.",
+        "tests": [
+          "tests/formatting/test_heading_rules.py"
+        ]
+      },
       "enabled": true
     },
     {
@@ -37,30 +110,100 @@
       "title": "Caixa das seções secundárias",
       "description": "Seções secundárias em minúsculas, exceto a primeira letra. Como corrigir exigiria reescrever o texto, o sistema só sinaliza.",
       "check": "title.secondary_case",
-      "expected_value": {"case": "sentence"},
+      "expected_value": {
+        "case": "sentence"
+      },
       "severity": "attention",
       "automation": "none",
-      "conditions": {"document_types": ["tcc", "monograph"], "paragraph_roles": ["heading"], "heading_levels": [2, 3, 4, 5], "regions": ["textual", "posttextual"]},
-      "exceptions": ["Nomes próprios, siglas e termos científicos mantêm maiúsculas; por isso não há correção automática."],
-      "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 6024:2012", "location": "seção 2.2, p. 8"},
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ],
+        "paragraph_roles": [
+          "heading"
+        ],
+        "heading_levels": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "regions": [
+          "textual",
+          "posttextual"
+        ]
+      },
+      "exceptions": [
+        "Nomes próprios, siglas e termos científicos mantêm maiúsculas; por isso não há correção automática."
+      ],
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 6024:2012",
+        "location": "seção 2.2, p. 8"
+      },
       "confidence": "medium",
-      "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial.", "tests": ["tests/formatting/test_heading_rules.py"]},
+      "validation": {
+        "status": "source_located",
+        "last_verified_at": "2026-12-08",
+        "method": "Leitura automatizada do PDF oficial.",
+        "tests": [
+          "tests/formatting/test_heading_rules.py"
+        ]
+      },
       "enabled": true
     },
     {
       "id": "UFMG-TIT-004",
       "title": "Seções primárias em nova página",
-      "description": "Hipótese de validação: a NBR 14724:2024 trata do início das seções primárias em nova página; as Diretrizes UFMG (p. 8) não mencionam. Regra desativada até conferência da norma.",
+      "description": "Seções primárias (e títulos sem indicativo numérico da parte pós-textual, como REFERÊNCIAS) começam em nova página. As Diretrizes UFMG não tratam do tema; a regra vem da NBR 14724:2024.",
       "check": "title.primary_new_page",
-      "expected_value": {"page_break_before": true},
+      "expected_value": {
+        "page_break_before": true
+      },
       "severity": "attention",
-      "automation": "none",
-      "conditions": {"document_types": ["tcc", "monograph"]},
-      "exceptions": [],
-      "source": {"institution": "ABNT", "document": "ABNT NBR 14724", "edition": "2024 (versão corrigida 2025)", "year": 2024, "norm": "ABNT NBR 14724:2024", "location": null},
-      "confidence": "low",
-      "validation": {"status": "pending_source_verification", "last_verified_at": null, "method": null, "tests": []},
-      "enabled": false
+      "automation": "assisted",
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ],
+        "paragraph_roles": [
+          "heading"
+        ],
+        "heading_levels": [
+          1
+        ],
+        "regions": [
+          "textual",
+          "posttextual"
+        ]
+      },
+      "exceptions": [
+        "Reconhece como nova página: opção \"quebra de página antes\", quebra de página manual ou quebra de seção que não seja contínua.",
+        "Em impressão anverso e verso a norma pede página ímpar; isso não é verificado nesta versão."
+      ],
+      "source": {
+        "institution": "ABNT",
+        "document": "ABNT NBR 14724 — Trabalhos acadêmicos: apresentação",
+        "edition": "2024 (versão corrigida 2025)",
+        "year": 2024,
+        "norm": "ABNT NBR 14724:2024",
+        "location": "seção 5.2 (indicativos e títulos de seção); conferido em guia institucional que transcreve a atualização de 2024"
+      },
+      "confidence": "medium",
+      "validation": {
+        "status": "source_located",
+        "last_verified_at": "2026-12-08",
+        "method": "Norma protegida, não lida na íntegra. Confirmado no Guia de Orientação de Normalização da UFAPE (2025), que cita a NBR 14724:2024 como fonte. Conferir na norma antes de tornar Erro.",
+        "tests": [
+          "tests/formatting/test_phase3_rules.py"
+        ]
+      },
+      "enabled": true
     }
   ]
 }

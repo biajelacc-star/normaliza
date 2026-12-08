@@ -1,0 +1,51 @@
+{
+  "category": "visual_fashion",
+  "category_label": "Elementos visuais (Design de Moda)",
+  "rules": [
+    {
+      "id": "EBA-MODA-001",
+      "title": "Identificação de ilustrações",
+      "description": "Hipótese: toda fotografia, croqui, desenho técnico, moodboard ou painel tem legenda com tipo, número e título, e indicação de fonte. Verificação auxiliar; a base normativa geral é a NBR 14724:2024 (ilustrações).",
+      "check": "visual.caption_presence",
+      "expected_value": {"caption_above": true, "source_below": true},
+      "severity": "attention",
+      "automation": "none",
+      "conditions": {"document_types": ["tcc"]},
+      "exceptions": ["O sistema não cria nem inventa legendas ou autoria de imagens."],
+      "source": {"institution": "UFMG/EBA", "document": "A definir (colegiado de Design de Moda)", "edition": null, "year": null, "norm": "ABNT NBR 14724:2024", "location": null},
+      "confidence": "low",
+      "validation": {"status": "pending_source_verification", "last_verified_at": null, "method": null, "tests": []},
+      "enabled": false
+    },
+    {
+      "id": "EBA-MODA-002",
+      "title": "Resolução de imagens para impressão",
+      "description": "Hipótese: alertar imagens com resolução efetiva baixa no tamanho em que aparecem na página. Limite numérico a definir com o curso.",
+      "check": "visual.image_resolution",
+      "expected_value": {"min_dpi": null},
+      "severity": "suggestion",
+      "automation": "none",
+      "conditions": {"document_types": ["tcc"]},
+      "exceptions": ["Nunca reamostrar, recortar ou substituir imagens."],
+      "source": {"institution": "UFMG/EBA", "document": "A definir", "edition": null, "year": null, "norm": null, "location": null},
+      "confidence": "low",
+      "validation": {"status": "pending_source_verification", "last_verified_at": null, "method": null, "tests": []},
+      "enabled": false
+    },
+    {
+      "id": "EBA-MODA-003",
+      "title": "Fichas técnicas, tabelas de materiais e quadros de aviamentos",
+      "description": "Hipótese: distinguir tabela (dados numéricos, IBGE) de quadro (informação textual) nas fichas técnicas e listas de materiais, e conferir a lista correspondente.",
+      "check": "visual.table_vs_quadro",
+      "expected_value": null,
+      "severity": "attention",
+      "automation": "none",
+      "conditions": {"document_types": ["tcc"]},
+      "exceptions": [],
+      "source": {"institution": "UFMG/EBA", "document": "A definir", "edition": null, "year": null, "norm": "Normas de apresentação tabular do IBGE, 1993", "location": null},
+      "confidence": "low",
+      "validation": {"status": "pending_source_verification", "last_verified_at": null, "method": null, "tests": []},
+      "enabled": false
+    }
+  ]
+}

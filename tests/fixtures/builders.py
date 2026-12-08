@@ -102,6 +102,46 @@ def _footnote_ref(paragraph, note_id: int):
     paragraph._p.append(r)
 
 
+def _add_toc(doc, entries: list[str]):
+    """Sumário como campo TOC com resultado já calculado (como o Word grava)."""
+    def fld(kind):
+        r = OxmlElement("w:r")
+        f = OxmlElement("w:fldChar")
+        f.set(qn("w:fldCharType"), kind)
+        r.append(f)
+        return r
+
+    for i, entry in enumerate(entries):
+        par = doc.add_paragraph()
+        if i == 0:
+            par._p.append(fld("begin"))
+            r = OxmlElement("w:r")
+            it = OxmlElement("w:instrText")
+            it.set(qn("xml:space"), "preserve")
+            it.text = ' TOC \\o "1-3" \\h \\z \\u '
+            r.append(it)
+            par._p.append(r)
+            par._p.append(fld("separate"))
+        title, _, page = entry.partition("|")
+        r = OxmlElement("w:r")
+        t = OxmlElement("w:t")
+        t.text = title
+        r.append(t)
+        r.append(OxmlElement("w:tab"))
+        t2 = OxmlElement("w:t")
+        t2.text = page
+        r.append(t2)
+        par._p.append(r)
+        if i == len(entries) - 1:
+            par._p.append(fld("end"))
+
+
+NATUREZA = (
+    "Trabalho de Conclusão de Curso apresentado ao Curso de Design de Moda da Escola de Belas Artes "
+    "da Universidade Federal de Minas Gerais, como requisito parcial para obtenção do título de Bacharel."
+)
+
+
 def _set_section_page(section, width_cm, height_cm, top, left, bottom, right, landscape=False):
     section.orientation = WD_ORIENT.LANDSCAPE if landscape else WD_ORIENT.PORTRAIT
     section.page_width, section.page_height = Cm(width_cm), Cm(height_cm)
@@ -129,8 +169,11 @@ def build_problem_tcc() -> bytes:
 
     for t in ("UNIVERSIDADE FEDERAL DE MINAS GERAIS", "Escola de Belas Artes", "Autora Exemplo", "TÍTULO DO TRABALHO"):
         doc.add_paragraph(t).alignment = WD_ALIGN_PARAGRAPH.CENTER
+    doc.add_paragraph(NATUREZA).alignment = WD_ALIGN_PARAGRAPH.CENTER
     doc.add_heading("RESUMO", level=1)
     doc.add_paragraph("Resumo do trabalho. " * 5)
+    doc.add_heading("SUMÁRIO", level=1)
+    _add_toc(doc, ["1 INTRODUÇÃO|3", "2 CONSIDERAÇÕES FINAIS|5", "REFERÊNCIAS|6"])  # desatualizado: falta 1.1
 
     doc.add_heading("1 Introdução", level=1)
     p = doc.add_paragraph(LOREM + " ")
@@ -191,6 +234,7 @@ def build_conforming_tcc() -> bytes:
     normal = doc.styles["Normal"]
     normal.font.name = "Times New Roman"
     normal.font.size = Pt(12)
+    doc.styles["Heading 1"].paragraph_format.page_break_before = True
     for lvl, bold in ((1, True), (2, False)):
         st = doc.styles[f"Heading {lvl}"]
         st.font.name = "Times New Roman"
@@ -217,8 +261,17 @@ def build_conforming_tcc() -> bytes:
         return p
 
     doc.add_paragraph("UNIVERSIDADE FEDERAL DE MINAS GERAIS").alignment = WD_ALIGN_PARAGRAPH.CENTER
+    nat = doc.add_paragraph(NATUREZA)
+    nat.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    nat.paragraph_format.left_indent = Cm(8)
+    nat.paragraph_format.line_spacing = 1.0
+    for r in nat.runs:
+        r.font.size = Pt(10)
+    doc.add_heading("SUMÁRIO", level=1)
+    _add_toc(doc, ["1 INTRODUÇÃO|3", "1.1 Contexto da pesquisa|3", "REFERÊNCIAS|4"])
     doc.add_heading("1 INTRODUÇÃO", level=1)
-    body(LOREM)
+    p = body(LOREM)
+    _footnote_ref(p, 1)
     doc.add_heading("1.1 Contexto da pesquisa", level=2)
     body(LOREM)
     q = doc.add_paragraph(LOREM + " " + LOREM)
@@ -234,4 +287,5 @@ def build_conforming_tcc() -> bytes:
     for h in (p for p in doc.paragraphs if p.style.name.startswith("Heading")):
         h.paragraph_format.left_indent = Cm(0)
         h.paragraph_format.first_line_indent = Cm(0)
+    _add_footnotes(doc, [("Nota explicativa em tamanho 10.", 10)])
     return _save(doc)

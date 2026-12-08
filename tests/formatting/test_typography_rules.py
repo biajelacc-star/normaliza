@@ -39,9 +39,10 @@ def test_conforming_paragraph_is_not_flagged(problem, problem_bytes):
     assert good and not (set(good) & flagged)
 
 
-def test_footnote_size_detected_without_automatic_fix(problem):
+def test_footnote_size_detected_with_safe_fix(problem):
     (f,) = findings(problem, "UFMG-TIP-006")
-    assert f["fix"] is None and f["severity"] == "error"
+    assert f["severity"] == "error" and f["automation"] == "safe"
+    assert f["fix"]["params"]["footnote_ids"] == ["1"]
 
 
 def test_conforming_document_has_no_typography_findings(conform):

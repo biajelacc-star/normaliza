@@ -23,6 +23,7 @@ def main(argv=None) -> int:
     d = sub.add_parser("diagnosticar")
     d.add_argument("arquivo")
     d.add_argument("--json", action="store_true")
+    d.add_argument("--sem-paginas", action="store_true", help="não renderizar o original para localizar páginas")
     c = sub.add_parser("corrigir")
     c.add_argument("arquivo")
     c.add_argument("--ids", nargs="*", default=[])
@@ -34,7 +35,8 @@ def main(argv=None) -> int:
     path = Path(args.arquivo)
     data = path.read_bytes()
     try:
-        res = analyze_bytes(path.name, data)
+        res = analyze_bytes(path.name, data, locate_pages=args.cmd == "diagnosticar" and not getattr(args, 'sem_paginas', False))
+        res.pop("_original_pdf", None)
     except UploadRejected as exc:
         print(f"Arquivo recusado: {exc.message}", file=sys.stderr)
         return 2
