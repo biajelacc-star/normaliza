@@ -17,6 +17,16 @@ from .fixes import FIXERS, FixContext, FixError
 from .integrity import verify
 
 
+def unsafe_reason(p) -> str | None:
+    """DOCX-001: parágrafos em que uma correção de formatação não é segura.
+
+    Alteração de formatação controlada pendente (pPrChange/rPrChange): mexer
+    nas propriedades misturaria a correção com a revisão de outra pessoa."""
+    if any(True for _ in p.iter(w("pPrChange"))) or any(True for _ in p.iter(w("rPrChange"))):
+        return "Parágrafo com alteração de formatação controlada pendente; aceite ou rejeite a revisão no Word e analise de novo."
+    return None
+
+
 class CorrectionRejected(Exception):
     def __init__(self, message: str, details: dict | None = None):
         super().__init__(message)
@@ -56,11 +66,24 @@ def apply_corrections(original: bytes, diagnosis: dict, finding_ids: list[str]) 
         fixer = FIXERS.get(f["fix"]["action"])
         if fixer is None:
             raise CorrectionRejected(f"Ação desconhecida: {f['fix']['action']}")
+        params = dict(f["fix"]["params"])
+        skipped = []
+        if "paragraphs" in params:
+            safe = []
+            for idx in params["paragraphs"]:
+                reason = unsafe_reason(ctx.paragraph(idx))
+                if reason:
+                    skipped.append({"paragraph": idx, "reason": reason})
+                else:
+                    safe.append(idx)
+            params["paragraphs"] = safe
         try:
-            touched = fixer(ctx, f["fix"]["params"])
+            touched = fixer(ctx, params) if params.get("paragraphs", True) else []
         except FixError as exc:
             raise CorrectionRejected(f"Correção {fid} interrompida: {exc}") from exc
         changelog.append({
+            "status": "applied" if not skipped else ("blocked" if not touched else "partial"),
+            "skipped": skipped,
             "finding_id": fid,
             "rule_id": f["rule_id"],
             "rule_title": f["rule_title"],
@@ -74,7 +97,11 @@ def apply_corrections(original: bytes, diagnosis: dict, finding_ids: list[str]) 
 
     modified = {"word/document.xml"}
     revised = pkg.to_bytes({"word/document.xml": serialize_xml(doc)})
-    integrity = verify(original, revised, modified)
+    authorized = {
+        "paragraphs": {t["paragraph"] for c in changelog for t in c["targets"] if "paragraph" in t},
+        "sections": {t["section"] for c in changelog for t in c["targets"] if "section" in t},
+    }
+    integrity = verify(original, revised, modified, authorized)
     if not integrity["ok"]:
         raise CorrectionRejected("A verificação de integridade falhou; a cópia corrigida não foi gerada.", integrity)
     return {
