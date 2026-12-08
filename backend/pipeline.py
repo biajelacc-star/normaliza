@@ -4,6 +4,7 @@ Usado pela API e pela linha de comando (cli.py)."""
 from __future__ import annotations
 
 from correction_engine.apply import CorrectionRejected, apply_corrections, sha256
+from document_analyzer.coverage import coverage_notes
 from document_analyzer.structure import analyze, iter_body_paragraphs, paragraph_text
 from document_processor.ooxml import DocxPackage, w
 from export_engine.render import compare_renders, render_pdf
@@ -37,6 +38,7 @@ def _analyze_impl(filename: str, data: bytes, content_type: str | None, profile:
     info = validate_upload(filename, data, content_type)
     pkg = DocxPackage.from_bytes(data)
     model = analyze(pkg)
+    structure = model.to_dict()
     profile_id = profile["id"]
     diagnosis = diagnose(model, profile)
     digest = sha256(data)
@@ -46,9 +48,10 @@ def _analyze_impl(filename: str, data: bytes, content_type: str | None, profile:
         "size_bytes": info.size_bytes,
         "sha256": digest,
         "warnings": info.warnings,
+        "limitations": coverage_notes(pkg, structure),
         "profile_id": profile_id,
     }
-    return {"meta": meta, "structure": model.to_dict(), "diagnosis": diagnosis}
+    return {"meta": meta, "structure": structure, "diagnosis": diagnosis}
 
 
 def correct_bytes(

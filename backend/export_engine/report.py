@@ -5,7 +5,7 @@ CONF_LABEL = {"high": "alta", "medium": "média", "low": "baixa"}
 SEV_LABEL = {"critical": "Crítico", "error": "Erro", "attention": "Atenção", "suggestion": "Sugestão"}
 STATUS_LABEL = {
     "conform": "Conforme", "nonconform": "Com ocorrências", "unverifiable": "Não verificável automaticamente",
-    "not_applicable": "Não se aplica", "disabled": "Não aplicada (aguarda conferência humana da fonte)", "not_implemented": "Não implementada",
+    "not_applicable": "Não se aplica", "disabled": "Não aplicada", "not_implemented": "Não implementada",
 }
 VALIDATION_LABEL = {
     "source_located": "fonte localizada, ainda sem conferência humana",
@@ -65,9 +65,21 @@ def build_markdown(meta: dict, structure: dict, diagnosis: dict, revision: dict 
     L.append(f"Marcos: INTRODUÇÃO {'§' + str(lm['introducao']) if lm['introducao'] is not None else 'não encontrada'}; "
              f"REFERÊNCIAS {'§' + str(lm['referencias']) if lm['referencias'] is not None else 'não encontradas'}.\n")
 
+    L.append("## Limitações desta análise\n")
+    limits = []
+    if s["rules_disabled"]:
+        limits.append(f"{s['rules_disabled']} regra(s) do perfil não foram aplicadas (motivo de cada uma na tabela \"Situação de cada regra\"). "
+                      "A ausência de ocorrência nessas regras não significa conformidade.")
+    if s["rules_unverifiable"]:
+        limits.append(f"{s['rules_unverifiable']} regra(s) só puderam ser conferidas em parte; o restante depende de conferência visual.")
+    limits += [x["text"] for x in meta.get("limitations", [])]
+    limits += meta.get("warnings", [])
+    L += [f"- {x}" for x in limits] or ["- Nenhuma limitação específica deste documento foi identificada."]
+    L.append("")
+
     L.append("## Ocorrências\n")
     if not diagnosis["findings"]:
-        L.append("Nenhuma ocorrência nas regras ativas.\n")
+        L.append("Nenhuma ocorrência nas regras aplicadas. Isso não cobre as regras não aplicadas listadas abaixo.\n")
     for f in diagnosis["findings"]:
         L.append(f"### {f['id']} · {SEV_LABEL[f['severity']]} · {f['rule_id']} — {f['rule_title']}\n")
         L.append(f"- **Encontrado:** {f['detected_value']}")
@@ -93,13 +105,19 @@ def build_markdown(meta: dict, structure: dict, diagnosis: dict, revision: dict 
     L.append("## Situação de cada regra\n")
     L.append("| Regra | Título | Situação | Validação da fonte |\n|---|---|---|---|")
     for r in diagnosis["rule_results"]:
-        L.append(f"| {r['rule_id']} | {r['title']} | {STATUS_LABEL.get(r['status'], r['status'])} | {VALIDATION_LABEL.get(r['validation_status'], r['validation_status'])} |")
+        status = STATUS_LABEL.get(r["status"], r["status"])
+        if r.get("reason"):
+            status += f": {r['reason']}"
+        L.append(f"| {r['rule_id']} | {r['title']} | {status} | {VALIDATION_LABEL.get(r['validation_status'], r['validation_status'])} |")
     L.append("")
 
     if revision:
         L.append("## Correções aplicadas\n")
         for c in revision["changelog"]:
-            L.append(f"- **{c['finding_id']}** ({c['rule_id']}): {c['before']} → {c['after']} · {len(c['targets'])} alvo(s) · fonte: {c['source']}")
+            status = {"applied": "aplicada", "partial": "aplicada em parte", "blocked": "não aplicada"}.get(c.get("status"), "aplicada")
+            chosen = " · opção escolhida pelo usuário" if c.get("choice") else ""
+            L.append(f"- **{c['finding_id']}** ({c['rule_id']}, {status}): {c['before']} → {c['after']}{chosen} · "
+                     f"{len(c['targets'])} alvo(s) · fonte: {c['source']}")
             for sk in c.get("skipped", []):
                 L.append(f"  - ⚠ não aplicada ao §{sk['paragraph']}: {sk['reason']}")
         pend = [f for f in diagnosis["findings"] if f["id"] not in {c["finding_id"] for c in revision["changelog"]}]

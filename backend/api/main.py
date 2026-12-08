@@ -153,9 +153,23 @@ def get_document(doc_id: str):
 
 
 @app.get("/api/documents/{doc_id}/report", response_class=PlainTextResponse)
-def report(doc_id: str):
+def report(doc_id: str, download: bool = False):
+    """Relatório do diagnóstico (sem correções). Com ?download=1, vem como arquivo."""
     d = _doc_dir(doc_id)
-    return build_markdown(_read_json(d / "meta.json"), _read_json(d / "structure.json"), _read_json(d / "diagnosis.json"))
+    meta = _read_json(d / "meta.json")
+    md = build_markdown(meta, _read_json(d / "structure.json"), _read_json(d / "diagnosis.json"))
+    headers = {}
+    if download:
+        stem = Path(meta["filename"]).stem
+        headers["Content-Disposition"] = f'attachment; filename="{_ascii_name(stem)}_diagnostico_NORMALIZA.md"'
+    return PlainTextResponse(md, media_type="text/markdown; charset=utf-8", headers=headers)
+
+
+def _ascii_name(stem: str) -> str:
+    import re
+    import unicodedata
+    plain = unicodedata.normalize("NFKD", stem).encode("ascii", "ignore").decode()
+    return re.sub(r"[^A-Za-z0-9._-]+", "_", plain).strip("_") or "documento"
 
 
 class CorrectionRequest(BaseModel):
