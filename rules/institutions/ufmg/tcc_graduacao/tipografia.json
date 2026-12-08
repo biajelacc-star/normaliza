@@ -8,14 +8,44 @@
       "title": "Família tipográfica do texto",
       "description": "As Diretrizes sugerem Arial ou Times New Roman. Por ser sugestão, divergências são sinalizadas como Atenção.",
       "check": "body.font_family",
-      "expected_value": {"allowed": ["Arial", "Times New Roman"], "default_fix": "Times New Roman"},
+      "expected_value": {
+        "allowed": [
+          "Arial",
+          "Times New Roman"
+        ],
+        "default_fix": "Times New Roman"
+      },
       "severity": "attention",
       "automation": "assisted",
-      "conditions": {"document_types": ["tcc", "monograph"], "paragraph_roles": ["body"]},
-      "exceptions": ["Citações longas, notas, legendas, títulos e elementos pré-textuais são avaliados por regras próprias."],
-      "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 14724:2024", "location": "seção 2.2, p. 8 (\"sugere-se\")"},
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ],
+        "paragraph_roles": [
+          "body"
+        ]
+      },
+      "exceptions": [
+        "Citações longas, notas, legendas, títulos e elementos pré-textuais são avaliados por regras próprias."
+      ],
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 14724:2024",
+        "location": "seção 2.2, p. 8 (\"sugere-se\")"
+      },
       "confidence": "high",
-      "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.", "tests": ["tests/formatting/test_typography_rules.py"]},
+      "validation": {
+        "status": "source_located",
+        "last_verified_at": "2026-12-08",
+        "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.",
+        "tests": [
+          "tests/formatting/test_typography_rules.py"
+        ]
+      },
       "enabled": false
     },
     {
@@ -24,14 +54,42 @@
       "title": "Tamanho da fonte do texto",
       "description": "Texto principal em tamanho 12.",
       "check": "body.font_size",
-      "expected_value": {"value": 12, "unit": "pt"},
+      "expected_value": {
+        "value": 12,
+        "unit": "pt"
+      },
       "severity": "error",
       "automation": "safe",
-      "conditions": {"document_types": ["tcc", "monograph"], "paragraph_roles": ["body", "list_item"]},
-      "exceptions": ["Não se aplica a citações longas, notas de rodapé, legendas, fontes de ilustrações, paginação e natureza do trabalho."],
-      "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 14724:2024", "location": "seção 2.2, p. 8"},
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ],
+        "paragraph_roles": [
+          "body",
+          "list_item"
+        ]
+      },
+      "exceptions": [
+        "Não se aplica a citações longas, notas de rodapé, legendas, fontes de ilustrações, paginação e natureza do trabalho."
+      ],
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 14724:2024",
+        "location": "seção 2.2, p. 8"
+      },
       "confidence": "high",
-      "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.", "tests": ["tests/formatting/test_typography_rules.py"]},
+      "validation": {
+        "status": "source_located",
+        "last_verified_at": "2026-12-08",
+        "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.",
+        "tests": [
+          "tests/formatting/test_typography_rules.py"
+        ]
+      },
       "enabled": false
     },
     {
@@ -40,14 +98,42 @@
       "title": "Entrelinha do texto",
       "description": "Texto principal com entrelinha 1,5.",
       "check": "body.line_spacing",
-      "expected_value": {"value": 1.5, "unit": "multiple"},
+      "expected_value": {
+        "value": 1.5,
+        "unit": "multiple"
+      },
       "severity": "error",
       "automation": "safe",
-      "conditions": {"document_types": ["tcc", "monograph"], "paragraph_roles": ["body", "list_item"]},
-      "exceptions": ["Citações longas, notas, legendas, referências e natureza do trabalho usam espaçamento simples."],
-      "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 14724:2024", "location": "seção 2.2, p. 8"},
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ],
+        "paragraph_roles": [
+          "body",
+          "list_item"
+        ]
+      },
+      "exceptions": [
+        "Citações longas, notas, legendas, referências e natureza do trabalho usam espaçamento simples."
+      ],
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 14724:2024",
+        "location": "seção 2.2, p. 8"
+      },
       "confidence": "high",
-      "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.", "tests": ["tests/formatting/test_typography_rules.py"]},
+      "validation": {
+        "status": "source_located",
+        "last_verified_at": "2026-12-08",
+        "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.",
+        "tests": [
+          "tests/formatting/test_typography_rules.py"
+        ]
+      },
       "enabled": false
     },
     {
@@ -56,14 +142,41 @@
       "title": "Alinhamento do texto",
       "description": "Texto principal com alinhamento justificado.",
       "check": "body.alignment",
-      "expected_value": {"value": "both", "label": "justificado"},
+      "expected_value": {
+        "value": "both",
+        "label": "justificado"
+      },
       "severity": "error",
       "automation": "safe",
-      "conditions": {"document_types": ["tcc", "monograph"], "paragraph_roles": ["body"]},
-      "exceptions": ["Itens de lista não são avaliados por esta regra."],
-      "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 14724:2024", "location": "seção 2.2, p. 8"},
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ],
+        "paragraph_roles": [
+          "body"
+        ]
+      },
+      "exceptions": [
+        "Itens de lista não são avaliados por esta regra."
+      ],
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 14724:2024",
+        "location": "seção 2.2, p. 8"
+      },
       "confidence": "high",
-      "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.", "tests": ["tests/formatting/test_typography_rules.py"]},
+      "validation": {
+        "status": "source_located",
+        "last_verified_at": "2026-12-08",
+        "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.",
+        "tests": [
+          "tests/formatting/test_typography_rules.py"
+        ]
+      },
       "enabled": false
     },
     {
@@ -72,14 +185,42 @@
       "title": "Separação de parágrafos",
       "description": "Parágrafos separados por recuo de 1,25 cm ou por espaço de 1,5 cm entre eles, sem linha divisória. O documento deve adotar um dos dois modos.",
       "check": "body.paragraph_separation",
-      "expected_value": {"first_line_indent_cm": 1.25, "space_between_cm": 1.5, "tolerance_cm": 0.05},
+      "expected_value": {
+        "first_line_indent_cm": 1.25,
+        "space_between_cm": 1.5,
+        "tolerance_cm": 0.05
+      },
       "severity": "error",
       "automation": "assisted",
-      "conditions": {"document_types": ["tcc", "monograph"], "paragraph_roles": ["body"]},
-      "exceptions": ["A correção sugerida aplica o recuo de 1,25 cm; quem prefere o espaço entre parágrafos deve rejeitar e ajustar manualmente."],
-      "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 14724:2024", "location": "seção 2.2, p. 8"},
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ],
+        "paragraph_roles": [
+          "body"
+        ]
+      },
+      "exceptions": [
+        "A correção sugerida aplica o recuo de 1,25 cm; quem prefere o espaço entre parágrafos deve rejeitar e ajustar manualmente."
+      ],
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 14724:2024",
+        "location": "seção 2.2, p. 8"
+      },
       "confidence": "medium",
-      "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial; o texto não diz explicitamente \"primeira linha\". Conferência humana recomendada.", "tests": ["tests/formatting/test_typography_rules.py"]},
+      "validation": {
+        "status": "source_located",
+        "last_verified_at": "2026-12-08",
+        "method": "Leitura automatizada do PDF oficial; o texto não diz explicitamente \"primeira linha\". Conferência humana recomendada.",
+        "tests": [
+          "tests/formatting/test_typography_rules.py"
+        ]
+      },
       "enabled": false
     },
     {
@@ -88,14 +229,41 @@
       "title": "Notas de rodapé",
       "description": "Notas de rodapé em tamanho 10 ou 11, com espaçamento simples.",
       "check": "footnotes.format",
-      "expected_value": {"sizes_pt": [10, 11], "line_spacing": 1.0},
+      "expected_value": {
+        "sizes_pt": [
+          10,
+          11
+        ],
+        "line_spacing": 1.0
+      },
       "severity": "error",
       "automation": "none",
-      "conditions": {"document_types": ["tcc", "monograph"]},
-      "exceptions": ["Correção automática de notas fica para uma etapa posterior; nesta versão a regra apenas diagnostica."],
-      "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 14724:2024", "location": "seção 2.2, p. 8"},
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ]
+      },
+      "exceptions": [
+        "Correção automática de notas fica para uma etapa posterior; nesta versão a regra apenas diagnostica."
+      ],
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 14724:2024",
+        "location": "seção 2.2, p. 8"
+      },
       "confidence": "high",
-      "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.", "tests": ["tests/formatting/test_typography_rules.py"]},
+      "validation": {
+        "status": "source_located",
+        "last_verified_at": "2026-12-08",
+        "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.",
+        "tests": [
+          "tests/formatting/test_typography_rules.py"
+        ]
+      },
       "enabled": false
     }
   ]

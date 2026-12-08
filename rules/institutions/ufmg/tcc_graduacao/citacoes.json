@@ -8,14 +8,50 @@
       "title": "Formatação de citação longa",
       "description": "Citações com mais de três linhas: recuo de 4 cm à esquerda, tamanho 10 ou 11, espaçamento simples. A identificação é heurística (estilo de citação ou recuo esquerdo de 3 cm ou mais na parte textual).",
       "check": "long_quote.format",
-      "expected_value": {"left_indent_cm": 4.0, "sizes_pt": [10, 11], "line_spacing": 1.0, "tolerance_cm": 0.05, "default_fix_size_pt": 10},
+      "expected_value": {
+        "left_indent_cm": 4.0,
+        "sizes_pt": [
+          10,
+          11
+        ],
+        "line_spacing": 1.0,
+        "tolerance_cm": 0.05,
+        "default_fix_size_pt": 10
+      },
       "severity": "attention",
       "automation": "assisted",
-      "conditions": {"document_types": ["tcc", "monograph"], "paragraph_roles": ["long_quote"], "regions": ["textual"]},
-      "exceptions": ["A contagem de \"mais de três linhas\" depende da renderização; nesta versão a detecção usa estilo e recuo, por isso a gravidade é Atenção."],
-      "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 10520:2023", "location": "seção 2.2, p. 8"},
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ],
+        "paragraph_roles": [
+          "long_quote"
+        ],
+        "regions": [
+          "textual"
+        ]
+      },
+      "exceptions": [
+        "A contagem de \"mais de três linhas\" depende da renderização; nesta versão a detecção usa estilo e recuo, por isso a gravidade é Atenção."
+      ],
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 10520:2023",
+        "location": "seção 2.2, p. 8"
+      },
       "confidence": "medium",
-      "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.", "tests": ["tests/formatting/test_quote_rules.py"]},
+      "validation": {
+        "status": "source_located",
+        "last_verified_at": "2026-12-08",
+        "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.",
+        "tests": [
+          "tests/formatting/test_quote_rules.py"
+        ]
+      },
       "enabled": false
     }
   ]

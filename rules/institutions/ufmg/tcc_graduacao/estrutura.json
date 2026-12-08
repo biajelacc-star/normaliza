@@ -8,14 +8,40 @@
       "title": "Partes textual e pós-textual identificáveis",
       "description": "O sistema procura os títulos INTRODUÇÃO e REFERÊNCIAS para delimitar as partes do trabalho. Sem eles, as regras do texto principal são aplicadas com confiança reduzida.",
       "check": "structure.landmarks",
-      "expected_value": {"landmarks": ["INTRODUÇÃO", "REFERÊNCIAS"]},
+      "expected_value": {
+        "landmarks": [
+          "INTRODUÇÃO",
+          "REFERÊNCIAS"
+        ]
+      },
       "severity": "attention",
       "automation": "none",
-      "conditions": {"document_types": ["tcc", "monograph"]},
-      "exceptions": ["Trabalhos que usam outro título para a introdução devem marcá-lo com estilo de título de nível 1."],
-      "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 14724:2024", "location": "seção sobre estrutura do trabalho"},
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ]
+      },
+      "exceptions": [
+        "Trabalhos que usam outro título para a introdução devem marcá-lo com estilo de título de nível 1."
+      ],
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 14724:2024",
+        "location": "seção sobre estrutura do trabalho"
+      },
       "confidence": "medium",
-      "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial.", "tests": ["tests/formatting/test_structure_rules.py"]},
+      "validation": {
+        "status": "source_located",
+        "last_verified_at": "2026-12-08",
+        "method": "Leitura automatizada do PDF oficial.",
+        "tests": [
+          "tests/formatting/test_structure_rules.py"
+        ]
+      },
       "enabled": false
     },
     {
@@ -24,14 +50,34 @@
       "title": "Ficha catalográfica em TCC",
       "description": "As Diretrizes exigem ficha catalográfica para teses e dissertações e remetem monografias às normas de cada curso. Para TCC de graduação, consulte a regra do seu curso; o sistema não marca ausência como erro.",
       "check": "structure.catalog_card_notice",
-      "expected_value": {"required": "depende do curso"},
+      "expected_value": {
+        "required": "depende do curso"
+      },
       "severity": "attention",
       "automation": "none",
-      "conditions": {"document_types": ["tcc"]},
+      "conditions": {
+        "document_types": [
+          "tcc"
+        ]
+      },
       "exceptions": [],
-      "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 14724:2024", "location": "p. 10"},
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 14724:2024",
+        "location": "p. 10"
+      },
       "confidence": "high",
-      "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial.", "tests": ["tests/formatting/test_structure_rules.py"]},
+      "validation": {
+        "status": "source_located",
+        "last_verified_at": "2026-12-08",
+        "method": "Leitura automatizada do PDF oficial.",
+        "tests": [
+          "tests/formatting/test_structure_rules.py"
+        ]
+      },
       "enabled": false
     },
     {
@@ -43,11 +89,28 @@
       "expected_value": null,
       "severity": "attention",
       "automation": "none",
-      "conditions": {"document_types": ["tcc", "monograph"]},
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ]
+      },
       "exceptions": [],
-      "source": {"institution": "ABNT", "document": "ABNT NBR 6027", "edition": "2012", "year": 2012, "norm": "ABNT NBR 6027:2012", "location": null},
+      "source": {
+        "institution": "ABNT",
+        "document": "ABNT NBR 6027",
+        "edition": "2012",
+        "year": 2012,
+        "norm": "ABNT NBR 6027:2012",
+        "location": null
+      },
       "confidence": "low",
-      "validation": {"status": "pending_source_verification", "last_verified_at": null, "method": null, "tests": []},
+      "validation": {
+        "status": "pending_source_verification",
+        "last_verified_at": null,
+        "method": null,
+        "tests": []
+      },
       "enabled": false
     }
   ]

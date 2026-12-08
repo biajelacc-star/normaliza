@@ -8,14 +8,41 @@
       "title": "Tamanho do papel",
       "description": "As seções em retrato devem usar papel A4 (21 cm × 29,7 cm).",
       "check": "page.size",
-      "expected_value": {"width_cm": 21.0, "height_cm": 29.7, "tolerance_cm": 0.1, "label": "A4 (21 × 29,7 cm)"},
+      "expected_value": {
+        "width_cm": 21.0,
+        "height_cm": 29.7,
+        "tolerance_cm": 0.1,
+        "label": "A4 (21 × 29,7 cm)"
+      },
       "severity": "error",
       "automation": "safe",
-      "conditions": {"document_types": ["tcc", "monograph"], "orientation": "portrait"},
-      "exceptions": ["Seções em paisagem são avaliadas pela regra UFMG-PAG-006 e não são alteradas automaticamente."],
-      "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 14724:2024", "location": "seção 2.2, p. 8"},
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ],
+        "orientation": "portrait"
+      },
+      "exceptions": [
+        "Seções em paisagem são avaliadas pela regra UFMG-PAG-006 e não são alteradas automaticamente."
+      ],
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 14724:2024",
+        "location": "seção 2.2, p. 8"
+      },
       "confidence": "high",
-      "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial (repositorio.ufmg.br), duas consultas concordantes.", "tests": ["tests/formatting/test_page_rules.py"]},
+      "validation": {
+        "status": "source_located",
+        "last_verified_at": "2026-12-08",
+        "method": "Leitura automatizada do PDF oficial (repositorio.ufmg.br), duas consultas concordantes.",
+        "tests": [
+          "tests/formatting/test_page_rules.py"
+        ]
+      },
       "enabled": false
     },
     {
@@ -24,15 +51,43 @@
       "title": "Margem superior",
       "description": "Margem superior de 3 cm.",
       "check": "page.margin",
-      "params": {"side": "top"},
-      "expected_value": {"value": 3.0, "unit": "cm", "tolerance_cm": 0.05},
+      "params": {
+        "side": "top"
+      },
+      "expected_value": {
+        "value": 3.0,
+        "unit": "cm",
+        "tolerance_cm": 0.05
+      },
       "severity": "error",
       "automation": "safe",
-      "conditions": {"document_types": ["tcc", "monograph"], "orientation": "portrait"},
-      "exceptions": ["Seções em paisagem não são alteradas automaticamente."],
-      "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 14724:2024", "location": "seção 2.2, p. 8"},
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ],
+        "orientation": "portrait"
+      },
+      "exceptions": [
+        "Seções em paisagem não são alteradas automaticamente."
+      ],
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 14724:2024",
+        "location": "seção 2.2, p. 8"
+      },
       "confidence": "high",
-      "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.", "tests": ["tests/formatting/test_page_rules.py"]},
+      "validation": {
+        "status": "source_located",
+        "last_verified_at": "2026-12-08",
+        "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.",
+        "tests": [
+          "tests/formatting/test_page_rules.py"
+        ]
+      },
       "enabled": false
     },
     {
@@ -41,15 +96,44 @@
       "title": "Margem esquerda",
       "description": "Margem esquerda de 3 cm.",
       "check": "page.margin",
-      "params": {"side": "left"},
-      "expected_value": {"value": 3.0, "unit": "cm", "tolerance_cm": 0.05},
+      "params": {
+        "side": "left"
+      },
+      "expected_value": {
+        "value": 3.0,
+        "unit": "cm",
+        "tolerance_cm": 0.05
+      },
       "severity": "error",
       "automation": "safe",
-      "conditions": {"document_types": ["tcc", "monograph"], "orientation": "portrait"},
-      "exceptions": ["Seções em paisagem não são alteradas automaticamente.", "Margens espelhadas (anverso/verso) não são tratadas nesta versão; o documento UFMG não distingue anverso e verso."],
-      "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 14724:2024", "location": "seção 2.2, p. 8"},
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ],
+        "orientation": "portrait"
+      },
+      "exceptions": [
+        "Seções em paisagem não são alteradas automaticamente.",
+        "Margens espelhadas (anverso/verso) não são tratadas nesta versão; o documento UFMG não distingue anverso e verso."
+      ],
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 14724:2024",
+        "location": "seção 2.2, p. 8"
+      },
       "confidence": "high",
-      "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.", "tests": ["tests/formatting/test_page_rules.py"]},
+      "validation": {
+        "status": "source_located",
+        "last_verified_at": "2026-12-08",
+        "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.",
+        "tests": [
+          "tests/formatting/test_page_rules.py"
+        ]
+      },
       "enabled": false
     },
     {
@@ -58,15 +142,43 @@
       "title": "Margem inferior",
       "description": "Margem inferior de 2 cm.",
       "check": "page.margin",
-      "params": {"side": "bottom"},
-      "expected_value": {"value": 2.0, "unit": "cm", "tolerance_cm": 0.05},
+      "params": {
+        "side": "bottom"
+      },
+      "expected_value": {
+        "value": 2.0,
+        "unit": "cm",
+        "tolerance_cm": 0.05
+      },
       "severity": "error",
       "automation": "safe",
-      "conditions": {"document_types": ["tcc", "monograph"], "orientation": "portrait"},
-      "exceptions": ["Seções em paisagem não são alteradas automaticamente."],
-      "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 14724:2024", "location": "seção 2.2, p. 8"},
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ],
+        "orientation": "portrait"
+      },
+      "exceptions": [
+        "Seções em paisagem não são alteradas automaticamente."
+      ],
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 14724:2024",
+        "location": "seção 2.2, p. 8"
+      },
       "confidence": "high",
-      "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.", "tests": ["tests/formatting/test_page_rules.py"]},
+      "validation": {
+        "status": "source_located",
+        "last_verified_at": "2026-12-08",
+        "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.",
+        "tests": [
+          "tests/formatting/test_page_rules.py"
+        ]
+      },
       "enabled": false
     },
     {
@@ -75,15 +187,43 @@
       "title": "Margem direita",
       "description": "Margem direita de 2 cm.",
       "check": "page.margin",
-      "params": {"side": "right"},
-      "expected_value": {"value": 2.0, "unit": "cm", "tolerance_cm": 0.05},
+      "params": {
+        "side": "right"
+      },
+      "expected_value": {
+        "value": 2.0,
+        "unit": "cm",
+        "tolerance_cm": 0.05
+      },
       "severity": "error",
       "automation": "safe",
-      "conditions": {"document_types": ["tcc", "monograph"], "orientation": "portrait"},
-      "exceptions": ["Seções em paisagem não são alteradas automaticamente."],
-      "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 14724:2024", "location": "seção 2.2, p. 8"},
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ],
+        "orientation": "portrait"
+      },
+      "exceptions": [
+        "Seções em paisagem não são alteradas automaticamente."
+      ],
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 14724:2024",
+        "location": "seção 2.2, p. 8"
+      },
       "confidence": "high",
-      "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.", "tests": ["tests/formatting/test_page_rules.py"]},
+      "validation": {
+        "status": "source_located",
+        "last_verified_at": "2026-12-08",
+        "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.",
+        "tests": [
+          "tests/formatting/test_page_rules.py"
+        ]
+      },
       "enabled": false
     },
     {
@@ -92,14 +232,38 @@
       "title": "Orientação",
       "description": "Retrato é o padrão. Paisagem é admitida para quadros, figuras e tabelas que não cabem em retrato; o sistema sinaliza e não altera.",
       "check": "page.orientation",
-      "expected_value": {"default": "portrait", "allowed_exception": "landscape para ilustrações e tabelas"},
+      "expected_value": {
+        "default": "portrait",
+        "allowed_exception": "landscape para ilustrações e tabelas"
+      },
       "severity": "attention",
       "automation": "none",
-      "conditions": {"document_types": ["tcc", "monograph"]},
-      "exceptions": ["Paisagem é legítima quando contém ilustração ou tabela; a decisão é do usuário."],
-      "source": {"institution": "UFMG", "document": "Diretrizes para normalização de trabalhos acadêmicos", "edition": "3", "year": 2025, "norm": "ABNT NBR 14724:2024", "location": "seção 2.2, p. 8"},
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ]
+      },
+      "exceptions": [
+        "Paisagem é legítima quando contém ilustração ou tabela; a decisão é do usuário."
+      ],
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 14724:2024",
+        "location": "seção 2.2, p. 8"
+      },
       "confidence": "high",
-      "validation": {"status": "source_located", "last_verified_at": "2026-12-08", "method": "Leitura automatizada do PDF oficial.", "tests": ["tests/formatting/test_page_rules.py"]},
+      "validation": {
+        "status": "source_located",
+        "last_verified_at": "2026-12-08",
+        "method": "Leitura automatizada do PDF oficial.",
+        "tests": [
+          "tests/formatting/test_page_rules.py"
+        ]
+      },
       "enabled": false
     },
     {
@@ -111,11 +275,30 @@
       "expected_value": null,
       "severity": "attention",
       "automation": "none",
-      "conditions": {"document_types": ["tcc", "monograph"]},
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ]
+      },
       "exceptions": [],
-      "source": {"institution": "NORMALIZA", "document": "Verificação auxiliar de integridade (não normativa)", "edition": null, "year": null, "norm": null, "location": null},
+      "source": {
+        "institution": "NORMALIZA",
+        "document": "Verificação auxiliar de integridade (não normativa)",
+        "edition": null,
+        "year": null,
+        "norm": null,
+        "location": null
+      },
       "confidence": "high",
-      "validation": {"status": "auxiliary_check", "last_verified_at": "2026-12-08", "method": "Verificação técnica, não normativa.", "tests": ["tests/formatting/test_page_rules.py"]},
+      "validation": {
+        "status": "auxiliary_check",
+        "last_verified_at": "2026-12-08",
+        "method": "Verificação técnica, não normativa.",
+        "tests": [
+          "tests/formatting/test_page_rules.py"
+        ]
+      },
       "enabled": true
     }
   ]
