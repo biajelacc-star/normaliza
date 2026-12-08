@@ -208,6 +208,7 @@ def build_conforming_tcc() -> bytes:
     hp = sec.header.paragraphs[0]
     hp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     _add_page_field(hp)
+    doc.styles["Header"].font.size = Pt(10)  # paginação em fonte 10 ou 11
 
     def body(text):
         p = doc.add_paragraph(text)

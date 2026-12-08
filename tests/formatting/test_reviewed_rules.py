@@ -126,9 +126,10 @@ def test_small_text_keeps_size_already_within_10_or_11(problem, problem_bytes):
     assert caption.props["line_multiple"] == 1.0
 
 
-def test_pagination_size_registered_but_not_implemented():
+def test_pagination_size_implemented_but_still_disabled():
     r = _rules()["UFMG-NUM-002"]
-    assert r["enabled"] is False and "não implementad" in r["engine_behavior"].lower()
+    assert r["enabled"] is False and r["source"]["excerpt"] is None
+    assert "cabeçalhos e rodapés" in r["engine_behavior"]
 
 
 def test_findings_expose_behavior_and_excerpt_field(problem):

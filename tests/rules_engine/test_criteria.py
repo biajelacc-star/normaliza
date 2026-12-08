@@ -122,9 +122,8 @@ def test_declared_alignment_is_read_from_the_rule(problem_bytes):
     assert not [f for f in res["findings"] if f["rule_id"] == "UFMG-NUM-001" and f["criterion"] == "posicao"]
 
 
-def test_unimplemented_criteria_produce_no_finding_and_are_disclosed():
-    """Algarismos arábicos (NUM-001) e os critérios de SUM-001 ainda não são verificados."""
-    num = _rules()["UFMG-NUM-001"]
-    assert not next(c for c in num["criteria"] if c["id"] == "algarismos")["implemented"]
-    assert "algarismos arábicos ainda não são verificados" in num["engine_behavior"]
-    assert not any(c["implemented"] for c in _rules()["UFMG-SUM-001"]["criteria"])
+def test_implementation_flags_of_criteria():
+    num = {c["id"]: c["implemented"] for c in _rules()["UFMG-NUM-001"]["criteria"]}
+    assert num == {"exibicao": True, "posicao": True, "algarismos": True, "campo_automatico": True}
+    sum_ = {c["id"]: c["implemented"] for c in _rules()["UFMG-SUM-001"]["criteria"]}
+    assert sum_ == {"correspondencia": False, "comparacao_entradas": True, "campo_toc": True}

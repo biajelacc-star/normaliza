@@ -39,10 +39,10 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
 | UFMG-CIT-001 | sim | parcial: falta determinar as páginas | pendente | conteúdo conferido | desligada |
 | UFMG-CIT-002 | sim | parcial: falta determinar as páginas | pendente | conteúdo conferido | desligada |
 | UFMG-NUM-001 | sim | parcial: falta determinar as páginas | pendente | pendente | desligada |
-| UFMG-NUM-002 | não | parcial: falta determinar as páginas | pendente | conteúdo conferido | desligada |
+| UFMG-NUM-002 | sim | parcial: falta determinar as páginas | pendente | conteúdo conferido | desligada |
 | UFMG-EST-001 | sim | parcial: falta determinar as páginas e a seção | pendente | pendente | desligada |
 | UFMG-EST-002 | sim | parcial: falta determinar as páginas e a seção | pendente | pendente | desligada |
-| UFMG-SUM-001 | não | não localizada | pendente | pendente | desligada |
+| UFMG-SUM-001 | sim | não localizada | pendente | pendente | desligada |
 | UFMG-REF-001 | sim | parcial: falta determinar as páginas e a seção | pendente | pendente | desligada |
 
 ## Conteúdo conferido por pessoa; faltam trecho literal, páginas e, em alguns casos, a classificação (19)
@@ -328,16 +328,16 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
 
 **O que verifica:** Paginação em fonte 10 ou 11. Faz parte do grupo: Fonte 10 ou 11 e espaçamento simples para citações com mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas.
 
-1. **Validação técnica da implementação:** **não implementada** (bloqueia a ativação). Testes: —.
+1. **Validação técnica da implementação:** implementada. Testes: tests/formatting/test_technical_pending.py.
 2. **Localização da fonte (parcial: falta determinar as páginas):** UFMG — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025; seção 2.2; página impressa: pendente; página do PDF: pendente Nota: A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.
 3. **Conferência literal:** **pendente**: copiar da fonte
 4. **Aprovação humana:** conteúdo conferido por Bianca em 2026-12-08; classificação obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
-5. **Autorização para ativação:** desligada; para poder ativar falta: página impressa determinada: registrada, não se aplica ou indisponível (source.page_printed); página do PDF determinada: registrada, não se aplica ou indisponível (source.page_pdf); localização suficiente para conferência: seção e ao menos uma página registrada (source); trecho literal da fonte (source.excerpt); conferência literal do trecho (source.excerpt_verified); classificação normativa confirmada (normative_force_confirmed); verificação implementada no motor (a verificação 'pagination.number_size' não existe).
+5. **Autorização para ativação:** desligada; para poder ativar falta: página impressa determinada: registrada, não se aplica ou indisponível (source.page_printed); página do PDF determinada: registrada, não se aplica ou indisponível (source.page_pdf); localização suficiente para conferência: seção e ao menos uma página registrada (source); trecho literal da fonte (source.excerpt); conferência literal do trecho (source.excerpt_verified); classificação normativa confirmada (normative_force_confirmed).
 
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
-- **Exceções e observações:** Verificação ainda não implementada; a regra fica registrada e desligada.
-- **Comportamento do motor:** Previsto: ler o tamanho da fonte do campo de página nos cabeçalhos. Ainda não implementado. Gravidade: error; correção: none.
+- **Exceções e observações:** Sem campo de página no documento, a regra não se aplica. Número digitado como texto não é avaliado por esta regra (ver NUM-001).
+- **Comportamento do motor:** Lê o tamanho do número exibido pelo campo de página nos cabeçalhos e rodapés. Fora de 10 ou 11, gera ocorrência. Só diagnostica: corrigir exigiria alterar o cabeçalho, o que a conferência de integridade não autoriza nesta versão. Gravidade: error; correção: none.
 
 ## Fonte só localizada por leitura automatizada; falta a conferência (4)
 
@@ -345,7 +345,7 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
 
 **O que verifica:** Exigências a confirmar na fonte: contagem das folhas desde a folha de rosto, número visível a partir da primeira página textual (Introdução), no canto superior direito, em algarismos arábicos. Separado delas, um critério técnico do NORMALIZA sinaliza número digitado como texto; usar campo automático não é tratado como exigência da fonte.
 
-1. **Validação técnica da implementação:** implementada; critérios: exibicao (normativo, implementado); posicao (normativo, implementado); algarismos (normativo, não implementado); campo_automatico (técnico, implementado). Testes: tests/formatting/test_pagination_rules.py.
+1. **Validação técnica da implementação:** implementada; critérios: exibicao (normativo, implementado); posicao (normativo, implementado); algarismos (normativo, implementado); campo_automatico (técnico, implementado). Testes: tests/formatting/test_pagination_rules.py.
 2. **Localização da fonte (parcial: falta determinar as páginas):** UFMG — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025; seção 2.2; página impressa: pendente; página do PDF: pendente Nota: A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.
 3. **Conferência literal:** **pendente**: copiar da fonte
 4. **Aprovação humana:** fonte só localizada (leitura automatizada); classificação obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
@@ -354,7 +354,7 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Exceções e observações:** O sistema não insere nem altera números de página.
-- **Comportamento do motor:** Critérios normativos (a confirmar): procura número de página nos cabeçalhos e confere o alinhamento à direita; a página em que a numeração começa a aparecer é declarada não verificável sem renderização; algarismos arábicos ainda não são verificados. Critério técnico, à parte e como sugestão: número digitado como texto em vez de campo automático. Gravidade: attention; correção: none.
+- **Comportamento do motor:** Critérios normativos (a confirmar): procura número de página nos cabeçalhos e confere o alinhamento à direita; número no rodapé é apontado como posição diferente; confere se a numeração das seções textuais e pós-textuais está em algarismos arábicos (formato da seção ou chave do campo); a página em que a numeração começa a aparecer é declarada não verificável sem renderização. Critério técnico, à parte e como sugestão: número digitado como texto em vez de campo automático. Gravidade: attention; correção: none.
 - **Pendências documentais:**
   - Confirmar na fonte cada critério normativo: contagem desde a folha de rosto, exibição a partir da Introdução, canto superior direito, algarismos arábicos.
   - Leitura automatizada não conferida indica que a fonte não menciona campo automático; por isso esse critério é técnico.
@@ -437,16 +437,16 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
 
 **O que verifica:** Pista de pesquisa, não verificada: conferir em que fonte estão as exigências para o sumário (apresentação e correspondência com os títulos do texto). Critérios técnicos previstos, separados da exigência: comparar automaticamente entradas e títulos; verificar uso de campo automático de sumário, que não é tratado como exigência sem evidência na fonte. Desativada até implementação e conferência.
 
-1. **Validação técnica da implementação:** **não implementada** (bloqueia a ativação); critérios: correspondencia (normativo, não implementado); comparacao_entradas (técnico, não implementado); campo_toc (técnico, não implementado). Testes: —.
+1. **Validação técnica da implementação:** implementada; critérios: correspondencia (normativo, não implementado); comparacao_entradas (técnico, implementado); campo_toc (técnico, implementado). Testes: tests/formatting/test_technical_pending.py.
 2. **Localização da fonte (não localizada):** fonte não determinada — —; seção não registrada; página impressa: pendente; página do PDF: pendente
 3. **Conferência literal:** **pendente**: copiar da fonte
 4. **Aprovação humana:** hipótese; fonte não localizada; classificação obrigatória (provisória, confirmar). Classificação provisória; fonte ainda não conferida por pessoa.
-5. **Autorização para ativação:** desligada; para poder ativar falta: conferência humana (status atual: pending_source_verification); camada normativa determinada (normative_layer = undetermined); verificação implementada no motor (a verificação 'toc.consistency' não existe).
+5. **Autorização para ativação:** desligada; para poder ativar falta: conferência humana (status atual: pending_source_verification); camada normativa determinada (normative_layer = undetermined).
 
 - **Camada:** não determinada (pesquisa documental pendente)
 - **Correspondência com norma ABNT:** não estabelecida. Origem não determinada. Pesquisa documental pendente: localizar se a exigência está nas Diretrizes UFMG, em norma ABNT ou em nenhuma das duas.
 - **Exceções e observações:** —
-- **Comportamento do motor:** Hipótese; sem verificação implementada nesta branch. Gravidade: attention; correção: none.
+- **Comportamento do motor:** Só os critérios técnicos estão implementados: compara entradas do sumário com os títulos de nível 1 a 3 (desconsiderando maiúsculas) e aponta sumário digitado sem campo automático, sempre como sugestão. A exigência normativa segue sem fonte conferida; a regra continua bloqueada por origem não determinada. Gravidade: attention; correção: none.
 - **Pendências documentais:**
   - Localizar a fonte. Leitura automatizada não conferida aponta a seção 3.2.10 das Diretrizes UFMG e uma remissão a norma ABNT; nada disso foi conferido, e nenhuma correspondência ABNT foi registrada.
 

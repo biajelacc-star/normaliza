@@ -13,6 +13,7 @@ import pytest
 from docx import Document
 
 from conftest import simulated_verified_profile
+from layout_builder import build_layout_doc
 from correction_engine.fixes import FIXERS
 from document_analyzer.structure import analyze
 from document_processor.ooxml import DocxPackage
@@ -37,7 +38,7 @@ PROBES = {
     "UFMG-TIP-005": "problem", "UFMG-TIP-006": "problem", "UFMG-TIP-007": "problem",
     "UFMG-TIT-001": "problem", "UFMG-TIT-002": "problem", "UFMG-TIT-003": "problem",
     "UFMG-CIT-001": "problem", "UFMG-CIT-002": "problem",
-    "UFMG-NUM-001": "problem", "UFMG-EST-001": "no_landmarks", "UFMG-EST-002": "problem",
+    "UFMG-NUM-001": "problem", "UFMG-NUM-002": "layout12", "UFMG-EST-001": "no_landmarks", "UFMG-EST-002": "problem",
     "UFMG-REF-001": "problem",
 }
 OBLIGATION = re.compile(r"\b(deve|devem|obrigat\w*|exige|exigem|precisa|precisam)\b", re.IGNORECASE)
@@ -51,7 +52,8 @@ def profile():
 @pytest.fixture(scope="module")
 def models(problem_bytes, conform_bytes):
     return {name: analyze(DocxPackage.from_bytes(data))
-            for name, data in (("problem", problem_bytes), ("conform", conform_bytes), ("no_landmarks", _no_landmarks_doc()))}
+            for name, data in (("problem", problem_bytes), ("conform", conform_bytes), ("no_landmarks", _no_landmarks_doc()),
+                               ("layout12", build_layout_doc(number_size=12)))}
 
 
 @pytest.fixture(scope="module")
@@ -60,7 +62,9 @@ def results(profile, models):
 
 
 def _implemented(profile):
-    return {r["id"]: r for r in profile["rules"] if is_implemented(r)}
+    """Implementadas e executáveis na simulação (origem determinada). SUM-001, de origem
+    não determinada, tem os critérios técnicos testados em test_technical_pending.py."""
+    return {r["id"]: r for r in profile["rules"] if is_implemented(r) and r["normative_layer"] != "undetermined"}
 
 
 def _findings(res, rid):

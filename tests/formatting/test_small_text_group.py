@@ -57,7 +57,7 @@ def test_each_rule_keeps_its_own_record():
 def test_implementation_status_per_rule():
     rules = _rules()
     assert {rid: is_implemented(rules[rid]) for rid in GROUP} == {
-        "UFMG-CIT-001": True, "UFMG-TIP-006": True, "UFMG-TIP-007": True, "UFMG-NUM-002": False}
+        "UFMG-CIT-001": True, "UFMG-TIP-006": True, "UFMG-TIP-007": True, "UFMG-NUM-002": True}
     assert checks.CHECKS["footnotes.format"] is checks.check_footnotes  # função própria
     # CIT-001 e TIP-007 compartilham a função técnica, com nomes de verificação distintos
     assert checks.CHECKS["long_quote.small_text"] is checks.CHECKS["small_text.captions"] is checks.check_small_text
@@ -86,11 +86,23 @@ def test_footnote_rule_reports_only_footnotes(model):
     assert fs and all(set(f["location"]) == {"footnotes"} for f in fs)
 
 
-def test_pagination_size_stays_blocked_even_when_enabled_in_memory(model):
-    res = diagnose(model, _only("UFMG-NUM-002"))
+def test_pagination_size_stays_blocked_in_the_real_profile(model):
+    """Implementada agora, mas sem trecho literal nem páginas: continua sem executar."""
+    from rules_engine.loader import load_profile as lp
+    profile = lp("UFMG_TCC_GRADUACAO")
+    res = diagnose(model, profile)
     result = next(r for r in res["rule_results"] if r["rule_id"] == "UFMG-NUM-002")
-    assert result["status"] == "disabled" and result["implemented"] is False
+    assert result["status"] == "disabled" and result["implemented"] is True
     assert not [f for f in res["findings"] if f["rule_id"] == "UFMG-NUM-002"]
+
+
+def test_pagination_size_reports_only_page_numbers():
+    from layout_builder import build_layout_doc
+    m = analyze(DocxPackage.from_bytes(build_layout_doc(number_zone="footer", number_size=12)))
+    res = diagnose(m, _only("UFMG-NUM-002"))
+    (f,) = [f for f in res["findings"] if f["rule_id"] == "UFMG-NUM-002"]
+    assert set(f["location"]) == {"headers"} and "12 pt" in f["detected_value"]
+    assert {x["rule_id"] for x in res["findings"]} == {"UFMG-NUM-002"}
 
 
 @pytest.mark.parametrize("rid", ["UFMG-CIT-001", "UFMG-TIP-006", "UFMG-TIP-007"])

@@ -27,7 +27,7 @@
       "exceptions": [
         "O sistema não insere nem altera números de página."
       ],
-      "engine_behavior": "Critérios normativos (a confirmar): procura número de página nos cabeçalhos e confere o alinhamento à direita; a página em que a numeração começa a aparecer é declarada não verificável sem renderização; algarismos arábicos ainda não são verificados. Critério técnico, à parte e como sugestão: número digitado como texto em vez de campo automático.",
+      "engine_behavior": "Critérios normativos (a confirmar): procura número de página nos cabeçalhos e confere o alinhamento à direita; número no rodapé é apontado como posição diferente; confere se a numeração das seções textuais e pós-textuais está em algarismos arábicos (formato da seção ou chave do campo); a página em que a numeração começa a aparecer é declarada não verificável sem renderização. Critério técnico, à parte e como sugestão: número digitado como texto em vez de campo automático.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
@@ -99,7 +99,7 @@
           "kind": "normative",
           "description": "Números em algarismos arábicos.",
           "basis": "A confirmar na fonte (leitura automatizada, não conferida).",
-          "implemented": false
+          "implemented": true
         },
         {
           "id": "campo_automatico",
@@ -138,9 +138,10 @@
         ]
       },
       "exceptions": [
-        "Verificação ainda não implementada; a regra fica registrada e desligada."
+        "Sem campo de página no documento, a regra não se aplica.",
+        "Número digitado como texto não é avaliado por esta regra (ver NUM-001)."
       ],
-      "engine_behavior": "Previsto: ler o tamanho da fonte do campo de página nos cabeçalhos. Ainda não implementado.",
+      "engine_behavior": "Lê o tamanho do número exibido pelo campo de página nos cabeçalhos e rodapés. Fora de 10 ou 11, gera ocorrência. Só diagnostica: corrigir exigiria alterar o cabeçalho, o que a conferência de integridade não autoriza nesta versão.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
@@ -189,7 +190,9 @@
         "last_verified_at": "2026-12-08",
         "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
         "scope": "conteúdo conferido; trecho literal pendente",
-        "tests": []
+        "tests": [
+          "tests/formatting/test_technical_pending.py"
+        ]
       },
       "enabled": false
     }

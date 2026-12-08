@@ -17,7 +17,7 @@ from rules_engine.loader import RuleConfigError, load_profile, validate_rule
 
 PROFILE = "UFMG_TCC_GRADUACAO"
 # Cópia independente: regras cujas verificações ainda não existem no motor.
-NOT_IMPLEMENTED = {"UFMG-TIT-004", "UFMG-SUM-001", "UFMG-NUM-002"}
+NOT_IMPLEMENTED = {"UFMG-TIT-004"}
 
 
 def _rules():

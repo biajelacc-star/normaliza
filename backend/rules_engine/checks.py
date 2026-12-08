@@ -495,8 +495,19 @@ def check_page_field(rule, model):
     alignment = exp["alignment"]
     with_field = [h for h in model.headers if h.has_page_field]
     fixed = [h for h in model.headers if h.fixed_number_text and not h.has_page_field]
+    in_footer = [f for f in model.footers if f.has_page_field or f.fixed_number_text]
     out = []
-    if not with_field and not fixed:
+    if not with_field and not fixed and in_footer:
+        out.append({
+            "criterion": "posicao",
+            "detected": "número de página no rodapé",
+            "expected": "canto superior " + {"right": "direito", "left": "esquerdo"}.get(alignment, alignment),
+            "locations": {"headers": [f.part for f in in_footer]},
+            "explanation": "O número de página está no rodapé, não na posição prevista.",
+            "suggested_action": "Mover o número de página para o cabeçalho, alinhado à direita.",
+            "fix": None,
+        })
+    elif not with_field and not fixed:
         out.append({
             "criterion": "exibicao",
             "detected": "nenhum número de página no cabeçalho" if model.headers else "nenhum cabeçalho",
@@ -515,6 +526,23 @@ def check_page_field(rule, model):
             "locations": {"headers": [h.part for h in misaligned]},
             "explanation": "O número de página não está na posição prevista.",
             "suggested_action": "Alinhar o número de página à direita no cabeçalho.",
+            "fix": None,
+        })
+    textual_sections = {p.section_index for p in model.paragraphs if p.region in ("textual", "posttextual")}
+    numbered = [h for h in model.headers + model.footers if h.has_page_field]
+    non_arabic = sorted({h.page_field_format for h in numbered
+                         if h.page_field_format and h.page_field_format.lower() not in ("arabic",)
+                         and set(h.section_indexes) & textual_sections}
+                        | {s.page_number_format for s in model.sections
+                           if s.index in textual_sections and s.page_number_format not in (None, "decimal")})
+    if non_arabic and exp.get("format") == "decimal":
+        out.append({
+            "criterion": "algarismos",
+            "detected": "numeração em formato " + ", ".join(non_arabic),
+            "expected": "algarismos arábicos",
+            "locations": {"sections": sorted(i + 1 for i in textual_sections)},
+            "explanation": "Nas seções da parte textual ou pós-textual, o número de página não está em algarismos arábicos.",
+            "suggested_action": "No Word, em Formatar números de página, escolher 1, 2, 3 para essas seções.",
             "fix": None,
         })
     if fixed:
@@ -540,6 +568,105 @@ def check_page_field(rule, model):
         "severity": "attention",
         "unverifiable": True,
     })
+    return out
+
+
+def check_page_number_size(rule, model):
+    """NUM-002: tamanho do número de página gerado pelo campo PAGE (cabeçalho ou rodapé).
+
+    Só diagnostica: corrigir exigiria alterar o cabeçalho, fora das partes que a
+    conferência de integridade autoriza nesta versão."""
+    exp = rule["expected_value"]
+    numbered = [h for h in model.headers + model.footers if h.has_page_field]
+    if not numbered:
+        return [{"not_applicable": True}]
+    bad = [h for h in numbered if any(s not in exp["sizes_pt"] for s in h.page_field_sizes)]
+    if not bad:
+        return []
+    sizes = sorted({s for h in bad for s in h.page_field_sizes})
+    allowed = " ou ".join(_fmt(s) for s in exp["sizes_pt"])
+    return [{
+        "detected": "número de página em " + ", ".join(f"{_fmt(s)} pt" for s in sizes),
+        "expected": f"fonte {allowed}",
+        "locations": {"headers": [h.part for h in bad]},
+        "explanation": f"O número de página não está em fonte {allowed}, como as Diretrizes preveem para a paginação.",
+        "suggested_action": f"No cabeçalho, selecionar o número de página e aplicar tamanho {allowed}.",
+        "fix": None,
+    }]
+
+
+def _toc_entry_title(text: str) -> str:
+    """Título de uma entrada de sumário, sem pontilhado nem número de página."""
+    return re.sub(r"[\s.·…_\-–]*\d+\s*$", "", text).strip()
+
+
+def _same_title(a: str, b: str) -> bool:
+    return re.sub(r"\s+", " ", a).strip().casefold() == re.sub(r"\s+", " ", b).strip().casefold()
+
+
+def check_toc(rule, model):
+    """SUM-001, só os critérios técnicos (a exigência normativa segue sem fonte conferida).
+
+    campo_toc: sumário identificado sem campo automático (sugestão técnica).
+    comparacao_entradas: entradas sem título correspondente e títulos ausentes do
+    sumário, ignorando maiúsculas/minúsculas (a caixa alta pode ser formatação)."""
+    exp = rule["expected_value"]
+    levels = set(exp["heading_levels"])
+    entries = [p for p in model.paragraphs if p.role == "toc" and _toc_entry_title(p.text)]
+    has_field = bool(model.inventory.get("has_toc_field"))
+    if not entries and not has_field:
+        return [{
+            "criterion": "comparacao_entradas",
+            "detected": "sumário não identificado",
+            "expected": "sumário com as seções do trabalho",
+            "locations": {"document": True},
+            "explanation": "O analisador não encontrou sumário (nem campo automático nem estilo de sumário). "
+                           "A correspondência entre sumário e títulos não pôde ser verificada.",
+            "suggested_action": "Se o trabalho tem sumário, conferir manualmente se as entradas seguem os títulos do texto.",
+            "fix": None,
+            "unverifiable": True,
+        }]
+    out = []
+    if entries and not has_field:
+        out.append({
+            "criterion": "campo_toc",
+            "detected": "sumário digitado, sem campo automático",
+            "expected": "sumário gerado por campo automático (critério técnico)",
+            "locations": {"paragraphs": [_ploc(p) for p in entries]},
+            "explanation": "Critério técnico do NORMALIZA, não exigência da fonte: um sumário digitado não se atualiza quando "
+                           "títulos ou páginas mudam.",
+            "suggested_action": "Se quiser, gerar o sumário pelo Word (Referências > Sumário) a partir dos estilos de título.",
+            "fix": None,
+            "severity": "suggestion",
+        })
+    headings = [p for p in model.paragraphs if p.role == "heading" and p.heading_level in levels
+                and p.region in ("textual", "posttextual")]
+    titles = [_toc_entry_title(p.text) for p in entries]
+    orphan = [p for p, title in zip(entries, titles) if not any(_same_title(title, h.text) for h in headings)]
+    missing = [h for h in headings if not any(_same_title(title, h.text) for title in titles)]
+    if entries and orphan:
+        out.append({
+            "criterion": "comparacao_entradas",
+            "detected": f"{len(orphan)} entrada(s) do sumário sem título igual no texto",
+            "expected": "entradas com a mesma sequência e grafia dos títulos",
+            "locations": {"paragraphs": [_ploc(p) for p in orphan]},
+            "explanation": "Comparação técnica: a entrada não coincide com nenhum título do texto (desconsiderando maiúsculas). "
+                           "Pode ser sumário desatualizado ou título reescrito.",
+            "suggested_action": "Conferir a grafia do título no texto e no sumário; se o sumário é automático, atualizá-lo.",
+            "fix": None,
+            "severity": "suggestion",
+        })
+    if entries and missing:
+        out.append({
+            "criterion": "comparacao_entradas",
+            "detected": f"{len(missing)} título(s) do texto sem entrada no sumário",
+            "expected": "títulos de nível " + ", ".join(map(str, sorted(levels))) + " presentes no sumário",
+            "locations": {"paragraphs": [_ploc(p) for p in missing]},
+            "explanation": "Comparação técnica: o título aparece no texto, mas não no sumário.",
+            "suggested_action": "Atualizar o sumário ou conferir se o título usa estilo de título.",
+            "fix": None,
+            "severity": "suggestion",
+        })
     return out
 
 
@@ -622,6 +749,8 @@ CHECKS: dict[str, Callable] = {
     "small_text.captions": check_small_text,
     "long_quote.indent": check_long_quote_indent,
     "pagination.page_field": check_page_field,
+    "pagination.number_size": check_page_number_size,
+    "toc.consistency": check_toc,
     "structure.landmarks": check_landmarks,
     "structure.catalog_card_notice": check_catalog_card,
     "references.layout": check_references_layout,
