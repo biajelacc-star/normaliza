@@ -183,7 +183,9 @@ def diagnose(model: DocumentModel, profile: dict) -> dict:
     if summary["rules_disabled"]:
         notices.append({
             "kind": "verification",
-            "text": f"{summary['rules_disabled']} regra(s) aguardam conferência humana da fonte e não foram aplicadas. "
+            "text": f"{summary['rules_disabled']} regra(s) não foram aplicadas: aguardam conferência humana da fonte"
+                    + (f" ou, em {summary['rules_not_implemented']}, a implementação da verificação" if summary["rules_not_implemented"] else "")
+                    + ". "
                     "A ausência de ocorrências nessas regras não significa conformidade.",
         })
     return {

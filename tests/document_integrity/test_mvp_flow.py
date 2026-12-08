@@ -150,3 +150,20 @@ def test_each_revision_starts_from_the_untouched_original(simulated, problem_byt
     again = c.post("/api/documents", files={"file": ("r2.docx", docx2, DOCX)}).json()["diagnosis"]
     assert any(f["rule_id"] == "UFMG-TIP-002" for f in again["findings"])  # a de r1 não foi herdada
     assert len(c.get(f"/api/documents/{doc_id}").json()["revisions"]) == 2 and r1["id"] != r2["id"]
+
+
+# ------------------------------------------------------------ linha de comando
+def test_cli_real_profile_diagnoses_and_explains_why_nothing_is_corrected(tmp_path, problem_bytes):
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    backend = Path(__file__).resolve().parents[2] / "backend"
+    src = tmp_path / "tcc.docx"
+    src.write_bytes(problem_bytes)
+    diag = subprocess.run([sys.executable, "cli.py", "diagnosticar", str(src)], cwd=backend, capture_output=True, text=True)
+    assert diag.returncode == 0 and "## Limitações desta análise" in diag.stdout
+    fix = subprocess.run([sys.executable, "cli.py", "corrigir", str(src), "--todas-seguras", "--sem-pdf"],
+                         cwd=backend, capture_output=True, text=True)
+    assert fix.returncode == 3 and "nenhuma ocorrência autorizada tem correção segura disponível" in fix.stderr
+    assert not (tmp_path / "tcc_NORMALIZA.docx").exists() and src.read_bytes() == problem_bytes

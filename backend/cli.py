@@ -50,6 +50,12 @@ def main(argv=None) -> int:
     ids = list(args.ids)
     if args.todas_seguras:
         ids += [f["id"] for f in res["diagnosis"]["findings"] if f["fix"] and f["automation"] == "safe"]
+    if not ids:
+        n_disabled = res["diagnosis"]["summary"]["rules_disabled"]
+        print("Nenhuma correção a aplicar: nenhuma ocorrência autorizada"
+              + (" tem correção segura disponível" if args.todas_seguras else "")
+              + (f". {n_disabled} regra(s) não foram aplicadas; veja 'diagnosticar'." if n_disabled else "."), file=sys.stderr)
+        return 3
     try:
         choices = dict(item.split("=", 1) for item in args.escolha)
         out = correct_bytes(data, res["diagnosis"], sorted(set(ids)), render=not args.sem_pdf, choices=choices)

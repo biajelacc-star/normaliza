@@ -48,7 +48,7 @@ def build_markdown(meta: dict, structure: dict, diagnosis: dict, revision: dict 
         ("Regras no perfil", s["rules_total"]), ("Regras avaliadas", s["rules_evaluated"]),
         ("Regras conformes", s["rules_conform"]), ("Regras com ocorrências", s["rules_nonconform"]),
         ("Regras não verificáveis automaticamente", s["rules_unverifiable"]),
-        ("Regras não aplicáveis", s["rules_not_applicable"]), ("Regras não aplicadas (aguardam conferência humana)", s["rules_disabled"]),
+        ("Regras não aplicáveis", s["rules_not_applicable"]), ("Regras não aplicadas (aguardam conferência humana ou implementação)", s["rules_disabled"]),
         ("Erros", s["findings_by_severity"]["error"]), ("Atenções", s["findings_by_severity"]["attention"]),
         ("Sugestões", s["findings_by_severity"]["suggestion"]), ("Ocorrências com correção automática", s["auto_fixable"]),
     ]
