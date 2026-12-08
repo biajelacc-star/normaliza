@@ -33,7 +33,7 @@ Testes: `scripts/run_tests.sh` (grava log em `reports/`); com interface: `NORMAL
 
 - Recusa com mensagem clara: .doc, .docm, arquivo com senha, corrompido, ZIP bomb, XML com DTD.
 - Lê a estrutura sem reconstruir o documento: seções, estilos efetivos, títulos, regiões pré-textual/textual/pós-textual, tabelas, imagens, notas, links, campos.
-- Tem 22 regras normativas cadastradas (página, margens, tipografia, parágrafo, títulos, citação longa, paginação, estrutura, apresentação das referências), todas travadas até conferência humana, e 1 verificação técnica ativa.
+- Tem 25 regras normativas cadastradas (página, margens, tipografia, parágrafo, títulos, citação longa, paginação, estrutura, apresentação das referências), todas travadas até conferência humana, e 1 verificação técnica ativa. A v0.1 tinha 22 normativas; a conferência de 08/12/2026 acrescentou três. Origem de cada regra: `documentation/INVENTARIO_REGRAS.md`.
 - Gera cópia corrigida só com as ocorrências marcadas, confere integridade por comparação estrutural estrita e confere o PDF da cópia contra o do original; se qualquer conferência falhar ou for inconclusiva, a cópia não é entregue.
 - Exporta DOCX, PDF, relatório em Markdown e histórico em JSON.
 

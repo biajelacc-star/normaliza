@@ -60,7 +60,8 @@ Proteção contra regressão (`tests/rules_engine/test_verification_contract.py`
 
 ## Estado atual das regras (08/12/2026)
 
-- **Conferência de Bianca (seção 2.2, p. 8):** 18 regras com conteúdo conferido (`human_verified`, `verified_by: Bianca`), já com os ajustes dela:
+- **Inventário:** 26 regras cadastradas, 25 normativas e 1 técnica. Origem e histórico de cada uma: `documentation/INVENTARIO_REGRAS.md`.
+- **Conferência de Bianca (seção 2.2, p. 8):** 19 regras com conteúdo conferido (`human_verified`, `verified_by: Bianca`), já com os ajustes dela:
   - retrato é o padrão; paisagem pode ser usada para qualquer informação impossível de representar em retrato;
   - fonte Arial ou Times New Roman, tamanho 12, entrelinha 1,5 e justificado são **sugestões** (`recommended`, confirmadas): nunca geram Erro nem correção automática sem escolha;
   - separação de parágrafos: espaço de 1,5 cm **ou** recuo de 1,25 cm à esquerda, sem impor "primeira linha"; o motor aceita as duas leituras do recuo e o usuário escolhe na correção;
