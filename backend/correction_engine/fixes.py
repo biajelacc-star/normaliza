@@ -176,11 +176,11 @@ def set_left_indent(ctx, params):
 
 
 def format_small_text(ctx, params):
-    """Fonte 10/11 (mantém se já estiver) e espaçamento simples."""
+    """Tamanho escolhido onde estiver fora dos permitidos (mantém os que já estão) e a entrelinha da regra."""
     keep = set(params.get("keep_sizes", []))
     for idx in params["paragraphs"]:
         p = ctx.paragraph(idx)
-        _set_spacing_line(p, 1.0)
+        _set_spacing_line(p, params["line_spacing"])
         for r in _text_runs(p):
             current = ctx.resolver.run_props(r, p)
             if current["vert_align"] in ("superscript", "subscript"):

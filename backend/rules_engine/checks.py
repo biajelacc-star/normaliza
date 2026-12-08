@@ -321,7 +321,7 @@ def check_footnotes(rule, model):
     bad = []
     for fn in model.footnotes:
         size_bad = any(s not in exp["sizes_pt"] for s in fn.sizes_pt)
-        spacing_bad = any(m is None or abs(m - 1.0) > 0.01 for m in fn.line_multiples)
+        spacing_bad = any(m is None or abs(m - exp["line_spacing"]) > 0.01 for m in fn.line_multiples)
         if size_bad or spacing_bad:
             bad.append({"id": fn.id, "excerpt": fn.text[:60], "sizes": fn.sizes_pt})
     if not bad:
@@ -438,7 +438,7 @@ def check_small_text(rule, model):
         if any(s not in exp["sizes_pt"] for s in sizes):
             issues.append("tamanho " + "/".join(_fmt(s) for s in sizes) + " pt")
         m = p.props["line_multiple"]
-        if m is None or abs(m - 1.0) > 0.01:
+        if m is None or abs(m - exp["line_spacing"]) > 0.01:
             issues.append("entrelinha " + _line_label(p.props))
         if issues:
             pairs.append((p, f"{SMALL_TEXT_LABEL.get(p.role, p.role)}: " + "; ".join(issues)))
@@ -455,7 +455,7 @@ def check_small_text(rule, model):
             "fix_options": [
                 {"id": f"tamanho_{_fmt(size)}",
                  "label": f"Fonte {_fmt(size)} onde estiver fora de 10/11, e espaçamento simples",
-                 "fix": {"action": "format_small_text", "params": {"paragraphs": [p.index for p in ps], "size_pt": size, "keep_sizes": exp["sizes_pt"]}}}
+                 "fix": {"action": "format_small_text", "params": {"paragraphs": [p.index for p in ps], "size_pt": size, "keep_sizes": exp["sizes_pt"], "line_spacing": exp["line_spacing"]}}}
                 for size in exp["sizes_pt"]
             ],
         }
