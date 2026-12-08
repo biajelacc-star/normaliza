@@ -1,10 +1,10 @@
-"""Gera documentation/VERIFICACAO_HUMANA.md a partir dos arquivos de regra.
+"""Gera documentation/VERIFICACAO_HUMANA.md, o registro de conferência das regras.
 
 Uso: python3 scripts/verification_checklist.py
-A lista serve para a conferência humana de cada fonte. O script não altera
-nenhuma regra: ativar continua sendo uma edição manual e revisável no JSON.
+Lê os arquivos de regra e não altera nenhum deles. Ativar uma regra continua
+sendo uma edição revisável no JSON, recusada pelo carregador se o registro
+estiver incompleto.
 """
-import json
 import sys
 from pathlib import Path
 
@@ -13,46 +13,71 @@ sys.path.insert(0, str(ROOT / "backend"))
 from rules_engine.loader import load_profile  # noqa: E402
 
 FORCE = {"required": "obrigatória", "recommended": "recomendada", "conditional": "condicional", "informational": "informativa"}
+STATUS = {
+    "human_verified": "conteúdo conferido por pessoa",
+    "source_located": "fonte só localizada (leitura automatizada)",
+    "pending_source_verification": "hipótese; fonte não localizada",
+    "auxiliary_check": "verificação técnica, sem norma",
+}
+
+
+def _fmt_rule(r: dict) -> list[str]:
+    src, val = r["source"], r["validation"]
+    force = FORCE[r["normative_force"]] + (" (confirmada)" if r["normative_force_confirmed"] else " (provisória, confirmar)")
+    if src.get("excerpt"):
+        excerpt = f"“{src['excerpt']}”" + (" — conferido literalmente" if src.get("excerpt_verified") else " — não conferido literalmente")
+    else:
+        excerpt = "**pendente**: colar do PDF"
+    where = f"p. {src.get('page')}, seção {src.get('section')}" if src.get("page") else (src.get("location") or "—")
+    who = f"{val.get('verified_by')} em {val.get('last_verified_at')}" if val.get("verified_by") else "—"
+    return [
+        f"### {r['id']} — {r['title']}",
+        "",
+        f"- **Pode rodar hoje:** {'sim' if r['enabled'] else 'não'}",
+        f"- **Trecho exato da fonte:** {excerpt}",
+        f"- **Onde:** {src.get('institution')} — {src.get('document')}, {where}" + (f" (base: {src['norm']})" if src.get("norm") else ""),
+        f"- **Classificação:** {force}. {r['normative_force_basis']}",
+        f"- **Validação humana:** {STATUS[val['status']]}; conferido por: {who}",
+        f"- **O que se espera:** {r['description']}",
+        "- **Exceções e observações:** " + (" ".join(r["exceptions"]) if r["exceptions"] else "—"),
+        f"- **Comportamento do motor:** {r['engine_behavior']} Gravidade: {r['severity']}; correção: {r['automation']}.",
+        "",
+    ]
 
 
 def main() -> None:
-    profile = load_profile("UFMG_TCC_GRADUACAO")
-    rows = [r for r in profile["rules"] if r["validation"]["status"] != "auxiliary_check"]
+    rules = load_profile("UFMG_TCC_GRADUACAO")["rules"]
+    groups = {
+        "Conteúdo conferido; falta o trecho literal e, em alguns casos, a classificação": [r for r in rules if r["validation"]["status"] == "human_verified"],
+        "Fonte só localizada; falta a conferência": [r for r in rules if r["validation"]["status"] == "source_located"],
+        "Hipóteses": [r for r in rules if r["validation"]["status"] == "pending_source_verification"],
+        "Verificações técnicas (rodam hoje, sem força normativa)": [r for r in rules if r["validation"]["status"] == "auxiliary_check"],
+    }
     L = [
-        "# Conferência humana das regras — perfil UFMG_TCC_GRADUACAO",
+        "# Registro de conferência das regras — perfil UFMG_TCC_GRADUACAO",
         "",
-        "Gerado por `scripts/verification_checklist.py`. Nenhuma regra normativa roda antes desta conferência.",
+        "Gerado por `scripts/verification_checklist.py` a partir dos arquivos de regra.",
         "",
-        "## Como conferir uma regra",
+        "Uma regra normativa só roda quando o registro está completo: trecho literal conferido, página e seção, "
+        "classificação confirmada, quem conferiu e quando. O carregador e o motor recusam qualquer regra incompleta.",
         "",
-        "1. Abra a fonte indicada (PDF das Diretrizes UFMG, 3. ed., 2025, ou a norma ABNT) na página/seção da coluna *Onde*.",
-        "2. Compare com *Valor no sistema*. Se divergir, corrija `expected_value` no JSON antes de ativar.",
-        "3. No arquivo da coluna *Arquivo*, altere a regra:",
-        "   - `\"validation\": {\"status\": \"human_verified\", \"last_verified_at\": \"AAAA-MM-DD\", \"method\": \"Conferido por <nome> no PDF, p. X\", ...}`",
-        "   - `\"source\": {..., \"location\": \"<página e seção exatas>\"}`",
-        "   - `\"enabled\": true`",
-        "4. Rode `scripts/run_tests.sh`. O carregador recusa ativação sem data, método ou localização.",
+        "Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8): conteúdo conferido, com os "
+        "ajustes registrados em cada regra. Os trechos literais ainda não foram colados.",
         "",
-        "| ☐ | Regra | Título | Força | Valor no sistema | Fonte | Onde | Arquivo |",
-        "|---|---|---|---|---|---|---|---|",
+        "## Para completar",
+        "",
+        "1. Colar o texto da seção 2.2 (p. 8) copiado do PDF. Cada regra recebe o trecho correspondente, e você confirma.",
+        "2. Confirmar as classificações marcadas como provisórias.",
+        "3. Conferir as regras das outras páginas (p. 10, p. 29, estrutura) e a numeração de página (não mencionada na conferência).",
+        "",
     ]
-    for r in rows:
-        src = r["source"]
-        doc = f"{src.get('institution')} — {src.get('document')}"
-        val = json.dumps(r["expected_value"], ensure_ascii=False) if r["expected_value"] is not None else "—"
-        L.append(
-            f"| ☐ | {r['id']} | {r['title']} | {FORCE[r['normative_force']]} | `{val}` | {doc} | {src.get('location') or '—'} | `{r['rule_file']}` |"
-        )
-    L += [
-        "",
-        "## Observações",
-        "",
-        "- `UFMG-TIP-001` é recomendação (\"sugere-se\"): mesmo conferida, continua como Atenção.",
-        "- `UFMG-TIT-004` (NBR 14724:2024, norma protegida) e `UFMG-SUM-001` (Diretrizes p. 26 / NBR 6027:2012) estão como hipótese (`pending_source_verification`) e ainda sem verificação implementada nesta branch. A implementação existe na branch pausada `wip/fase3-etapa2` e só deve voltar depois da estabilização.",
-        "- Valores lidos por leitura automatizada podem ter erro; é exatamente isso que esta conferência existe para pegar.",
-    ]
-    (ROOT / "documentation" / "VERIFICACAO_HUMANA.md").write_text("\n".join(L) + "\n", encoding="utf-8")
-    print(f"{len(rows)} regras na lista")
+    for title, items in groups.items():
+        if items:
+            L += [f"## {title} ({len(items)})", ""]
+            for r in items:
+                L += _fmt_rule(r)
+    (ROOT / "documentation" / "VERIFICACAO_HUMANA.md").write_text("\n".join(L), encoding="utf-8")
+    print(f"{len(rules)} regras no registro")
 
 
 if __name__ == "__main__":

@@ -42,37 +42,31 @@ Duas camadas, independentes:
 
 Quando há regras travadas, o diagnóstico traz o aviso: *a ausência de ocorrências nessas regras não significa conformidade*.
 
+## Registro de conferência exigido para ativar
+
+| Campo | Onde fica |
+|---|---|
+| Trecho exato da fonte | `source.excerpt` + `source.excerpt_verified: true` |
+| Página e seção | `source.page`, `source.section` |
+| Classificação (obrigatória, recomendada, condicional) | `normative_force` + `normative_force_confirmed: true` + `normative_force_basis` |
+| Validação humana | `validation.status: human_verified`, `verified_by`, `last_verified_at`, `method` |
+| Exceções e observações | `exceptions` |
+| Comportamento esperado do motor | `engine_behavior` |
+
+O carregador recusa `enabled: true` sem qualquer um desses itens, e o motor repete a checagem para perfis montados em memória. O registro legível de cada regra está em `documentation/VERIFICACAO_HUMANA.md`.
+
 ## Estado atual das regras (08/12/2026)
 
-- **Nenhuma regra normativa está ativa.** As 20 regras `source_located` tiveram a fonte encontrada por leitura automatizada do PDF oficial das Diretrizes UFMG, mas ainda não foram conferidas por uma pessoa. Estão com `enabled: false`.
-- `UFMG-TIT-004` e `UFMG-SUM-001` são hipóteses (`pending_source_verification`).
-- Só `UFMG-PAG-007` roda: verificação técnica (`auxiliary_check`) de seções com configuração distinta, sem pretensão normativa.
-- A lista para conferência fica em `documentation/VERIFICACAO_HUMANA.md`, gerada por `scripts/verification_checklist.py`.
-
-## Regras do perfil
-
-| ID | Verifica | Força | Gravidade | Correção |
-|---|---|---|---|---|
-| PAG-001 | Papel A4 (seções em retrato) | obrigatória | Erro | segura |
-| PAG-002…005 | Margens 3/3/2/2 cm | obrigatória | Erro | segura |
-| PAG-006 | Seções em paisagem | condicional | Atenção | manual |
-| PAG-007 | Seções com configuração distinta | informativa | Atenção | manual (técnica, ativa) |
-| TIP-001 | Arial ou Times New Roman ("sugere-se") | recomendada | Atenção | assistida |
-| TIP-002 | Corpo 12 pt | obrigatória | Erro | segura |
-| TIP-003 | Entrelinha 1,5 | obrigatória | Erro | segura |
-| TIP-004 | Justificado | obrigatória | Erro | segura |
-| TIP-005 | Recuo 1,25 cm **ou** 1,5 cm entre parágrafos | obrigatória | Erro | escolha do usuário entre as duas formas |
-| TIP-006 | Notas de rodapé 10/11 pt, simples | obrigatória | Erro | manual |
-| TIT-001 | Primárias: 12 pt, caixa alta, negrito, sem recuo | obrigatória | Erro | assistida |
-| TIT-002 | Secundárias: 12 pt, sem negrito, sem recuo | obrigatória | Erro | assistida |
-| TIT-003 | Secundárias só com inicial maiúscula | obrigatória | Atenção | manual |
-| TIT-004 | Seção primária em nova página (hipótese) | obrigatória | Atenção | — |
-| CIT-001 | Citação longa: recuo 4 cm, 10/11 pt, simples | condicional | Atenção | assistida |
-| NUM-001 | Campo PAGE no cabeçalho, à direita | obrigatória | Atenção | manual |
-| EST-001 | Marcos INTRODUÇÃO e REFERÊNCIAS | informativa | Atenção | manual |
-| EST-002 | Ficha catalográfica depende do curso | condicional | Atenção | manual |
-| SUM-001 | Sumário (hipótese) | obrigatória | Atenção | — |
-| REF-001 | Referências à esquerda, espaço simples | obrigatória | Erro | segura |
+- **Conferência de Bianca (seção 2.2, p. 8):** 18 regras com conteúdo conferido (`human_verified`, `verified_by: Bianca`), já com os ajustes dela:
+  - retrato é o padrão; paisagem pode ser usada para qualquer informação impossível de representar em retrato;
+  - fonte Arial ou Times New Roman, tamanho 12, entrelinha 1,5 e justificado são **sugestões** (`recommended`, confirmadas): nunca geram Erro nem correção automática sem escolha;
+  - separação de parágrafos: espaço de 1,5 cm **ou** recuo de 1,25 cm à esquerda, sem impor "primeira linha"; o motor aceita as duas leituras do recuo e o usuário escolhe na correção;
+  - fonte 10 ou 11 e espaço simples para citações longas, notas, paginação, legendas e fontes de ilustrações/tabelas (regras TIP-006, TIP-007, CIT-001, NUM-002); recuo de 4 cm da citação longa é **recomendação** (CIT-002);
+  - títulos: primária em caixa alta, negrito, sem recuo; secundária a quinária com só a primeira letra maiúscula, sem negrito, sem recuo; o tamanho do título não é exigido porque não foi confirmado.
+- **Ainda desligadas:** falta colar o trecho literal de cada regra e confirmar as classificações provisórias.
+- **Só localizadas:** NUM-001 (numeração, não mencionada na conferência), EST-001, EST-002 (p. 10), REF-001 (p. 29).
+- **Hipóteses:** TIT-004, SUM-001.
+- **Roda hoje:** só PAG-007, verificação técnica sem força normativa.
 
 ## Alternativas válidas (`fix_options`)
 
