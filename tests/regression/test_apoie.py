@@ -10,6 +10,10 @@ ROOT = Path(__file__).resolve().parents[2]
 FRONT = ROOT / "frontend"
 PIX_KEY = "f43e3f62-ad8e-4a06-a1d4-b1bae5a37d5c"  # cópia independente da chave informada por Bianca
 QR = FRONT / "public" / "apoie" / "qr_pix_normaliza.png"
+# Arquivo e payload fornecidos por Bianca em 08/12/2026: o QR usado tem de ser exatamente esse.
+QR_SHA256 = "dd4bd8c1a8a3eadf"  # início do SHA-256 do PNG fornecido
+QR_PAYLOAD = ("00020101021126580014br.gov.bcb.pix0136f43e3f62-ad8e-4a06-a1d4-b1bae5a37d5c5204000053039865802BR"
+              "5922BIANCA JESSICA L CUNHA6014BELO HORIZONTE62070503***63041FA4")
 APOIE_FILES = [FRONT / "src/app/comunidade/apoie/page.tsx", FRONT / "src/components/CopyPixKey.tsx", FRONT / "src/lib/apoie.ts"]
 
 
@@ -99,4 +103,24 @@ def test_qr_image_is_a_readable_static_pix_with_the_exact_key():
     assert PIX_KEY in payload and "BIANCA JESSICA L CUNHA" in payload
     fields = _tlv(payload)
     assert "54" not in fields  # Pix estático sem valor definido: o campo 54 (valor) não existe
+    assert fields["01"] == "11"  # 11 = estático
     assert PIX_KEY in fields["26"]
+    assert payload == QR_PAYLOAD
+    assert _crc16(payload[:-4]) == payload[-4:]
+
+
+def test_qr_file_is_exactly_the_one_provided():
+    import hashlib
+    assert QR.exists(), "qr_pix_normaliza.png ausente"
+    assert hashlib.sha256(QR.read_bytes()).hexdigest().startswith(QR_SHA256)
+
+
+def _crc16(s: str) -> str:
+    """CRC16-CCITT (0xFFFF) usado no payload do Pix."""
+    crc = 0xFFFF
+    for b in s.encode():
+        crc ^= b << 8
+        for _ in range(8):
+            crc = ((crc << 1) ^ 0x1021) if crc & 0x8000 else crc << 1
+            crc &= 0xFFFF
+    return f"{crc:04X}"

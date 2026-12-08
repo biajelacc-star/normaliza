@@ -46,8 +46,8 @@ export default function ApoiePage() {
                   <Image
                     src={PIX_QR_PUBLIC_PATH}
                     alt={`QR Code Pix estático, sem valor definido, para contribuição voluntária ao NORMALIZA. Recebedor: ${PIX_RECEIVER_NAME}.`}
-                    width={256}
-                    height={256}
+                    width={684}
+                    height={684}
                     unoptimized
                     priority
                     className="h-auto w-full [image-rendering:pixelated]"
