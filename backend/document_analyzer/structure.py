@@ -62,6 +62,7 @@ class ParagraphInfo:
     props: dict
     runs: list[RunInfo] = field(default_factory=list)
     heading_level: Optional[int] = None
+    in_toc_field: bool = False   # dentro do campo de sumário (TOC), qualquer que seja o estilo
     role: str = "other"
     region: str = "unknown"
 
@@ -81,6 +82,8 @@ class SectionInfo:
     page_number_format: Optional[str]
     page_number_start: Optional[int]
     title_page: bool
+    footer_refs: list[dict] = field(default_factory=list)
+    break_type: str = "nextPage"  # como a seção começa: nextPage, continuous, evenPage, oddPage
     first_paragraph: Optional[int] = None
     last_paragraph: Optional[int] = None
 
@@ -93,6 +96,9 @@ class HeaderInfo:
     page_field_alignment: Optional[str]
     fixed_number_text: bool
     section_indexes: list[int] = field(default_factory=list)
+    zone: str = "header"                 # header ou footer
+    page_field_sizes: list = field(default_factory=list)   # tamanhos (pt) do número gerado pelo campo PAGE
+    page_field_format: Optional[str] = None                # chave de formato do campo (\* ROMAN etc.), se houver
 
 
 @dataclass
@@ -112,11 +118,13 @@ class DocumentModel:
     inventory: dict
     landmarks: dict
     styles_used: list[str]
+    footers: list[HeaderInfo] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return {
             "sections": [asdict(s) for s in self.sections],
             "headers": [asdict(h) for h in self.headers],
+            "footers": [asdict(h) for h in self.footers],
             "footnotes": [{"id": f.id, "excerpt": f.text[:60], "sizes_pt": f.sizes_pt} for f in self.footnotes],
             "inventory": self.inventory,
             "landmarks": self.landmarks,
@@ -195,6 +203,11 @@ def _section_from_sectpr(idx: int, sp: etree._Element) -> SectionInfo:
         {"type": h.get(w("type")) or "default", "rid": h.get(f"{{{NS['r']}}}id")}
         for h in sp.findall(w("headerReference"))
     ]
+    frefs = [
+        {"type": h.get(w("type")) or "default", "rid": h.get(f"{{{NS['r']}}}id")}
+        for h in sp.findall(w("footerReference"))
+    ]
+    stype = sp.find(w("type"))
     pnt = sp.find(w("pgNumType"))
     start = pnt.get(w("start")) if pnt is not None else None
     return SectionInfo(
@@ -207,12 +220,38 @@ def _section_from_sectpr(idx: int, sp: etree._Element) -> SectionInfo:
         page_number_format=(pnt.get(w("fmt")) if pnt is not None else None),
         page_number_start=int(start) if start else None,
         title_page=sp.find(w("titlePg")) is not None and (sp.find(w("titlePg")).get(w("val")) in (None, "1", "true")),
+        footer_refs=frefs,
+        break_type=(stype.get(w("val")) if stype is not None else None) or "nextPage",
     )
 
 
-def _analyze_header(pkg: DocxPackage, resolver: StyleResolver, part: str, kind: str) -> HeaderInfo:
+_FORMAT_SWITCH = re.compile(r"\\\*\s*(ROMAN|roman|ALPHABETIC|alphabetic|Arabic|ARABIC|CardText|Ordinal|OrdText)")
+
+
+def _mark_toc_field(body, paragraphs: list) -> None:
+    """Marca os parágrafos que estão dentro de um campo TOC (inclusive com campos aninhados)."""
+    stack: list[str] = []
+    for info, p in zip(paragraphs, iter_body_paragraphs(body)):
+        touched = any(kind == "TOC" for kind in stack)
+        for el in p.iter(w("fldChar"), w("instrText")):
+            if el.tag == w("fldChar"):
+                kind = el.get(w("fldCharType"))
+                if kind == "begin":
+                    stack.append("")
+                elif kind == "end" and stack:
+                    stack.pop()
+            elif stack and not stack[-1]:
+                code = (el.text or "").strip().split()
+                stack[-1] = code[0].upper() if code else ""
+            touched = touched or any(k == "TOC" for k in stack)
+        info.in_toc_field = touched
+
+
+def _analyze_header(pkg: DocxPackage, resolver: StyleResolver, part: str, kind: str, zone: str = "header") -> HeaderInfo:
     root = pkg.xml(part)
     has_field, align, fixed = False, None, False
+    sizes: set = set()
+    fmt = None
     for p in root.iter(w("p")):
         instr = " ".join((t.text or "") for t in p.iter(w("instrText")))
         simple = " ".join(fs.get(w("instr"), "") for fs in p.iter(w("fldSimple")))
@@ -220,9 +259,16 @@ def _analyze_header(pkg: DocxPackage, resolver: StyleResolver, part: str, kind: 
         if "PAGE" in codes:
             has_field = True
             align = resolver.paragraph_props(p)["alignment"]
+            m = _FORMAT_SWITCH.search(f"{instr} {simple}")
+            fmt = fmt or (m.group(1) if m else None)
+            # tamanho do número exibido: trechos com texto do parágrafo do campo
+            for r in p.iter(w("r")):
+                if r.find(w("t")) is not None and (r.find(w("t")).text or "").strip():
+                    sizes.add(resolver.run_props(r, p)["size_pt"])
         elif re.fullmatch(r"\s*\d{1,4}\s*", paragraph_text(p) or "x"):
             fixed = True
-    return HeaderInfo(part=part, kind=kind, has_page_field=has_field, page_field_alignment=align, fixed_number_text=fixed)
+    return HeaderInfo(part=part, kind=kind, has_page_field=has_field, page_field_alignment=align, fixed_number_text=fixed,
+                      zone=zone, page_field_sizes=sorted(s for s in sizes if s is not None), page_field_format=fmt)
 
 
 def analyze(pkg: DocxPackage) -> DocumentModel:
@@ -279,6 +325,7 @@ def analyze(pkg: DocxPackage) -> DocumentModel:
         if not in_textbox and p.find(f"{w('pPr')}/{w('sectPr')}") is not None:
             section_idx += 1
 
+    _mark_toc_field(body, paragraphs)
     _classify(paragraphs)
 
     # ---------------- cabeçalhos ----------------
@@ -295,6 +342,18 @@ def analyze(pkg: DocxPackage) -> DocumentModel:
             if part not in headers:
                 headers[part] = _analyze_header(pkg, resolver, part, ref["type"])
             headers[part].section_indexes.append(sec.index)
+    footers: dict[str, HeaderInfo] = {}
+    for sec in sections:
+        for ref in sec.footer_refs:
+            rel = rels.get(ref["rid"])
+            if not rel:
+                continue
+            part = pkg.resolve_target("word/document.xml", rel["target"])
+            if not pkg.has(part):
+                continue
+            if part not in footers:
+                footers[part] = _analyze_header(pkg, resolver, part, ref["type"], zone="footer")
+            footers[part].section_indexes.append(sec.index)
 
     # ---------------- notas de rodapé ----------------
     footnotes: list[FootnoteInfo] = []
@@ -333,10 +392,17 @@ def analyze(pkg: DocxPackage) -> DocumentModel:
         "comments": pkg.has("word/comments.xml"),
         "tracked_changes": sum(1 for _ in body.iter(w("ins"))) + sum(1 for _ in body.iter(w("del"))),
         "has_toc_field": any("TOC" in (t.text or "").upper().split() for t in body.iter(w("instrText"))),
+        "footers": len(footers),
+        "page_breaks": sum(1 for b in body.iter(w("br")) if b.get(w("type")) == "page")
+        + sum(1 for p in paragraphs if p.props.get("page_break_before")),
+        "section_breaks": {kind: sum(1 for s in sections[1:] if s.break_type == kind) for kind in
+                           sorted({s.break_type for s in sections[1:]})},
+        "landscape_sections": sum(1 for s in sections if s.orientation == "landscape"),
     }
     landmarks = _landmarks(paragraphs)
     styles_used = sorted({p.style_name or p.style_id or "?" for p in paragraphs})
-    return DocumentModel(sections, paragraphs, list(headers.values()), footnotes, inventory, landmarks, styles_used)
+    return DocumentModel(sections, paragraphs, list(headers.values()), footnotes, inventory, landmarks, styles_used,
+                         footers=list(footers.values()))
 
 
 def _count_notes(pkg: DocxPackage, part: str, tag: str) -> int:
@@ -394,7 +460,7 @@ def _classify(paragraphs: list[ParagraphInfo]) -> None:
             p.role = "textbox"
         elif p.in_table:
             p.role = "table_cell"
-        elif TOC_STYLE_RE.match(style.strip()):
+        elif p.in_toc_field or TOC_STYLE_RE.match(style.strip()):
             p.role = "toc"
         elif not text:
             p.role = "image_holder" if p.has_drawing else "empty"
