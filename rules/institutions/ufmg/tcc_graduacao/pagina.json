@@ -82,7 +82,12 @@
           "tests/formatting/test_page_rules.py"
         ]
       },
-      "enabled": false
+      "enabled": false,
+      "false_positive_risks": [
+        "Seções em paisagem não são avaliadas (podem ter papel diferente sem aviso).",
+        "Capa em seção com papel diferente é apontada."
+      ],
+      "correction_scope": "Segura: define papel A4 (21 × 29,7 cm) nas seções em retrato indicadas; não muda texto nem orientação."
     },
     {
       "id": "UFMG-PAG-002",
@@ -166,7 +171,13 @@
           "tests/formatting/test_page_rules.py"
         ]
       },
-      "enabled": false
+      "enabled": false,
+      "false_positive_risks": [
+        "Seções da capa ou da parte pré-textual com margens próprias são avaliadas como qualquer seção em retrato.",
+        "Documentos com margens espelhadas ou medianiz (gutter) podem ter a margem esquerda medida de outro jeito.",
+        "Por ser 'safe', entra no botão 'Selecionar todas as correções seguras'; conferir as seções listadas antes."
+      ],
+      "correction_scope": "Segura: altera a margem superior das seções em retrato indicadas para 3 cm."
     },
     {
       "id": "UFMG-PAG-003",
@@ -251,7 +262,13 @@
           "tests/formatting/test_page_rules.py"
         ]
       },
-      "enabled": false
+      "enabled": false,
+      "false_positive_risks": [
+        "Seções da capa ou da parte pré-textual com margens próprias são avaliadas como qualquer seção em retrato.",
+        "Documentos com margens espelhadas ou medianiz (gutter) podem ter a margem esquerda medida de outro jeito.",
+        "Por ser 'safe', entra no botão 'Selecionar todas as correções seguras'; conferir as seções listadas antes."
+      ],
+      "correction_scope": "Segura: altera a margem esquerda das seções em retrato indicadas para 3 cm."
     },
     {
       "id": "UFMG-PAG-004",
@@ -335,7 +352,13 @@
           "tests/formatting/test_page_rules.py"
         ]
       },
-      "enabled": false
+      "enabled": false,
+      "false_positive_risks": [
+        "Seções da capa ou da parte pré-textual com margens próprias são avaliadas como qualquer seção em retrato.",
+        "Documentos com margens espelhadas ou medianiz (gutter) podem ter a margem esquerda medida de outro jeito.",
+        "Por ser 'safe', entra no botão 'Selecionar todas as correções seguras'; conferir as seções listadas antes."
+      ],
+      "correction_scope": "Segura: altera a margem inferior das seções em retrato indicadas para 2 cm."
     },
     {
       "id": "UFMG-PAG-005",
@@ -419,7 +442,13 @@
           "tests/formatting/test_page_rules.py"
         ]
       },
-      "enabled": false
+      "enabled": false,
+      "false_positive_risks": [
+        "Seções da capa ou da parte pré-textual com margens próprias são avaliadas como qualquer seção em retrato.",
+        "Documentos com margens espelhadas ou medianiz (gutter) podem ter a margem esquerda medida de outro jeito.",
+        "Por ser 'safe', entra no botão 'Selecionar todas as correções seguras'; conferir as seções listadas antes."
+      ],
+      "correction_scope": "Segura: altera a margem direita das seções em retrato indicadas para 2 cm."
     },
     {
       "id": "UFMG-PAG-006",
@@ -498,7 +527,11 @@
           "tests/formatting/test_page_rules.py"
         ]
       },
-      "enabled": false
+      "enabled": false,
+      "false_positive_risks": [
+        "Toda seção em paisagem gera Atenção, inclusive as legítimas: o sistema pede confirmação, não julga o conteúdo."
+      ],
+      "correction_scope": "Nenhuma: o sistema nunca altera a orientação."
     },
     {
       "id": "UFMG-PAG-007",

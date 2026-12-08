@@ -1,6 +1,6 @@
 # Registro de fontes
 
-Conferência feita em 08/12/2026. Nenhum texto das normas ou do manual é reproduzido no produto; as regras guardam valores, descrições próprias e a localização da fonte.
+Conferência feita em 08/12/2026. As regras guardam valores, descrições próprias e a localização da fonte. Quando uma pessoa confere uma regra, o registro guarda também um trecho literal curto (só a frase que fundamenta a regra), com a citação da fonte, para rastreabilidade (`scripts/conference.py`). Páginas e capítulos inteiros não são reproduzidos.
 
 ## Fonte institucional
 

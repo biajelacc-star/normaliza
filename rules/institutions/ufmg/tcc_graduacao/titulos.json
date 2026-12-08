@@ -98,7 +98,12 @@
         "Comportamento atual a decidir: a regra avalia títulos de nível 1 das partes textual e pós-textual. Na pós-textual, os títulos costumam ser não numerados, o que pode estender a regra além do que a fonte diz. A regra fica bloqueada até a conferência; o alcance não foi alterado.",
         "Copiar o trecho literal da seção 2.2 e registrar página impressa e página do PDF.",
         "Divergência registrada por Bianca em 08/12/2026: o texto das Diretrizes e a representação gráfica (modelos) não coincidem quanto aos títulos. A divergência fica preservada; nenhuma solução normativa foi adotada, e a regra segue bloqueada até a conferência."
-      ]
+      ],
+      "false_positive_risks": [
+        "Alcance em aberto: títulos pós-textuais sem indicativo numérico (REFERÊNCIAS, APÊNDICE) são avaliados hoje.",
+        "Títulos sem estilo de título não são reconhecidos (falso negativo)."
+      ],
+      "correction_scope": "Assistida: aplica negrito e caixa alta como formatação e remove recuo; não muda o texto nem o tamanho."
     },
     {
       "id": "UFMG-TIT-002",
@@ -193,7 +198,12 @@
       "enabled": false,
       "open_questions": [
         "Divergência registrada por Bianca em 08/12/2026: o texto das Diretrizes e a representação gráfica (modelos) não coincidem quanto aos títulos. A divergência fica preservada; nenhuma solução normativa foi adotada, e a regra segue bloqueada até a conferência."
-      ]
+      ],
+      "false_positive_risks": [
+        "Modelos de curso que pedem negrito nos títulos secundários serão apontados.",
+        "Títulos sem estilo não são reconhecidos."
+      ],
+      "correction_scope": "Assistida: remove negrito e recuo; não muda texto nem tamanho."
     },
     {
       "id": "UFMG-TIT-003",
@@ -284,7 +294,11 @@
           "tests/formatting/test_heading_rules.py"
         ]
       },
-      "enabled": false
+      "enabled": false,
+      "false_positive_risks": [
+        "Títulos formados só por siglas ou nomes próprios em maiúsculas (ex.: '2.1 ABNT E UFMG') são apontados."
+      ],
+      "correction_scope": "Nenhuma: corrigir exigiria reescrever o texto."
     },
     {
       "id": "UFMG-TIT-004",

@@ -194,7 +194,12 @@
           "tests/formatting/test_technical_pending.py"
         ]
       },
-      "enabled": false
+      "enabled": false,
+      "false_positive_risks": [
+        "Cabeçalho de primeira página diferente ou de páginas pares e ímpares: cada um é avaliado.",
+        "Tamanho herdado do estilo Cabeçalho, se o número não tiver tamanho próprio."
+      ],
+      "correction_scope": "Nenhuma: só diagnostica (corrigir exige alterar o cabeçalho, fora do que a integridade autoriza)."
     }
   ]
 }

@@ -84,7 +84,12 @@
           "tests/formatting/test_typography_rules.py"
         ]
       },
-      "enabled": false
+      "enabled": false,
+      "false_positive_risks": [
+        "Trechos em outra fonte por necessidade (código, símbolos, idioma com outro alfabeto) são apontados.",
+        "Legendas ou citações não reconhecidas como tais são tratadas como texto principal."
+      ],
+      "correction_scope": "Assistida, por escolha: aplica Arial ou Times New Roman, conforme a opção escolhida, às letras dos parágrafos indicados."
     },
     {
       "id": "UFMG-TIP-002",
@@ -167,7 +172,12 @@
           "tests/formatting/test_typography_rules.py"
         ]
       },
-      "enabled": false
+      "enabled": false,
+      "false_positive_risks": [
+        "Citações longas sem estilo e com recuo menor que 3 cm, ou legendas fora do padrão 'Figura 1', são lidas como texto principal e apontadas por terem fonte menor.",
+        "Tamanho herdado de estilo de tema pode diferir do mostrado na tela em documentos do Google Docs (não validado)."
+      ],
+      "correction_scope": "Assistida: aplica tamanho 12 às letras dos parágrafos indicados."
     },
     {
       "id": "UFMG-TIP-003",
@@ -250,7 +260,12 @@
           "tests/formatting/test_typography_rules.py"
         ]
       },
-      "enabled": false
+      "enabled": false,
+      "false_positive_risks": [
+        "Entrelinha 'exatamente 18 pt' é apontada mesmo parecendo 1,5 na tela.",
+        "Citações longas e legendas não reconhecidas são apontadas."
+      ],
+      "correction_scope": "Assistida: define entrelinha 1,5 nos parágrafos indicados."
     },
     {
       "id": "UFMG-TIP-004",
@@ -332,7 +347,11 @@
           "tests/formatting/test_typography_rules.py"
         ]
       },
-      "enabled": false
+      "enabled": false,
+      "false_positive_risks": [
+        "Linhas curtas centralizadas de propósito dentro do texto (fórmula digitada, epígrafe não reconhecida) são apontadas."
+      ],
+      "correction_scope": "Assistida: justifica os parágrafos indicados."
     },
     {
       "id": "UFMG-TIP-005",
@@ -417,7 +436,12 @@
           "tests/formatting/test_typography_rules.py"
         ]
       },
-      "enabled": false
+      "enabled": false,
+      "false_positive_risks": [
+        "Primeiro parágrafo depois de título, sem recuo por estilo do modelo, pode ser apontado.",
+        "Parágrafos que seguem figura ou tabela e itens de lista mal reconhecidos."
+      ],
+      "correction_scope": "Assistida, por escolha: espaço de 1,5 cm entre parágrafos, recuo de 1,25 cm só na primeira linha ou recuo de 1,25 cm no parágrafo inteiro."
     },
     {
       "id": "UFMG-TIP-006",
@@ -499,7 +523,11 @@
           "tests/formatting/test_typography_rules.py"
         ]
       },
-      "enabled": false
+      "enabled": false,
+      "false_positive_risks": [
+        "Notas com trechos em outro tamanho (URL colada) são apontadas por inteiro."
+      ],
+      "correction_scope": "Nenhuma: só diagnostica (corrigir notas exige alterar outra parte do arquivo)."
     },
     {
       "id": "UFMG-TIP-007",
@@ -585,7 +613,12 @@
           "tests/formatting/test_reviewed_rules.py"
         ]
       },
-      "enabled": false
+      "enabled": false,
+      "false_positive_risks": [
+        "Parágrafo do texto que começa com 'Tabela 1 mostra…' ou 'Fonte:' pode ser lido como legenda ou indicação de fonte.",
+        "Legendas em caixa de texto não são avaliadas."
+      ],
+      "correction_scope": "Assistida, por escolha: tamanho 10 ou 11 onde estiver fora desses valores, e espaçamento simples."
     }
   ]
 }

@@ -271,12 +271,15 @@ def criteria_problems(rule: dict) -> list[str]:
 
 def open_questions_problems(rule: dict) -> list[str]:
     """Pendências documentais da regra (lista de textos), mostradas nas fichas."""
-    q = rule.get("open_questions")
-    if q is None:
-        return []
-    if not isinstance(q, list) or not all(isinstance(x, str) and x.strip() for x in q):
-        return ["open_questions precisa ser uma lista de textos"]
-    return []
+    problems = []
+    for key in ("open_questions", "false_positive_risks"):
+        q = rule.get(key)
+        if q is not None and (not isinstance(q, list) or not all(isinstance(x, str) and x.strip() for x in q)):
+            problems.append(f"{key} precisa ser uma lista de textos")
+    scope = rule.get("correction_scope")
+    if scope is not None and not (isinstance(scope, str) and scope.strip()):
+        problems.append("correction_scope precisa ser um texto")
+    return problems
 
 
 def provenance_gaps(rule: dict) -> list[str]:

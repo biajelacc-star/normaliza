@@ -1,0 +1,458 @@
+[
+  {
+    "id": "UFMG-PAG-001",
+    "titulo": "Papel A4",
+    "trecho_literal": "",
+    "trecho_conferido": false,
+    "secao": "2.2",
+    "pagina_impressa": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "pagina_pdf": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "classificacao": "required",
+    "classificacao_confirmada": false,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "",
+    "conferido_por": "",
+    "data": "",
+    "metodo": ""
+  },
+  {
+    "id": "UFMG-PAG-002",
+    "titulo": "Margem superior",
+    "trecho_literal": "",
+    "trecho_conferido": false,
+    "secao": "2.2",
+    "pagina_impressa": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "pagina_pdf": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "classificacao": "required",
+    "classificacao_confirmada": false,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "",
+    "conferido_por": "",
+    "data": "",
+    "metodo": ""
+  },
+  {
+    "id": "UFMG-PAG-003",
+    "titulo": "Margem esquerda",
+    "trecho_literal": "",
+    "trecho_conferido": false,
+    "secao": "2.2",
+    "pagina_impressa": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "pagina_pdf": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "classificacao": "required",
+    "classificacao_confirmada": false,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "",
+    "conferido_por": "",
+    "data": "",
+    "metodo": ""
+  },
+  {
+    "id": "UFMG-PAG-004",
+    "titulo": "Margem inferior",
+    "trecho_literal": "",
+    "trecho_conferido": false,
+    "secao": "2.2",
+    "pagina_impressa": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "pagina_pdf": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "classificacao": "required",
+    "classificacao_confirmada": false,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "",
+    "conferido_por": "",
+    "data": "",
+    "metodo": ""
+  },
+  {
+    "id": "UFMG-PAG-005",
+    "titulo": "Margem direita",
+    "trecho_literal": "",
+    "trecho_conferido": false,
+    "secao": "2.2",
+    "pagina_impressa": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "pagina_pdf": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "classificacao": "required",
+    "classificacao_confirmada": false,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "",
+    "conferido_por": "",
+    "data": "",
+    "metodo": ""
+  },
+  {
+    "id": "UFMG-PAG-006",
+    "titulo": "Orientação da página",
+    "trecho_literal": "",
+    "trecho_conferido": false,
+    "secao": "2.2",
+    "pagina_impressa": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "pagina_pdf": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "classificacao": "conditional",
+    "classificacao_confirmada": false,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "",
+    "conferido_por": "",
+    "data": "",
+    "metodo": ""
+  },
+  {
+    "id": "UFMG-TIP-001",
+    "titulo": "Família tipográfica do texto",
+    "trecho_literal": "",
+    "trecho_conferido": false,
+    "secao": "2.2",
+    "pagina_impressa": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "pagina_pdf": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "classificacao": "recommended",
+    "classificacao_confirmada": true,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "",
+    "conferido_por": "",
+    "data": "",
+    "metodo": ""
+  },
+  {
+    "id": "UFMG-TIP-002",
+    "titulo": "Tamanho da fonte do texto",
+    "trecho_literal": "",
+    "trecho_conferido": false,
+    "secao": "2.2",
+    "pagina_impressa": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "pagina_pdf": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "classificacao": "recommended",
+    "classificacao_confirmada": true,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "",
+    "conferido_por": "",
+    "data": "",
+    "metodo": ""
+  },
+  {
+    "id": "UFMG-TIP-003",
+    "titulo": "Entrelinha do texto",
+    "trecho_literal": "",
+    "trecho_conferido": false,
+    "secao": "2.2",
+    "pagina_impressa": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "pagina_pdf": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "classificacao": "recommended",
+    "classificacao_confirmada": true,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "",
+    "conferido_por": "",
+    "data": "",
+    "metodo": ""
+  },
+  {
+    "id": "UFMG-TIP-004",
+    "titulo": "Alinhamento do texto",
+    "trecho_literal": "",
+    "trecho_conferido": false,
+    "secao": "2.2",
+    "pagina_impressa": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "pagina_pdf": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "classificacao": "recommended",
+    "classificacao_confirmada": true,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "",
+    "conferido_por": "",
+    "data": "",
+    "metodo": ""
+  },
+  {
+    "id": "UFMG-TIP-005",
+    "titulo": "Separação de parágrafos",
+    "trecho_literal": "",
+    "trecho_conferido": false,
+    "secao": "2.2",
+    "pagina_impressa": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "pagina_pdf": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "classificacao": "required",
+    "classificacao_confirmada": false,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "",
+    "conferido_por": "",
+    "data": "",
+    "metodo": ""
+  },
+  {
+    "id": "UFMG-TIP-006",
+    "titulo": "Notas de rodapé: fonte menor e espaço simples",
+    "trecho_literal": "",
+    "trecho_conferido": false,
+    "secao": "2.2",
+    "pagina_impressa": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "pagina_pdf": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "classificacao": "required",
+    "classificacao_confirmada": false,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "",
+    "conferido_por": "",
+    "data": "",
+    "metodo": ""
+  },
+  {
+    "id": "UFMG-TIP-007",
+    "titulo": "Legendas e fontes de ilustrações e tabelas: fonte menor e espaço simples",
+    "trecho_literal": "",
+    "trecho_conferido": false,
+    "secao": "2.2",
+    "pagina_impressa": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "pagina_pdf": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "classificacao": "required",
+    "classificacao_confirmada": false,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "",
+    "conferido_por": "",
+    "data": "",
+    "metodo": ""
+  },
+  {
+    "id": "UFMG-TIT-001",
+    "titulo": "Títulos de seções primárias",
+    "trecho_literal": "",
+    "trecho_conferido": false,
+    "secao": "2.2",
+    "pagina_impressa": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "pagina_pdf": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "classificacao": "required",
+    "classificacao_confirmada": false,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "",
+    "conferido_por": "",
+    "data": "",
+    "metodo": ""
+  },
+  {
+    "id": "UFMG-TIT-002",
+    "titulo": "Títulos de seções secundárias a quinárias: sem negrito e sem recuo",
+    "trecho_literal": "",
+    "trecho_conferido": false,
+    "secao": "2.2",
+    "pagina_impressa": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "pagina_pdf": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "classificacao": "required",
+    "classificacao_confirmada": false,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "",
+    "conferido_por": "",
+    "data": "",
+    "metodo": ""
+  },
+  {
+    "id": "UFMG-TIT-003",
+    "titulo": "Títulos de seções secundárias a quinárias: só a primeira letra maiúscula",
+    "trecho_literal": "",
+    "trecho_conferido": false,
+    "secao": "2.2",
+    "pagina_impressa": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "pagina_pdf": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "classificacao": "required",
+    "classificacao_confirmada": false,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "",
+    "conferido_por": "",
+    "data": "",
+    "metodo": ""
+  },
+  {
+    "id": "UFMG-CIT-001",
+    "titulo": "Citação longa: fonte menor e espaço simples",
+    "trecho_literal": "",
+    "trecho_conferido": false,
+    "secao": "2.2",
+    "pagina_impressa": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "pagina_pdf": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "classificacao": "conditional",
+    "classificacao_confirmada": false,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "",
+    "conferido_por": "",
+    "data": "",
+    "metodo": ""
+  },
+  {
+    "id": "UFMG-CIT-002",
+    "titulo": "Citação longa: recuo de 4 cm (recomendação)",
+    "trecho_literal": "",
+    "trecho_conferido": false,
+    "secao": "2.2",
+    "pagina_impressa": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "pagina_pdf": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "classificacao": "recommended",
+    "classificacao_confirmada": true,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "",
+    "conferido_por": "",
+    "data": "",
+    "metodo": ""
+  },
+  {
+    "id": "UFMG-NUM-002",
+    "titulo": "Número de página: fonte menor",
+    "trecho_literal": "",
+    "trecho_conferido": false,
+    "secao": "2.2",
+    "pagina_impressa": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "pagina_pdf": {
+      "status": "pending",
+      "value": null,
+      "note": null
+    },
+    "classificacao": "required",
+    "classificacao_confirmada": false,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "",
+    "conferido_por": "",
+    "data": "",
+    "metodo": ""
+  }
+]

@@ -88,7 +88,12 @@
           "tests/formatting/test_quote_rules.py"
         ]
       },
-      "enabled": false
+      "enabled": false,
+      "false_positive_risks": [
+        "A citação longa é reconhecida por estilo ou recuo de 3 cm ou mais: parágrafos recuados que não são citação entram; citações sem recuo ficam de fora.",
+        "O número de linhas (mais de três) não é contado; depende da renderização."
+      ],
+      "correction_scope": "Assistida, por escolha: tamanho 10 ou 11 onde estiver fora desses valores, e espaçamento simples."
     },
     {
       "id": "UFMG-CIT-002",
@@ -173,7 +178,11 @@
           "tests/formatting/test_reviewed_rules.py"
         ]
       },
-      "enabled": false
+      "enabled": false,
+      "false_positive_risks": [
+        "Mesma detecção de CIT-001: parágrafos recuados que não são citação."
+      ],
+      "correction_scope": "Assistida: aplica recuo de 4 cm à esquerda."
     }
   ]
 }
