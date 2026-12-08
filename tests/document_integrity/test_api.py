@@ -114,7 +114,19 @@ def test_rate_limit_returns_429_with_retry_after(tmp_path, monkeypatch):
 
 
 def test_processing_timeout_is_reported_clearly(tmp_path, monkeypatch, problem_bytes):
-    c, storage = _client(tmp_path, monkeypatch, simulate_verification=False, env={"NORMALIZA_PROCESS_TIMEOUT_S": "0.05"})
+    """Determinístico: o processo isolado roda uma função que nunca termina, com
+    limite de 1 s, e é encerrado de verdade. (A versão anterior usava limite de
+    0,05 s e dependia da análise ser mais lenta que isso; falhava às vezes.)"""
+    import pipeline
+    import sandbox_helpers
+    from security.limits import Limits
+
+    real_run_limited = pipeline.run_limited
+    monkeypatch.setattr(
+        pipeline, "run_limited",
+        lambda fn, *a, **k: real_run_limited(sandbox_helpers.sleep_forever, limits=Limits(timeout_s=1, memory_mb=1024, cpu_s=20)),
+    )
+    c, storage = _client(tmp_path, monkeypatch, simulate_verification=False)
     r = c.post("/api/documents", files={"file": ("t.docx", problem_bytes, DOCX)})
     assert r.status_code == 422
     assert r.json()["detail"]["code"] == "limit_timeout"
@@ -135,3 +147,12 @@ def test_analysis_runs_in_sandbox_by_default(tmp_path, monkeypatch, problem_byte
     c, _ = _client(tmp_path, monkeypatch, simulate_verification=False)
     assert c.post("/api/documents", files={"file": ("t.docx", problem_bytes, DOCX)}).status_code == 200
     assert calls == ["_analyze_impl"]
+
+
+def test_process_limits_are_read_from_environment(monkeypatch):
+    from security.limits import Limits
+
+    monkeypatch.setenv("NORMALIZA_PROCESS_TIMEOUT_S", "7.5")
+    monkeypatch.setenv("NORMALIZA_PROCESS_MEMORY_MB", "1234")
+    monkeypatch.setenv("NORMALIZA_PROCESS_CPU_S", "33")
+    assert Limits.from_env() == Limits(timeout_s=7.5, memory_mb=1234, cpu_s=33)
