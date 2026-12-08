@@ -3,7 +3,9 @@
 Configuração: NORMALIZA_RATE_LIMIT="20/600" (20 requisições a cada 600 s por
 cliente, nos endpoints que processam documentos). "0" desliga.
 O cliente é o IP da conexão; atrás de proxy reverso, defina
-NORMALIZA_TRUST_PROXY=1 para usar o primeiro IP de X-Forwarded-For.
+NORMALIZA_TRUST_PROXY=1 para usar o IP que o proxy reverso acrescentou a
+X-Forwarded-For (o último da lista; os anteriores vêm do cliente e podem ser
+forjados para fugir do limite).
 Em mais de uma instância do servidor, trocar por um armazenamento
 compartilhado (Redis, por exemplo).
 """
@@ -57,5 +59,5 @@ def client_key(request) -> str:
     if os.environ.get("NORMALIZA_TRUST_PROXY") == "1":
         fwd = request.headers.get("x-forwarded-for", "")
         if fwd:
-            return fwd.split(",")[0].strip()
+            return fwd.split(",")[-1].strip()
     return request.client.host if request.client else "desconhecido"

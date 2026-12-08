@@ -107,3 +107,16 @@ def test_access_log_lines_do_not_carry_document_ids():
 def test_api_installs_the_redaction_filter(api):
     from security.privacy import RedactIdsFilter
     assert any(isinstance(f, RedactIdsFilter) for f in logging.getLogger("uvicorn.access").filters)
+
+
+def test_forged_forwarded_for_does_not_escape_the_rate_limit(monkeypatch):
+    """Atrás do proxy, vale o IP que o proxy acrescentou (o último), não o que o cliente forjou."""
+    from types import SimpleNamespace
+
+    from security.rate_limit import client_key
+
+    monkeypatch.setenv("NORMALIZA_TRUST_PROXY", "1")
+    req = lambda xff: SimpleNamespace(headers={"x-forwarded-for": xff}, client=SimpleNamespace(host="10.0.0.1"))  # noqa: E731
+    assert client_key(req("1.1.1.1, 203.0.113.9")) == client_key(req("2.2.2.2, 203.0.113.9")) == "203.0.113.9"
+    monkeypatch.setenv("NORMALIZA_TRUST_PROXY", "0")
+    assert client_key(req("1.1.1.1")) == "10.0.0.1"

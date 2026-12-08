@@ -124,8 +124,27 @@ def _count(items) -> dict:
     return dict(sorted(out.items()))
 
 
+def version_info() -> dict:
+    """Versão usada na rodada: perfil e commit do código (para comparar rodadas)."""
+    import subprocess
+
+    from rules_engine.loader import load_profile
+
+    try:
+        commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True,
+                                timeout=10).stdout.strip() or "desconhecido"
+        dirty = bool(subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True,
+                                    timeout=10).stdout.strip())
+    except (OSError, subprocess.SubprocessError):
+        commit, dirty = "desconhecido", False
+    return {"perfil": "UFMG_TCC_GRADUACAO", "versao_perfil": load_profile("UFMG_TCC_GRADUACAO")["version"],
+            "commit": commit + (" (com alterações locais)" if dirty else "")}
+
+
 def to_markdown(rows: list[dict], folder: str) -> str:
+    v = version_info()
     L = [f"# Bateria de validação: `{folder}`", "",
+         f"Versão: perfil {v['perfil']} {v['versao_perfil']}, código {v['commit']}.", "",
          f"{len(rows)} documento(s). Contagens apenas; o texto dos documentos não é reproduzido.", ""]
     for row in rows:
         L += [f"## {row['arquivo']} (sha256 {row['sha256']}…)", ""]
