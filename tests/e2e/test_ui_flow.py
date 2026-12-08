@@ -34,8 +34,14 @@ def _wait(port: int, timeout: float = 60) -> None:
     raise RuntimeError(f"porta {port} não abriu")
 
 
-@pytest.fixture()
-def servers(tmp_path):
+@pytest.fixture(scope="module")
+def storage(tmp_path_factory):
+    return tmp_path_factory.mktemp("storage")
+
+
+@pytest.fixture(scope="module")
+def servers(storage):
+    tmp_path = storage
     api_port, web_port = _free_port(), _free_port()
     env = dict(os.environ, NORMALIZA_STORAGE=str(tmp_path), NORMALIZA_CORS=f"http://localhost:{web_port}",
                NEXT_PUBLIC_API_URL=f"http://localhost:{api_port}", NEXT_TELEMETRY_DISABLED="1")
@@ -56,6 +62,7 @@ def servers(tmp_path):
 
 
 def test_upload_shows_gate_and_scope_notice(servers, problem_bytes, tmp_path):
+    """Perfil real: o usuário vê o que foi e o que não foi aplicado, e baixa o relatório."""
     from playwright.sync_api import sync_playwright
 
     docx = tmp_path / "tcc.docx"
@@ -70,10 +77,90 @@ def test_upload_shows_gate_and_scope_notice(servers, problem_bytes, tmp_path):
         page.set_input_files("input[type=file]", str(docx))
         page.click("text=Confirmar perfil e analisar")
         page.wait_for_selector("text=Selecionar todas as correções seguras", timeout=60_000)
+        page.click("text=Verificações deste diagnóstico")
         body = page.inner_text("body")
+        findings_list = page.inner_text("aside")
+        assert page.is_disabled("text=Selecionar todas as correções seguras")
+        with page.expect_download() as dl:
+            page.click("text=Baixar relatório do diagnóstico")
+        report = Path(dl.value.path()).read_text(encoding="utf-8")
         browser.close()
     assert not errors, errors
+    assert "Nenhuma ocorrência desta análise tem correção automática" in body
+    assert "1 aplicada(s), 25 não aplicada(s)" in body
+    assert "Regra ainda não validada por conferência humana" in body or "registro está incompleto" in body
+    assert "Verificação não implementada no motor" in body
+    assert "parágrafo(s) dentro de tabelas" in body  # elemento não avaliado, declarado
+    assert "## Limitações desta análise" in report
     assert "não inclui exigências do seu curso" in body
     assert "aguardam conferência humana" in body
-    assert "UFMG-PAG-007" in body          # verificação técnica aparece
-    assert "UFMG-PAG-002" not in body      # regra normativa sem conferência não aparece
+    assert "UFMG-PAG-007" in findings_list          # verificação técnica gera ocorrência
+    assert "UFMG-PAG-002" not in findings_list      # regra normativa sem conferência não gera ocorrência
+    assert "UFMG-PAG-002 Margem superior" in body   # ...mas aparece entre as não aplicadas, com o motivo
+
+
+def test_user_reviews_chooses_and_exports_corrected_copy(servers, storage, problem_bytes, tmp_path):
+    """Fluxo de correção pela interface, com conferência humana SIMULADA.
+
+    O perfil real não tem regra normativa conferida, então a interface nunca
+    recebe ocorrência corrigível. Para exercitar a tela de correção, o teste
+    troca o diagnóstico guardado pela API pelo da simulação (só neste armazenamento
+    temporário); a cópia é gerada pela API real, com a conferência do PDF."""
+    import json
+
+    from playwright.sync_api import sync_playwright
+
+    from conftest import analyze_simulated
+
+    docx = tmp_path / "tcc.docx"
+    docx.write_bytes(problem_bytes)
+    simulated = analyze_simulated("tcc.docx", problem_bytes)
+
+    def swap(route):
+        # o navegador não expõe o corpo multipart com o arquivo; o teste envia o mesmo
+        # arquivo direto à API real e devolve à página a resposta com o diagnóstico simulado
+        import urllib.request
+        import uuid
+
+        b = uuid.uuid4().hex
+        body = (f"--{b}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"tcc.docx\"\r\n\r\n").encode() \
+            + problem_bytes + f"\r\n--{b}--\r\n".encode()
+        req = urllib.request.Request(route.request.url, body, {"Content-Type": f"multipart/form-data; boundary={b}"})
+        data = json.loads(urllib.request.urlopen(req).read())
+        (storage / data["meta"]["id"] / "diagnosis.json").write_text(json.dumps(simulated["diagnosis"]), encoding="utf-8")
+        data["diagnosis"] = simulated["diagnosis"]
+        route.fulfill(status=200, json=data, headers={"Access-Control-Allow-Origin": "*"})
+
+    findings = simulated["diagnosis"]["findings"]
+    margin = next(f for f in findings if f["rule_id"] == "UFMG-PAG-002")
+    font = next(f for f in findings if f["rule_id"] == "UFMG-TIP-001")
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.route("**/api/documents", lambda route: swap(route) if route.request.method == "POST" else route.continue_())
+        page.goto(servers)
+        page.wait_for_load_state("networkidle")
+        page.set_input_files("input[type=file]", str(docx))
+        page.click("text=Confirmar perfil e analisar")
+        page.wait_for_selector(f"[aria-label='Autorizar correção {margin['id']}']", timeout=60_000)
+
+        # alternativa: a caixa só libera depois da escolha
+        font_box = page.locator(f"[aria-label='Autorizar correção {font['id']}']")
+        assert font_box.is_disabled()
+        page.locator("button", has_text=font["rule_title"]).first.click()
+        page.get_by_label("Arial", exact=False).first.check()
+        assert font_box.is_checked()
+        page.locator(f"[aria-label='Autorizar correção {margin['id']}']").check()
+        page.click("text=Gerar cópia corrigida (2 autorizadas)")
+        page.wait_for_selector("text=Cópia corrigida gerada", timeout=180_000)
+        panel = page.inner_text("section[aria-live=polite]")
+        with page.expect_download() as dl:
+            page.click("text=Baixar DOCX")
+        assert Path(dl.value.path()).read_bytes()[:2] == b"PK"
+        page.screenshot(path=str(tmp_path / "correcao.png"), full_page=True)
+        browser.close()
+    assert not errors, errors
+    assert "2 correção(ões) aplicada(s)" in panel and "opção escolhida por você" in panel
+    assert "Arial" in panel and "PDF para conferência" in panel

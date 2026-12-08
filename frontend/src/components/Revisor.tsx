@@ -7,8 +7,10 @@ import {
   ProfileSummary,
   Revision,
   Severity,
+  RuleResult,
   createRevision,
   deleteDocument,
+  diagnosisReportUrl,
   downloadUrl,
   getProfiles,
   uploadDocument,
@@ -153,6 +155,7 @@ export default function Revisor() {
           {result && (
             <div className="flex items-center gap-4 text-sm">
               <span className="max-w-[260px] truncate text-muted" title={result.meta.filename}>{result.meta.filename}</span>
+              <a href={diagnosisReportUrl(result.meta.id)} className="text-accent underline-offset-4 hover:underline">Baixar relatório do diagnóstico</a>
               <button onClick={discard} className="text-muted underline-offset-4 hover:text-error hover:underline">Excluir do servidor</button>
             </div>
           )}
@@ -195,7 +198,7 @@ export default function Revisor() {
                   <option key={p.id} value={p.id}>{p.name}</option>
                 ))}
               </select>
-              <span className="mt-1 block text-xs text-muted">ABNT + Diretrizes UFMG (3. ed., 2025). Curso não informado: requisitos de curso aparecem como Atenção.</span>
+              <span className="mt-1 block text-xs text-muted">Diretrizes gerais da UFMG (3. ed., 2025). A correspondência com normas ABNT ainda não foi conferida; exigências do curso, da unidade e do orientador não estão incluídas.</span>
             </label>
 
             <label className="block rounded border border-dashed border-muted/40 bg-surface px-6 py-10 text-center hover:border-accent">
@@ -241,9 +244,18 @@ export default function Revisor() {
             <Summary result={result} />
             {activeFinding ? (
               <FindingDetail f={activeFinding} choice={choices[activeFinding.id]} onChoose={(o) => choose(activeFinding.id, o)} />
+            ) : findings.length === 0 ? (
+              <div className="mt-8 rounded border border-rule bg-surface px-5 py-4 text-sm" role="status">
+                <p className="font-medium">Nenhuma ocorrência nas verificações aplicadas.</p>
+                <p className="mt-1 text-muted">
+                  Isso não significa que o trabalho está conforme: {result.diagnosis.summary.rules_disabled} regra(s) do perfil não foram
+                  aplicadas. O motivo de cada uma está em “Verificações deste diagnóstico”, abaixo.
+                </p>
+              </div>
             ) : (
               <p className="mt-10 text-muted">Selecione uma ocorrência.</p>
             )}
+            <RuleStatusList results={result.diagnosis.rule_results} />
             {revision && <RevisionPanel docId={result.meta.id} rev={revision} />}
           </section>
 
@@ -281,9 +293,11 @@ export default function Revisor() {
                       className="mt-1 disabled:opacity-20"
                     />
                     <button onClick={() => setActive(f.id)} className="flex-1 text-left">
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <SeverityTag s={f.severity} />
                         <span className="text-[11px] text-muted">{f.rule_id}</span>
+                        {f.criterion_kind === "technical" && <span className="rounded border border-rule px-1 text-[10px] text-muted">critério técnico</span>}
+                        {f.unverifiable && <span className="rounded border border-rule px-1 text-[10px] text-muted">conferência manual</span>}
                       </div>
                       <div className="mt-1 text-sm font-medium">{f.rule_title}</div>
                       <div className="text-xs text-muted">
@@ -293,11 +307,25 @@ export default function Revisor() {
                   </div>
                 </li>
               ))}
-              {visible.length === 0 && <li className="text-sm text-muted">Nenhuma ocorrência com esses filtros.</li>}
+              {visible.length === 0 && (
+                <li className="text-sm text-muted">
+                  {findings.length === 0 ? "Nenhuma ocorrência nas verificações aplicadas." : "Nenhuma ocorrência com esses filtros."}
+                </li>
+              )}
             </ul>
 
             <div className="mt-4 space-y-2 border-t border-rule pt-4">
-              <button onClick={selectSafe} className="w-full rounded border border-accent px-3 py-2 text-sm text-accent">
+              {!findings.some((f) => f.fix || f.fix_options) && (
+                <p className="rounded bg-surface px-3 py-2 text-xs text-muted" role="status">
+                  Nenhuma ocorrência desta análise tem correção automática. O que exige avaliação humana está descrito em cada ocorrência
+                  e no relatório do diagnóstico.
+                </p>
+              )}
+              <button
+                onClick={selectSafe}
+                disabled={!findings.some((f) => f.fix && f.automation === "safe")}
+                className="w-full rounded border border-accent px-3 py-2 text-sm text-accent disabled:opacity-40"
+              >
                 Selecionar todas as correções seguras
               </button>
               <button
@@ -342,7 +370,54 @@ function Summary({ result }: { result: AnalysisResult }) {
       {result.meta.warnings.map((w) => (
         <p key={w} className="mt-2 rounded bg-attention-soft px-3 py-2 text-xs text-attention">{w}</p>
       ))}
+      {result.meta.limitations?.length ? (
+        <div className="mt-2 rounded border border-rule px-3 py-2 text-xs text-muted">
+          <p className="font-medium text-ink">Não avaliado nesta versão (preservado na cópia):</p>
+          <ul className="mt-1 list-disc pl-4">
+            {result.meta.limitations.map((l) => <li key={l.kind}>{l.text}</li>)}
+          </ul>
+        </div>
+      ) : null}
     </div>
+  );
+}
+
+const RULE_STATUS: Record<string, string> = {
+  conform: "Conforme",
+  nonconform: "Com ocorrências",
+  unverifiable: "Conferência manual necessária",
+  not_applicable: "Não se aplica a este documento",
+  disabled: "Não aplicada",
+  not_implemented: "Não implementada",
+};
+
+function RuleStatusList({ results }: { results: RuleResult[] }) {
+  const applied = results.filter((r) => r.status !== "disabled" && r.status !== "not_implemented");
+  const notApplied = results.filter((r) => r.status === "disabled" || r.status === "not_implemented");
+  return (
+    <details className="mt-10 rounded border border-rule bg-surface px-4 py-3 text-sm">
+      <summary className="cursor-pointer font-medium">
+        Verificações deste diagnóstico: {applied.length} aplicada(s), {notApplied.length} não aplicada(s)
+      </summary>
+      <h3 className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted">Aplicadas</h3>
+      <ul className="mt-1 space-y-1">
+        {applied.map((r) => (
+          <li key={r.rule_id}>
+            <span className="text-muted">{r.rule_id}</span> {r.title}: {RULE_STATUS[r.status] ?? r.status}
+          </li>
+        ))}
+        {applied.length === 0 && <li className="text-muted">Nenhuma.</li>}
+      </ul>
+      <h3 className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted">Não aplicadas (não geram ocorrência nem correção)</h3>
+      <ul className="mt-1 space-y-2">
+        {notApplied.map((r) => (
+          <li key={r.rule_id}>
+            <span className="text-muted">{r.rule_id}</span> {r.title}
+            {r.reason && <span className="block text-xs text-muted">{r.reason}</span>}
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
 
@@ -398,6 +473,19 @@ function RevisionPanel({ docId, rev }: { docId: string; rev: Revision }) {
     <section className="mt-10 rounded border border-accent/40 bg-accent-soft/40 p-5" aria-live="polite">
       <h2 className="font-serif text-xl">Cópia corrigida gerada</h2>
       <p className="mt-1 text-sm text-muted">{rev.changelog.length} correção(ões) aplicada(s). O original continua intacto.</p>
+      <ol className="mt-4 space-y-2 text-sm">
+        {rev.changelog.map((c) => (
+          <li key={c.finding_id} className="rounded border border-rule bg-surface px-3 py-2">
+            <span className="text-xs text-muted">{c.rule_id} · {c.finding_id}</span>
+            <span className="block font-medium">{c.rule_title}</span>
+            <span className="block text-xs">
+              {c.before} → {c.after}
+              {c.choice ? " (opção escolhida por você)" : ""} · {c.targets.length} alvo(s)
+              {c.status && c.status !== "applied" ? ` · ${c.status === "partial" ? "aplicada em parte" : "não aplicada"}` : ""}
+            </span>
+          </li>
+        ))}
+      </ol>
       <ul className="mt-4 space-y-1 text-sm">
         {rev.integrity.checks.map((c) => (
           <li key={c.name}>

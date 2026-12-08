@@ -39,6 +39,8 @@ export interface Finding {
   scope_label?: string;
   normative_layer?: string;
   abnt_label?: string;
+  criterion?: string | null;
+  criterion_kind?: "normative" | "technical" | null;
   source_excerpt?: string | null;
   engine_behavior?: string | null;
   unverifiable: boolean;
@@ -50,6 +52,9 @@ export interface RuleResult {
   category_label: string;
   status: string;
   validation_status: string;
+  reason?: string;
+  implemented?: boolean;
+  occurrences?: number;
 }
 
 export interface Summary {
@@ -66,7 +71,14 @@ export interface Summary {
 }
 
 export interface AnalysisResult {
-  meta: { id: string; filename: string; sha256: string; warnings: string[]; profile_id: string };
+  meta: {
+    id: string;
+    filename: string;
+    sha256: string;
+    warnings: string[];
+    limitations?: { kind: string; count: number; text: string }[];
+    profile_id: string;
+  };
   structure: {
     inventory: Record<string, number | boolean>;
     landmarks: { introducao: number | null; referencias: number | null; textual_region_confident: boolean };
@@ -91,6 +103,7 @@ export interface Revision {
     rule_title: string;
     before: string;
     after: string;
+    choice?: string | null;
     targets: unknown[];
     status?: "applied" | "partial" | "blocked";
     skipped?: { paragraph: number; reason: string }[];
@@ -146,6 +159,10 @@ export async function createRevision(docId: string, findingIds: string[], choice
 export async function deleteDocument(docId: string): Promise<void> {
   const res = await fetch(`${API_URL}/api/documents/${docId}`, { method: "DELETE" });
   if (!res.ok) return parseError(res);
+}
+
+export function diagnosisReportUrl(docId: string) {
+  return `${API_URL}/api/documents/${docId}/report?download=1`;
 }
 
 export function downloadUrl(docId: string, revId: string, kind: "docx" | "pdf" | "report" | "changelog") {
