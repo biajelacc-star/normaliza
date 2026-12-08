@@ -103,7 +103,8 @@ def test_captions_and_sources_rule(problem, problem_bytes):
     assert {f["detected_value"].split(":")[0] for f in fs} == {"legenda", "indicação de fonte"}
     excerpts = [p["excerpt"] for f in fs for p in f["location"]["paragraphs"]]
     assert any(e.startswith("Tabela 1") for e in excerpts) and any(e.startswith("Fonte:") for e in excerpts)
-    out = apply_corrections(problem_bytes, problem["diagnosis"], [f["id"] for f in fs])
+    out = apply_corrections(problem_bytes, problem["diagnosis"], [f["id"] for f in fs],
+                            choices={f["id"]: "tamanho_10" for f in fs})
     assert out["integrity"]["ok"]
     assert findings(analyze_simulated("r.docx", out["revised_bytes"]), "UFMG-TIP-007") == []
 
@@ -113,7 +114,8 @@ def test_small_text_keeps_size_already_within_10_or_11(problem, problem_bytes):
     from document_processor.ooxml import DocxPackage
 
     fs = findings(problem, "UFMG-TIP-007")
-    out = apply_corrections(problem_bytes, problem["diagnosis"], [f["id"] for f in fs])
+    out = apply_corrections(problem_bytes, problem["diagnosis"], [f["id"] for f in fs],
+                            choices={f["id"]: "tamanho_10" for f in fs})
     m = analyze(DocxPackage.from_bytes(out["revised_bytes"]))
     caption = next(p for p in m.paragraphs if p.text.startswith("Tabela 1"))
     assert {r.size_pt for r in caption.runs} == {11.0}  # já estava em 11: mantido

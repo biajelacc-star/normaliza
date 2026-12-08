@@ -14,8 +14,7 @@
         "allowed": [
           "Arial",
           "Times New Roman"
-        ],
-        "default_fix": "Times New Roman"
+        ]
       },
       "severity": "attention",
       "automation": "assisted",
@@ -31,7 +30,7 @@
       "exceptions": [
         "Citações longas, notas, legendas, títulos e elementos pré-textuais são avaliados por regras próprias."
       ],
-      "engine_behavior": "Sugestão: fonte diferente de Arial ou Times New Roman no texto principal aparece como Atenção, nunca como Erro. A troca de fonte só é feita se o usuário marcar a ocorrência.",
+      "engine_behavior": "Sugestão: fonte diferente de Arial ou Times New Roman no texto principal aparece como Atenção, nunca como Erro. A correção oferece as duas fontes como opções e só é feita se o usuário escolher uma delas; o sistema não escolhe.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
@@ -335,8 +334,7 @@
           10,
           11
         ],
-        "line_spacing": 1.0,
-        "default_fix_size_pt": 10
+        "line_spacing": 1.0
       },
       "severity": "error",
       "automation": "assisted",
@@ -353,7 +351,7 @@
       "exceptions": [
         "Legendas são reconhecidas por estilo de legenda ou por começarem com Figura, Tabela, Quadro etc. seguidos de número; fontes, por começarem com \"Fonte:\"."
       ],
-      "engine_behavior": "Verifica tamanho (10 ou 11) e espaçamento simples das legendas e linhas de fonte. Correção só com autorização: aplica 10 pt onde o tamanho estiver fora de 10/11 e espaço simples; não altera o texto.",
+      "engine_behavior": "Verifica tamanho (10 ou 11) e espaçamento simples das legendas e linhas de fonte. Correção só com autorização e com escolha do tamanho (10 ou 11) pelo usuário: aplica o tamanho escolhido onde estiver fora de 10/11 e espaço simples; não altera o texto.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",

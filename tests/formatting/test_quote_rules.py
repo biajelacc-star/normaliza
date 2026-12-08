@@ -6,7 +6,9 @@ def test_long_quote_small_text_flagged(problem):
     assert f["severity"] == "attention"
     assert "tamanho 12" in f["detected_value"] and "entrelinha" in f["detected_value"]
     assert "recuo" not in f["detected_value"]  # recuo é a regra CIT-002
-    assert f["fix"]["action"] == "format_small_text"
+    assert f["fix"] is None
+    assert {o["id"]: o["fix"]["params"]["size_pt"] for o in f["fix_options"]} == {"tamanho_10": 10, "tamanho_11": 11}
+    assert all(o["fix"]["action"] == "format_small_text" for o in f["fix_options"])
 
 
 def test_long_quote_indent_is_a_recommendation(problem):

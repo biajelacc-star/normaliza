@@ -15,8 +15,7 @@
           10,
           11
         ],
-        "line_spacing": 1.0,
-        "default_fix_size_pt": 10
+        "line_spacing": 1.0
       },
       "severity": "attention",
       "automation": "assisted",
@@ -35,7 +34,7 @@
       "exceptions": [
         "A citação longa é reconhecida por estilo de citação ou recuo esquerdo de 3 cm ou mais; a contagem de linhas depende da renderização, por isso a exigência é tratada como condicional."
       ],
-      "engine_behavior": "Nos parágrafos reconhecidos como citação longa, verifica tamanho 10/11 e espaço simples. Ocorrência como Atenção, pedindo confirmação de que é citação com mais de três linhas. Correção só com autorização.",
+      "engine_behavior": "Nos parágrafos reconhecidos como citação longa, verifica tamanho 10/11 e espaço simples. Ocorrência como Atenção, pedindo confirmação de que é citação com mais de três linhas. Correção só com autorização e com escolha do tamanho (10 ou 11) pelo usuário.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",

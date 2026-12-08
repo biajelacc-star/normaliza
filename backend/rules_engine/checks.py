@@ -161,29 +161,44 @@ def _run_filter(runs):
     return [r for r in runs if r.vert_align not in ("superscript", "subscript")]
 
 
+def _option_id(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")
+
+
 def check_body_font_family(rule, model):
-    allowed = set(rule["expected_value"]["allowed"])
+    """Arial OU Times New Roman (sugestão com alternativas).
+
+    A correção nunca escolhe a fonte: cada fonte permitida vira uma opção e o
+    usuário decide. A ordem só mostra a mais usada no documento primeiro."""
+    allowed = list(rule["expected_value"]["allowed"])
     pairs = []
     allowed_seen = defaultdict(int)
     for p in _targets(model, rule):
         fonts = {r.font for r in _run_filter(p.runs)}
-        for f in fonts & allowed:
+        for f in fonts & set(allowed):
             allowed_seen[f] += 1
-        bad = sorted(fonts - allowed)
+        bad = sorted(fonts - set(allowed))
         if bad:
             pairs.append((p, ", ".join(bad)))
     if not pairs:
         return []
-    target_font = max(allowed_seen, key=allowed_seen.get) if allowed_seen else rule["expected_value"]["default_fix"]
+    ordered = sorted(allowed, key=lambda f: (-allowed_seen[f], allowed.index(f)))
     out = []
     for det, ps in _group(pairs).items():
+        idx = [p.index for p in ps]
         out.append({
             "detected": det,
-            "expected": " ou ".join(sorted(allowed)),
+            "expected": " ou ".join(allowed),
             "locations": {"paragraphs": [_ploc(p) for p in ps]},
             "explanation": "As Diretrizes UFMG sugerem Arial ou Times New Roman no texto. Por ser sugestão, a ocorrência é de Atenção.",
-            "suggested_action": f"Aplicar {target_font} aos parágrafos indicados (fonte já predominante entre as permitidas no documento, quando houver).",
-            "fix": {"action": "set_run_font", "params": {"paragraphs": [p.index for p in ps], "font": target_font}},
+            "suggested_action": "Se quiser seguir a sugestão, escolher uma das duas fontes. O sistema não escolhe por você.",
+            "fix": None,
+            "fix_options": [
+                {"id": _option_id(font),
+                 "label": font + (f" (já usada em {allowed_seen[font]} parágrafo(s) do texto)" if allowed_seen[font] else ""),
+                 "fix": {"action": "set_run_font", "params": {"paragraphs": idx, "font": font}}}
+                for font in ordered
+            ],
             "confidence": _confidence(model),
         })
     return out
@@ -419,12 +434,19 @@ def check_small_text(rule, model):
     return [
         {
             "detected": det,
-            "expected": "fonte 10 ou 11, espaçamento simples",
+            "expected": "fonte " + " ou ".join(_fmt(s) for s in exp["sizes_pt"]) + ", espaçamento simples",
             "locations": {"paragraphs": [_ploc(p) for p in ps]},
             "explanation": "Elemento que as Diretrizes pedem em fonte menor e espaço simples está com outro tamanho ou entrelinha."
             + (" Confirme que é mesmo uma citação com mais de três linhas." if ps[0].role == "long_quote" else ""),
-            "suggested_action": f"Aplicar {exp['default_fix_size_pt']} pt onde o tamanho estiver fora de 10/11 e espaçamento simples. O texto não muda.",
-            "fix": {"action": "format_small_text", "params": {"paragraphs": [p.index for p in ps], "size_pt": exp["default_fix_size_pt"], "keep_sizes": exp["sizes_pt"]}},
+            "suggested_action": "Escolher o tamanho (10 ou 11) para os trechos fora desses valores; o espaçamento passa a simples. "
+                                "Trechos que já estão em 10 ou 11 não mudam. O texto não muda. O sistema não escolhe o tamanho por você.",
+            "fix": None,
+            "fix_options": [
+                {"id": f"tamanho_{_fmt(size)}",
+                 "label": f"Fonte {_fmt(size)} onde estiver fora de 10/11, e espaçamento simples",
+                 "fix": {"action": "format_small_text", "params": {"paragraphs": [p.index for p in ps], "size_pt": size, "keep_sizes": exp["sizes_pt"]}}}
+                for size in exp["sizes_pt"]
+            ],
         }
         for det, ps in _group(pairs).items()
     ]

@@ -9,8 +9,10 @@ def test_font_family_is_attention_because_rule_is_suggestion(problem):
     (f,) = findings(problem, "UFMG-TIP-001")
     assert f["severity"] == "attention"
     assert f["detected_value"] == "Calibri"
-    # Times New Roman já usado em parágrafo conforme -> é a fonte proposta
-    assert f["fix"]["params"]["font"] == "Times New Roman"
+    # Sugestão com alternativas: nenhuma fonte é imposta, as duas são opções.
+    assert f["fix"] is None
+    assert [o["fix"]["params"]["font"] for o in f["fix_options"]] == ["Times New Roman", "Arial"]
+    assert "já usada" in f["fix_options"][0]["label"]  # só informa qual já predomina
 
 
 def test_font_size_ignores_captions_tables_and_pretextual(problem):

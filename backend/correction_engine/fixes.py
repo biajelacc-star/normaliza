@@ -205,21 +205,6 @@ def format_heading(ctx, params):
     return [{"paragraph": i} for i in params["paragraphs"]]
 
 
-def format_long_quote(ctx, params):
-    keep = set(params.get("keep_sizes", []))
-    for idx in params["paragraphs"]:
-        p = ctx.paragraph(idx)
-        _set_indent(p, left_cm=params["left_cm"], first_line_cm=0)
-        _set_spacing_line(p, 1.0)
-        for r in _text_runs(p):
-            current = ctx.resolver.run_props(r, p)
-            if current["vert_align"] in ("superscript", "subscript"):
-                continue
-            if current["size_pt"] not in keep:
-                _set_size(r, params["size_pt"])
-    return [{"paragraph": i} for i in params["paragraphs"]]
-
-
 def format_reference(ctx, params):
     for idx in params["paragraphs"]:
         p = ctx.paragraph(idx)
@@ -240,6 +225,5 @@ FIXERS = {
     "set_alignment": set_alignment,
     "set_first_line_indent": set_first_line_indent,
     "format_heading": format_heading,
-    "format_long_quote": format_long_quote,
     "format_reference": format_reference,
 }
