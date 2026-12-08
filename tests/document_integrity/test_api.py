@@ -5,15 +5,31 @@ import pytest
 from fastapi.testclient import TestClient
 
 
-@pytest.fixture()
-def client(tmp_path, monkeypatch):
+def _client(tmp_path, monkeypatch, simulate_verification: bool):
     monkeypatch.setenv("NORMALIZA_STORAGE", str(tmp_path))
     import importlib
 
     import api.main as main
+    import pipeline
 
+    if simulate_verification:
+        from conftest import simulated_verified_profile
+
+        monkeypatch.setattr(pipeline, "load_profile", lambda _pid: simulated_verified_profile())
     importlib.reload(main)
     return TestClient(main.app), tmp_path
+
+
+@pytest.fixture()
+def client(tmp_path, monkeypatch):
+    """API com conferência humana SIMULADA (para exercitar o fluxo de correção)."""
+    return _client(tmp_path, monkeypatch, simulate_verification=True)
+
+
+@pytest.fixture()
+def real_client(tmp_path, monkeypatch):
+    """API com o perfil real, como roda em produção."""
+    return _client(tmp_path, monkeypatch, simulate_verification=False)
 
 
 DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
@@ -65,3 +81,14 @@ def test_manual_finding_cannot_be_auto_applied(client, problem_bytes):
 def test_path_traversal_on_ids(client):
     c, _ = client
     assert c.get("/api/documents/../../etc").status_code == 404
+
+
+def test_real_profile_produces_no_normative_findings_until_human_verification(real_client, problem_bytes):
+    c, _ = real_client
+    body = c.post("/api/documents", files={"file": ("t.docx", problem_bytes, DOCX)}).json()
+    normative = [f for f in body["diagnosis"]["findings"] if f["validation_status"] != "auxiliary_check"]
+    assert normative == []
+    statuses = {r["rule_id"]: r for r in body["diagnosis"]["rule_results"]}
+    assert statuses["UFMG-PAG-002"]["status"] == "disabled"
+    assert "conferência humana" in statuses["UFMG-PAG-002"]["reason"]
+    assert not body["meta"]["profile_id"].endswith("SIMULACAO_DE_TESTE")

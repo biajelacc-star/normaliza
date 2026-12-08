@@ -3,7 +3,7 @@ import io
 from docx import Document
 
 from conftest import findings
-from pipeline import analyze_bytes
+from conftest import analyze_simulated
 
 
 def test_landmarks_found(problem):
@@ -17,7 +17,7 @@ def test_missing_landmarks_lower_confidence():
     doc.add_paragraph("Texto sem títulos marcados com estilo.")
     buf = io.BytesIO()
     doc.save(buf)
-    res = analyze_bytes("sem_titulos.docx", buf.getvalue())
+    res = analyze_simulated("sem_titulos.docx", buf.getvalue())
     assert findings(res, "UFMG-EST-001")
     body = [f for f in res["diagnosis"]["findings"] if f["rule_id"].startswith("UFMG-TIP-00") and f["fix"]]
     assert body and all(f["confidence"] == "low" for f in body)

@@ -1,4 +1,5 @@
 import sys
+from copy import deepcopy
 from pathlib import Path
 
 import pytest
@@ -8,6 +9,30 @@ sys.path[:0] = [str(ROOT / "backend"), str(ROOT / "tests" / "fixtures")]
 
 from builders import build_conforming_tcc, build_problem_tcc  # noqa: E402
 from pipeline import analyze_bytes  # noqa: E402
+from rules_engine.loader import load_profile  # noqa: E402
+
+SIMULATION_TAG = "__SIMULACAO_DE_TESTE"
+
+
+def simulated_verified_profile(profile_id: str = "UFMG_TCC_GRADUACAO") -> dict:
+    """Cópia em memória do perfil em que as regras com fonte localizada são
+    tratadas como conferidas por pessoa.
+
+    Serve SOMENTE para testar a lógica das verificações e correções. Os
+    arquivos de regra não são alterados, o perfil recebe um ID marcado como
+    simulação e a trava do motor continua valendo para o perfil real (ver
+    tests/rules_engine/)."""
+    profile = deepcopy(load_profile(profile_id))
+    profile["id"] = profile["id"] + SIMULATION_TAG
+    for rule in profile["rules"]:
+        if rule["validation"]["status"] == "source_located":
+            rule["validation"] = dict(rule["validation"], status="human_verified", method="SIMULAÇÃO DE TESTE — não é conferência real")
+            rule["enabled"] = True
+    return profile
+
+
+def analyze_simulated(filename: str, data: bytes) -> dict:
+    return analyze_bytes(filename, data, profile=simulated_verified_profile())
 
 
 @pytest.fixture(scope="session")
@@ -22,12 +47,14 @@ def conform_bytes() -> bytes:
 
 @pytest.fixture(scope="session")
 def problem(problem_bytes):
-    return analyze_bytes("tcc_problemas.docx", problem_bytes)
+    """Diagnóstico do TCC com problemas, com conferência humana SIMULADA."""
+    return analyze_simulated("tcc_problemas.docx", problem_bytes)
 
 
 @pytest.fixture(scope="session")
 def conform(conform_bytes):
-    return analyze_bytes("tcc_conforme.docx", conform_bytes)
+    """Diagnóstico do TCC conforme, com conferência humana SIMULADA."""
+    return analyze_simulated("tcc_conforme.docx", conform_bytes)
 
 
 def findings(result, rule_id):

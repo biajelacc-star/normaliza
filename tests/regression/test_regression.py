@@ -57,8 +57,8 @@ def test_enabling_unverified_rule_is_refused():
 
 
 def test_diagnosis_is_deterministic(problem_bytes):
-    from pipeline import analyze_bytes
+    from conftest import analyze_simulated
 
-    a = analyze_bytes("a.docx", problem_bytes)["diagnosis"]["findings"]
-    b = analyze_bytes("a.docx", problem_bytes)["diagnosis"]["findings"]
+    a = analyze_simulated("a.docx", problem_bytes)["diagnosis"]["findings"]
+    b = analyze_simulated("a.docx", problem_bytes)["diagnosis"]["findings"]
     assert a == b

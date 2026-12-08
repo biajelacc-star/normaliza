@@ -27,7 +27,7 @@ const AUTOMATION: Record<string, string> = {
 };
 const CONFIDENCE: Record<string, string> = { high: "alta", medium: "média", low: "baixa" };
 const VALIDATION: Record<string, string> = {
-  source_located: "Fonte localizada · conferência humana recomendada",
+  source_located: "Fonte localizada, sem conferência humana",
   human_verified: "Fonte conferida",
   auxiliary_check: "Verificação técnica auxiliar",
   pending_source_verification: "Fonte pendente",
@@ -299,7 +299,7 @@ function Summary({ result }: { result: AnalysisResult }) {
     ["Erros", s.findings_by_severity.error],
     ["Atenções", s.findings_by_severity.attention],
     ["Não verificáveis", s.rules_unverifiable],
-    ["Desativadas", s.rules_disabled],
+    ["Aguardam conferência", s.rules_disabled],
   ];
   return (
     <div>

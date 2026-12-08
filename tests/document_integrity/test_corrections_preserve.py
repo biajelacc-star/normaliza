@@ -9,7 +9,7 @@ from correction_engine.apply import CorrectionRejected, apply_corrections
 from correction_engine.integrity import verify
 from document_analyzer.structure import analyze
 from document_processor.ooxml import DocxPackage
-from pipeline import analyze_bytes
+from conftest import analyze_simulated
 
 
 def _fixable(result, automation=None):
@@ -52,7 +52,7 @@ def test_landscape_section_untouched(revised):
 
 def test_corrected_document_rediagnoses_clean_for_fixed_rules(problem, revised):
     fixed_rules = {f["rule_id"] for f in problem["diagnosis"]["findings"] if f["fix"]}
-    again = analyze_bytes("rev.docx", revised["revised_bytes"])
+    again = analyze_simulated("rev.docx", revised["revised_bytes"])
     remaining = {f["rule_id"] for f in again["diagnosis"]["findings"] if f["fix"]}
     assert not (fixed_rules & remaining)
 

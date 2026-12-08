@@ -12,11 +12,23 @@ from rules_engine.loader import load_profile
 from security.upload_validation import validate_upload
 
 
-def analyze_bytes(filename: str, data: bytes, profile_id: str = "UFMG_TCC_GRADUACAO", content_type: str | None = None) -> dict:
+def analyze_bytes(
+    filename: str,
+    data: bytes,
+    profile_id: str = "UFMG_TCC_GRADUACAO",
+    content_type: str | None = None,
+    profile: dict | None = None,
+) -> dict:
+    """Diagnostica o documento com o perfil indicado.
+
+    `profile` permite passar um perfil já carregado (testes, extensões futuras).
+    A trava de validação humana fica no motor (engine.diagnose) e vale para
+    qualquer perfil, inclusive este."""
     info = validate_upload(filename, data, content_type)
     pkg = DocxPackage.from_bytes(data)
     model = analyze(pkg)
-    profile = load_profile(profile_id)
+    profile = profile if profile is not None else load_profile(profile_id)
+    profile_id = profile["id"]
     diagnosis = diagnose(model, profile)
     digest = sha256(data)
     diagnosis["original_sha256"] = digest

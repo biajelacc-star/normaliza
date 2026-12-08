@@ -5,10 +5,10 @@ CONF_LABEL = {"high": "alta", "medium": "média", "low": "baixa"}
 SEV_LABEL = {"critical": "Crítico", "error": "Erro", "attention": "Atenção", "suggestion": "Sugestão"}
 STATUS_LABEL = {
     "conform": "Conforme", "nonconform": "Com ocorrências", "unverifiable": "Não verificável automaticamente",
-    "not_applicable": "Não se aplica", "disabled": "Desativada (fonte pendente)", "not_implemented": "Não implementada",
+    "not_applicable": "Não se aplica", "disabled": "Não aplicada (aguarda conferência humana da fonte)", "not_implemented": "Não implementada",
 }
 VALIDATION_LABEL = {
-    "source_located": "fonte localizada; conferência humana recomendada",
+    "source_located": "fonte localizada, ainda sem conferência humana",
     "human_verified": "conferida por pessoa",
     "pending_source_verification": "fonte pendente",
     "auxiliary_check": "verificação técnica auxiliar",
@@ -46,7 +46,7 @@ def build_markdown(meta: dict, structure: dict, diagnosis: dict, revision: dict 
         ("Regras no perfil", s["rules_total"]), ("Regras avaliadas", s["rules_evaluated"]),
         ("Regras conformes", s["rules_conform"]), ("Regras com ocorrências", s["rules_nonconform"]),
         ("Regras não verificáveis automaticamente", s["rules_unverifiable"]),
-        ("Regras não aplicáveis", s["rules_not_applicable"]), ("Regras desativadas (fonte pendente)", s["rules_disabled"]),
+        ("Regras não aplicáveis", s["rules_not_applicable"]), ("Regras não aplicadas (aguardam conferência humana)", s["rules_disabled"]),
         ("Erros", s["findings_by_severity"]["error"]), ("Atenções", s["findings_by_severity"]["attention"]),
         ("Sugestões", s["findings_by_severity"]["suggestion"]), ("Ocorrências com correção automática", s["auto_fixable"]),
     ]

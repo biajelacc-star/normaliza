@@ -6,7 +6,8 @@ from pathlib import Path
 import pytest
 
 from export_engine.render import libreoffice_available
-from pipeline import analyze_bytes, correct_bytes
+from conftest import analyze_simulated
+from pipeline import correct_bytes
 
 pytestmark = pytest.mark.skipif(not libreoffice_available(), reason="LibreOffice ausente")
 
@@ -22,7 +23,7 @@ def _lo_resave(data: bytes, tmp: Path) -> bytes:
 
 def test_equivalent_diagnosis_and_safe_correction(problem, problem_bytes, tmp_path):
     resaved = _lo_resave(problem_bytes, tmp_path)
-    res = analyze_bytes("lo.docx", resaved)
+    res = analyze_simulated("lo.docx", resaved)
     rules = lambda r: sorted((f["rule_id"], f["detected_value"]) for f in r["diagnosis"]["findings"] if f["fix"])  # noqa: E731
     assert rules(res) == rules(problem)
     ids = [f["id"] for f in res["diagnosis"]["findings"] if f["fix"]]
