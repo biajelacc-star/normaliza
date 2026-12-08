@@ -8,7 +8,7 @@ import pytest
 
 import rules_engine.checks as checks_mod
 import rules_engine.verification as verification
-from conftest import simulated_verified_profile
+from conftest import simulated_verified_profile, test_pages
 from document_analyzer.structure import analyze
 from document_processor.ooxml import DocxPackage
 from rules_engine.engine import diagnose
@@ -28,8 +28,9 @@ def _complete(rule):
     rule = deepcopy(rule)
     rule["validation"].update(status="human_verified", verified_by="Bianca", last_verified_at="2026-12-08",
                               method="Conferido no PDF oficial (teste)")
-    rule["source"].update(institution="UFMG", document="Diretrizes (teste)", excerpt="(trecho literal de teste)",
-                          excerpt_verified=True, page=8, section="2.2", location="seção 2.2, p. 8")
+    rule["source"].update(institution="UFMG", document="Diretrizes (teste)", edition="1", year=2000,
+                          excerpt="(trecho literal de teste)",
+                          excerpt_verified=True, section="2.2", **test_pages())
     rule["normative_layer"] = "ufmg_guideline"
     rule["normative_force_confirmed"] = True
     rule["enabled"] = True

@@ -17,6 +17,8 @@ revisada.
 """
 from __future__ import annotations
 
+import re
+
 from .checks import CHECKS
 
 EXECUTABLE_STATUSES = {"human_verified", "auxiliary_check"}
@@ -41,13 +43,96 @@ def _is_true(value) -> bool:
     return value is True
 
 
+# ------------------------------------------------------------------ páginas
+# Página impressa (a que aparece na folha) e página do PDF (posição no arquivo)
+# ficam em campos separados e nunca são confundidas nem estimadas.
+PAGE_STATUSES = {
+    "recorded",        # número registrado (value obrigatório)
+    "not_applicable",  # a fonte não tem esse tipo de paginação (note obrigatória)
+    "unavailable",     # procurado e não obtido (note obrigatória)
+    "pending",         # ainda não determinado
+}
+PAGE_RESOLVED = {"recorded", "not_applicable", "unavailable"}
+LEGACY_SOURCE_FIELDS = ("page", "location", "norm")
+_PAGE_NUMBER_IN_TEXT = re.compile(r"\b(p\.|pp\.|pág\.?|página|pagina)\s*\d", re.IGNORECASE)
+
+
+def _valid_page_value(value) -> bool:
+    if isinstance(value, bool):
+        return False
+    if isinstance(value, int):
+        return value > 0
+    return isinstance(value, str) and bool(re.fullmatch(r"\d+|[ivxlcdm]+", value.strip(), re.IGNORECASE))
+
+
+def page_problems(page, label: str) -> list[str]:
+    """Estrutura de uma página ({status, value, note})."""
+    if not isinstance(page, dict):
+        return [f"{label} ausente (use {{status, value, note}})"]
+    status = page.get("status")
+    if status not in PAGE_STATUSES:
+        return [f"{label}.status inválido ({status})"]
+    value, note = page.get("value"), page.get("note")
+    if status == "recorded" and not _valid_page_value(value):
+        return [f"{label} registrada sem número válido"]
+    if status != "recorded" and value is not None:
+        return [f"{label} com número mas status {status}: número só com status recorded (nunca estimado)"]
+    if status in ("not_applicable", "unavailable") and not _present(note):
+        return [f"{label} {status} exige justificativa (note)"]
+    return []
+
+
+def location_problems(src: dict, prefix: str = "source") -> list[str]:
+    """Estrutura da localização: campos antigos recusados, páginas bem formadas,
+    descrição livre sem número de página."""
+    if not isinstance(src, dict):
+        return [f"{prefix} ausente"]
+    problems = []
+    for legacy in LEGACY_SOURCE_FIELDS:
+        if legacy in src and prefix == "source":
+            problems.append(f"{prefix}.{legacy} não é aceito: use section, page_printed, page_pdf e locator"
+                            + (" (a correspondência com a ABNT fica em abnt_basis, com evidência)" if legacy == "norm" else ""))
+    for key in ("page_printed", "page_pdf"):
+        problems += page_problems(src.get(key), f"{prefix}.{key}")
+    if isinstance(src.get("locator"), str) and _PAGE_NUMBER_IN_TEXT.search(src["locator"]):
+        problems.append(f"{prefix}.locator não pode trazer número de página (use page_printed ou page_pdf)")
+    return problems
+
+
+def _page_resolved(page) -> bool:
+    return isinstance(page, dict) and page.get("status") in PAGE_RESOLVED and not page_problems(page, "p")
+
+
+def _location_sufficient(src) -> bool:
+    """Seção e ao menos uma página registrada; ou, se as duas páginas não se
+    aplicam à fonte, seção e descrição do local."""
+    if not isinstance(src, dict) or not _present(src.get("section")):
+        return False
+    pages = [src.get("page_printed") or {}, src.get("page_pdf") or {}]
+    if any(p.get("status") == "recorded" for p in pages):
+        return True
+    return all(p.get("status") == "not_applicable" for p in pages) and _present(src.get("locator"))
+
+
+def _some_location(src) -> bool:
+    if not isinstance(src, dict):
+        return False
+    pages = [src.get("page_printed") or {}, src.get("page_pdf") or {}]
+    return (_present(src.get("section")) or _present(src.get("locator"))
+            or any(p.get("value") is not None or _present(p.get("note")) for p in pages))
+
+
 # Registro completo de conferência humana exigido para executar: (campo, rótulo, teste).
 HUMAN_RECORD: list[tuple[str, str, callable]] = [
+    ("source.document", "publicação, com título completo (source.document)", _present),
+    ("source.edition", "edição (source.edition)", _present),
+    ("source.year", "ano (source.year)", _present),
+    ("source.section", "seção ou subseção (source.section)", _present),
+    ("source.page_printed", "página impressa determinada: registrada, não se aplica ou indisponível (source.page_printed)", _page_resolved),
+    ("source.page_pdf", "página do PDF determinada: registrada, não se aplica ou indisponível (source.page_pdf)", _page_resolved),
+    ("source", "localização suficiente para conferência: seção e ao menos uma página registrada (source)", _location_sufficient),
     ("source.excerpt", "trecho literal da fonte (source.excerpt)", _present),
     ("source.excerpt_verified", "conferência literal do trecho (source.excerpt_verified)", _is_true),
-    ("source.page", "página (source.page)", _present),
-    ("source.section", "seção (source.section)", _present),
-    ("source.location", "localização da fonte (source.location)", _present),
     ("normative_force_confirmed", "classificação normativa confirmada (normative_force_confirmed)", _is_true),
     ("validation.verified_by", "quem conferiu (validation.verified_by)", _present),
     ("validation.last_verified_at", "data da conferência (validation.last_verified_at)", _present),
@@ -56,9 +141,9 @@ HUMAN_RECORD: list[tuple[str, str, callable]] = [
 
 # Mínimo exigido de qualquer regra marcada human_verified, mesmo desligada
 # (subconjunto de HUMAN_RECORD; o resto pode faltar enquanto ela não roda).
-HUMAN_VERIFIED_MINIMUM = ("source.location", "validation.last_verified_at", "validation.method")
-# Mínimo de uma regra com fonte apenas localizada.
-SOURCE_LOCATED_MINIMUM = ("source.location",)
+HUMAN_VERIFIED_MINIMUM = ("source.section", "validation.last_verified_at", "validation.method")
+# Mínimo de uma regra com fonte apenas localizada: algum local registrado.
+SOURCE_LOCATED_LABEL = "algum local da fonte (source.section, source.locator ou uma página com número ou nota)"
 
 
 def _gaps(rule: dict, paths) -> list[str]:
@@ -83,8 +168,6 @@ ABNT_VERIFIED_RECORD = ("norm", "location", "excerpt")
 def abnt_basis_problems(rule: dict) -> list[str]:
     """Nenhuma norma ABNT é associada a uma regra sem evidência conferida."""
     problems = []
-    if isinstance(rule.get("source"), dict) and "norm" in rule["source"]:
-        problems.append("source.norm não é aceito: a correspondência com a ABNT fica em abnt_basis, com evidência")
     basis = rule.get("abnt_basis")
     if not isinstance(basis, dict):
         return problems + ["abnt_basis ausente"]
@@ -136,8 +219,9 @@ def auxiliary_check_problem(rule: dict) -> str | None:
 
 
 def provenance_gaps(rule: dict) -> list[str]:
-    """Para executar, a origem da exigência precisa estar determinada e coerente."""
-    problems = layer_problems(rule) + abnt_basis_problems(rule)
+    """Para executar, a origem da exigência precisa estar determinada e coerente
+    e a localização da fonte bem formada."""
+    problems = layer_problems(rule) + abnt_basis_problems(rule) + location_problems(rule.get("source"))
     if rule.get("normative_layer") == "undetermined":
         problems.append("camada normativa determinada (normative_layer = undetermined)")
     return problems
@@ -164,7 +248,7 @@ def status_record_gaps(rule: dict) -> list[str]:
     if status == "human_verified":
         return _gaps(rule, HUMAN_VERIFIED_MINIMUM)
     if status == "source_located":
-        return _gaps(rule, SOURCE_LOCATED_MINIMUM)
+        return [] if _some_location(rule.get("source")) else [SOURCE_LOCATED_LABEL]
     if status == "auxiliary_check":
         problem = auxiliary_check_problem(rule)
         return [problem] if problem else []

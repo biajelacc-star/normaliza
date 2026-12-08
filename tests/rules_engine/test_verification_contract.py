@@ -15,6 +15,8 @@ from pathlib import Path
 
 import pytest
 
+from conftest import test_pages
+
 import rules_engine.engine as engine_mod
 import rules_engine.loader as loader_mod
 import rules_engine.verification as verification
@@ -25,18 +27,22 @@ from rules_engine.loader import RuleConfigError, load_profile, validate_rule
 
 # Contrato do registro completo exigido para uma regra normativa executar.
 REQUIRED_FOR_EXECUTION = frozenset({
+    "source.document",
+    "source.edition",
+    "source.year",
+    "source.section",
+    "source.page_printed",
+    "source.page_pdf",
+    "source",  # localização suficiente: seção e ao menos uma página registrada
     "source.excerpt",
     "source.excerpt_verified",
-    "source.page",
-    "source.section",
-    "source.location",
     "normative_force_confirmed",
     "validation.verified_by",
     "validation.last_verified_at",
     "validation.method",
 })
 # Mínimo para uma regra estar marcada human_verified, mesmo desligada.
-REQUIRED_FOR_HUMAN_VERIFIED = frozenset({"source.location", "validation.last_verified_at", "validation.method"})
+REQUIRED_FOR_HUMAN_VERIFIED = frozenset({"source.section", "validation.last_verified_at", "validation.method"})
 # Únicos status que podem executar.
 EXECUTABLE = frozenset({"human_verified", "auxiliary_check"})
 
@@ -44,6 +50,14 @@ EXECUTABLE = frozenset({"human_verified", "auxiliary_check"})
 EMPTY_VALUES = {
     "source.excerpt_verified": [None, False, "true", 1],
     "normative_force_confirmed": [None, False, "true", 1],
+    # página pendente, malformada ou com número sem status: nunca conta como determinada
+    "source.page_printed": [None, {}, {"status": "pending", "value": None, "note": None},
+                            {"status": "recorded", "value": None}, {"status": "recorded", "value": "8a"},
+                            {"status": "unavailable", "value": None, "note": ""},
+                            {"status": "pending", "value": 8, "note": "estimada"}],
+    "source.page_pdf": [None, {}, {"status": "pending", "value": None, "note": None},
+                        {"status": "recorded", "value": 0}, {"status": "not_applicable", "value": None, "note": None}],
+    "source": [None, {}],
 }
 DEFAULT_EMPTY = [None, "", "   ", [], {}]
 
@@ -54,8 +68,7 @@ def _complete():
     rule = deepcopy(next(r for r in load_profile("UFMG_TCC_GRADUACAO")["rules"] if r["id"] == TARGET))
     rule["validation"].update(status="human_verified", verified_by="Bianca", last_verified_at="2026-12-08",
                               method="Conferido no PDF oficial, seção 2.2, p. 8")
-    rule["source"].update(excerpt="(trecho literal de teste)", excerpt_verified=True, page=8, section="2.2",
-                          location="seção 2.2, p. 8")
+    rule["source"].update(excerpt="(trecho literal de teste)", excerpt_verified=True, section="2.2", **test_pages())
     rule["normative_force_confirmed"] = True
     rule["enabled"] = True
     return rule
@@ -153,7 +166,7 @@ def test_new_requirement_added_to_shared_list_reaches_both_flows(model, monkeypa
 # ------------------------------- 4. nenhuma cópia local da lógica nos dois fluxos
 GATED_FIELD_NAMES = {path.split(".")[-1] for path in REQUIRED_FOR_EXECUTION}
 # Leituras permitidas: só para exibir a fonte no relatório, nunca para decidir.
-DISPLAY_ONLY = {"engine.py": {"excerpt", "location"}}
+DISPLAY_ONLY = {"engine.py": {"excerpt", "document", "edition", "year", "section", "page_printed", "page_pdf", "source"}}
 
 
 def _string_constants(module) -> set[str]:
@@ -165,17 +178,18 @@ def _string_constants(module) -> set[str]:
 def test_flows_do_not_test_record_fields_themselves(module):
     name = Path(inspect.getfile(module)).name
     used = (_string_constants(module) & GATED_FIELD_NAMES) - DISPLAY_ONLY.get(name, set())
-    # normative_force_confirmed aparece no carregador só na lista de campos obrigatórios do esquema
+    # normative_force_confirmed e source aparecem no carregador só no esquema (campos obrigatórios)
+    # e para entregar a fonte à validação compartilhada, nunca para decidir por conta própria
     if name == "loader.py":
-        used -= {"normative_force_confirmed"}
+        used -= {"normative_force_confirmed", "source"}
     assert not used, f"{name} referencia campos do registro diretamente: {sorted(used)}; use verification.py"
 
 
 def test_engine_display_reads_do_not_gate_execution(model):
-    """O motor lê 'excerpt'/'location' só para mostrar a fonte; uma regra com eles mas sem o resto não roda."""
+    """O motor lê trecho, publicação, seção e páginas só para mostrar a fonte; uma regra com eles mas sem o resto não roda."""
     rule = _complete()
     rule["validation"]["method"] = None
-    assert rule["source"]["excerpt"] and rule["source"]["location"]
+    assert rule["source"]["excerpt"] and rule["source"]["section"] and rule["source"]["page_pdf"]["value"]
     assert not _executes(model, rule)
 
 

@@ -14,6 +14,17 @@ from rules_engine.loader import load_profile  # noqa: E402
 SIMULATION_TAG = "__SIMULACAO_DE_TESTE"
 
 
+def test_pages(printed=8, pdf=10) -> dict:
+    """Páginas FICTÍCIAS para testes (nunca dados reais de fonte)."""
+    return {
+        "page_printed": {"status": "recorded", "value": printed, "note": "dado fictício de teste"},
+        "page_pdf": {"status": "recorded", "value": pdf, "note": "dado fictício de teste"},
+    }
+
+
+test_pages.__test__ = False  # não é teste do pytest
+
+
 def simulated_verified_profile(profile_id: str = "UFMG_TCC_GRADUACAO") -> dict:
     """Cópia em memória do perfil em que as regras com fonte localizada são
     tratadas como conferidas por pessoa.
@@ -29,7 +40,7 @@ def simulated_verified_profile(profile_id: str = "UFMG_TCC_GRADUACAO") -> dict:
             rule["validation"] = dict(rule["validation"], status="human_verified", verified_by="SIMULAÇÃO",
                                       method="SIMULAÇÃO DE TESTE — não é conferência real")
             rule["source"] = dict(rule["source"], excerpt="SIMULAÇÃO DE TESTE", excerpt_verified=True,
-                                  page=rule["source"].get("page") or "simulação", section=rule["source"].get("section") or "simulação")
+                                  section=rule["source"].get("section") or "simulação", **test_pages(1, 1))
             rule["normative_force_confirmed"] = True
             rule["enabled"] = True
     return profile

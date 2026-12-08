@@ -22,7 +22,11 @@ def test_reviewed_rules_record_who_where_and_behavior():
     assert {r["id"] for r in reviewed} >= {"UFMG-PAG-001", "UFMG-TIP-005", "UFMG-TIT-001", "UFMG-CIT-002"}
     for r in reviewed:
         assert r["validation"]["verified_by"] == "Bianca"
-        assert (r["source"]["page"], r["source"]["section"]) == (8, "2.2")
+        assert r["source"]["section"] == "2.2"
+        # "página 8" da conferência não diz se é impressa ou do PDF: nenhum dos dois é preenchido
+        for key in ("page_printed", "page_pdf"):
+            assert r["source"][key]["status"] == "pending" and r["source"][key]["value"] is None
+            assert "página 8" in r["source"][key]["note"]
         assert r["engine_behavior"]
         # trecho literal ainda não registrado: nada pode estar ligado
         assert r["source"]["excerpt"] is None and r["source"]["excerpt_verified"] is False

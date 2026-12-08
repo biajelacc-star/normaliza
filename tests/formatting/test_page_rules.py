@@ -15,7 +15,7 @@ def test_each_margin_reported_with_expected_value(problem):
         assert f["detected_value"] == "2,5 cm"
         assert f["expected_value"] == exp
         assert f["automation"] == "safe"
-        assert "p. 8" in f["source_label"]
+        assert "seção 2.2" in f["source_label"]
 
 
 def test_landscape_is_attention_without_fix(problem):

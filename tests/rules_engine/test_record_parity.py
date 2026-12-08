@@ -10,6 +10,8 @@ from copy import deepcopy
 
 import pytest
 
+from conftest import test_pages
+
 from document_analyzer.structure import analyze
 from document_processor.ooxml import DocxPackage
 from rules_engine.engine import diagnose
@@ -23,8 +25,7 @@ def _complete(rule: dict) -> dict:
     rule = deepcopy(rule)
     rule["validation"].update(status="human_verified", verified_by="Bianca", last_verified_at="2026-12-08",
                               method="Conferido no PDF oficial, seção 2.2, p. 8")
-    rule["source"].update(excerpt="(trecho literal de teste)", excerpt_verified=True, page=8, section="2.2",
-                          location="seção 2.2, p. 8")
+    rule["source"].update(excerpt="(trecho literal de teste)", excerpt_verified=True, section="2.2", **test_pages())
     rule["normative_force_confirmed"] = True
     rule["enabled"] = True
     return rule
@@ -100,9 +101,18 @@ CASES = {
     # 5. classificação não confirmada
     "classificação provisória": (lambda r: {**r, "normative_force_confirmed": False}, "classificação normativa confirmada"),
     # completam o registro exigido pelo carregador
-    "sem página": (_drop("source.page"), "página"),
+    "página impressa pendente": (_set("source.page_printed", {"status": "pending", "value": None, "note": None}),
+                                 "página impressa determinada"),
+    "página do PDF pendente": (_set("source.page_pdf", {"status": "pending", "value": None, "note": None}),
+                               "página do PDF determinada"),
+    "nenhuma página registrada": (lambda r: {**r, "source": {**r["source"],
+                                   "page_printed": {"status": "unavailable", "value": None, "note": "não obtida (teste)"},
+                                   "page_pdf": {"status": "unavailable", "value": None, "note": "não obtida (teste)"}}},
+                                  "localização suficiente"),
     "sem seção": (_drop("source.section"), "seção"),
-    "sem localização": (_drop("source.location"), "localização da fonte"),
+    "sem publicação": (_drop("source.document"), "publicação"),
+    "sem edição": (_drop("source.edition"), "edição"),
+    "sem ano": (_drop("source.year"), "ano (source.year)"),
     "data em branco": (_set("validation.last_verified_at", ""), "data da conferência"),
 }
 

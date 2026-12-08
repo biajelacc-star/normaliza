@@ -34,7 +34,18 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "location": "seção sobre estrutura do trabalho",
+        "section": null,
+        "page_printed": {
+          "status": "pending",
+          "value": null,
+          "note": null
+        },
+        "page_pdf": {
+          "status": "pending",
+          "value": null,
+          "note": null
+        },
+        "locator": "seção sobre estrutura do trabalho",
         "excerpt": null,
         "excerpt_verified": false
       },
@@ -83,7 +94,18 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "location": "p. 10",
+        "section": null,
+        "page_printed": {
+          "status": "pending",
+          "value": null,
+          "note": "Leitura automatizada anterior indicou \"página 10\" sem distinguir página impressa e do PDF; não conferido por pessoa. Não atribuído a nenhum dos dois campos."
+        },
+        "page_pdf": {
+          "status": "pending",
+          "value": null,
+          "note": "Leitura automatizada anterior indicou \"página 10\" sem distinguir página impressa e do PDF; não conferido por pessoa. Não atribuído a nenhum dos dois campos."
+        },
+        "locator": null,
         "excerpt": null,
         "excerpt_verified": false
       },
@@ -131,7 +153,18 @@
         "document": null,
         "edition": null,
         "year": null,
-        "location": null,
+        "section": null,
+        "page_printed": {
+          "status": "pending",
+          "value": null,
+          "note": null
+        },
+        "page_pdf": {
+          "status": "pending",
+          "value": null,
+          "note": null
+        },
+        "locator": null,
         "excerpt": null,
         "excerpt_verified": false
       },

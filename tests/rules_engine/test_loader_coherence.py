@@ -3,6 +3,8 @@ from copy import deepcopy
 
 import pytest
 
+from conftest import test_pages
+
 from rules_engine.loader import RuleConfigError, load_profile, validate_rule
 
 
@@ -32,13 +34,13 @@ def test_enabled_pending_rule_is_refused():
         validate_rule(rule)
 
 
-def test_human_verified_requires_location_date_and_method():
-    for field in ("location", "last_verified_at", "method"):
+def test_human_verified_requires_section_date_and_method():
+    for field in ("section", "last_verified_at", "method"):
         rule = _base_rule()
         rule["validation"].update(status="human_verified", last_verified_at="2026-12-09", method="Conferido por Bianca no PDF, p. 8")
         rule["enabled"] = True
-        if field == "location":
-            rule["source"]["location"] = None
+        if field == "section":
+            rule["source"]["section"] = None
         else:
             rule["validation"][field] = None
         with pytest.raises(RuleConfigError, match="human_verified sem"):
@@ -47,7 +49,7 @@ def test_human_verified_requires_location_date_and_method():
 
 def _complete(rule):
     rule["validation"].update(status="human_verified", last_verified_at="2026-12-08", method="Conferido por Bianca no PDF, p. 8", verified_by="Bianca")
-    rule["source"].update(excerpt="(trecho literal colado do PDF)", excerpt_verified=True, page=8, section="2.2")
+    rule["source"].update(excerpt="(trecho literal colado do PDF)", excerpt_verified=True, section="2.2", **test_pages())
     rule["normative_force_confirmed"] = True
     rule["enabled"] = True
     return rule
@@ -65,7 +67,7 @@ def test_enabling_requires_complete_verification_record(gap):
     elif gap == "excerpt_verified":
         rule["source"]["excerpt_verified"] = False
     elif gap == "page":
-        rule["source"]["page"] = None
+        rule["source"]["page_pdf"] = {"status": "pending", "value": None, "note": None}
     elif gap == "force":
         rule["normative_force_confirmed"] = False
     else:
@@ -99,7 +101,9 @@ def test_auxiliary_check_cannot_carry_a_norm():
 
 def test_source_located_requires_location():
     rule = _source_located_rule()
-    rule["source"]["location"] = None
+    rule["source"].update(section=None, locator=None,
+                          page_printed={"status": "pending", "value": None, "note": None},
+                          page_pdf={"status": "pending", "value": None, "note": None})
     with pytest.raises(RuleConfigError, match="localização"):
         validate_rule(rule)
 

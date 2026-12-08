@@ -4,7 +4,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .verification import EXECUTABLE_STATUSES, abnt_basis_problems, execution_gaps, layer_problems, status_record_gaps
+from .verification import (EXECUTABLE_STATUSES, abnt_basis_problems, execution_gaps, layer_problems, location_problems,
+                           status_record_gaps)
 
 ROOT = Path(__file__).resolve().parents[2]
 PROFILES_DIR = ROOT / "profiles"
@@ -51,6 +52,10 @@ def validate_rule(rule: dict) -> None:
     provenance = layer_problems(rule) + abnt_basis_problems(rule)
     if provenance:
         raise RuleConfigError(f"Regra {rule['id']}: origem normativa incoerente: {'; '.join(provenance)}.")
+    # Localização da fonte: página impressa e do PDF separadas (critério em verification.py).
+    location = location_problems(rule["source"])
+    if location:
+        raise RuleConfigError(f"Regra {rule['id']}: localização da fonte mal registrada: {'; '.join(location)}.")
 
     # Coerência mínima por status (critério em verification.py, sem cópia local).
     status_gaps = status_record_gaps(rule)

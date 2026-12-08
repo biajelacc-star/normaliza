@@ -18,7 +18,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção 2.2; página impressa: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.); página do PDF: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.)
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
@@ -31,7 +31,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção 2.2; página impressa: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.); página do PDF: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.)
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
@@ -44,7 +44,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção 2.2; página impressa: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.); página do PDF: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.)
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
@@ -57,7 +57,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção 2.2; página impressa: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.); página do PDF: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.)
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
@@ -70,7 +70,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção 2.2; página impressa: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.); página do PDF: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.)
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
@@ -83,7 +83,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção 2.2; página impressa: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.); página do PDF: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.)
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** condicional (provisória, confirmar). Proposta: retrato é o padrão e paisagem é permitida sob condição (informação impossível em retrato). Confirmar no trecho literal.
@@ -96,7 +96,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção 2.2; página impressa: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.); página do PDF: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.)
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** recomendada (confirmada). Confirmado na conferência: as Diretrizes apresentam este item como sugestão.
@@ -109,7 +109,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção 2.2; página impressa: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.); página do PDF: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.)
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** recomendada (confirmada). Confirmado na conferência: as Diretrizes apresentam este item como sugestão.
@@ -122,7 +122,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção 2.2; página impressa: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.); página do PDF: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.)
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** recomendada (confirmada). Confirmado na conferência: as Diretrizes apresentam este item como sugestão.
@@ -135,7 +135,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção 2.2; página impressa: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.); página do PDF: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.)
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** recomendada (confirmada). Confirmado na conferência: as Diretrizes apresentam este item como sugestão.
@@ -148,7 +148,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção 2.2; página impressa: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.); página do PDF: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.)
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
@@ -161,7 +161,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção 2.2; página impressa: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.); página do PDF: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.)
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
@@ -174,7 +174,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção 2.2; página impressa: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.); página do PDF: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.)
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
@@ -187,7 +187,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção 2.2; página impressa: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.); página do PDF: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.)
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
@@ -200,7 +200,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção 2.2; página impressa: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.); página do PDF: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.)
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
@@ -213,7 +213,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção 2.2; página impressa: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.); página do PDF: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.)
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
@@ -226,7 +226,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção 2.2; página impressa: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.); página do PDF: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.)
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** condicional (provisória, confirmar). Proposta: exigência aplicável sob a condição de a citação ter mais de três linhas, que o sistema não confirma sozinho. Confirmar no trecho literal.
@@ -239,7 +239,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção 2.2; página impressa: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.); página do PDF: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.)
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** recomendada (confirmada). Confirmado na conferência: as Diretrizes recomendam o recuo de 4 cm para citações longas.
@@ -252,7 +252,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção 2.2; página impressa: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.); página do PDF: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.)
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
@@ -267,7 +267,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção 2.2; página impressa: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.); página do PDF: pendente (A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.)
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
@@ -280,7 +280,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção sobre estrutura do trabalho
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção não registrada; página impressa: pendente; página do PDF: pendente; local: seção sobre estrutura do trabalho
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** informativa (provisória, confirmar). Classificação provisória; fonte ainda não conferida por pessoa.
@@ -293,7 +293,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 10
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção não registrada; página impressa: pendente (Leitura automatizada anterior indicou "página 10" sem distinguir página impressa e do PDF; não conferido por pessoa. Não atribuído a nenhum dos dois campos.); página do PDF: pendente (Leitura automatizada anterior indicou "página 10" sem distinguir página impressa e do PDF; não conferido por pessoa. Não atribuído a nenhum dos dois campos.)
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** condicional (provisória, confirmar). Classificação provisória; fonte ainda não conferida por pessoa.
@@ -306,7 +306,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 29
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção não registrada; página impressa: pendente (Leitura automatizada anterior indicou "página 29" sem distinguir página impressa e do PDF; não conferido por pessoa. Não atribuído a nenhum dos dois campos.); página do PDF: pendente (Leitura automatizada anterior indicou "página 29" sem distinguir página impressa e do PDF; não conferido por pessoa. Não atribuído a nenhum dos dois campos.)
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória; fonte ainda não conferida por pessoa.
@@ -321,7 +321,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** fonte não determinada — —, —
+- **Onde:** fonte não determinada — —, seção não registrada; página impressa: pendente; página do PDF: pendente
 - **Camada:** não determinada (pesquisa documental pendente)
 - **Correspondência com norma ABNT:** não estabelecida. Origem não determinada. Pesquisa documental pendente: localizar se a exigência está nas Diretrizes UFMG, em norma ABNT ou em nenhuma das duas.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória; fonte ainda não conferida por pessoa.
@@ -334,7 +334,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** fonte não determinada — —, —
+- **Onde:** fonte não determinada — —, seção não registrada; página impressa: pendente; página do PDF: pendente
 - **Camada:** não determinada (pesquisa documental pendente)
 - **Correspondência com norma ABNT:** não estabelecida. Origem não determinada. Pesquisa documental pendente: localizar se a exigência está nas Diretrizes UFMG, em norma ABNT ou em nenhuma das duas.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória; fonte ainda não conferida por pessoa.
@@ -349,7 +349,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** sim
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** NORMALIZA — Verificação auxiliar de integridade (não normativa), —
+- **Onde:** NORMALIZA — Verificação auxiliar de integridade (não normativa), seção não registrada; página impressa: não se aplica (Verificação técnica do NORMALIZA, sem fonte documental.); página do PDF: não se aplica (Verificação técnica do NORMALIZA, sem fonte documental.)
 - **Camada:** verificação técnica do NORMALIZA
 - **Correspondência com norma ABNT:** não se aplica
 - **Classificação:** informativa (confirmada). Verificação técnica do NORMALIZA, sem força normativa.

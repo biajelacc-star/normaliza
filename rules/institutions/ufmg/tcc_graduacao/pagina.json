@@ -35,9 +35,18 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "page": 8,
         "section": "2.2",
-        "location": "seção 2.2, p. 8",
+        "page_printed": {
+          "status": "pending",
+          "value": null,
+          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+        },
+        "page_pdf": {
+          "status": "pending",
+          "value": null,
+          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+        },
+        "locator": null,
         "excerpt": null,
         "excerpt_verified": false
       },
@@ -97,9 +106,18 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "page": 8,
         "section": "2.2",
-        "location": "seção 2.2, p. 8",
+        "page_printed": {
+          "status": "pending",
+          "value": null,
+          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+        },
+        "page_pdf": {
+          "status": "pending",
+          "value": null,
+          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+        },
+        "locator": null,
         "excerpt": null,
         "excerpt_verified": false
       },
@@ -160,9 +178,18 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "page": 8,
         "section": "2.2",
-        "location": "seção 2.2, p. 8",
+        "page_printed": {
+          "status": "pending",
+          "value": null,
+          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+        },
+        "page_pdf": {
+          "status": "pending",
+          "value": null,
+          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+        },
+        "locator": null,
         "excerpt": null,
         "excerpt_verified": false
       },
@@ -222,9 +249,18 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "page": 8,
         "section": "2.2",
-        "location": "seção 2.2, p. 8",
+        "page_printed": {
+          "status": "pending",
+          "value": null,
+          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+        },
+        "page_pdf": {
+          "status": "pending",
+          "value": null,
+          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+        },
+        "locator": null,
         "excerpt": null,
         "excerpt_verified": false
       },
@@ -284,9 +320,18 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "page": 8,
         "section": "2.2",
-        "location": "seção 2.2, p. 8",
+        "page_printed": {
+          "status": "pending",
+          "value": null,
+          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+        },
+        "page_pdf": {
+          "status": "pending",
+          "value": null,
+          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+        },
+        "locator": null,
         "excerpt": null,
         "excerpt_verified": false
       },
@@ -341,9 +386,18 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "page": 8,
         "section": "2.2",
-        "location": "seção 2.2, p. 8",
+        "page_printed": {
+          "status": "pending",
+          "value": null,
+          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+        },
+        "page_pdf": {
+          "status": "pending",
+          "value": null,
+          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+        },
+        "locator": null,
         "excerpt": null,
         "excerpt_verified": false
       },
@@ -393,7 +447,18 @@
         "document": "Verificação auxiliar de integridade (não normativa)",
         "edition": null,
         "year": null,
-        "location": null,
+        "section": null,
+        "page_printed": {
+          "status": "not_applicable",
+          "value": null,
+          "note": "Verificação técnica do NORMALIZA, sem fonte documental."
+        },
+        "page_pdf": {
+          "status": "not_applicable",
+          "value": null,
+          "note": "Verificação técnica do NORMALIZA, sem fonte documental."
+        },
+        "locator": null,
         "excerpt": null,
         "excerpt_verified": false
       },

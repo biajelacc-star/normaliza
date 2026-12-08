@@ -20,9 +20,29 @@ def source_label(src: dict) -> str:
         if src.get("year"):
             doc += f", {src['year']}"
         parts.append(f"{src['institution']} — {doc}")
-    if src.get("location"):
-        parts.append(src["location"])
+    if src.get("section"):
+        parts.append(f"seção {src['section']}")
+    parts += page_labels(src)
+    if src.get("locator"):
+        parts.append(src["locator"])
     return "; ".join(parts) or "fonte ainda não localizada"
+
+
+PAGE_KIND = {"page_printed": "página impressa", "page_pdf": "página do PDF"}
+
+
+def page_labels(src: dict) -> list[str]:
+    """Só mostra página registrada, sempre dizendo se é a impressa ou a do PDF."""
+    out = []
+    for key, kind in PAGE_KIND.items():
+        page = src.get(key) or {}
+        if page.get("status") == "recorded":
+            out.append(f"{kind} {page['value']}")
+        elif page.get("status") == "not_applicable":
+            out.append(f"{kind}: não se aplica")
+    if not any((src.get(k) or {}).get("status") == "recorded" for k in PAGE_KIND):
+        out.append("página ainda não registrada")
+    return out
 
 
 # Eixo "de onde vem a exigência" (separado da força normativa).

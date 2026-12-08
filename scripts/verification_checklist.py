@@ -38,6 +38,17 @@ def _abnt(basis: dict) -> str:
     return "não estabelecida. " + (basis.get("note") or "Pendente de conferência.")
 
 
+PAGE_STATUS = {"recorded": "", "not_applicable": "não se aplica", "unavailable": "indisponível", "pending": "pendente"}
+
+
+def _page(page: dict | None) -> str:
+    if not page:
+        return "pendente"
+    if page["status"] == "recorded":
+        return str(page["value"])
+    return PAGE_STATUS[page["status"]] + (f" ({page['note']})" if page.get("note") else "")
+
+
 def _fmt_rule(r: dict) -> list[str]:
     src, val = r["source"], r["validation"]
     force = FORCE[r["normative_force"]] + (" (confirmada)" if r["normative_force_confirmed"] else " (provisória, confirmar)")
@@ -45,7 +56,9 @@ def _fmt_rule(r: dict) -> list[str]:
         excerpt = f"“{src['excerpt']}”" + (" — conferido literalmente" if src.get("excerpt_verified") else " — não conferido literalmente")
     else:
         excerpt = "**pendente**: colar do PDF"
-    where = f"p. {src.get('page')}, seção {src.get('section')}" if src.get("page") else (src.get("location") or "—")
+    where = f"seção {src.get('section') or 'não registrada'}; " + "; ".join(
+        f"{kind}: {_page(src.get(key))}" for key, kind in (("page_printed", "página impressa"), ("page_pdf", "página do PDF"))
+    ) + (f"; local: {src['locator']}" if src.get("locator") else "")
     who = f"{val.get('verified_by')} em {val.get('last_verified_at')}" if val.get("verified_by") else "—"
     return [
         f"### {r['id']} — {r['title']}",
