@@ -4,6 +4,7 @@
   "rules": [
     {
       "id": "UFMG-CIT-001",
+      "normative_force": "conditional",
       "title": "Formatação de citação longa",
       "description": "Citações com mais de três linhas: recuo de 4 cm à esquerda, tamanho 10 ou 11, espaçamento simples. A identificação é heurística (estilo de citação ou recuo esquerdo de 3 cm ou mais na parte textual).",
       "check": "long_quote.format",

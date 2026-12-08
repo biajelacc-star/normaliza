@@ -4,6 +4,7 @@
   "rules": [
     {
       "id": "UFMG-REF-001",
+      "normative_force": "required",
       "title": "Apresentação da lista de referências",
       "description": "Referências alinhadas à esquerda e com espaçamento simples entre linhas. Esta regra trata só da apresentação; o conteúdo das referências (NBR 6023:2025) é módulo da Fase 4.",
       "check": "references.layout",

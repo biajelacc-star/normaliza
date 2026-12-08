@@ -74,8 +74,10 @@ def diagnose(model: DocumentModel, profile: dict) -> dict:
                 "source_label": source_label(rule["source"]),
                 "validation_status": rule["validation"]["status"],
                 "suggested_action": r["suggested_action"],
-                "automation": rule["automation"] if r.get("fix") else "none",
+                "automation": rule["automation"] if (r.get("fix") or r.get("fix_options")) else "none",
                 "fix": r.get("fix"),
+                "fix_options": r.get("fix_options"),
+                "normative_force": rule["normative_force"],
                 "unverifiable": bool(r.get("unverifiable")),
                 "status": "pending",
             })
@@ -98,7 +100,7 @@ def diagnose(model: DocumentModel, profile: dict) -> dict:
         "rules_disabled": statuses.count("disabled"),
         "findings_by_severity": by_sev,
         "findings_unverifiable": sum(f["unverifiable"] for f in findings),
-        "auto_fixable": sum(1 for f in findings if f["fix"]),
+        "auto_fixable": sum(1 for f in findings if f["fix"] or f["fix_options"]),
         "note": "Contagens de regras, não nota de aprovação. Regras desativadas e itens não verificáveis não entram como conformidade.",
     }
     return {

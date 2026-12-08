@@ -38,7 +38,10 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def apply_corrections(original: bytes, diagnosis: dict, finding_ids: list[str]) -> dict:
+def apply_corrections(original: bytes, diagnosis: dict, finding_ids: list[str], choices: dict[str, str] | None = None) -> dict:
+    """`choices`: para ocorrências com mais de um modo válido (fix_options),
+    o ID da opção escolhida pelo usuário. Sem escolha, a correção é recusada."""
+    choices = choices or {}
     if diagnosis.get("original_sha256") and diagnosis["original_sha256"] != sha256(original):
         raise CorrectionRejected("O diagnóstico não corresponde a este arquivo original.")
 
@@ -46,9 +49,22 @@ def apply_corrections(original: bytes, diagnosis: dict, finding_ids: list[str]) 
     unknown = [i for i in finding_ids if i not in by_id]
     if unknown:
         raise CorrectionRejected(f"Ocorrências inexistentes: {unknown}")
-    not_fixable = [i for i in finding_ids if not by_id[i].get("fix")]
+    not_fixable = [i for i in finding_ids if not by_id[i].get("fix") and not by_id[i].get("fix_options")]
     if not_fixable:
         raise CorrectionRejected(f"Ocorrências sem correção automática (exigem ação manual): {not_fixable}")
+    resolved: dict[str, tuple[dict, str | None, str | None]] = {}
+    for fid in finding_ids:
+        f = by_id[fid]
+        if f.get("fix_options"):
+            options = {o["id"]: o for o in f["fix_options"]}
+            choice = choices.get(fid)
+            if choice not in options:
+                raise CorrectionRejected(
+                    f"A ocorrência {fid} admite mais de uma forma correta; escolha uma: {sorted(options)}."
+                )
+            resolved[fid] = (options[choice]["fix"], choice, options[choice]["label"])
+        elif fid in finding_ids:
+            resolved[fid] = (f["fix"], None, None)
     if not finding_ids:
         raise CorrectionRejected("Nenhuma correção foi autorizada.")
 
@@ -63,10 +79,11 @@ def apply_corrections(original: bytes, diagnosis: dict, finding_ids: list[str]) 
     changelog = []
     for fid in sorted(finding_ids):
         f = by_id[fid]
-        fixer = FIXERS.get(f["fix"]["action"])
+        fix, choice, choice_label = resolved[fid]
+        fixer = FIXERS.get(fix["action"])
         if fixer is None:
-            raise CorrectionRejected(f"Ação desconhecida: {f['fix']['action']}")
-        params = dict(f["fix"]["params"])
+            raise CorrectionRejected(f"Ação desconhecida: {fix['action']}")
+        params = dict(fix["params"])
         skipped = []
         if "paragraphs" in params:
             safe = []
@@ -87,9 +104,10 @@ def apply_corrections(original: bytes, diagnosis: dict, finding_ids: list[str]) 
             "finding_id": fid,
             "rule_id": f["rule_id"],
             "rule_title": f["rule_title"],
-            "action": f["fix"]["action"],
+            "action": fix["action"],
+            "choice": choice,
             "before": f["detected_value"],
-            "after": f["expected_value"],
+            "after": choice_label or f["expected_value"],
             "targets": touched,
             "source": f["source_label"],
             "applied_at": datetime.now(timezone.utc).isoformat(),

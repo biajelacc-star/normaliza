@@ -4,6 +4,7 @@
   "rules": [
     {
       "id": "UFMG-TIT-001",
+      "normative_force": "required",
       "title": "Títulos de seções primárias",
       "description": "Seções primárias em tamanho 12, caixa alta, negrito e sem recuo.",
       "check": "title.primary",
@@ -19,6 +20,7 @@
     },
     {
       "id": "UFMG-TIT-002",
+      "normative_force": "required",
       "title": "Títulos de seções secundárias e seguintes",
       "description": "Seções secundárias em diante no mesmo tamanho das primárias, sem negrito e sem recuo.",
       "check": "title.secondary",
@@ -34,6 +36,7 @@
     },
     {
       "id": "UFMG-TIT-003",
+      "normative_force": "required",
       "title": "Caixa das seções secundárias",
       "description": "Seções secundárias em minúsculas, exceto a primeira letra. Como corrigir exigiria reescrever o texto, o sistema só sinaliza.",
       "check": "title.secondary_case",
@@ -49,6 +52,7 @@
     },
     {
       "id": "UFMG-TIT-004",
+      "normative_force": "required",
       "title": "Seções primárias em nova página",
       "description": "Hipótese de validação: a NBR 14724:2024 trata do início das seções primárias em nova página; as Diretrizes UFMG (p. 8) não mencionam. Regra desativada até conferência da norma.",
       "check": "title.primary_new_page",

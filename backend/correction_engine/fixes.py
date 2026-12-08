@@ -154,6 +154,20 @@ def set_first_line_indent(ctx, params):
     return [{"paragraph": i} for i in params["paragraphs"]]
 
 
+def set_paragraph_gap(ctx, params):
+    """Separação por espaço entre parágrafos: espaço depois, sem recuo de primeira linha."""
+    gap = str(cm_to_twips(params["gap_cm"]))
+    for idx in params["paragraphs"]:
+        p = ctx.paragraph(idx)
+        sp = get_or_create(ensure_ppr(p), "spacing", PPR_ORDER)
+        sp.set(w("before"), "0")
+        sp.set(w("after"), gap)
+        for attr in ("beforeAutospacing", "afterAutospacing", "beforeLines", "afterLines"):
+            sp.attrib.pop(w(attr), None)
+        _set_indent(p, first_line_cm=0)
+    return [{"paragraph": i} for i in params["paragraphs"]]
+
+
 def format_heading(ctx, params):
     for idx in params["paragraphs"]:
         p = ctx.paragraph(idx)
@@ -192,6 +206,7 @@ def format_reference(ctx, params):
 
 
 FIXERS = {
+    "set_paragraph_gap": set_paragraph_gap,
     "set_page_size": set_page_size,
     "set_margin": set_margin,
     "set_run_font": set_run_font,

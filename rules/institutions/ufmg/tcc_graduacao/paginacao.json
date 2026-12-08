@@ -4,6 +4,7 @@
   "rules": [
     {
       "id": "UFMG-NUM-001",
+      "normative_force": "required",
       "title": "Número de página automático",
       "description": "A numeração deve usar campo automático (PAGE) em algarismos arábicos, no canto superior direito, exibida a partir da primeira página textual. Esta versão verifica a existência do campo no cabeçalho e o alinhamento; a página inicial exibida só é confirmável após renderização.",
       "check": "pagination.page_field",

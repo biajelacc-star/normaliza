@@ -4,6 +4,7 @@
   "rules": [
     {
       "id": "UFMG-TIP-001",
+      "normative_force": "recommended",
       "title": "Família tipográfica do texto",
       "description": "As Diretrizes sugerem Arial ou Times New Roman. Por ser sugestão, divergências são sinalizadas como Atenção.",
       "check": "body.font_family",
@@ -19,6 +20,7 @@
     },
     {
       "id": "UFMG-TIP-002",
+      "normative_force": "required",
       "title": "Tamanho da fonte do texto",
       "description": "Texto principal em tamanho 12.",
       "check": "body.font_size",
@@ -34,6 +36,7 @@
     },
     {
       "id": "UFMG-TIP-003",
+      "normative_force": "required",
       "title": "Entrelinha do texto",
       "description": "Texto principal com entrelinha 1,5.",
       "check": "body.line_spacing",
@@ -49,6 +52,7 @@
     },
     {
       "id": "UFMG-TIP-004",
+      "normative_force": "required",
       "title": "Alinhamento do texto",
       "description": "Texto principal com alinhamento justificado.",
       "check": "body.alignment",
@@ -64,6 +68,7 @@
     },
     {
       "id": "UFMG-TIP-005",
+      "normative_force": "required",
       "title": "Separação de parágrafos",
       "description": "Parágrafos separados por recuo de 1,25 cm ou por espaço de 1,5 cm entre eles, sem linha divisória. O documento deve adotar um dos dois modos.",
       "check": "body.paragraph_separation",
@@ -79,6 +84,7 @@
     },
     {
       "id": "UFMG-TIP-006",
+      "normative_force": "required",
       "title": "Notas de rodapé",
       "description": "Notas de rodapé em tamanho 10 ou 11, com espaçamento simples.",
       "check": "footnotes.format",

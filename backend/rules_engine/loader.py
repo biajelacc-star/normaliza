@@ -8,13 +8,15 @@ ROOT = Path(__file__).resolve().parents[2]
 PROFILES_DIR = ROOT / "profiles"
 
 REQUIRED_RULE_KEYS = {
-    "id", "title", "description", "check", "expected_value", "severity", "automation",
+    "id", "normative_force", "title", "description", "check", "expected_value", "severity", "automation",
     "conditions", "exceptions", "source", "confidence", "validation", "enabled",
 }
 SEVERITIES = {"critical", "error", "attention", "suggestion"}
 AUTOMATIONS = {"safe", "assisted", "none"}
 VALIDATION_STATUSES = {"pending_source_verification", "source_located", "human_verified", "auxiliary_check"}
 ENABLED_STATUSES = {"human_verified", "auxiliary_check"}
+# RULES-003: força normativa da exigência
+NORMATIVE_FORCES = {"required", "recommended", "conditional", "informational"}
 
 
 class RuleConfigError(Exception):
@@ -32,6 +34,15 @@ def validate_rule(rule: dict) -> None:
     status = rule["validation"].get("status")
     if status not in VALIDATION_STATUSES:
         raise RuleConfigError(f"Regra {rule['id']}: status de validação inválido {status}")
+    force = rule["normative_force"]
+    if force not in NORMATIVE_FORCES:
+        raise RuleConfigError(f"Regra {rule['id']}: normative_force inválida {force}")
+    # Recomendação e informação nunca viram erro nem correção automática sem escolha.
+    if force in {"recommended", "informational"} and (rule["severity"] in {"error", "critical"} or rule["automation"] == "safe"):
+        raise RuleConfigError(f"Regra {rule['id']} ({force}) não pode ser erro nem ter correção 'safe'.")
+    # Requisito condicional não é erro sem confirmação da condição.
+    if force == "conditional" and rule["severity"] in {"error", "critical"}:
+        raise RuleConfigError(f"Regra {rule['id']} (conditional) não pode ter gravidade de erro.")
     src = rule["source"] or {}
     validation = rule["validation"]
 

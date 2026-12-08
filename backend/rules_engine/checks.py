@@ -266,8 +266,20 @@ def check_paragraph_separation(rule, model):
             "expected": "recuo de 1,25 cm na primeira linha ou 1,5 cm entre parágrafos",
             "locations": {"paragraphs": [_ploc(p) for p in ps]},
             "explanation": "O parágrafo não usa nenhum dos dois modos de separação previstos.",
-            "suggested_action": "Aplicar recuo de 1,25 cm na primeira linha. Se o trabalho adota espaço entre parágrafos, rejeite e ajuste manualmente.",
-            "fix": {"action": "set_first_line_indent", "params": {"paragraphs": [p.index for p in ps], "value_cm": exp["first_line_indent_cm"]}},
+            "suggested_action": "Escolher um dos dois modos aceitos e aplicar aos parágrafos indicados. O sistema não escolhe por você.",
+            "fix": None,
+            "fix_options": [
+                {
+                    "id": "recuo",
+                    "label": "Recuo de 1,25 cm na primeira linha",
+                    "fix": {"action": "set_first_line_indent", "params": {"paragraphs": [p.index for p in ps], "value_cm": exp["first_line_indent_cm"]}},
+                },
+                {
+                    "id": "espaco",
+                    "label": "Espaço de 1,5 cm entre parágrafos, sem recuo",
+                    "fix": {"action": "set_paragraph_gap", "params": {"paragraphs": [p.index for p in ps], "gap_cm": exp["space_between_cm"]}},
+                },
+            ],
             "confidence": _confidence(model) or rule["confidence"],
         }
         for det, ps in _group(pairs).items()

@@ -4,6 +4,7 @@
   "rules": [
     {
       "id": "UFMG-EST-001",
+      "normative_force": "informational",
       "title": "Partes textual e pós-textual identificáveis",
       "description": "O sistema procura os títulos INTRODUÇÃO e REFERÊNCIAS para delimitar as partes do trabalho. Sem eles, as regras do texto principal são aplicadas com confiança reduzida.",
       "check": "structure.landmarks",
@@ -19,6 +20,7 @@
     },
     {
       "id": "UFMG-EST-002",
+      "normative_force": "conditional",
       "title": "Ficha catalográfica em TCC",
       "description": "As Diretrizes exigem ficha catalográfica para teses e dissertações e remetem monografias às normas de cada curso. Para TCC de graduação, consulte a regra do seu curso; o sistema não marca ausência como erro.",
       "check": "structure.catalog_card_notice",
@@ -34,6 +36,7 @@
     },
     {
       "id": "UFMG-SUM-001",
+      "normative_force": "required",
       "title": "Sumário automático e correspondente aos títulos",
       "description": "Hipótese de validação para a Fase 3 (NBR 6027:2012): sumário gerado por campo e correspondente aos títulos. Desativada até implementação e conferência.",
       "check": "toc.consistency",

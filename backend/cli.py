@@ -27,6 +27,7 @@ def main(argv=None) -> int:
     c.add_argument("arquivo")
     c.add_argument("--ids", nargs="*", default=[])
     c.add_argument("--todas-seguras", action="store_true", help="autoriza todas as ocorrências com automação 'safe'")
+    c.add_argument("--escolha", nargs="*", default=[], metavar="ID=OPCAO", help="opção escolhida quando há mais de uma forma correta")
     c.add_argument("--saida")
     c.add_argument("--sem-pdf", action="store_true")
     args = ap.parse_args(argv)
@@ -50,7 +51,8 @@ def main(argv=None) -> int:
     if args.todas_seguras:
         ids += [f["id"] for f in res["diagnosis"]["findings"] if f["fix"] and f["automation"] == "safe"]
     try:
-        out = correct_bytes(data, res["diagnosis"], sorted(set(ids)), render=not args.sem_pdf)
+        choices = dict(item.split("=", 1) for item in args.escolha)
+        out = correct_bytes(data, res["diagnosis"], sorted(set(ids)), render=not args.sem_pdf, choices=choices)
     except CorrectionRejected as exc:
         print(f"Correção interrompida: {exc.message}", file=sys.stderr)
         if exc.details:

@@ -42,7 +42,9 @@ def analyze_bytes(
     return {"meta": meta, "structure": model.to_dict(), "diagnosis": diagnosis}
 
 
-def correct_bytes(original: bytes, diagnosis: dict, finding_ids: list[str], render: bool = True) -> dict:
+def correct_bytes(
+    original: bytes, diagnosis: dict, finding_ids: list[str], render: bool = True, choices: dict[str, str] | None = None
+) -> dict:
     """Aplica as correções autorizadas e confere o resultado.
 
     Com render=True (padrão, e sempre na API), o original e a cópia são
@@ -50,7 +52,7 @@ def correct_bytes(original: bytes, diagnosis: dict, finding_ids: list[str], rend
     inconclusiva, a cópia NÃO é entregue (CorrectionRejected). render=False
     existe só para a linha de comando (--sem-pdf) e marca a revisão como não
     conferida visualmente."""
-    result = apply_corrections(original, diagnosis, finding_ids)
+    result = apply_corrections(original, diagnosis, finding_ids, choices)
     if not render:
         result["render"] = {"ok": None, "checks": [], "note": "PDF não gerado nem conferido (opção explícita)."}
         return result

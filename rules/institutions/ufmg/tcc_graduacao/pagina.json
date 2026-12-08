@@ -4,6 +4,7 @@
   "rules": [
     {
       "id": "UFMG-PAG-001",
+      "normative_force": "required",
       "title": "Tamanho do papel",
       "description": "As seções em retrato devem usar papel A4 (21 cm × 29,7 cm).",
       "check": "page.size",
@@ -19,6 +20,7 @@
     },
     {
       "id": "UFMG-PAG-002",
+      "normative_force": "required",
       "title": "Margem superior",
       "description": "Margem superior de 3 cm.",
       "check": "page.margin",
@@ -35,6 +37,7 @@
     },
     {
       "id": "UFMG-PAG-003",
+      "normative_force": "required",
       "title": "Margem esquerda",
       "description": "Margem esquerda de 3 cm.",
       "check": "page.margin",
@@ -51,6 +54,7 @@
     },
     {
       "id": "UFMG-PAG-004",
+      "normative_force": "required",
       "title": "Margem inferior",
       "description": "Margem inferior de 2 cm.",
       "check": "page.margin",
@@ -67,6 +71,7 @@
     },
     {
       "id": "UFMG-PAG-005",
+      "normative_force": "required",
       "title": "Margem direita",
       "description": "Margem direita de 2 cm.",
       "check": "page.margin",
@@ -83,6 +88,7 @@
     },
     {
       "id": "UFMG-PAG-006",
+      "normative_force": "conditional",
       "title": "Orientação",
       "description": "Retrato é o padrão. Paisagem é admitida para quadros, figuras e tabelas que não cabem em retrato; o sistema sinaliza e não altera.",
       "check": "page.orientation",
@@ -98,6 +104,7 @@
     },
     {
       "id": "UFMG-PAG-007",
+      "normative_force": "informational",
       "title": "Seções com configuração distinta",
       "description": "Informa quando o documento tem seções com tamanho, margens ou orientação diferentes entre si, para conferência.",
       "check": "page.distinct_sections",
