@@ -361,7 +361,7 @@ function FindingDetail({ f, choice, onChoose }: { f: Finding; choice?: string; o
         <dt className="text-muted">Fonte</dt><dd>{f.source_label}<span className="block text-xs text-muted">{VALIDATION[f.validation_status] ?? f.validation_status}</span></dd>
         {f.source_excerpt && (<><dt className="text-muted">Trecho</dt><dd className="font-serif italic">“{f.source_excerpt}”</dd></>)}
         {f.engine_behavior && (<><dt className="text-muted">Verificação</dt><dd className="text-xs text-muted">{f.engine_behavior}</dd></>)}
-        {f.scope_label && (<><dt className="text-muted">Abrangência</dt><dd>{f.scope_label}<span className="block text-xs text-muted">Exigência {f.normative_force_label}</span></dd></>)}
+        {f.scope_label && (<><dt className="text-muted">Abrangência</dt><dd>{f.scope_label}<span className="block text-xs text-muted">Exigência {f.normative_force_label}</span>{f.abnt_label && <span className="block text-xs text-muted">Norma ABNT: {f.abnt_label}</span>}</dd></>)}
         <dt className="text-muted">Ação</dt><dd>{f.suggested_action}<span className="block text-xs text-muted">{AUTOMATION[f.automation]}</span></dd>
       </dl>
       {f.fix_options && (

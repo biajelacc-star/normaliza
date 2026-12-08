@@ -7,6 +7,7 @@
       "normative_force": "informational",
       "normative_force_confirmed": false,
       "normative_force_basis": "Classificação provisória; fonte ainda não conferida por pessoa.",
+      "normative_layer": "ufmg_guideline",
       "title": "Partes textual e pós-textual identificáveis",
       "description": "O sistema procura os títulos INTRODUÇÃO e REFERÊNCIAS para delimitar as partes do trabalho. Sem eles, as regras do texto principal são aplicadas com confiança reduzida.",
       "check": "structure.landmarks",
@@ -33,10 +34,17 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "norm": "ABNT NBR 14724:2024",
         "location": "seção sobre estrutura do trabalho",
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "medium",
       "validation": {
@@ -54,6 +62,7 @@
       "normative_force": "conditional",
       "normative_force_confirmed": false,
       "normative_force_basis": "Classificação provisória; fonte ainda não conferida por pessoa.",
+      "normative_layer": "ufmg_guideline",
       "title": "Ficha catalográfica em TCC",
       "description": "As Diretrizes exigem ficha catalográfica para teses e dissertações e remetem monografias às normas de cada curso. Para TCC de graduação, consulte a regra do seu curso; o sistema não marca ausência como erro.",
       "check": "structure.catalog_card_notice",
@@ -74,10 +83,17 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "norm": "ABNT NBR 14724:2024",
         "location": "p. 10",
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "high",
       "validation": {
@@ -95,8 +111,9 @@
       "normative_force": "required",
       "normative_force_confirmed": false,
       "normative_force_basis": "Classificação provisória; fonte ainda não conferida por pessoa.",
+      "normative_layer": "undetermined",
       "title": "Sumário automático e correspondente aos títulos",
-      "description": "Hipótese de validação para a Fase 3 (NBR 6027:2012): sumário gerado por campo e correspondente aos títulos. Desativada até implementação e conferência.",
+      "description": "Pista de pesquisa, não verificada: conferir em que fonte (Diretrizes UFMG ou norma ABNT) estão as exigências para o sumário. Esboço da verificação: sumário gerado por campo e correspondente aos títulos. Desativada até implementação e conferência.",
       "check": "toc.consistency",
       "expected_value": null,
       "severity": "attention",
@@ -110,14 +127,21 @@
       "exceptions": [],
       "engine_behavior": "Hipótese; sem verificação implementada nesta branch.",
       "source": {
-        "institution": "ABNT",
-        "document": "ABNT NBR 6027",
-        "edition": "2012",
-        "year": 2012,
-        "norm": "ABNT NBR 6027:2012",
+        "institution": null,
+        "document": null,
+        "edition": null,
+        "year": null,
         "location": null,
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Origem não determinada. Pesquisa documental pendente: localizar se a exigência está nas Diretrizes UFMG, em norma ABNT ou em nenhuma das duas."
       },
       "confidence": "low",
       "validation": {

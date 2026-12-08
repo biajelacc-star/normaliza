@@ -7,6 +7,7 @@
       "normative_force": "required",
       "normative_force_confirmed": false,
       "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "normative_layer": "ufmg_guideline",
       "title": "Títulos de seções primárias",
       "description": "Seções primárias em caixa alta, negrito e sem recuo.",
       "check": "title.primary",
@@ -44,12 +45,19 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "norm": "ABNT NBR 6024:2012",
         "page": 8,
         "section": "2.2",
         "location": "seção 2.2, p. 8",
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "high",
       "validation": {
@@ -69,6 +77,7 @@
       "normative_force": "required",
       "normative_force_confirmed": false,
       "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "normative_layer": "ufmg_guideline",
       "title": "Títulos de seções secundárias a quinárias: sem negrito e sem recuo",
       "description": "Seções secundárias, terciárias, quaternárias e quinárias sem negrito e sem recuo.",
       "check": "title.secondary",
@@ -106,12 +115,19 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "norm": "ABNT NBR 6024:2012",
         "page": 8,
         "section": "2.2",
         "location": "seção 2.2, p. 8",
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "high",
       "validation": {
@@ -131,6 +147,7 @@
       "normative_force": "required",
       "normative_force_confirmed": false,
       "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "normative_layer": "ufmg_guideline",
       "title": "Títulos de seções secundárias a quinárias: só a primeira letra maiúscula",
       "description": "Seções secundárias, terciárias, quaternárias e quinárias em minúsculas, exceto a primeira letra.",
       "check": "title.secondary_case",
@@ -167,12 +184,19 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "norm": "ABNT NBR 6024:2012",
         "page": 8,
         "section": "2.2",
         "location": "seção 2.2, p. 8",
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "medium",
       "validation": {
@@ -192,8 +216,9 @@
       "normative_force": "required",
       "normative_force_confirmed": false,
       "normative_force_basis": "Classificação provisória; fonte ainda não conferida por pessoa.",
+      "normative_layer": "undetermined",
       "title": "Seções primárias em nova página",
-      "description": "Hipótese de validação: a NBR 14724:2024 trata do início das seções primárias em nova página; as Diretrizes UFMG (p. 8) não mencionam. Regra desativada até conferência da norma.",
+      "description": "Pista de pesquisa, não verificada: conferir se alguma fonte (Diretrizes UFMG ou norma ABNT) exige que as seções primárias comecem em nova página. As Diretrizes UFMG (seção 2.2, p. 8) não tratam disso. Regra desativada até a fonte ser localizada e conferida.",
       "check": "title.primary_new_page",
       "expected_value": {
         "page_break_before": true
@@ -209,14 +234,21 @@
       "exceptions": [],
       "engine_behavior": "Hipótese; sem verificação implementada nesta branch.",
       "source": {
-        "institution": "ABNT",
-        "document": "ABNT NBR 14724",
-        "edition": "2024 (versão corrigida 2025)",
-        "year": 2024,
-        "norm": "ABNT NBR 14724:2024",
+        "institution": null,
+        "document": null,
+        "edition": null,
+        "year": null,
         "location": null,
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Origem não determinada. Pesquisa documental pendente: localizar se a exigência está nas Diretrizes UFMG, em norma ABNT ou em nenhuma das duas."
       },
       "confidence": "low",
       "validation": {

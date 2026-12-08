@@ -7,6 +7,7 @@
       "normative_force": "recommended",
       "normative_force_confirmed": true,
       "normative_force_basis": "Confirmado na conferência: as Diretrizes apresentam este item como sugestão.",
+      "normative_layer": "ufmg_guideline",
       "title": "Família tipográfica do texto",
       "description": "As Diretrizes sugerem Arial ou Times New Roman para o texto.",
       "check": "body.font_family",
@@ -36,12 +37,19 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "norm": "ABNT NBR 14724:2024",
         "page": 8,
         "section": "2.2",
         "location": "seção 2.2, p. 8",
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "high",
       "validation": {
@@ -61,6 +69,7 @@
       "normative_force": "recommended",
       "normative_force_confirmed": true,
       "normative_force_basis": "Confirmado na conferência: as Diretrizes apresentam este item como sugestão.",
+      "normative_layer": "ufmg_guideline",
       "title": "Tamanho da fonte do texto",
       "description": "As Diretrizes sugerem tamanho 12 para o texto.",
       "check": "body.font_size",
@@ -89,12 +98,19 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "norm": "ABNT NBR 14724:2024",
         "page": 8,
         "section": "2.2",
         "location": "seção 2.2, p. 8",
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "high",
       "validation": {
@@ -114,6 +130,7 @@
       "normative_force": "recommended",
       "normative_force_confirmed": true,
       "normative_force_basis": "Confirmado na conferência: as Diretrizes apresentam este item como sugestão.",
+      "normative_layer": "ufmg_guideline",
       "title": "Entrelinha do texto",
       "description": "As Diretrizes sugerem entrelinha 1,5 para o texto.",
       "check": "body.line_spacing",
@@ -142,12 +159,19 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "norm": "ABNT NBR 14724:2024",
         "page": 8,
         "section": "2.2",
         "location": "seção 2.2, p. 8",
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "high",
       "validation": {
@@ -167,6 +191,7 @@
       "normative_force": "recommended",
       "normative_force_confirmed": true,
       "normative_force_basis": "Confirmado na conferência: as Diretrizes apresentam este item como sugestão.",
+      "normative_layer": "ufmg_guideline",
       "title": "Alinhamento do texto",
       "description": "As Diretrizes sugerem alinhamento justificado para o texto.",
       "check": "body.alignment",
@@ -194,12 +219,19 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "norm": "ABNT NBR 14724:2024",
         "page": 8,
         "section": "2.2",
         "location": "seção 2.2, p. 8",
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "high",
       "validation": {
@@ -219,6 +251,7 @@
       "normative_force": "required",
       "normative_force_confirmed": false,
       "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "normative_layer": "ufmg_guideline",
       "title": "Separação de parágrafos",
       "description": "Parágrafos separados por espaço de 1,5 cm entre eles ou por recuo de 1,25 cm à esquerda, sem linha de divisão. As Diretrizes não dizem se o recuo é só da primeira linha.",
       "check": "body.paragraph_separation",
@@ -249,12 +282,19 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "norm": "ABNT NBR 14724:2024",
         "page": 8,
         "section": "2.2",
         "location": "seção 2.2, p. 8",
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "medium",
       "validation": {
@@ -274,6 +314,7 @@
       "normative_force": "required",
       "normative_force_confirmed": false,
       "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "normative_layer": "ufmg_guideline",
       "title": "Notas de rodapé: fonte menor e espaço simples",
       "description": "Notas de rodapé em fonte 10 ou 11 e espaçamento simples. Faz parte do grupo: Fonte 10 ou 11 e espaçamento simples para citações com mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas.",
       "check": "footnotes.format",
@@ -301,12 +342,19 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "norm": "ABNT NBR 14724:2024",
         "page": 8,
         "section": "2.2",
         "location": "seção 2.2, p. 8",
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "high",
       "validation": {
@@ -326,6 +374,7 @@
       "normative_force": "required",
       "normative_force_confirmed": false,
       "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "normative_layer": "ufmg_guideline",
       "title": "Legendas e fontes de ilustrações e tabelas: fonte menor e espaço simples",
       "description": "Legendas e indicação das fontes de ilustrações e tabelas em fonte 10 ou 11 e espaçamento simples. Faz parte do grupo: Fonte 10 ou 11 e espaçamento simples para citações com mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas.",
       "check": "small_text.captions",
@@ -357,12 +406,19 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "norm": "ABNT NBR 14724:2024",
         "page": 8,
         "section": "2.2",
         "location": "seção 2.2, p. 8",
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "medium",
       "validation": {

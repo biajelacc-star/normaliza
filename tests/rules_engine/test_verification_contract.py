@@ -194,3 +194,32 @@ def test_missing_implementation_blocks_both_flows(model, monkeypatch):
 def test_implementation_registry_is_the_engines_registry():
     import rules_engine.checks as checks_mod
     assert verification.CHECKS is checks_mod.CHECKS is engine_mod.CHECKS
+
+
+# ------------------- 6. origem determinada e sem norma presumida fazem parte do contrato
+CONTRACT_LAYERS = frozenset({"abnt_requirement", "ufmg_guideline", "course_unit_specific", "normaliza_technical", "undetermined"})
+CONTRACT_ABNT_STATUSES = frozenset({"not_established", "verified", "not_applicable"})
+CONTRACT_ABNT_EVIDENCE = frozenset({"norm", "location", "excerpt"})
+
+
+def test_provenance_vocabulary_matches_contract():
+    assert verification.NORMATIVE_LAYERS == CONTRACT_LAYERS
+    assert verification.ABNT_BASIS_STATUSES == CONTRACT_ABNT_STATUSES
+    assert set(verification.ABNT_VERIFIED_RECORD) == CONTRACT_ABNT_EVIDENCE
+
+
+@pytest.mark.parametrize("change", ["layer_undetermined", "norm_presumida", "source_norm", "sem_abnt_basis"])
+def test_unproven_origin_blocks_both_flows(model, change):
+    rule = _complete()
+    if change == "layer_undetermined":
+        rule["normative_layer"] = "undetermined"
+    elif change == "norm_presumida":
+        rule["abnt_basis"]["norm"] = "ABNT NBR 14724:2024"
+    elif change == "source_norm":
+        rule["source"]["norm"] = "ABNT NBR 14724:2024"
+    else:
+        del rule["abnt_basis"]
+    assert verification.execution_gaps(rule)
+    with pytest.raises(RuleConfigError):
+        validate_rule(rule)
+    assert not _executes(model, rule)

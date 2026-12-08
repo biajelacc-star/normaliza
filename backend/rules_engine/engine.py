@@ -22,21 +22,33 @@ def source_label(src: dict) -> str:
         parts.append(f"{src['institution']} — {doc}")
     if src.get("location"):
         parts.append(src["location"])
-    if src.get("norm"):
-        parts.append(f"base: {src['norm']}")
-    return "; ".join(parts)
+    return "; ".join(parts) or "fonte ainda não localizada"
 
 
-SCOPE_LABELS = {
-    "UFMG": "Diretrizes gerais da UFMG (não substituem regras do curso, da unidade ou do orientador)",
-    "ABNT": "Norma ABNT",
-    "NORMALIZA": "Verificação técnica do NORMALIZA (não normativa)",
+# Eixo "de onde vem a exigência" (separado da força normativa).
+LAYER_LABELS = {
+    "abnt_requirement": "Exigência expressa em norma ABNT",
+    "ufmg_guideline": "Diretrizes gerais da UFMG (não substituem regras do curso, da unidade ou do orientador)",
+    "course_unit_specific": "Instrução específica do curso, da unidade ou do orientador",
+    "normaliza_technical": "Verificação técnica do NORMALIZA (não normativa)",
+    "undetermined": "Origem normativa ainda não determinada",
 }
 FORCE_LABELS = {"required": "obrigatória", "recommended": "recomendada", "conditional": "condicional", "informational": "informativa"}
 
 
-def scope_label(src: dict) -> str:
-    return SCOPE_LABELS.get(src.get("institution"), f"Fonte: {src.get('institution') or 'não informada'}")
+def scope_label(rule: dict) -> str:
+    return LAYER_LABELS.get(rule.get("normative_layer"), LAYER_LABELS["undetermined"])
+
+
+def abnt_label(rule: dict) -> str:
+    """Só cita norma ABNT quando a correspondência foi conferida."""
+    basis = rule.get("abnt_basis") or {}
+    status = basis.get("status")
+    if status == "verified":
+        return f"Corresponde a {basis['norm']} ({basis['location']}), conferido"
+    if status == "not_applicable":
+        return "Não se aplica (verificação técnica)"
+    return "Correspondência com norma ABNT não estabelecida (pendente de conferência)"
 
 
 def diagnose(model: DocumentModel, profile: dict) -> dict:
@@ -106,7 +118,9 @@ def diagnose(model: DocumentModel, profile: dict) -> dict:
                 "fix_options": r.get("fix_options"),
                 "normative_force": rule["normative_force"],
                 "normative_force_label": FORCE_LABELS[rule["normative_force"]],
-                "scope_label": scope_label(rule["source"]),
+                "scope_label": scope_label(rule),
+                "normative_layer": rule.get("normative_layer", "undetermined"),
+                "abnt_label": abnt_label(rule),
                 "source_excerpt": rule["source"].get("excerpt"),
                 "engine_behavior": rule.get("engine_behavior"),
                 "unverifiable": bool(r.get("unverifiable")),

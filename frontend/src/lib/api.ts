@@ -37,6 +37,8 @@ export interface Finding {
   normative_force?: string;
   normative_force_label?: string;
   scope_label?: string;
+  normative_layer?: string;
+  abnt_label?: string;
   source_excerpt?: string | null;
   engine_behavior?: string | null;
   unverifiable: boolean;

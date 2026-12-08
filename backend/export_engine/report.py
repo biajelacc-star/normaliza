@@ -81,6 +81,8 @@ def build_markdown(meta: dict, structure: dict, diagnosis: dict, revision: dict 
             L.append(f"- **Como o sistema verifica:** {f['engine_behavior']}")
         if f.get("scope_label"):
             L.append(f"- **Abrangência:** {f['scope_label']}; exigência {f.get('normative_force_label', '')}")
+        if f.get("abnt_label"):
+            L.append(f"- **Norma ABNT:** {f['abnt_label']}")
         L.append(f"- **Confiança:** {CONF_LABEL.get(f['confidence'], f['confidence'])}")
         L.append(f"- **Ação sugerida:** {f['suggested_action']}")
         if f.get("fix_options"):

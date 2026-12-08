@@ -18,7 +18,9 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2 (base: ABNT NBR 14724:2024)
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
 - **Validação humana:** conteúdo conferido por pessoa; conferido por: Bianca em 2026-12-08
 - **O que se espera:** Papel A4, com orientação retrato como padrão.
@@ -29,7 +31,9 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2 (base: ABNT NBR 14724:2024)
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
 - **Validação humana:** conteúdo conferido por pessoa; conferido por: Bianca em 2026-12-08
 - **O que se espera:** Margem superior de 3 cm.
@@ -40,7 +44,9 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2 (base: ABNT NBR 14724:2024)
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
 - **Validação humana:** conteúdo conferido por pessoa; conferido por: Bianca em 2026-12-08
 - **O que se espera:** Margem esquerda de 3 cm.
@@ -51,7 +57,9 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2 (base: ABNT NBR 14724:2024)
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
 - **Validação humana:** conteúdo conferido por pessoa; conferido por: Bianca em 2026-12-08
 - **O que se espera:** Margem inferior de 2 cm.
@@ -62,7 +70,9 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2 (base: ABNT NBR 14724:2024)
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
 - **Validação humana:** conteúdo conferido por pessoa; conferido por: Bianca em 2026-12-08
 - **O que se espera:** Margem direita de 2 cm.
@@ -73,7 +83,9 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2 (base: ABNT NBR 14724:2024)
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** condicional (provisória, confirmar). Proposta: retrato é o padrão e paisagem é permitida sob condição (informação impossível em retrato). Confirmar no trecho literal.
 - **Validação humana:** conteúdo conferido por pessoa; conferido por: Bianca em 2026-12-08
 - **O que se espera:** Retrato é o padrão. A orientação paisagem pode ser usada para qualquer informação impossível de representar em retrato, não apenas quadros, figuras e tabelas.
@@ -84,18 +96,22 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2 (base: ABNT NBR 14724:2024)
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** recomendada (confirmada). Confirmado na conferência: as Diretrizes apresentam este item como sugestão.
 - **Validação humana:** conteúdo conferido por pessoa; conferido por: Bianca em 2026-12-08
 - **O que se espera:** As Diretrizes sugerem Arial ou Times New Roman para o texto.
 - **Exceções e observações:** Citações longas, notas, legendas, títulos e elementos pré-textuais são avaliados por regras próprias.
-- **Comportamento do motor:** Sugestão: fonte diferente de Arial ou Times New Roman no texto principal aparece como Atenção, nunca como Erro. A troca de fonte só é feita se o usuário marcar a ocorrência. Gravidade: attention; correção: assisted.
+- **Comportamento do motor:** Sugestão: fonte diferente de Arial ou Times New Roman no texto principal aparece como Atenção, nunca como Erro. A correção oferece as duas fontes como opções e só é feita se o usuário escolher uma delas; o sistema não escolhe. Gravidade: attention; correção: assisted.
 
 ### UFMG-TIP-002 — Tamanho da fonte do texto
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2 (base: ABNT NBR 14724:2024)
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** recomendada (confirmada). Confirmado na conferência: as Diretrizes apresentam este item como sugestão.
 - **Validação humana:** conteúdo conferido por pessoa; conferido por: Bianca em 2026-12-08
 - **O que se espera:** As Diretrizes sugerem tamanho 12 para o texto.
@@ -106,7 +122,9 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2 (base: ABNT NBR 14724:2024)
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** recomendada (confirmada). Confirmado na conferência: as Diretrizes apresentam este item como sugestão.
 - **Validação humana:** conteúdo conferido por pessoa; conferido por: Bianca em 2026-12-08
 - **O que se espera:** As Diretrizes sugerem entrelinha 1,5 para o texto.
@@ -117,7 +135,9 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2 (base: ABNT NBR 14724:2024)
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** recomendada (confirmada). Confirmado na conferência: as Diretrizes apresentam este item como sugestão.
 - **Validação humana:** conteúdo conferido por pessoa; conferido por: Bianca em 2026-12-08
 - **O que se espera:** As Diretrizes sugerem alinhamento justificado para o texto.
@@ -128,7 +148,9 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2 (base: ABNT NBR 14724:2024)
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
 - **Validação humana:** conteúdo conferido por pessoa; conferido por: Bianca em 2026-12-08
 - **O que se espera:** Parágrafos separados por espaço de 1,5 cm entre eles ou por recuo de 1,25 cm à esquerda, sem linha de divisão. As Diretrizes não dizem se o recuo é só da primeira linha.
@@ -139,7 +161,9 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2 (base: ABNT NBR 14724:2024)
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
 - **Validação humana:** conteúdo conferido por pessoa; conferido por: Bianca em 2026-12-08
 - **O que se espera:** Notas de rodapé em fonte 10 ou 11 e espaçamento simples. Faz parte do grupo: Fonte 10 ou 11 e espaçamento simples para citações com mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas.
@@ -150,18 +174,22 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2 (base: ABNT NBR 14724:2024)
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
 - **Validação humana:** conteúdo conferido por pessoa; conferido por: Bianca em 2026-12-08
 - **O que se espera:** Legendas e indicação das fontes de ilustrações e tabelas em fonte 10 ou 11 e espaçamento simples. Faz parte do grupo: Fonte 10 ou 11 e espaçamento simples para citações com mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas.
 - **Exceções e observações:** Legendas são reconhecidas por estilo de legenda ou por começarem com Figura, Tabela, Quadro etc. seguidos de número; fontes, por começarem com "Fonte:".
-- **Comportamento do motor:** Verifica tamanho (10 ou 11) e espaçamento simples das legendas e linhas de fonte. Correção só com autorização: aplica 10 pt onde o tamanho estiver fora de 10/11 e espaço simples; não altera o texto. Gravidade: error; correção: assisted.
+- **Comportamento do motor:** Verifica tamanho (10 ou 11) e espaçamento simples das legendas e linhas de fonte. Correção só com autorização e com escolha do tamanho (10 ou 11) pelo usuário: aplica o tamanho escolhido onde estiver fora de 10/11 e espaço simples; não altera o texto. Gravidade: error; correção: assisted.
 
 ### UFMG-TIT-001 — Títulos de seções primárias
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2 (base: ABNT NBR 6024:2012)
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
 - **Validação humana:** conteúdo conferido por pessoa; conferido por: Bianca em 2026-12-08
 - **O que se espera:** Seções primárias em caixa alta, negrito e sem recuo.
@@ -172,7 +200,9 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2 (base: ABNT NBR 6024:2012)
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
 - **Validação humana:** conteúdo conferido por pessoa; conferido por: Bianca em 2026-12-08
 - **O que se espera:** Seções secundárias, terciárias, quaternárias e quinárias sem negrito e sem recuo.
@@ -183,7 +213,9 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2 (base: ABNT NBR 6024:2012)
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
 - **Validação humana:** conteúdo conferido por pessoa; conferido por: Bianca em 2026-12-08
 - **O que se espera:** Seções secundárias, terciárias, quaternárias e quinárias em minúsculas, exceto a primeira letra.
@@ -194,18 +226,22 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2 (base: ABNT NBR 10520:2023)
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** condicional (provisória, confirmar). Proposta: exigência aplicável sob a condição de a citação ter mais de três linhas, que o sistema não confirma sozinho. Confirmar no trecho literal.
 - **Validação humana:** conteúdo conferido por pessoa; conferido por: Bianca em 2026-12-08
 - **O que se espera:** Citações com mais de três linhas em fonte 10 ou 11 e espaçamento simples. Faz parte do grupo: Fonte 10 ou 11 e espaçamento simples para citações com mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas.
 - **Exceções e observações:** A citação longa é reconhecida por estilo de citação ou recuo esquerdo de 3 cm ou mais; a contagem de linhas depende da renderização, por isso a exigência é tratada como condicional.
-- **Comportamento do motor:** Nos parágrafos reconhecidos como citação longa, verifica tamanho 10/11 e espaço simples. Ocorrência como Atenção, pedindo confirmação de que é citação com mais de três linhas. Correção só com autorização. Gravidade: attention; correção: assisted.
+- **Comportamento do motor:** Nos parágrafos reconhecidos como citação longa, verifica tamanho 10/11 e espaço simples. Ocorrência como Atenção, pedindo confirmação de que é citação com mais de três linhas. Correção só com autorização e com escolha do tamanho (10 ou 11) pelo usuário. Gravidade: attention; correção: assisted.
 
 ### UFMG-CIT-002 — Citação longa: recuo de 4 cm (recomendação)
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2 (base: ABNT NBR 10520:2023)
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** recomendada (confirmada). Confirmado na conferência: as Diretrizes recomendam o recuo de 4 cm para citações longas.
 - **Validação humana:** conteúdo conferido por pessoa; conferido por: Bianca em 2026-12-08
 - **O que se espera:** Para citações com mais de três linhas, as Diretrizes recomendam recuo de 4 cm à esquerda.
@@ -216,7 +252,9 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2 (base: ABNT NBR 14724:2024)
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
 - **Validação humana:** conteúdo conferido por pessoa; conferido por: Bianca em 2026-12-08
 - **O que se espera:** Paginação em fonte 10 ou 11. Faz parte do grupo: Fonte 10 ou 11 e espaçamento simples para citações com mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas.
@@ -229,7 +267,9 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2 (base: ABNT NBR 14724:2024)
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 8, seção 2.2
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
 - **Validação humana:** fonte só localizada (leitura automatizada); conferido por: —
 - **O que se espera:** A numeração deve usar campo automático (PAGE) em algarismos arábicos, no canto superior direito, exibida a partir da primeira página textual. Esta versão verifica a existência do campo no cabeçalho e o alinhamento; a página inicial exibida só é confirmável após renderização.
@@ -240,7 +280,9 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção sobre estrutura do trabalho (base: ABNT NBR 14724:2024)
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, seção sobre estrutura do trabalho
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** informativa (provisória, confirmar). Classificação provisória; fonte ainda não conferida por pessoa.
 - **Validação humana:** fonte só localizada (leitura automatizada); conferido por: —
 - **O que se espera:** O sistema procura os títulos INTRODUÇÃO e REFERÊNCIAS para delimitar as partes do trabalho. Sem eles, as regras do texto principal são aplicadas com confiança reduzida.
@@ -251,7 +293,9 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 10 (base: ABNT NBR 14724:2024)
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 10
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** condicional (provisória, confirmar). Classificação provisória; fonte ainda não conferida por pessoa.
 - **Validação humana:** fonte só localizada (leitura automatizada); conferido por: —
 - **O que se espera:** As Diretrizes exigem ficha catalográfica para teses e dissertações e remetem monografias às normas de cada curso. Para TCC de graduação, consulte a regra do seu curso; o sistema não marca ausência como erro.
@@ -262,7 +306,9 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 29 (base: ABNT NBR 6023:2025)
+- **Onde:** UFMG — Diretrizes para normalização de trabalhos acadêmicos, p. 29
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória; fonte ainda não conferida por pessoa.
 - **Validação humana:** fonte só localizada (leitura automatizada); conferido por: —
 - **O que se espera:** Referências alinhadas à esquerda e com espaçamento simples entre linhas. Esta regra trata só da apresentação; o conteúdo das referências (NBR 6023:2025) é módulo da Fase 4.
@@ -275,10 +321,12 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** ABNT — ABNT NBR 14724, — (base: ABNT NBR 14724:2024)
+- **Onde:** fonte não determinada — —, —
+- **Camada:** não determinada (pesquisa documental pendente)
+- **Correspondência com norma ABNT:** não estabelecida. Origem não determinada. Pesquisa documental pendente: localizar se a exigência está nas Diretrizes UFMG, em norma ABNT ou em nenhuma das duas.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória; fonte ainda não conferida por pessoa.
 - **Validação humana:** hipótese; fonte não localizada; conferido por: —
-- **O que se espera:** Hipótese de validação: a NBR 14724:2024 trata do início das seções primárias em nova página; as Diretrizes UFMG (p. 8) não mencionam. Regra desativada até conferência da norma.
+- **O que se espera:** Pista de pesquisa, não verificada: conferir se alguma fonte (Diretrizes UFMG ou norma ABNT) exige que as seções primárias comecem em nova página. As Diretrizes UFMG (seção 2.2, p. 8) não tratam disso. Regra desativada até a fonte ser localizada e conferida.
 - **Exceções e observações:** —
 - **Comportamento do motor:** Hipótese; sem verificação implementada nesta branch. Gravidade: attention; correção: none.
 
@@ -286,10 +334,12 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
-- **Onde:** ABNT — ABNT NBR 6027, — (base: ABNT NBR 6027:2012)
+- **Onde:** fonte não determinada — —, —
+- **Camada:** não determinada (pesquisa documental pendente)
+- **Correspondência com norma ABNT:** não estabelecida. Origem não determinada. Pesquisa documental pendente: localizar se a exigência está nas Diretrizes UFMG, em norma ABNT ou em nenhuma das duas.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória; fonte ainda não conferida por pessoa.
 - **Validação humana:** hipótese; fonte não localizada; conferido por: —
-- **O que se espera:** Hipótese de validação para a Fase 3 (NBR 6027:2012): sumário gerado por campo e correspondente aos títulos. Desativada até implementação e conferência.
+- **O que se espera:** Pista de pesquisa, não verificada: conferir em que fonte (Diretrizes UFMG ou norma ABNT) estão as exigências para o sumário. Esboço da verificação: sumário gerado por campo e correspondente aos títulos. Desativada até implementação e conferência.
 - **Exceções e observações:** —
 - **Comportamento do motor:** Hipótese; sem verificação implementada nesta branch. Gravidade: attention; correção: none.
 
@@ -300,6 +350,8 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 - **Pode rodar hoje:** sim
 - **Trecho exato da fonte:** **pendente**: colar do PDF
 - **Onde:** NORMALIZA — Verificação auxiliar de integridade (não normativa), —
+- **Camada:** verificação técnica do NORMALIZA
+- **Correspondência com norma ABNT:** não se aplica
 - **Classificação:** informativa (confirmada). Verificação técnica do NORMALIZA, sem força normativa.
 - **Validação humana:** verificação técnica, sem norma; conferido por: —
 - **O que se espera:** Informa quando o documento tem seções com tamanho, margens ou orientação diferentes entre si, para conferência.

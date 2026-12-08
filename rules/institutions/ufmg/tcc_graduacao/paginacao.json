@@ -7,6 +7,7 @@
       "normative_force": "required",
       "normative_force_confirmed": false,
       "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "normative_layer": "ufmg_guideline",
       "title": "Número de página automático",
       "description": "A numeração deve usar campo automático (PAGE) em algarismos arábicos, no canto superior direito, exibida a partir da primeira página textual. Esta versão verifica a existência do campo no cabeçalho e o alinhamento; a página inicial exibida só é confirmável após renderização.",
       "check": "pagination.page_field",
@@ -33,12 +34,19 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "norm": "ABNT NBR 14724:2024",
         "page": 8,
         "section": "2.2",
         "location": "seção 2.2, p. 8",
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "medium",
       "validation": {
@@ -56,6 +64,7 @@
       "normative_force": "required",
       "normative_force_confirmed": false,
       "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "normative_layer": "ufmg_guideline",
       "title": "Número de página: fonte menor",
       "description": "Paginação em fonte 10 ou 11. Faz parte do grupo: Fonte 10 ou 11 e espaçamento simples para citações com mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas.",
       "check": "pagination.number_size",
@@ -82,12 +91,19 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "norm": "ABNT NBR 14724:2024",
         "page": 8,
         "section": "2.2",
         "location": "seção 2.2, p. 8",
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "high",
       "validation": {

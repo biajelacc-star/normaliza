@@ -21,6 +21,23 @@ STATUS = {
 }
 
 
+LAYER = {
+    "abnt_requirement": "exigência expressa em norma ABNT",
+    "ufmg_guideline": "orientação institucional das Diretrizes UFMG",
+    "course_unit_specific": "instrução específica do curso, da unidade ou do orientador",
+    "normaliza_technical": "verificação técnica do NORMALIZA",
+    "undetermined": "não determinada (pesquisa documental pendente)",
+}
+
+
+def _abnt(basis: dict) -> str:
+    if basis["status"] == "verified":
+        return f"{basis['norm']}, {basis['location']} (conferida)"
+    if basis["status"] == "not_applicable":
+        return "não se aplica"
+    return "não estabelecida. " + (basis.get("note") or "Pendente de conferência.")
+
+
 def _fmt_rule(r: dict) -> list[str]:
     src, val = r["source"], r["validation"]
     force = FORCE[r["normative_force"]] + (" (confirmada)" if r["normative_force_confirmed"] else " (provisória, confirmar)")
@@ -35,7 +52,9 @@ def _fmt_rule(r: dict) -> list[str]:
         "",
         f"- **Pode rodar hoje:** {'sim' if r['enabled'] else 'não'}",
         f"- **Trecho exato da fonte:** {excerpt}",
-        f"- **Onde:** {src.get('institution')} — {src.get('document')}, {where}" + (f" (base: {src['norm']})" if src.get("norm") else ""),
+        f"- **Onde:** {src.get('institution') or 'fonte não determinada'} — {src.get('document') or '—'}, {where}",
+        f"- **Camada:** {LAYER[r['normative_layer']]}",
+        f"- **Correspondência com norma ABNT:** {_abnt(r['abnt_basis'])}",
         f"- **Classificação:** {force}. {r['normative_force_basis']}",
         f"- **Validação humana:** {STATUS[val['status']]}; conferido por: {who}",
         f"- **O que se espera:** {r['description']}",

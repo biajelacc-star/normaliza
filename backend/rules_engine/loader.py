@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .verification import EXECUTABLE_STATUSES, execution_gaps, status_record_gaps
+from .verification import EXECUTABLE_STATUSES, abnt_basis_problems, execution_gaps, layer_problems, status_record_gaps
 
 ROOT = Path(__file__).resolve().parents[2]
 PROFILES_DIR = ROOT / "profiles"
@@ -12,7 +12,7 @@ PROFILES_DIR = ROOT / "profiles"
 REQUIRED_RULE_KEYS = {
     "id", "normative_force", "normative_force_confirmed", "normative_force_basis", "title", "description",
     "check", "expected_value", "severity", "automation", "conditions", "exceptions", "engine_behavior",
-    "source", "confidence", "validation", "enabled",
+    "source", "confidence", "validation", "enabled", "normative_layer", "abnt_basis",
 }
 SEVERITIES = {"critical", "error", "attention", "suggestion"}
 AUTOMATIONS = {"safe", "assisted", "none"}
@@ -46,6 +46,11 @@ def validate_rule(rule: dict) -> None:
     # Requisito condicional não é erro sem confirmação da condição.
     if force == "conditional" and rule["severity"] in {"error", "critical"}:
         raise RuleConfigError(f"Regra {rule['id']} (conditional) não pode ter gravidade de erro.")
+
+    # Origem da exigência: camada e correspondência ABNT (critério em verification.py).
+    provenance = layer_problems(rule) + abnt_basis_problems(rule)
+    if provenance:
+        raise RuleConfigError(f"Regra {rule['id']}: origem normativa incoerente: {'; '.join(provenance)}.")
 
     # Coerência mínima por status (critério em verification.py, sem cópia local).
     status_gaps = status_record_gaps(rule)

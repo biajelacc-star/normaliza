@@ -27,7 +27,7 @@
     {"layer": "course", "description": "Não informado. Requisitos dependentes de curso são sinalizados como Atenção."},
     {"layer": "assignment", "description": "Sem instruções de professor cadastradas."}
   ],
-  "scope_notice": "Este perfil aplica as Diretrizes gerais da UFMG e normas ABNT. Ele não inclui exigências do seu curso, da sua unidade nem do seu orientador, que podem ser diferentes ou adicionais. Confirme essas exigências antes de entregar.",
+  "scope_notice": "Este perfil aplica as Diretrizes gerais da UFMG. A correspondência de cada regra com normas ABNT ainda não foi conferida e não é presumida. O perfil não inclui exigências do seu curso, da sua unidade nem do seu orientador, que podem ser diferentes ou adicionais. Confirme essas exigências antes de entregar.",
   "notes": [
     "Curso e unidade não informados: o perfil aplica apenas regras gerais com fonte localizada.",
     "Ficha catalográfica não é presumida obrigatória para TCC de graduação (Diretrizes UFMG, p. 10, remete às normas de cada curso).",

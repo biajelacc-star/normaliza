@@ -7,6 +7,7 @@
       "normative_force": "required",
       "normative_force_confirmed": false,
       "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "normative_layer": "ufmg_guideline",
       "title": "Papel A4",
       "description": "Papel A4, com orientação retrato como padrão.",
       "check": "page.size",
@@ -34,12 +35,19 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "norm": "ABNT NBR 14724:2024",
         "page": 8,
         "section": "2.2",
         "location": "seção 2.2, p. 8",
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "high",
       "validation": {
@@ -59,6 +67,7 @@
       "normative_force": "required",
       "normative_force_confirmed": false,
       "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "normative_layer": "ufmg_guideline",
       "title": "Margem superior",
       "description": "Margem superior de 3 cm.",
       "check": "page.margin",
@@ -88,12 +97,19 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "norm": "ABNT NBR 14724:2024",
         "page": 8,
         "section": "2.2",
         "location": "seção 2.2, p. 8",
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "high",
       "validation": {
@@ -113,6 +129,7 @@
       "normative_force": "required",
       "normative_force_confirmed": false,
       "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "normative_layer": "ufmg_guideline",
       "title": "Margem esquerda",
       "description": "Margem esquerda de 3 cm.",
       "check": "page.margin",
@@ -143,12 +160,19 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "norm": "ABNT NBR 14724:2024",
         "page": 8,
         "section": "2.2",
         "location": "seção 2.2, p. 8",
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "high",
       "validation": {
@@ -168,6 +192,7 @@
       "normative_force": "required",
       "normative_force_confirmed": false,
       "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "normative_layer": "ufmg_guideline",
       "title": "Margem inferior",
       "description": "Margem inferior de 2 cm.",
       "check": "page.margin",
@@ -197,12 +222,19 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "norm": "ABNT NBR 14724:2024",
         "page": 8,
         "section": "2.2",
         "location": "seção 2.2, p. 8",
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "high",
       "validation": {
@@ -222,6 +254,7 @@
       "normative_force": "required",
       "normative_force_confirmed": false,
       "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "normative_layer": "ufmg_guideline",
       "title": "Margem direita",
       "description": "Margem direita de 2 cm.",
       "check": "page.margin",
@@ -251,12 +284,19 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "norm": "ABNT NBR 14724:2024",
         "page": 8,
         "section": "2.2",
         "location": "seção 2.2, p. 8",
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "high",
       "validation": {
@@ -276,6 +316,7 @@
       "normative_force": "conditional",
       "normative_force_confirmed": false,
       "normative_force_basis": "Proposta: retrato é o padrão e paisagem é permitida sob condição (informação impossível em retrato). Confirmar no trecho literal.",
+      "normative_layer": "ufmg_guideline",
       "title": "Orientação da página",
       "description": "Retrato é o padrão. A orientação paisagem pode ser usada para qualquer informação impossível de representar em retrato, não apenas quadros, figuras e tabelas.",
       "check": "page.orientation",
@@ -300,12 +341,19 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "norm": "ABNT NBR 14724:2024",
         "page": 8,
         "section": "2.2",
         "location": "seção 2.2, p. 8",
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "high",
       "validation": {
@@ -325,6 +373,7 @@
       "normative_force": "informational",
       "normative_force_confirmed": true,
       "normative_force_basis": "Verificação técnica do NORMALIZA, sem força normativa.",
+      "normative_layer": "normaliza_technical",
       "title": "Seções com configuração distinta",
       "description": "Informa quando o documento tem seções com tamanho, margens ou orientação diferentes entre si, para conferência.",
       "check": "page.distinct_sections",
@@ -344,10 +393,17 @@
         "document": "Verificação auxiliar de integridade (não normativa)",
         "edition": null,
         "year": null,
-        "norm": null,
         "location": null,
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_applicable",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Verificação técnica do NORMALIZA; não corresponde a norma."
       },
       "confidence": "high",
       "validation": {

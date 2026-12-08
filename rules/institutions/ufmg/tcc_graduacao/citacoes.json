@@ -7,6 +7,7 @@
       "normative_force": "conditional",
       "normative_force_confirmed": false,
       "normative_force_basis": "Proposta: exigência aplicável sob a condição de a citação ter mais de três linhas, que o sistema não confirma sozinho. Confirmar no trecho literal.",
+      "normative_layer": "ufmg_guideline",
       "title": "Citação longa: fonte menor e espaço simples",
       "description": "Citações com mais de três linhas em fonte 10 ou 11 e espaçamento simples. Faz parte do grupo: Fonte 10 ou 11 e espaçamento simples para citações com mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas.",
       "check": "long_quote.small_text",
@@ -40,12 +41,19 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "norm": "ABNT NBR 10520:2023",
         "page": 8,
         "section": "2.2",
         "location": "seção 2.2, p. 8",
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "medium",
       "validation": {
@@ -65,6 +73,7 @@
       "normative_force": "recommended",
       "normative_force_confirmed": true,
       "normative_force_basis": "Confirmado na conferência: as Diretrizes recomendam o recuo de 4 cm para citações longas.",
+      "normative_layer": "ufmg_guideline",
       "title": "Citação longa: recuo de 4 cm (recomendação)",
       "description": "Para citações com mais de três linhas, as Diretrizes recomendam recuo de 4 cm à esquerda.",
       "check": "long_quote.indent",
@@ -95,12 +104,19 @@
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "norm": "ABNT NBR 10520:2023",
         "page": 8,
         "section": "2.2",
         "location": "seção 2.2, p. 8",
         "excerpt": null,
         "excerpt_verified": false
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false,
+        "note": "Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma."
       },
       "confidence": "medium",
       "validation": {

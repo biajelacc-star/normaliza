@@ -107,4 +107,5 @@ def test_source_located_requires_location():
 def test_shipped_profile_has_no_active_normative_rule():
     active = [r for r in load_profile("UFMG_TCC_GRADUACAO")["rules"] if r["enabled"]]
     assert all(r["validation"]["status"] == "auxiliary_check" for r in active)
-    assert all(r["source"]["institution"] == "NORMALIZA" and not r["source"]["norm"] for r in active)
+    assert all(r["source"]["institution"] == "NORMALIZA" and r["normative_layer"] == "normaliza_technical"
+               and r["abnt_basis"]["status"] == "not_applicable" and not r["abnt_basis"]["norm"] for r in active)
