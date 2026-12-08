@@ -1,83 +1,86 @@
-# Estado do MVP do NORMALIZA (08/12/2026)
+# NORMALIZA — versão candidata 0.2.0-rc1 (08/12/2026)
 
-- **Branch:** `fix/inventario-e-coerencia-motor`, local, sem push nem merge. A `main` continua em `5de5d81`.
-- **Linha de base:** commit `67b2e59`, 492 testes passando (com 2 de interface), TypeScript e ESLint sem erros.
-- **Agora:** 503 testes passando (`NORMALIZA_E2E=1 scripts/run_tests.sh`, log em `reports/`), TypeScript e ESLint sem erros.
+- **Branch:** `fix/inventario-e-coerencia-motor`, local, sem push, merge ou deploy. A `main` continua em `5de5d81`.
+- **Marca:** tag local `v0.2.0-rc1`, não enviada.
+- **Situação normativa:** a versão é candidata no plano técnico, mas **não está normativamente concluída**:
+  - nenhuma regra normativa está ativa;
+  - nenhuma tem trecho literal conferido;
+  - a leitura não foi validada com trabalhos reais.
+
+## Como foi verificada
+
+| Comando | Resultado |
+|---|---|
+| `NORMALIZA_E2E=1 scripts/run_tests.sh` | **562 testes passaram**, 0 falhas, 0 pulados (log `reports/pytest_20261208T212259Z.log`, commit `4df881a`) |
+| `npx tsc --noEmit`, `npx eslint src`, `npx next build` (frontend) | Sem erros; build de produção gerado |
+| `python3 backend/cli.py diagnosticar` e `corrigir --todas-seguras` | Diagnóstico gerado (código 0); sem nada corrigível, termina com explicação (código 3) |
+| `python3 scripts/validate_documents.py` (6 sintéticos) | Todos lidos, integridade e PDF aprovados (código 0) |
+
+### Cenários cobertos, por área
+
+| Área | Testes | O que garantem |
+|---|---|---|
+| Motor de regras | 355 | <ul><li>Contrato único carregador/motor, com sabotagens.</li><li>Inventário igual aos arquivos.</li><li>Regra sem verificação não executa.</li><li>Origem e correspondência ABNT só com evidência.</li><li>Páginas impressa e do PDF.</li><li>Critério técnico separado do normativo.</li><li>Declarado igual ao executado (sonda por regra).</li><li>Fluxo de conferência.</li></ul> |
+| Formatação | 77 | Cada verificação contra documentos que violam e que cumprem; alternativas como escolha; grupo de fonte menor; leitura de layout; verificações técnicas novas |
+| Integridade e API | 108 | <ul><li>Upload seguro e limites.</li><li>Fluxo completo pela API: perfil real e conferência simulada.</li><li>Preservação de objetos.</li><li>Registro e relatório iguais ao XML alterado.</li><li>Reversão e reprodutibilidade.</li><li>Linha de comando.</li></ul> |
+| Renderização | 9 | PDF fiel: texto, imagens, OLE; fail-closed |
+| Regressão | 9 | Correções não invadem outros elementos; diagnóstico determinístico; bateria de validação |
+| Referências | 2 | Apresentação da lista de referências (REF-001) em documentos com e sem problemas |
+| Interface (navegador) | 2 | <ul><li>Perfil real: ocorrência técnica, regras não aplicadas com motivo, relatório baixado.</li><li>Correção pela tela: escolha da fonte, margem, cópia gerada pela API real com conferência do PDF, download do DOCX.</li></ul> |
 
 ## Estado por componente
 
-| Etapa / componente | Estado | Evidência |
-|---|---|---|
-| **1. Envio** (DOCX, limites, rejeição de .doc/.docm/senha/ZIP bomb/DTD, taxa, isolamento) | Concluído e testado | `test_upload_validation.py`, `test_api.py`, `test_processing_limits.py` |
-| **2. Leitura** (seções, estilos efetivos, títulos, regiões, tabelas, imagens, legendas, notas, cabeçalhos, campos) | Implementado, mas precisa de validação com trabalhos reais | Testado só com documentos gerados nos testes; falta uma amostra de DOCX reais de estudantes (Word, LibreOffice, Google Docs) |
-| Elementos não avaliados (caixas de texto, tabelas, equações, SmartArt, gráficos, OLE, controles, notas de fim, alterações controladas) | Concluído e testado: são declarados e preservados | `coverage.py`; `test_mvp_flow.py`; `test_objects_preservation.py` |
-| Avaliação desses elementos | Não implementado | Fora do escopo do MVP; aparece em "Não avaliado nesta versão" |
-| Proteção do original | Concluído e testado | Original somente leitura; cada cópia parte dele; teste compara bytes |
-| **3. Diagnóstico**: motor (carregamento, trava, critério único, rótulos de origem, força e critério técnico) | Concluído e testado | `tests/rules_engine/`: contrato, paridade, implementação, declarado × executado |
-| Diagnóstico: regras normativas | Bloqueado por decisão normativa | 25 regras desligadas até conferência literal e páginas (ver abaixo) |
-| **4. Revisão** (interface: ocorrências, detalhe com fonte, abrangência, força, regras aplicadas e não aplicadas com motivo, limitações) | Concluído e testado | `tests/e2e/test_ui_flow.py` (perfil real) |
-| **5. Correção** (só autorizadas, alternativas por escolha, integridade estrita, PDF comparado, registro) | Implementado e testado com conferência simulada; no perfil real, bloqueado por decisão normativa | `test_mvp_flow.py`; e2e de correção pela interface; `test_alternatives.py`; integridade |
-| **6. Exportação: DOCX corrigido** | Concluído e testado | API, CLI e e2e (download) |
-| Exportação: PDF de conferência | Concluído e testado; depende do LibreOffice no servidor | `test_render.py`; o e2e confere o link |
-| Exportação: relatório do diagnóstico (Markdown) | Concluído e testado | `GET /report?download=1`; botão na interface |
-| Exportação: relatório da revisão | Concluído e testado | Correções com status e opção escolhida, pendências, integridade, limitações |
-| Relatório em PDF ou DOCX | Não implementado | Hoje só em Markdown |
-| Linha de comando | Concluído e testado | `test_mvp_flow.py` |
-| Usuários, autenticação e retenção dos arquivos | Não implementado | Arquivos ficam em `storage/` até "Excluir do servidor"; acesso por ID aleatório, sem login |
-| Implantação (deploy) | Não implementado | Sem autorização para publicar |
-
-## O que foi corrigido nesta etapa
-
-1. **Elementos não avaliados eram ignorados em silêncio.** Agora aparecem no diagnóstico, no relatório e na interface.
-2. **Relatório do diagnóstico.** Antes só existia depois de gerar uma cópia corrigida, o que é impossível sem regra corrigível. Agora pode ser baixado a qualquer momento.
-3. **Relatório incompleto.** Agora traz a seção "Limitações desta análise", o motivo de cada regra não aplicada e, em cada correção, o status e a opção escolhida.
-4. **Interface.**
-   - Estado vazio explica que "nenhuma ocorrência" não significa conformidade.
-   - Painel com as regras aplicadas e as não aplicadas, com o motivo.
-   - Botão "seguras" desabilitado quando não há o que corrigir.
-   - Lista das correções aplicadas.
-   - Marcas "critério técnico" e "conferência manual".
-   - O texto do perfil deixou de prometer ABNT.
-5. **Linha de comando.** `corrigir` sem nada corrigível agora explica o motivo.
-6. **Avisos.** Distinguem regra que aguarda conferência de regra sem verificação implementada.
-7. **Pendências normativas da orientação de conclusão:**
-   - **EST-001:** o critério técnico (marcadores) ficou separado da presença dos elementos, sem reclassificar;
-   - **REF-001:** a descrição não cita mais NBR;
-   - **TIT-001 e TIT-002:** a divergência entre o texto e os modelos foi registrada, sem solução adotada;
-   - **CIT-001, TIP-006, TIP-007, NUM-002:** já não impunham 10 pt (commits `4f72d90` e `9d68522`);
-   - **páginas, NUM-001/SUM-001 e EST-002:** resolvidos na etapa anterior.
+| Componente | Estado |
+|---|---|
+| Envio e proteções de upload | Concluído e testado |
+| Leitura: títulos, regiões, tabelas, imagens, legendas, notas, cabeçalhos **e rodapés**, quebras de página e de seção, paisagem, sumário (campo e estilo), número de página (tamanho, formato) | Implementado, testado com sintéticos; **precisa de validação com trabalhos reais** |
+| Elementos não avaliados (caixas de texto, tabelas internas, equações, SmartArt, gráficos, OLE, controles, notas de fim, alterações controladas) | Concluído e testado: declarados e preservados; não avaliados |
+| Proteção do original | Concluído e testado |
+| Motor de regras e trava de conferência | Concluído e testado |
+| Diagnóstico com regras normativas | **Bloqueado por decisão normativa** (conferência pendente) |
+| Revisão na interface | Concluído e testado |
+| Correção autorizada | Implementada e testada com conferência simulada; no perfil real, **bloqueada por decisão normativa** |
+| Exportação: DOCX, PDF de conferência, relatório do diagnóstico, relatório da revisão, histórico JSON | Concluído e testado |
+| Bateria de validação com documentos reais | Implementada; **0 documentos reais testados** (nenhum fornecido) |
+| Fluxo de conferência e aprovação (`scripts/conference.py`) | Concluído e testado; aguarda as evidências |
+| Relatório em PDF ou DOCX; usuários, login e retenção automática; deploy | Não implementado (fora do escopo do MVP) |
 
 ## Estado das 26 regras
 
-O quadro completo, regra por regra, está em `VERIFICACAO_HUMANA.md`.
+Nenhuma regra normativa está ativa. Nesta etapa não mudou nenhuma força normativa, status de validação ou ativação.
 
-| Situação | Regras |
-|---|---|
-| Ativa (verificação técnica, não normativa) | PAG-007 |
-| Conteúdo conferido; faltam trecho literal e páginas | PAG-001…006, TIP-001…007, TIT-001…003, CIT-001, CIT-002 (18) |
-| Conteúdo conferido, sem verificação implementada | NUM-002 |
-| Fonte só localizada por leitura automatizada | NUM-001, EST-001, EST-002, REF-001 |
-| Origem não determinada e sem verificação implementada | TIT-004, SUM-001 |
+| Situação | Regras | Verificação no motor |
+|---|---|---|
+| Ativa, técnica (não normativa) | PAG-007 | sim |
+| Conteúdo conferido; faltam trecho literal, páginas e (nas provisórias) classificação | PAG-001…006, TIP-001…007, TIT-001…003, CIT-001, CIT-002, NUM-002 (19) | sim; NUM-002 implementada nesta etapa |
+| Fonte só localizada por leitura automatizada | NUM-001, EST-001, EST-002, REF-001 | sim |
+| Origem não determinada | SUM-001 | só os critérios técnicos |
+| Origem não determinada | TIT-004 | não |
 
-Nenhuma regra normativa foi ativada. Nenhuma força normativa, status de validação ou ativação mudou nesta etapa.
+Fichas para aprovação: `CONFERENCIA_REGRAS.md`. Registro completo: `VERIFICACAO_HUMANA.md`.
 
-## O que impede uma primeira versão utilizável
+## Limitações conhecidas
 
-1. **Conferência humana (Bianca).** Com o perfil real, o usuário recebe hoje uma única verificação técnica e nenhuma correção. Para cada regra a ativar, falta:
-   - o trecho literal;
-   - a página impressa e a do PDF;
-   - a confirmação das classificações provisórias;
-   - a autorização de ativação.
+1. **Sem regra normativa conferida**, o usuário real recebe só a verificação técnica (PAG-007) e a lista das regras não aplicadas, com o motivo. Não recebe nenhuma correção. Isso é intencional até a aprovação.
+2. **Leitura não validada com trabalhos reais:**
+   - títulos sem estilo de título não são reconhecidos;
+   - citação longa só é reconhecida por estilo ou recuo de 3 cm ou mais;
+   - legendas fora do padrão "Figura 1" ou "Tabela 1" escapam.
 
-   As 18 regras com conteúdo já conferido e verificação implementada são as mais próximas.
-2. **Decisão de produto.** Você escreveu que "regras pendentes podem continuar cadastradas e disponíveis para revisão". Hoje elas aparecem só na lista "não aplicadas", sem examinar o documento. Há duas alternativas:
-   - **A.** Manter assim.
-   - **B.** Criar um modo de prévia, que executa as regras com conteúdo conferido e mostra as ocorrências como "não confirmadas", sem correção.
+   Os riscos de cada regra estão nas fichas.
+3. **O que não é avaliado:** a página em que a numeração começa a aparecer e o número de linhas de uma citação. Os dois dependem da renderização e geram aviso de conferência manual.
+4. **Correções limitadas ao corpo do documento:**
+   - NUM-002 (cabeçalho) e TIP-006 (notas) só diagnosticam;
+   - parágrafos com formatação controlada pendente não são corrigidos.
+5. **O PDF de conferência depende do LibreOffice instalado no servidor.** Sem ele, a cópia não é entregue (fail-closed).
+6. **Arquivos ficam no servidor** até "Excluir do servidor". Não há login nem expiração automática.
 
-   B contraria a trava da auditoria ("regra sem conferência não produz achado") e só pode ser feito com sua decisão.
-3. **Validação da leitura com trabalhos reais.** É preciso uma amostra anonimizada de DOCX de estudantes para medir falsos positivos (citação longa, legenda, títulos sem estilo).
-4. **Hospedagem.** Para mais de um usuário, faltam autenticação ou link privado com expiração, retenção automática dos arquivos e implantação com LibreOffice.
-5. **Verificações ausentes:**
-   - NUM-002, que pode ser implementada quando você aprovar;
-   - algarismos arábicos (NUM-001);
-   - TIT-004 e SUM-001, depois que a fonte for localizada.
+## O que falta para a primeira versão utilizável
+
+1. **Bianca:**
+   - preencher `conferencia/evidencias_modelo.json` com trecho literal, página impressa, página do PDF e confirmação de classificação;
+   - aplicar com `scripts/conference.py aplicar … --gravar`;
+   - autorizar, regra por regra, a ativação.
+2. **Bianca:** fornecer de 5 a 10 trabalhos reais anonimizados para a bateria (`VALIDACAO_DOCUMENTOS.md`), de preferência com gabarito, e avaliar os falsos positivos antes de ativar.
+3. **Decisões em aberto:** alcance de TIT-001 sobre títulos sem indicativo numérico; divergência entre texto e modelos em TIT-001 e TIT-002; organização de EST-001; fonte de TIT-004 e SUM-001.
+4. **Para mais de um usuário:** login ou link com expiração, retenção automática e implantação com LibreOffice. Depende da sua autorização.

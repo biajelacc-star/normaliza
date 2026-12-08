@@ -4,7 +4,7 @@ Plataforma de revisão técnica e normalização de trabalhos acadêmicos. O est
 
 **Versão 0.1 + auditoria** — primeiro fluxo vertical, perfil `UFMG_TCC_GRADUACAO` (ABNT + Diretrizes UFMG, 3. ed., 2025).
 
-> **Estado atual:** o fluxo completo funciona (envio, leitura, diagnóstico, revisão, correção autorizada, exportação), mas nenhuma regra normativa está ativa. 19 têm o conteúdo conferido por Bianca e aguardam trecho literal e páginas; as demais aguardam conferência ou implementação (`documentation/VERIFICACAO_HUMANA.md`). Até lá, o diagnóstico mostra só a verificação técnica, lista as regras não aplicadas com o motivo e avisa que ausência de ocorrência não significa conformidade. Estado por componente: `documentation/ESTADO_MVP.md`.
+> **Estado atual (versão candidata 0.2.0-rc1, tag local):** o fluxo completo funciona e está testado (562 testes, incluindo 2 pela interface): envio, leitura, diagnóstico, revisão, correção autorizada e exportação. **Ainda não está normativamente concluída:** nenhuma regra normativa está ativa até a conferência literal (`documentation/CONFERENCIA_REGRAS.md`), e a leitura não foi validada com trabalhos reais (`documentation/VALIDACAO_DOCUMENTOS.md`). Estado, limitações e o que falta: `documentation/ESTADO_MVP.md`.
 
 ## Rodar
 
@@ -29,7 +29,7 @@ python cli.py corrigir ~/tcc.docx --todas-seguras      # gera tcc_NORMALIZA.docx
 
 Testes: `scripts/run_tests.sh` (grava log em `reports/`); com interface: `NORMALIZA_E2E=1 scripts/run_tests.sh`.
 
-## O que a v0.1 faz
+## O que a versão candidata faz
 
 - Recusa com mensagem clara: .doc, .docm, arquivo com senha, corrompido, ZIP bomb, XML com DTD.
 - Lê a estrutura sem reconstruir o documento: seções, estilos efetivos, títulos, regiões pré-textual/textual/pós-textual, tabelas, imagens, notas, links, campos.
@@ -52,6 +52,8 @@ Não escreve, completa nem reescreve conteúdo; não inventa dados bibliográfic
 - `documentation/ROADMAP.md` — próximos passos
 - `documentation/SOURCES.md` — registro de conferência de normas e fontes
 - `documentation/VERIFICACAO_HUMANA.md` — fichas de conferência (gerado; um teste garante que está atualizado)
-- `documentation/ESTADO_MVP.md` — estado real de cada componente e o que falta para a primeira versão utilizável
+- `documentation/ESTADO_MVP.md` — versão candidata: como foi testada, estado de cada componente, limitações e o que falta
+- `documentation/CONFERENCIA_REGRAS.md` — fichas para aprovar as regras conferidas (gerado por `scripts/conference.py`)
+- `documentation/VALIDACAO_DOCUMENTOS.md` — bateria com documentos reais (`scripts/validate_documents.py`) e o que ainda não foi validado
 - `documentation/INVENTARIO_REGRAS.md` — as 26 regras, origem e histórico
 - `documentation/AUDITORIA_TECNICA_2026-12-08.md` e `AUDITORIA_RESPOSTA_2026-12-08.md` — auditoria e andamento
