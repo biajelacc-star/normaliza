@@ -4,7 +4,7 @@ Plataforma de revisão técnica e normalização de trabalhos acadêmicos. O est
 
 **Versão 0.1 + auditoria** — primeiro fluxo vertical, perfil `UFMG_TCC_GRADUACAO` (ABNT + Diretrizes UFMG, 3. ed., 2025).
 
-> **Estado atual:** nenhuma regra normativa está ativa. As regras tiveram a fonte localizada por leitura automatizada e aguardam conferência humana (`documentation/VERIFICACAO_HUMANA.md`). Até lá, o diagnóstico mostra só a verificação técnica e avisa que ausência de ocorrência não significa conformidade.
+> **Estado atual:** o fluxo completo funciona (envio, leitura, diagnóstico, revisão, correção autorizada, exportação), mas nenhuma regra normativa está ativa. 19 têm o conteúdo conferido por Bianca e aguardam trecho literal e páginas; as demais aguardam conferência ou implementação (`documentation/VERIFICACAO_HUMANA.md`). Até lá, o diagnóstico mostra só a verificação técnica, lista as regras não aplicadas com o motivo e avisa que ausência de ocorrência não significa conformidade. Estado por componente: `documentation/ESTADO_MVP.md`.
 
 ## Rodar
 
@@ -35,7 +35,8 @@ Testes: `scripts/run_tests.sh` (grava log em `reports/`); com interface: `NORMAL
 - Lê a estrutura sem reconstruir o documento: seções, estilos efetivos, títulos, regiões pré-textual/textual/pós-textual, tabelas, imagens, notas, links, campos.
 - Tem 25 regras normativas cadastradas (página, margens, tipografia, parágrafo, títulos, citação longa, paginação, estrutura, apresentação das referências), todas travadas até conferência humana, e 1 verificação técnica ativa. A v0.1 tinha 22 normativas; a conferência de 08/12/2026 acrescentou três. Origem de cada regra: `documentation/INVENTARIO_REGRAS.md`. Fichas de conferência, com implementação, localização (página impressa e do PDF separadas), conferência literal, aprovação e ativação em etapas distintas: `documentation/VERIFICACAO_HUMANA.md`.
 - Gera cópia corrigida só com as ocorrências marcadas, confere integridade por comparação estrutural estrita e confere o PDF da cópia contra o do original; se qualquer conferência falhar ou for inconclusiva, a cópia não é entregue.
-- Exporta DOCX, PDF, relatório em Markdown e histórico em JSON.
+- Exporta DOCX, PDF, relatório em Markdown (do diagnóstico, a qualquer momento, e de cada revisão) e histórico em JSON.
+- Declara, sem descartar, o que não avalia: caixas de texto, tabelas, equações, SmartArt, gráficos, objetos OLE, notas de fim, alterações controladas.
 
 ## O que não faz (por princípio)
 
@@ -50,5 +51,7 @@ Não escreve, completa nem reescreve conteúdo; não inventa dados bibliográfic
 - `documentation/TEST_PLAN.md` — testes e critérios de aceite
 - `documentation/ROADMAP.md` — próximos passos
 - `documentation/SOURCES.md` — registro de conferência de normas e fontes
-- `documentation/VERIFICACAO_HUMANA.md` — lista para conferir e ativar cada regra
+- `documentation/VERIFICACAO_HUMANA.md` — fichas de conferência (gerado; um teste garante que está atualizado)
+- `documentation/ESTADO_MVP.md` — estado real de cada componente e o que falta para a primeira versão utilizável
+- `documentation/INVENTARIO_REGRAS.md` — as 26 regras, origem e histórico
 - `documentation/AUDITORIA_TECNICA_2026-12-08.md` e `AUDITORIA_RESPOSTA_2026-12-08.md` — auditoria e andamento
