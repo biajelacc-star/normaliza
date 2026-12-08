@@ -21,7 +21,10 @@ Os valores esperados (3 cm, 12 pt, 1,5…) vivem no JSON. O código só sabe *co
 | `severity` | `critical`, `error`, `attention`, `suggestion`. |
 | `automation` | `safe`, `assisted` ou `none`. |
 | `conditions`, `exceptions` | Onde a regra se aplica e exceções conhecidas. |
-| `source` | Instituição, documento, edição, ano, norma de base, localização (página/seção). |
+| `source` | Instituição, documento (título completo), edição, ano, `section`, `page_printed` e `page_pdf` (`{status, value, note}`), `locator` (sem número de página), trecho literal. |
+| `normative_layer`, `abnt_basis` | Origem da exigência e correspondência com a ABNT, só com evidência. |
+| `criteria` (opcional) | Critérios internos `normative` ou `technical`, com base e se estão implementados (NUM-001, SUM-001). |
+| `open_questions` (opcional) | Pendências documentais mostradas nas fichas. |
 | `confidence` | `high`, `medium`, `low`. |
 | `validation` | `status`, `last_verified_at`, `method`, `tests`. |
 | `enabled` | Só `true` com `human_verified` (ou `auxiliary_check` para verificação técnica). |
@@ -32,9 +35,10 @@ Duas camadas, independentes:
 
 1. **Carregador** (`loader.validate_rule`) recusa o perfil se:
    - uma regra ativa não estiver em `human_verified` ou `auxiliary_check`;
-   - `human_verified` vier sem `source.location`, `validation.last_verified_at` ou `validation.method`;
+   - `human_verified` vier sem `source.section`, `validation.last_verified_at` ou `validation.method`;
    - `auxiliary_check` tiver norma ou fonte que não seja o próprio NORMALIZA;
-   - `source_located` vier sem localização;
+   - `source_located` vier sem nenhum local (seção, `locator` ou página com número ou nota);
+   - houver campos antigos (`source.page`, `source.location`, `source.norm`), página com número fora do status `recorded`, `not_applicable`/`unavailable` sem justificativa, ou `locator` com número de página;
    - `recommended`/`informational` forem `error`/`critical` ou tiverem correção `safe`;
    - `conditional` for `error`/`critical`;
    - houver campos ausentes, valores inválidos ou IDs repetidos.
@@ -47,12 +51,17 @@ Quando há regras travadas, o diagnóstico traz o aviso: *a ausência de ocorrê
 | Campo | Onde fica |
 |---|---|
 | Trecho exato da fonte | `source.excerpt` + `source.excerpt_verified: true` |
-| Página e seção | `source.page`, `source.section` |
+| Publicação | `source.document` (título completo), `source.edition`, `source.year` |
+| Seção ou subseção | `source.section` |
+| Página impressa | `source.page_printed`: `recorded`, `not_applicable` ou `unavailable` (com justificativa); `pending` bloqueia |
+| Página do PDF | `source.page_pdf`: idem |
+| Localização suficiente | seção e ao menos uma página registrada; se nenhuma paginação se aplica, `locator` |
 | Classificação (obrigatória, recomendada, condicional) | `normative_force` + `normative_force_confirmed: true` + `normative_force_basis` |
 | Validação humana | `validation.status: human_verified`, `verified_by`, `last_verified_at`, `method` |
-| Localização | `source.location` |
 | Exceções e observações | `exceptions` |
 | Comportamento esperado do motor | `engine_behavior` |
+
+Página impressa e página do PDF nunca são confundidas nem estimadas: só `recorded` tem número, e a falta justificada de uma delas não bloqueia (`tests/rules_engine/test_source_pages.py`). A análise que precedeu a mudança está em `documentation/ANALISE_IMPACTO_CONTRATO_PAGINAS.md`.
 
 O critério está numa função única, `rules_engine/verification.py` (`execution_gaps`), usada pelo carregador (recusa `enabled: true` com lacunas) e pelo motor (não executa regra desligada ou com lacunas, inclusive em perfis montados em memória). Os dois não podem divergir: `tests/rules_engine/test_record_parity.py` remove cada item do registro, um por vez, e confirma que o carregador recusa e o motor bloqueia, sem ocorrência nem correção. Também bloqueia regra normativa marcada como `auxiliary_check`.
 
@@ -61,14 +70,14 @@ Proteção contra regressão (`tests/rules_engine/test_verification_contract.py`
 ## Estado atual das regras (08/12/2026)
 
 - **Inventário:** 26 regras cadastradas, 25 normativas e 1 técnica. Origem e histórico de cada uma: `documentation/INVENTARIO_REGRAS.md`.
-- **Conferência de Bianca (seção 2.2, p. 8):** 19 regras com conteúdo conferido (`human_verified`, `verified_by: Bianca`), já com os ajustes dela:
+- **Conferência de Bianca (seção 2.2; "página 8" sem indicar se impressa ou do PDF, por isso as duas páginas estão pendentes):** 19 regras com conteúdo conferido (`human_verified`, `verified_by: Bianca`), já com os ajustes dela:
   - retrato é o padrão; paisagem pode ser usada para qualquer informação impossível de representar em retrato;
   - fonte Arial ou Times New Roman, tamanho 12, entrelinha 1,5 e justificado são **sugestões** (`recommended`, confirmadas): nunca geram Erro nem correção automática sem escolha;
   - separação de parágrafos: espaço de 1,5 cm **ou** recuo de 1,25 cm à esquerda, sem impor "primeira linha"; o motor aceita as duas leituras do recuo e o usuário escolhe na correção;
   - fonte 10 ou 11 e espaço simples para citações longas, notas, paginação, legendas e fontes de ilustrações/tabelas (regras TIP-006, TIP-007, CIT-001, NUM-002); recuo de 4 cm da citação longa é **recomendação** (CIT-002);
   - títulos: primária em caixa alta, negrito, sem recuo; secundária a quinária com só a primeira letra maiúscula, sem negrito, sem recuo; o tamanho do título não é exigido porque não foi confirmado.
 - **Ainda desligadas:** falta colar o trecho literal de cada regra e confirmar as classificações provisórias.
-- **Só localizadas:** NUM-001 (numeração, não mencionada na conferência), EST-001, EST-002 (p. 10), REF-001 (p. 29).
+- **Só localizadas (leitura automatizada não conferida):** NUM-001 (numeração, não mencionada na conferência), EST-001, EST-002 ("página 10"), REF-001 ("página 29"); os números ficam só em nota.
 - **Hipóteses:** TIT-004, SUM-001.
 - **Roda hoje:** só PAG-007, verificação técnica sem força normativa.
 
@@ -78,7 +87,7 @@ Cada regra tem dois eixos separados:
 - `normative_force`: obrigatória, recomendada, condicional ou informativa;
 - `normative_layer`: de onde vem a exigência. Os valores são `abnt_requirement` (norma ABNT), `ufmg_guideline` (Diretrizes UFMG), `course_unit_specific` (curso, unidade ou orientador), `normaliza_technical` (verificação técnica) e `undetermined` (origem não determinada).
 
-`abnt_basis` só cita norma ABNT com `status: verified` e evidência: norma, localização e trecho conferido. Sem isso fica `not_established`, e nada é mostrado como "base". O carregador recusa `source.norm`, norma sem evidência e camada incoerente com a fonte. O motor não executa regra com origem não determinada.
+`abnt_basis` só cita norma ABNT com `status: verified` e evidência completa: norma e edição, seção, página impressa (quando houver), página do PDF, trecho literal confirmado, quem conferiu e quando. Evidência parcial sem `verified` é recusada. Sem isso fica `not_established`, e nada é mostrado como "base". O carregador recusa `source.norm`, norma sem evidência e camada incoerente com a fonte. O motor não executa regra com origem não determinada.
 
 ## Regra cadastrada, carregada, implementada e executada
 
@@ -100,8 +109,23 @@ Para testar verificações e correções sem ativar regras, `tests/conftest.py` 
 
 1. Conferir a fonte na página indicada (`documentation/VERIFICACAO_HUMANA.md`).
 2. Corrigir o valor esperado, se divergir.
-3. Mudar para `human_verified` com localização exata, data e método; `enabled: true`.
+3. Registrar seção, página impressa e página do PDF (ou a justificativa de cada uma não se aplicar), trecho literal, quem conferiu, data e método; `human_verified`; `enabled: true` só com autorização.
 4. Rodar `scripts/run_tests.sh`.
+
+## Fichas de verificação
+
+`documentation/VERIFICACAO_HUMANA.md` é gerado por `scripts/verification_checklist.py`, e um teste falha se estiver desatualizado. Cada ficha separa cinco etapas:
+1. validação técnica da implementação;
+2. localização da fonte;
+3. conferência literal;
+4. aprovação humana;
+5. autorização para ativação.
+
+Corrigir a estrutura técnica de uma regra não a marca como conferida.
+
+## Critérios técnicos dentro de regras normativas
+
+Quando uma regra mistura exigência da fonte e técnica do NORMALIZA (NUM-001, SUM-001), `criteria` declara cada parte. A ocorrência técnica sai rotulada como "Critério técnico do NORMALIZA (não é exigência da fonte)", com força "não normativa" e gravidade de sugestão. Usar campo automático (PAGE, TOC) nunca é apresentado como obrigação (`tests/rules_engine/test_criteria.py`).
 
 ## Camadas e conflitos
 

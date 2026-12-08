@@ -18,7 +18,9 @@ A contagem anterior, "22 regras normativas", vem da versão v0.1 (commit `5de5d8
 | `5ea7ed1` | 08/12/2026 | Carregador exige coerência entre `enabled` e validação; regras sem conferência desligadas | 22 | 1 | 23 |
 | `f97942c` | 08/12/2026 | Força normativa e alternativas válidas registradas | 22 | 1 | 23 |
 | `9858f1c` | 08/12/2026 | Só formatação uniforme do JSON | 22 | 1 | 23 |
-| `26c2cfb` | 08/12/2026 13:54 | Conferência de Bianca (seção 2.2, p. 8): CIT-001 dividida; TIP-007 e NUM-002 criadas | 25 | 1 | 26 |
+| `26c2cfb` | 08/12/2026 13:54 | Conferência de Bianca (seção 2.2, "página 8"): CIT-001 dividida; TIP-007 e NUM-002 criadas | 25 | 1 | 26 |
+| `930f067`…`44352b1` | 08/12/2026 | Inventário, trava de implementação, alternativas, camadas de origem (branch `fix/inventario-e-coerencia-motor`) | 25 | 1 | 26 |
+| `f6ca491`…atual | 08/12/2026 | Páginas impressa e do PDF separadas; critérios técnicos separados em NUM-001 e SUM-001 (títulos revistos, IDs mantidos); pendências documentais registradas | 25 | 1 | 26 |
 
 A branch `wip/fase3-etapa2` (commit `7a242bf`, pausada) tem mais quatro regras (UFMG-EST-003, EBA-MODA-001, EBA-MODA-002, EBA-MODA-003). Elas não fazem parte deste inventário: aquela branch liga regras sem a trava de conferência e só volta depois de refeita.
 
@@ -32,12 +34,18 @@ Todas vêm do ponto 4 da conferência de Bianca: "fonte 10 ou 11 e espaçamento 
 | UFMG-TIP-007 | Cobertura nova | Legendas e indicação das fontes de ilustrações e tabelas estão no grupo de fonte menor, e a v0.1 não tinha regra para elas. | Não. Usa a mesma função de verificação de CIT-001, mas sobre outros parágrafos (legenda e fonte, não citação). O teste de inventário confere que os alvos não se sobrepõem. |
 | UFMG-NUM-002 | Cobertura nova | A paginação está no mesmo grupo. A v0.1 só verificava se o número é automático e alinhado (NUM-001), não o tamanho. | Não. NUM-001 verifica o campo e o alinhamento; NUM-002, o tamanho da fonte. A verificação de NUM-002 não existe no motor, então a regra fica bloqueada (ver `CORRECOES_2026-12-08_INVENTARIO_E_MOTOR.md`). |
 
-**Decisão pendente de Bianca:** o grupo "fonte 10 ou 11 e espaçamento simples" hoje está dividido em quatro regras (CIT-001, TIP-006, TIP-007, NUM-002), uma por elemento. Há duas formas válidas de organizar:
+**Decisão de Bianca (08/12/2026): manter as quatro regras separadas** (CIT-001, TIP-006, TIP-007, NUM-002), cada uma com aprovação, implementação, verificação e ativação independentes. Funções técnicas podem ser compartilhadas sem misturar alvos, condições ou resultados. `tests/formatting/test_small_text_group.py` confirma isso:
+- TIP-006 tem função própria;
+- CIT-001 e TIP-007 compartilham a função com alvos disjuntos;
+- ligar uma regra não ativa as outras;
+- NUM-002 segue bloqueada sem implementação.
 
-1. **Manter quatro regras (estado atual).** Cada elemento é aprovado e ligado separadamente, e a falta de verificação da paginação não trava as outras três. O trecho literal é o mesmo nas quatro fichas.
-2. **Juntar numa regra só.** Uma ficha de aprovação, mas a regra só poderia ser ligada quando as quatro verificações existissem, e a força normativa precisaria ser a mesma para todos os elementos.
+## Títulos revistos (IDs mantidos)
 
-Nada foi juntado nem renomeado. A escolha fica com Bianca.
+| Regra | Título anterior | Título atual | Justificativa |
+|---|---|---|---|
+| UFMG-NUM-001 | Número de página automático | Paginação: exibição e posição do número | O título apresentava o campo automático como exigência, sem evidência na fonte. O campo agora é critério técnico separado. |
+| UFMG-SUM-001 | Sumário automático e correspondente aos títulos | Sumário correspondente aos títulos | Mesmo motivo: o campo TOC é critério técnico, não exigência. |
 
 ## Tabela completa
 
