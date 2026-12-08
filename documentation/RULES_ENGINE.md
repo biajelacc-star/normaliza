@@ -25,6 +25,7 @@ Os valores esperados (3 cm, 12 pt, 1,5…) vivem no JSON. O código só sabe *co
 | `normative_layer`, `abnt_basis` | Origem da exigência e correspondência com a ABNT, só com evidência. |
 | `criteria` (opcional) | Critérios internos `normative` ou `technical`, com base e se estão implementados (NUM-001, SUM-001). |
 | `open_questions` (opcional) | Pendências documentais mostradas nas fichas. |
+| `false_positive_risks`, `correction_scope` (opcionais) | Riscos conhecidos de falso positivo e o que a correção faz; aparecem em `CONFERENCIA_REGRAS.md`. |
 | `confidence` | `high`, `medium`, `low`. |
 | `validation` | `status`, `last_verified_at`, `method`, `tests`. |
 | `enabled` | Só `true` com `human_verified` (ou `auxiliary_check` para verificação técnica). |
@@ -91,7 +92,7 @@ Cada regra tem dois eixos separados:
 
 ## Regra cadastrada, carregada, implementada e executada
 
-Uma regra pode estar cadastrada e carregada (desligada) sem que sua verificação exista no motor. O critério único (`execution_gaps`) exige que `check` exista em `CHECKS`. Sem isso, o carregador recusa `enabled: true` e o motor bloqueia a regra. `rules_engine/inventory.py` mostra os estágios de cada regra. Hoje TIT-004, SUM-001 e NUM-002 não têm verificação. `tests/rules_engine/test_declared_vs_executed.py` exige uma sonda de violação para cada regra implementada. Detalhes em `documentation/CORRECOES_2026-12-08_INVENTARIO_E_MOTOR.md`.
+Uma regra pode estar cadastrada e carregada (desligada) sem que sua verificação exista no motor. O critério único (`execution_gaps`) exige que `check` exista em `CHECKS`. Sem isso, o carregador recusa `enabled: true` e o motor bloqueia a regra. `rules_engine/inventory.py` mostra os estágios de cada regra. Hoje só TIT-004 não tem verificação (NUM-002 e os critérios técnicos de SUM-001 foram implementados em `3110ca5`; SUM-001 continua bloqueada por origem não determinada). `tests/rules_engine/test_declared_vs_executed.py` exige uma sonda de violação para cada regra implementada. Detalhes em `documentation/CORRECOES_2026-12-08_INVENTARIO_E_MOTOR.md`.
 
 ## Alternativas válidas (`fix_options`)
 
@@ -111,6 +112,10 @@ Para testar verificações e correções sem ativar regras, `tests/conftest.py` 
 2. Corrigir o valor esperado, se divergir.
 3. Registrar seção, página impressa e página do PDF (ou a justificativa de cada uma não se aplicar), trecho literal, quem conferiu, data e método; `human_verified`; `enabled: true` só com autorização.
 4. Rodar `scripts/run_tests.sh`.
+
+## Conferência e aprovação
+
+`scripts/conference.py ficha` gera `CONFERENCIA_REGRAS.md` e o modelo `conferencia/evidencias_modelo.json`. `scripts/conference.py aplicar ARQUIVO [--gravar]` grava as evidências preenchidas por pessoa depois de validar cada regra pelo carregador. Esse comando nunca liga uma regra.
 
 ## Fichas de verificação
 

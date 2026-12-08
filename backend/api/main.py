@@ -38,7 +38,7 @@ RATE_LIMITER = RateLimiter.from_env()
 _PROCESSING_SLOTS = threading.BoundedSemaphore(int(os.environ.get("NORMALIZA_PROCESSING_CONCURRENCY", 4)))
 PROCESSING_QUEUE_WAIT_S = float(os.environ.get("NORMALIZA_PROCESSING_QUEUE_WAIT_S", 30))
 
-app = FastAPI(title="NORMALIZA API", version="0.1.0")
+app = FastAPI(title="NORMALIZA API", version="0.2.0-rc1")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=os.environ.get("NORMALIZA_CORS", "http://localhost:3000").split(","),

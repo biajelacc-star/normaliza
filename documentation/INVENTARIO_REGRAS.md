@@ -20,7 +20,8 @@ A contagem anterior, "22 regras normativas", vem da versão v0.1 (commit `5de5d8
 | `9858f1c` | 08/12/2026 | Só formatação uniforme do JSON | 22 | 1 | 23 |
 | `26c2cfb` | 08/12/2026 13:54 | Conferência de Bianca (seção 2.2, "página 8"): CIT-001 dividida; TIP-007 e NUM-002 criadas | 25 | 1 | 26 |
 | `930f067`…`44352b1` | 08/12/2026 | Inventário, trava de implementação, alternativas, camadas de origem (branch `fix/inventario-e-coerencia-motor`) | 25 | 1 | 26 |
-| `f6ca491`…atual | 08/12/2026 | Páginas impressa e do PDF separadas; critérios técnicos separados em NUM-001 e SUM-001 (títulos revistos, IDs mantidos); pendências documentais registradas | 25 | 1 | 26 |
+| `f6ca491`…`67b2e59` | 08/12/2026 | Páginas impressa e do PDF separadas; critérios técnicos separados em NUM-001 e SUM-001 (títulos revistos, IDs mantidos); pendências documentais registradas | 25 | 1 | 26 |
+| `3c76489`…`v0.2.0-rc1` | 08/12/2026 | Conclusão do MVP: NUM-002 e critérios técnicos de NUM-001 e SUM-001 implementados (sem ativar); riscos de falso positivo e correção permitida registrados nas regras | 25 | 1 | 26 |
 
 A branch `wip/fase3-etapa2` (commit `7a242bf`, pausada) tem mais quatro regras (UFMG-EST-003, EBA-MODA-001, EBA-MODA-002, EBA-MODA-003). Elas não fazem parte deste inventário: aquela branch liga regras sem a trava de conferência e só volta depois de refeita.
 
@@ -38,7 +39,7 @@ Todas vêm do ponto 4 da conferência de Bianca: "fonte 10 ou 11 e espaçamento 
 - TIP-006 tem função própria;
 - CIT-001 e TIP-007 compartilham a função com alvos disjuntos;
 - ligar uma regra não ativa as outras;
-- NUM-002 segue bloqueada sem implementação.
+- NUM-002 ganhou verificação real em `3110ca5` e continua desligada (falta trecho literal e páginas).
 
 ## Títulos revistos (IDs mantidos)
 
