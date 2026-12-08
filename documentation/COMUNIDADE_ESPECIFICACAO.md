@@ -1,6 +1,6 @@
 # Comunidade: Feedbacks e Apoie o NORMALIZA
 
-**Situação:** especificação registrada em 08/12/2026, a pedido de Bianca. **Não implementada.** Fica para a etapa seguinte à conclusão do MVP (ver `ESTADO_MVP.md`). Nada aqui altera o fluxo principal, as regras ou a versão candidata 0.2.0-rc1.
+**Situação:** especificação registrada em 08/12/2026, a pedido de Bianca. **Apoie o NORMALIZA implementado** (branch `feat/apoie-pix`, ver seção 7). Feedbacks, contestação e gestão administrativa: **não implementados**. Fica para a etapa seguinte à conclusão do MVP (ver `ESTADO_MVP.md`). Nada aqui altera o fluxo principal, as regras ou a versão candidata 0.2.0-rc1.
 
 ## 1. Especificação (resumo fiel do pedido)
 
@@ -241,3 +241,26 @@ Implementar agora só adicionaria superfície de risco antes do MVP fechar.
 - GitHub Docs, About sponsorships, fees and taxes: https://docs.github.com/en/enterprise-cloud@latest/sponsors/getting-started-with-github-sponsors/about-github-sponsors
 - Stripe Docs, Pix: https://docs.stripe.com/payments/pix e https://edge-docs.stripe.com/payments/pix
 - Resolução BCB nº 19/2020, como citada por Diário do Pará: https://diariodopara.com.br/seu-bolso/pix-taxado-conheca-as-regras
+
+## 7. Apoie o NORMALIZA: implementação (08/12/2026)
+
+**Decisão de Bianca:** só QR Code Pix estático, sem valor definido.
+
+- **Página:** `/comunidade/apoie` (`frontend/src/app/comunidade/apoie/page.tsx`).
+  - Texto definido por Bianca, sem alteração.
+  - Instruções de uso e aviso de que o valor é livre.
+  - Conferência do nome do recebedor no aplicativo do banco.
+  - Botão "Copiar chave Pix" (`components/CopyPixKey.tsx`), que copia exatamente a chave de `lib/apoie.ts`.
+  - Link "Ver QR Code ampliado".
+- **Acesso:** link discreto "Apoie o NORMALIZA" no rodapé de todas as páginas. Sem banner, pop-up ou formulário.
+- **QR Code:** `frontend/public/apoie/qr_pix_normaliza.png`, **usado sem alteração**.
+  - O arquivo ainda não foi fornecido. Até lá, a página mostra um aviso e a chave.
+  - Ao copiar o arquivo para esse caminho e gerar o build de novo, `tests/regression/test_apoie.py` confere que ele:
+    - é PNG quadrado de pelo menos 250 px;
+    - é Pix estático (campo 54, de valor, ausente);
+    - contém a chave e o nome do recebedor.
+- **Nenhuma integração financeira:**
+  - sem API de pagamento, formulário, comprovante, rastreio, armazenamento ou requisição de rede na página;
+  - sem dependência de pagamento no `package.json` nem no `requirements.txt`.
+
+  Tudo isso é verificado por testes.

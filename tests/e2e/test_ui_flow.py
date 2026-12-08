@@ -197,3 +197,53 @@ def test_ipad_layout_upload_and_results(servers, problem_bytes, tmp_path):
         page.screenshot(path=str(tmp_path / "ipad.png"), full_page=True)
         browser.close()
     assert not errors, errors
+
+
+def test_apoie_page_copy_key_responsive_and_no_external_requests(servers):
+    """Página Apoie: texto, chave copiada exata, sem formulário, sem requisição externa,
+    sem rolagem horizontal em celular, iPad (emulados no Chromium) e computador."""
+    from urllib.parse import urlparse
+
+    from playwright.sync_api import sync_playwright
+
+    key = "f43e3f62-ad8e-4a06-a1d4-b1bae5a37d5c"
+    origin = urlparse(servers).netloc
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        # entrada pelo rodapé da tela principal
+        page = browser.new_page()
+        page.goto(servers)
+        page.click("footer >> text=Apoie o NORMALIZA")
+        page.wait_for_url("**/comunidade/apoie")
+        page.close()
+        for name, opts in (("desktop", {"viewport": {"width": 1440, "height": 900}}),
+                           ("ipad", {k: v for k, v in p.devices["iPad (gen 7)"].items() if k != "default_browser_type"}),
+                           ("iphone", {k: v for k, v in p.devices["iPhone 13"].items() if k != "default_browser_type"})):
+            ctx = browser.new_context(**opts, permissions=["clipboard-read", "clipboard-write"])
+            page = ctx.new_page()
+            hosts, errors = set(), []
+            page.on("request", lambda r: hosts.add(urlparse(r.url).netloc))
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.goto(servers.rstrip("/") + "/comunidade/apoie")
+            page.wait_for_load_state("networkidle")
+            body = page.inner_text("main")
+            assert "O acesso às funcionalidades não depende de doações." in body, name
+            assert "O valor é livre" in body and "BIANCA JESSICA L CUNHA" in body, name
+            assert page.locator("form, input, textarea").count() == 0, name
+            assert page.evaluate("() => document.scrollingElement.scrollWidth - window.innerWidth") <= 1, name
+            assert page.inner_text("[data-testid=pix-key]").strip() == key
+            if name == "desktop":
+                page.click("text=Copiar chave Pix")
+                page.wait_for_selector("text=Chave copiada")
+                assert page.evaluate("() => navigator.clipboard.readText()") == key
+            qr = page.locator("[data-testid=pix-qr]")
+            if qr.count():
+                box = qr.bounding_box()
+                assert box["width"] >= 200 and abs(box["width"] - box["height"]) <= 2, name
+                assert qr.get_attribute("alt").startswith("QR Code Pix estático"), name
+            else:
+                assert "O QR Code ainda não foi publicado" in body, name
+            assert hosts <= {origin, urlparse(servers).netloc}, (name, hosts)  # nada fora do próprio site
+            assert not errors, (name, errors)
+            ctx.close()
+        browser.close()
