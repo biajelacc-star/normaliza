@@ -124,7 +124,6 @@ def report(doc_id: str):
 
 class CorrectionRequest(BaseModel):
     finding_ids: list[str]
-    render_pdf: bool = True
 
 
 @app.post("/api/documents/{doc_id}/revisions")
@@ -133,7 +132,7 @@ def create_revision(doc_id: str, req: CorrectionRequest):
     original = (d / "original.docx").read_bytes()
     diagnosis = _read_json(d / "diagnosis.json")
     try:
-        result = correct_bytes(original, diagnosis, req.finding_ids, render=req.render_pdf)
+        result = correct_bytes(original, diagnosis, req.finding_ids, render=True)  # conferência do PDF é obrigatória
     except CorrectionRejected as exc:
         raise HTTPException(422, {"code": "correction_rejected", "message": exc.message, "details": exc.details})
 

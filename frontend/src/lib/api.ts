@@ -70,9 +70,18 @@ export interface AnalysisResult {
 export interface Revision {
   id: string;
   finding_ids: string[];
-  changelog: { finding_id: string; rule_id: string; rule_title: string; before: string; after: string; targets: unknown[] }[];
+  changelog: {
+    finding_id: string;
+    rule_id: string;
+    rule_title: string;
+    before: string;
+    after: string;
+    targets: unknown[];
+    status?: "applied" | "partial" | "blocked";
+    skipped?: { paragraph: number; reason: string }[];
+  }[];
   integrity: { ok: boolean; checks: { name: string; ok: boolean; detail: string }[] };
-  render: { ok: boolean; pages?: number; text_coverage?: number; text_coverage_ok?: boolean; error?: string } | null;
+  render: { ok: boolean | null; pages?: number; text_coverage?: number | null; checks?: { name: string; ok: boolean; detail: string }[]; network_isolated?: boolean } | null;
   files: { docx: string; pdf: string | null; report: string };
 }
 
@@ -113,7 +122,7 @@ export async function createRevision(docId: string, findingIds: string[]): Promi
   const res = await fetch(`${API_URL}/api/documents/${docId}/revisions`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ finding_ids: findingIds, render_pdf: true }),
+    body: JSON.stringify({ finding_ids: findingIds }),
   });
   if (!res.ok) return parseError(res);
   return res.json();

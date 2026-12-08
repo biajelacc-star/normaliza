@@ -3,10 +3,10 @@
 Usado pela API e pela linha de comando (cli.py)."""
 from __future__ import annotations
 
-from correction_engine.apply import apply_corrections, sha256
+from correction_engine.apply import CorrectionRejected, apply_corrections, sha256
 from document_analyzer.structure import analyze, iter_body_paragraphs, paragraph_text
 from document_processor.ooxml import DocxPackage, w
-from export_engine.render import render_pdf, text_coverage
+from export_engine.render import compare_renders, render_pdf
 from rules_engine.engine import diagnose
 from rules_engine.loader import load_profile
 from security.upload_validation import validate_upload
@@ -43,14 +43,27 @@ def analyze_bytes(
 
 
 def correct_bytes(original: bytes, diagnosis: dict, finding_ids: list[str], render: bool = True) -> dict:
+    """Aplica as correções autorizadas e confere o resultado.
+
+    Com render=True (padrão, e sempre na API), o original e a cópia são
+    renderizados em PDF e comparados; se a conferência falhar ou for
+    inconclusiva, a cópia NÃO é entregue (CorrectionRejected). render=False
+    existe só para a linha de comando (--sem-pdf) e marca a revisão como não
+    conferida visualmente."""
     result = apply_corrections(original, diagnosis, finding_ids)
-    if render:
-        rd = render_pdf(result["revised_bytes"])
-        if rd.get("ok"):
-            pkg = DocxPackage.from_bytes(result["revised_bytes"])
-            body = pkg.xml("word/document.xml").find(w("body"))
-            texts = [paragraph_text(p) for p in iter_body_paragraphs(body)]
-            rd["text_coverage"] = text_coverage(texts, rd.pop("text", ""))
-            rd["text_coverage_ok"] = rd["text_coverage"] >= 0.95
-        result["render"] = rd
+    if not render:
+        result["render"] = {"ok": None, "checks": [], "note": "PDF não gerado nem conferido (opção explícita)."}
+        return result
+    pkg = DocxPackage.from_bytes(result["revised_bytes"])
+    body = pkg.xml("word/document.xml").find(w("body"))
+    texts = [paragraph_text(p) for p in iter_body_paragraphs(body)]
+    ro, rr = render_pdf(original), render_pdf(result["revised_bytes"])
+    cmp = compare_renders(ro, rr, texts)
+    if not cmp["ok"]:
+        raise CorrectionRejected(
+            "A conferência do PDF da cópia falhou ou ficou inconclusiva; a cópia não foi entregue.",
+            {"ok": False, "checks": result["integrity"]["checks"] + cmp["checks"]},
+        )
+    cmp["pdf_bytes"] = rr["pdf_bytes"]
+    result["render"] = cmp
     return result

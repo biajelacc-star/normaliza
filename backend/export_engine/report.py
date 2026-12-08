@@ -87,6 +87,8 @@ def build_markdown(meta: dict, structure: dict, diagnosis: dict, revision: dict 
         L.append("## Correções aplicadas\n")
         for c in revision["changelog"]:
             L.append(f"- **{c['finding_id']}** ({c['rule_id']}): {c['before']} → {c['after']} · {len(c['targets'])} alvo(s) · fonte: {c['source']}")
+            for sk in c.get("skipped", []):
+                L.append(f"  - ⚠ não aplicada ao §{sk['paragraph']}: {sk['reason']}")
         pend = [f for f in diagnosis["findings"] if f["id"] not in {c["finding_id"] for c in revision["changelog"]}]
         L.append("\n## Pendências não resolvidas\n")
         L += [f"- {f['id']} · {SEV_LABEL[f['severity']]} · {f['rule_title']}: {f['suggested_action']}" for f in pend] or ["Nenhuma."]
@@ -95,9 +97,11 @@ def build_markdown(meta: dict, structure: dict, diagnosis: dict, revision: dict 
             L.append(f"- {'✔' if c['ok'] else '✘'} {c['name']}{(' — ' + c['detail']) if c['detail'] else ''}")
         rd = revision.get("render")
         if rd:
-            if rd.get("ok"):
-                L.append(f"- ✔ PDF renderizado com LibreOffice: {rd.get('pages')} páginas; cobertura de texto {rd.get('text_coverage', 0) * 100:.1f}%")
-            else:
-                L.append(f"- ✘ Renderização: {rd.get('error')}")
+            if rd.get("ok") is None:
+                L.append(f"- ⚠ {rd.get('note', 'PDF não conferido.')}")
+            for c in rd.get("checks", []):
+                L.append(f"- {'✔' if c['ok'] else '✘'} {c['name']}{(' — ' + c['detail']) if c['detail'] else ''}")
+            if rd.get("ok") and not rd.get("network_isolated"):
+                L.append("- ⚠ Renderização sem isolamento de rede neste servidor.")
         L.append("")
     return "\n".join(L)

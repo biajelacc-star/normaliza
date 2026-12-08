@@ -363,13 +363,27 @@ function RevisionPanel({ docId, rev }: { docId: string; rev: Revision }) {
             <span className={c.ok ? "text-accent" : "text-error"}>{c.ok ? "✔" : "✘"}</span> {c.name}
           </li>
         ))}
-        {rev.render && (
-          <li>
-            <span className={rev.render.ok ? "text-accent" : "text-error"}>{rev.render.ok ? "✔" : "✘"}</span>{" "}
-            {rev.render.ok ? `PDF renderizado: ${rev.render.pages} páginas, texto conferido (${((rev.render.text_coverage ?? 0) * 100).toFixed(1)}%)` : rev.render.error}
+        {rev.render?.checks?.map((c) => (
+          <li key={c.name}>
+            <span className={c.ok ? "text-accent" : "text-error"}>{c.ok ? "✔" : "✘"}</span> {c.name}
+            {c.detail ? <span className="text-muted"> — {c.detail}</span> : null}
           </li>
-        )}
+        ))}
       </ul>
+      {rev.changelog.some((c) => c.skipped?.length) && (
+        <div className="mt-4 rounded bg-attention-soft px-3 py-2 text-xs text-attention">
+          <p className="font-medium">Correções não aplicadas em alguns trechos:</p>
+          <ul className="mt-1 list-disc pl-4">
+            {rev.changelog.flatMap((c) =>
+              (c.skipped ?? []).map((sk) => (
+                <li key={`${c.finding_id}-${sk.paragraph}`}>
+                  {c.rule_title}, §{sk.paragraph}: {sk.reason}
+                </li>
+              )),
+            )}
+          </ul>
+        </div>
+      )}
       <div className="mt-5 flex flex-wrap gap-2 text-sm">
         <a className="rounded bg-accent px-3 py-2 text-white" href={downloadUrl(docId, rev.id, "docx")}>Baixar DOCX</a>
         {rev.files.pdf && <a className="rounded border border-accent px-3 py-2 text-accent" href={downloadUrl(docId, rev.id, "pdf")}>PDF para conferência</a>}

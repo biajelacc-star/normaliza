@@ -35,6 +35,7 @@ def real_client(tmp_path, monkeypatch):
 DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
 
+@pytest.mark.skipif(not __import__("export_engine.render", fromlist=["x"]).libreoffice_available(), reason="LibreOffice ausente: exportação exige conferência do PDF")
 def test_full_vertical_flow(client, problem_bytes):
     c, storage = client
     r = c.post("/api/documents", files={"file": ("meu tcc.docx", problem_bytes, DOCX)})
@@ -46,10 +47,12 @@ def test_full_vertical_flow(client, problem_bytes):
     assert not os.stat(original).st_mode & stat.S_IWUSR  # somente leitura
 
     safe = [f["id"] for f in body["diagnosis"]["findings"] if f["automation"] == "safe"]
-    rev = c.post(f"/api/documents/{doc_id}/revisions", json={"finding_ids": safe, "render_pdf": False})
+    rev = c.post(f"/api/documents/{doc_id}/revisions", json={"finding_ids": safe})
     assert rev.status_code == 200, rev.text
     rev_id = rev.json()["id"]
     assert rev.json()["integrity"]["ok"]
+    assert rev.json()["render"]["ok"] is True
+    assert c.get(f"/api/documents/{doc_id}/revisions/{rev_id}/pdf").content[:4] == b"%PDF"
 
     d = c.get(f"/api/documents/{doc_id}/revisions/{rev_id}/docx")
     assert d.status_code == 200 and d.content[:2] == b"PK"
@@ -74,7 +77,7 @@ def test_manual_finding_cannot_be_auto_applied(client, problem_bytes):
     c, _ = client
     body = c.post("/api/documents", files={"file": ("t.docx", problem_bytes, DOCX)}).json()
     manual = next(f["id"] for f in body["diagnosis"]["findings"] if not f["fix"])
-    r = c.post(f"/api/documents/{body['meta']['id']}/revisions", json={"finding_ids": [manual], "render_pdf": False})
+    r = c.post(f"/api/documents/{body['meta']['id']}/revisions", json={"finding_ids": [manual], })
     assert r.status_code == 422
 
 
