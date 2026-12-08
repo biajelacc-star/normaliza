@@ -260,6 +260,7 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
   - Alcance (pendência 5): a fonte, em leitura automatizada não conferida, descreve o formato das seções primárias (caixa alta, negrito, sem recuo) e não diz se ele vale para títulos sem indicativo numérico (ex.: REFERÊNCIAS, APÊNDICE, ANEXO, RESUMO, SUMÁRIO).
   - Comportamento atual a decidir: a regra avalia títulos de nível 1 das partes textual e pós-textual. Na pós-textual, os títulos costumam ser não numerados, o que pode estender a regra além do que a fonte diz. A regra fica bloqueada até a conferência; o alcance não foi alterado.
   - Copiar o trecho literal da seção 2.2 e registrar página impressa e página do PDF.
+  - Divergência registrada por Bianca em 08/12/2026: o texto das Diretrizes e a representação gráfica (modelos) não coincidem quanto aos títulos. A divergência fica preservada; nenhuma solução normativa foi adotada, e a regra segue bloqueada até a conferência.
 
 ### UFMG-TIT-002 — Títulos de seções secundárias a quinárias: sem negrito e sem recuo
 
@@ -275,6 +276,8 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Exceções e observações:** O tamanho do título não foi confirmado na conferência e não é exigido por esta regra.
 - **Comportamento do motor:** Nos títulos de níveis 2 a 5, verifica ausência de negrito e de recuo. Correção só com autorização; não muda o texto nem o tamanho. Gravidade: error; correção: assisted.
+- **Pendências documentais:**
+  - Divergência registrada por Bianca em 08/12/2026: o texto das Diretrizes e a representação gráfica (modelos) não coincidem quanto aos títulos. A divergência fica preservada; nenhuma solução normativa foi adotada, e a regra segue bloqueada até a conferência.
 
 ### UFMG-TIT-003 — Títulos de seções secundárias a quinárias: só a primeira letra maiúscula
 
@@ -358,9 +361,9 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
 
 ### UFMG-EST-001 — Partes textual e pós-textual identificáveis
 
-**O que verifica:** O sistema procura os títulos INTRODUÇÃO e REFERÊNCIAS para delimitar as partes do trabalho. Sem eles, as regras do texto principal são aplicadas com confiança reduzida.
+**O que verifica:** Separa duas coisas: (1) critério técnico do NORMALIZA: os títulos INTRODUÇÃO e REFERÊNCIAS identificáveis por estilo de título, usados para delimitar as partes do trabalho; (2) exigência da fonte, a confirmar: presença dos elementos da estrutura, que esta versão não comprova. Não encontrar os marcadores não prova que os elementos faltam.
 
-1. **Validação técnica da implementação:** implementada. Testes: tests/formatting/test_structure_rules.py.
+1. **Validação técnica da implementação:** implementada; critérios: marcadores (técnico, implementado); presenca_elementos (normativo, não implementado). Testes: tests/formatting/test_structure_rules.py.
 2. **Localização da fonte (parcial: falta determinar as páginas e a seção):** UFMG — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025; seção não registrada; página impressa: pendente; página do PDF: pendente; local: seção sobre estrutura do trabalho
 3. **Conferência literal:** **pendente**: copiar da fonte
 4. **Aprovação humana:** fonte só localizada (leitura automatizada); classificação informativa (provisória, confirmar). Classificação provisória; fonte ainda não conferida por pessoa.
@@ -369,11 +372,11 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Exceções e observações:** Trabalhos que usam outro título para a introdução devem marcá-lo com estilo de título de nível 1.
-- **Comportamento do motor:** Procura os títulos INTRODUÇÃO e REFERÊNCIAS. Sem eles, avisa e reduz a confiança das verificações do texto. Gravidade: attention; correção: none.
+- **Comportamento do motor:** Critério técnico: procura os títulos INTRODUÇÃO e REFERÊNCIAS com estilo de título e, sem eles, sugere marcá-los; a confiança das regras do texto é reduzida pelo analisador. A presença dos elementos exigidos pela fonte não é verificada nesta versão. Gravidade: attention; correção: none.
 - **Pendências documentais:**
   - Fonte: o local registrado é vago. Leitura automatizada não conferida aponta a seção 3 (estrutura), a 3.3 (partes textuais) e a 3.4.1 (referências).
-  - Declarado × executado: a verificação procura os títulos INTRODUÇÃO e REFERÊNCIAS marcados com estilo de título, o que é critério técnico (estilo do Word). A redução de confiança das outras regras é feita pelo analisador mesmo com EST-001 desligada. Os nomes procurados estão no código, não em expected_value.
-  - Classificação mantida até autorização (ver relatório: alternativas e recomendação).
+  - Declarado × executado: a verificação só identifica marcadores (critério técnico, agora separado); a presença dos elementos exigidos não é comprovada. Os nomes procurados estão no código, não em expected_value.
+  - Classificação mantida até autorização (força informativa provisória, status source_located, desligada).
 
 ### UFMG-EST-002 — Ficha catalográfica em TCC
 
@@ -396,7 +399,7 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
 
 ### UFMG-REF-001 — Apresentação da lista de referências
 
-**O que verifica:** Referências alinhadas à esquerda e com espaçamento simples entre linhas. Esta regra trata só da apresentação; o conteúdo das referências (NBR 6023:2025) é módulo da Fase 4.
+**O que verifica:** Referências alinhadas à esquerda e com espaçamento simples entre linhas. Esta regra trata só da apresentação da lista; o conteúdo das referências não é verificado nesta versão.
 
 1. **Validação técnica da implementação:** implementada. Testes: tests/references/test_reference_layout.py.
 2. **Localização da fonte (parcial: falta determinar as páginas e a seção):** UFMG — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025; seção não registrada; página impressa: pendente; página do PDF: pendente Nota: Leitura automatizada anterior indicou "página 29" sem distinguir página impressa e do PDF; não conferido por pessoa. Não atribuído a nenhum dos dois campos.
@@ -408,6 +411,8 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Exceções e observações:** O sistema nunca altera o texto de uma referência.
 - **Comportamento do motor:** Nos parágrafos da lista de referências, verifica alinhamento à esquerda e espaço simples; nunca altera o texto das referências. Gravidade: error; correção: safe.
+- **Pendências documentais:**
+  - A fonte institucional ("página 29", por leitura automatizada não conferida) ainda não foi conferida. Nenhuma norma ABNT é atribuída a esta regra; a correspondência fica não estabelecida até conferência com trecho e localização.
 
 ## Origem não determinada; dependem de pesquisa documental (2)
 

@@ -9,7 +9,7 @@
       "normative_force_basis": "Classificação provisória; fonte ainda não conferida por pessoa.",
       "normative_layer": "ufmg_guideline",
       "title": "Apresentação da lista de referências",
-      "description": "Referências alinhadas à esquerda e com espaçamento simples entre linhas. Esta regra trata só da apresentação; o conteúdo das referências (NBR 6023:2025) é módulo da Fase 4.",
+      "description": "Referências alinhadas à esquerda e com espaçamento simples entre linhas. Esta regra trata só da apresentação da lista; o conteúdo das referências não é verificado nesta versão.",
       "check": "references.layout",
       "expected_value": {
         "alignment": "left",
@@ -80,7 +80,10 @@
           "tests/references/test_reference_layout.py"
         ]
       },
-      "enabled": false
+      "enabled": false,
+      "open_questions": [
+        "A fonte institucional (\"página 29\", por leitura automatizada não conferida) ainda não foi conferida. Nenhuma norma ABNT é atribuída a esta regra; a correspondência fica não estabelecida até conferência com trecho e localização."
+      ]
     }
   ]
 }

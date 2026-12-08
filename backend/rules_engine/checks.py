@@ -550,12 +550,16 @@ def check_landmarks(rule, model):
     if not missing:
         return []
     return [{
-        "detected": "não encontrado: " + ", ".join(missing),
-        "expected": "títulos INTRODUÇÃO e REFERÊNCIAS marcados com estilo de título",
+        "criterion": "marcadores",
+        "detected": "marcador não encontrado: " + ", ".join(missing),
+        "expected": "títulos INTRODUÇÃO e REFERÊNCIAS marcados com estilo de título (critério técnico)",
         "locations": {"document": True},
-        "explanation": "Sem esses marcos, o sistema não delimita com segurança a parte textual; regras do texto principal ficam com confiança baixa.",
-        "suggested_action": "Aplicar o estilo \"Título 1\" aos títulos INTRODUÇÃO e REFERÊNCIAS e analisar de novo.",
+        "explanation": "Critério técnico do NORMALIZA, não exigência da fonte: sem esses marcadores, o sistema não delimita com segurança "
+                       "a parte textual, e as regras do texto ficam com confiança baixa. Não encontrar os marcadores não prova que "
+                       "os elementos faltam no trabalho.",
+        "suggested_action": "Se a introdução e as referências existem, aplicar a elas o estilo \"Título 1\" e analisar de novo.",
         "fix": None,
+        "severity": "suggestion",
     }]
 
 

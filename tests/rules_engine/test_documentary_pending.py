@@ -47,3 +47,37 @@ def test_open_questions_must_be_a_list_of_texts():
     rule["open_questions"] = "texto solto"
     with pytest.raises(RuleConfigError, match="open_questions"):
         validate_rule(rule)
+
+
+def test_est001_marker_detection_is_technical_and_does_not_prove_absence(tmp_path):
+    import io
+
+    from docx import Document
+
+    from conftest import analyze_simulated
+
+    doc = Document()
+    doc.add_paragraph("Texto sem títulos marcados.")
+    buf = io.BytesIO()
+    doc.save(buf)
+    (f,) = [x for x in analyze_simulated("t.docx", buf.getvalue())["diagnosis"]["findings"] if x["rule_id"] == "UFMG-EST-001"]
+    assert f["criterion"] == "marcadores" and f["criterion_kind"] == "technical" and f["severity"] == "suggestion"
+    assert "não prova que os elementos faltam" in f["explanation"]
+    crit = {c["id"]: c for c in _rules()["UFMG-EST-001"]["criteria"]}
+    assert crit["presenca_elementos"]["kind"] == "normative" and crit["presenca_elementos"]["implemented"] is False
+
+
+def test_no_rule_text_attributes_an_abnt_norm_without_verified_evidence():
+    """REF-001 citava 'NBR 6023:2025' na descrição; nenhuma regra pode citar NBR fora de abnt_basis conferido."""
+    for rid, r in _rules().items():
+        if r["abnt_basis"]["status"] == "verified":
+            continue
+        text = " ".join([r["title"], r["description"], r["engine_behavior"], *r["exceptions"], r["normative_force_basis"]])
+        assert "NBR" not in text, rid
+
+
+def test_title_rules_preserve_the_text_versus_model_divergence():
+    for rid in ("UFMG-TIT-001", "UFMG-TIT-002"):
+        r = _rules()[rid]
+        assert any("representação gráfica" in q and "nenhuma solução normativa" in q for q in r["open_questions"]), rid
+        assert r["enabled"] is False

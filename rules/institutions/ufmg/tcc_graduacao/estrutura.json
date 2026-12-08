@@ -9,7 +9,7 @@
       "normative_force_basis": "Classificação provisória; fonte ainda não conferida por pessoa.",
       "normative_layer": "ufmg_guideline",
       "title": "Partes textual e pós-textual identificáveis",
-      "description": "O sistema procura os títulos INTRODUÇÃO e REFERÊNCIAS para delimitar as partes do trabalho. Sem eles, as regras do texto principal são aplicadas com confiança reduzida.",
+      "description": "Separa duas coisas: (1) critério técnico do NORMALIZA: os títulos INTRODUÇÃO e REFERÊNCIAS identificáveis por estilo de título, usados para delimitar as partes do trabalho; (2) exigência da fonte, a confirmar: presença dos elementos da estrutura, que esta versão não comprova. Não encontrar os marcadores não prova que os elementos faltam.",
       "check": "structure.landmarks",
       "expected_value": {
         "landmarks": [
@@ -28,7 +28,7 @@
       "exceptions": [
         "Trabalhos que usam outro título para a introdução devem marcá-lo com estilo de título de nível 1."
       ],
-      "engine_behavior": "Procura os títulos INTRODUÇÃO e REFERÊNCIAS. Sem eles, avisa e reduz a confiança das verificações do texto.",
+      "engine_behavior": "Critério técnico: procura os títulos INTRODUÇÃO e REFERÊNCIAS com estilo de título e, sem eles, sugere marcá-los; a confiança das regras do texto é reduzida pelo analisador. A presença dos elementos exigidos pela fonte não é verificada nesta versão.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
@@ -82,8 +82,24 @@
       "enabled": false,
       "open_questions": [
         "Fonte: o local registrado é vago. Leitura automatizada não conferida aponta a seção 3 (estrutura), a 3.3 (partes textuais) e a 3.4.1 (referências).",
-        "Declarado × executado: a verificação procura os títulos INTRODUÇÃO e REFERÊNCIAS marcados com estilo de título, o que é critério técnico (estilo do Word). A redução de confiança das outras regras é feita pelo analisador mesmo com EST-001 desligada. Os nomes procurados estão no código, não em expected_value.",
-        "Classificação mantida até autorização (ver relatório: alternativas e recomendação)."
+        "Declarado × executado: a verificação só identifica marcadores (critério técnico, agora separado); a presença dos elementos exigidos não é comprovada. Os nomes procurados estão no código, não em expected_value.",
+        "Classificação mantida até autorização (força informativa provisória, status source_located, desligada)."
+      ],
+      "criteria": [
+        {
+          "id": "marcadores",
+          "kind": "technical",
+          "description": "Títulos INTRODUÇÃO e REFERÊNCIAS identificáveis por estilo de título, para delimitar as partes do trabalho.",
+          "basis": "Critério técnico do NORMALIZA, usado para delimitar as regiões do documento; não é exigência da fonte.",
+          "implemented": true
+        },
+        {
+          "id": "presenca_elementos",
+          "kind": "normative",
+          "description": "Presença dos elementos da estrutura do trabalho previstos na fonte.",
+          "basis": "A confirmar na fonte (leitura automatizada, não conferida).",
+          "implemented": false
+        }
       ]
     },
     {

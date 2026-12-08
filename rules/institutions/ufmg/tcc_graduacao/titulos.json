@@ -96,7 +96,8 @@
       "open_questions": [
         "Alcance (pendência 5): a fonte, em leitura automatizada não conferida, descreve o formato das seções primárias (caixa alta, negrito, sem recuo) e não diz se ele vale para títulos sem indicativo numérico (ex.: REFERÊNCIAS, APÊNDICE, ANEXO, RESUMO, SUMÁRIO).",
         "Comportamento atual a decidir: a regra avalia títulos de nível 1 das partes textual e pós-textual. Na pós-textual, os títulos costumam ser não numerados, o que pode estender a regra além do que a fonte diz. A regra fica bloqueada até a conferência; o alcance não foi alterado.",
-        "Copiar o trecho literal da seção 2.2 e registrar página impressa e página do PDF."
+        "Copiar o trecho literal da seção 2.2 e registrar página impressa e página do PDF.",
+        "Divergência registrada por Bianca em 08/12/2026: o texto das Diretrizes e a representação gráfica (modelos) não coincidem quanto aos títulos. A divergência fica preservada; nenhuma solução normativa foi adotada, e a regra segue bloqueada até a conferência."
       ]
     },
     {
@@ -189,7 +190,10 @@
           "tests/formatting/test_heading_rules.py"
         ]
       },
-      "enabled": false
+      "enabled": false,
+      "open_questions": [
+        "Divergência registrada por Bianca em 08/12/2026: o texto das Diretrizes e a representação gráfica (modelos) não coincidem quanto aos títulos. A divergência fica preservada; nenhuma solução normativa foi adotada, e a regra segue bloqueada até a conferência."
+      ]
     },
     {
       "id": "UFMG-TIT-003",
