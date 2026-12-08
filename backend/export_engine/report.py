@@ -75,6 +75,10 @@ def build_markdown(meta: dict, structure: dict, diagnosis: dict, revision: dict 
         L.append(f"- **Onde:** {_loc(f['location'])}")
         L.append(f"- **Explicação:** {f['explanation']}")
         L.append(f"- **Fonte:** {f['source_label']} ({VALIDATION_LABEL.get(f['validation_status'], f['validation_status'])})")
+        if f.get("source_excerpt"):
+            L.append(f"- **Trecho da fonte:** \u201c{f['source_excerpt']}\u201d")
+        if f.get("engine_behavior"):
+            L.append(f"- **Como o sistema verifica:** {f['engine_behavior']}")
         if f.get("scope_label"):
             L.append(f"- **Abrangência:** {f['scope_label']}; exigência {f.get('normative_force_label', '')}")
         L.append(f"- **Confiança:** {CONF_LABEL.get(f['confidence'], f['confidence'])}")

@@ -5,8 +5,10 @@
     {
       "id": "UFMG-TIP-001",
       "normative_force": "recommended",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "Confirmado na conferência: as Diretrizes apresentam este item como sugestão.",
       "title": "Família tipográfica do texto",
-      "description": "As Diretrizes sugerem Arial ou Times New Roman. Por ser sugestão, divergências são sinalizadas como Atenção.",
+      "description": "As Diretrizes sugerem Arial ou Times New Roman para o texto.",
       "check": "body.font_family",
       "expected_value": {
         "allowed": [
@@ -29,19 +31,26 @@
       "exceptions": [
         "Citações longas, notas, legendas, títulos e elementos pré-textuais são avaliados por regras próprias."
       ],
+      "engine_behavior": "Sugestão: fonte diferente de Arial ou Times New Roman no texto principal aparece como Atenção, nunca como Erro. A troca de fonte só é feita se o usuário marcar a ocorrência.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
         "norm": "ABNT NBR 14724:2024",
-        "location": "seção 2.2, p. 8 (\"sugere-se\")"
+        "page": 8,
+        "section": "2.2",
+        "location": "seção 2.2, p. 8",
+        "excerpt": null,
+        "excerpt_verified": false
       },
       "confidence": "high",
       "validation": {
-        "status": "source_located",
+        "status": "human_verified",
+        "verified_by": "Bianca",
         "last_verified_at": "2026-12-08",
-        "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.",
+        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_typography_rules.py"
         ]
@@ -50,16 +59,18 @@
     },
     {
       "id": "UFMG-TIP-002",
-      "normative_force": "required",
+      "normative_force": "recommended",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "Confirmado na conferência: as Diretrizes apresentam este item como sugestão.",
       "title": "Tamanho da fonte do texto",
-      "description": "Texto principal em tamanho 12.",
+      "description": "As Diretrizes sugerem tamanho 12 para o texto.",
       "check": "body.font_size",
       "expected_value": {
         "value": 12,
         "unit": "pt"
       },
-      "severity": "error",
-      "automation": "safe",
+      "severity": "attention",
+      "automation": "assisted",
       "conditions": {
         "document_types": [
           "tcc",
@@ -73,19 +84,26 @@
       "exceptions": [
         "Não se aplica a citações longas, notas de rodapé, legendas, fontes de ilustrações, paginação e natureza do trabalho."
       ],
+      "engine_behavior": "Sugestão: tamanho diferente de 12 no texto principal aparece como Atenção, nunca como Erro. Correção só com escolha do usuário. Não se aplica aos elementos de fonte menor.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
         "norm": "ABNT NBR 14724:2024",
-        "location": "seção 2.2, p. 8"
+        "page": 8,
+        "section": "2.2",
+        "location": "seção 2.2, p. 8",
+        "excerpt": null,
+        "excerpt_verified": false
       },
       "confidence": "high",
       "validation": {
-        "status": "source_located",
+        "status": "human_verified",
+        "verified_by": "Bianca",
         "last_verified_at": "2026-12-08",
-        "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.",
+        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_typography_rules.py"
         ]
@@ -94,16 +112,18 @@
     },
     {
       "id": "UFMG-TIP-003",
-      "normative_force": "required",
+      "normative_force": "recommended",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "Confirmado na conferência: as Diretrizes apresentam este item como sugestão.",
       "title": "Entrelinha do texto",
-      "description": "Texto principal com entrelinha 1,5.",
+      "description": "As Diretrizes sugerem entrelinha 1,5 para o texto.",
       "check": "body.line_spacing",
       "expected_value": {
         "value": 1.5,
         "unit": "multiple"
       },
-      "severity": "error",
-      "automation": "safe",
+      "severity": "attention",
+      "automation": "assisted",
       "conditions": {
         "document_types": [
           "tcc",
@@ -117,19 +137,26 @@
       "exceptions": [
         "Citações longas, notas, legendas, referências e natureza do trabalho usam espaçamento simples."
       ],
+      "engine_behavior": "Sugestão: entrelinha diferente de 1,5 no texto principal aparece como Atenção, nunca como Erro. Correção só com escolha do usuário. Não se aplica aos elementos de espaçamento simples.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
         "norm": "ABNT NBR 14724:2024",
-        "location": "seção 2.2, p. 8"
+        "page": 8,
+        "section": "2.2",
+        "location": "seção 2.2, p. 8",
+        "excerpt": null,
+        "excerpt_verified": false
       },
       "confidence": "high",
       "validation": {
-        "status": "source_located",
+        "status": "human_verified",
+        "verified_by": "Bianca",
         "last_verified_at": "2026-12-08",
-        "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.",
+        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_typography_rules.py"
         ]
@@ -138,16 +165,18 @@
     },
     {
       "id": "UFMG-TIP-004",
-      "normative_force": "required",
+      "normative_force": "recommended",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "Confirmado na conferência: as Diretrizes apresentam este item como sugestão.",
       "title": "Alinhamento do texto",
-      "description": "Texto principal com alinhamento justificado.",
+      "description": "As Diretrizes sugerem alinhamento justificado para o texto.",
       "check": "body.alignment",
       "expected_value": {
         "value": "both",
         "label": "justificado"
       },
-      "severity": "error",
-      "automation": "safe",
+      "severity": "attention",
+      "automation": "assisted",
       "conditions": {
         "document_types": [
           "tcc",
@@ -160,19 +189,26 @@
       "exceptions": [
         "Itens de lista não são avaliados por esta regra."
       ],
+      "engine_behavior": "Sugestão: alinhamento diferente de justificado no texto principal aparece como Atenção, nunca como Erro. Correção só com escolha do usuário.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
         "norm": "ABNT NBR 14724:2024",
-        "location": "seção 2.2, p. 8"
+        "page": 8,
+        "section": "2.2",
+        "location": "seção 2.2, p. 8",
+        "excerpt": null,
+        "excerpt_verified": false
       },
       "confidence": "high",
       "validation": {
-        "status": "source_located",
+        "status": "human_verified",
+        "verified_by": "Bianca",
         "last_verified_at": "2026-12-08",
-        "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.",
+        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_typography_rules.py"
         ]
@@ -182,13 +218,16 @@
     {
       "id": "UFMG-TIP-005",
       "normative_force": "required",
+      "normative_force_confirmed": false,
+      "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
       "title": "Separação de parágrafos",
-      "description": "Parágrafos separados por recuo de 1,25 cm ou por espaço de 1,5 cm entre eles, sem linha divisória. O documento deve adotar um dos dois modos.",
+      "description": "Parágrafos separados por espaço de 1,5 cm entre eles ou por recuo de 1,25 cm à esquerda, sem linha de divisão. As Diretrizes não dizem se o recuo é só da primeira linha.",
       "check": "body.paragraph_separation",
       "expected_value": {
-        "first_line_indent_cm": 1.25,
+        "left_indent_cm": 1.25,
         "space_between_cm": 1.5,
-        "tolerance_cm": 0.05
+        "tolerance_cm": 0.05,
+        "indent_scope": "não especificado pela fonte (primeira linha ou parágrafo inteiro são aceitos)"
       },
       "severity": "error",
       "automation": "assisted",
@@ -202,21 +241,29 @@
         ]
       },
       "exceptions": [
-        "A correção sugerida aplica o recuo de 1,25 cm; quem prefere o espaço entre parágrafos deve rejeitar e ajustar manualmente."
+        "O sistema aceita recuo de 1,25 cm na primeira linha ou no parágrafo inteiro, porque a fonte não especifica.",
+        "Na correção, o usuário escolhe entre espaço de 1,5 cm, recuo de 1,25 cm na primeira linha ou recuo de 1,25 cm no parágrafo inteiro."
       ],
+      "engine_behavior": "Considera conforme o parágrafo com espaço de 1,5 cm, recuo de 1,25 cm na primeira linha ou recuo esquerdo de 1,25 cm. Fora disso, gera ocorrência sem correção automática: o usuário escolhe uma das três formas.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
         "norm": "ABNT NBR 14724:2024",
-        "location": "seção 2.2, p. 8"
+        "page": 8,
+        "section": "2.2",
+        "location": "seção 2.2, p. 8",
+        "excerpt": null,
+        "excerpt_verified": false
       },
       "confidence": "medium",
       "validation": {
-        "status": "source_located",
+        "status": "human_verified",
+        "verified_by": "Bianca",
         "last_verified_at": "2026-12-08",
-        "method": "Leitura automatizada do PDF oficial; o texto não diz explicitamente \"primeira linha\". Conferência humana recomendada.",
+        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_typography_rules.py"
         ]
@@ -226,8 +273,10 @@
     {
       "id": "UFMG-TIP-006",
       "normative_force": "required",
-      "title": "Notas de rodapé",
-      "description": "Notas de rodapé em tamanho 10 ou 11, com espaçamento simples.",
+      "normative_force_confirmed": false,
+      "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "title": "Notas de rodapé: fonte menor e espaço simples",
+      "description": "Notas de rodapé em fonte 10 ou 11 e espaçamento simples. Faz parte do grupo: Fonte 10 ou 11 e espaçamento simples para citações com mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas.",
       "check": "footnotes.format",
       "expected_value": {
         "sizes_pt": [
@@ -247,21 +296,85 @@
       "exceptions": [
         "Correção automática de notas fica para uma etapa posterior; nesta versão a regra apenas diagnostica."
       ],
+      "engine_behavior": "Lê o tamanho e a entrelinha do texto das notas (sem o número da nota). Fora de 10/11 ou de espaço simples, gera ocorrência. Nesta branch não há correção automática de notas.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
         "norm": "ABNT NBR 14724:2024",
-        "location": "seção 2.2, p. 8"
+        "page": 8,
+        "section": "2.2",
+        "location": "seção 2.2, p. 8",
+        "excerpt": null,
+        "excerpt_verified": false
       },
       "confidence": "high",
       "validation": {
-        "status": "source_located",
+        "status": "human_verified",
+        "verified_by": "Bianca",
         "last_verified_at": "2026-12-08",
-        "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.",
+        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_typography_rules.py"
+        ]
+      },
+      "enabled": false
+    },
+    {
+      "id": "UFMG-TIP-007",
+      "normative_force": "required",
+      "normative_force_confirmed": false,
+      "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "title": "Legendas e fontes de ilustrações e tabelas: fonte menor e espaço simples",
+      "description": "Legendas e indicação das fontes de ilustrações e tabelas em fonte 10 ou 11 e espaçamento simples. Faz parte do grupo: Fonte 10 ou 11 e espaçamento simples para citações com mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas.",
+      "check": "small_text.captions",
+      "expected_value": {
+        "sizes_pt": [
+          10,
+          11
+        ],
+        "line_spacing": 1.0,
+        "default_fix_size_pt": 10
+      },
+      "severity": "error",
+      "automation": "assisted",
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ],
+        "paragraph_roles": [
+          "caption",
+          "source_note"
+        ]
+      },
+      "exceptions": [
+        "Legendas são reconhecidas por estilo de legenda ou por começarem com Figura, Tabela, Quadro etc. seguidos de número; fontes, por começarem com \"Fonte:\"."
+      ],
+      "engine_behavior": "Verifica tamanho (10 ou 11) e espaçamento simples das legendas e linhas de fonte. Correção só com autorização: aplica 10 pt onde o tamanho estiver fora de 10/11 e espaço simples; não altera o texto.",
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 14724:2024",
+        "page": 8,
+        "section": "2.2",
+        "location": "seção 2.2, p. 8",
+        "excerpt": null,
+        "excerpt_verified": false
+      },
+      "confidence": "medium",
+      "validation": {
+        "status": "human_verified",
+        "verified_by": "Bianca",
+        "last_verified_at": "2026-12-08",
+        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "scope": "conteúdo conferido; trecho literal pendente",
+        "tests": [
+          "tests/formatting/test_reviewed_rules.py"
         ]
       },
       "enabled": false

@@ -168,11 +168,34 @@ def set_paragraph_gap(ctx, params):
     return [{"paragraph": i} for i in params["paragraphs"]]
 
 
+def set_left_indent(ctx, params):
+    """Recuo esquerdo do parágrafo inteiro (sem recuo especial de primeira linha)."""
+    for idx in params["paragraphs"]:
+        _set_indent(ctx.paragraph(idx), left_cm=params["value_cm"], first_line_cm=0)
+    return [{"paragraph": i} for i in params["paragraphs"]]
+
+
+def format_small_text(ctx, params):
+    """Fonte 10/11 (mantém se já estiver) e espaçamento simples."""
+    keep = set(params.get("keep_sizes", []))
+    for idx in params["paragraphs"]:
+        p = ctx.paragraph(idx)
+        _set_spacing_line(p, 1.0)
+        for r in _text_runs(p):
+            current = ctx.resolver.run_props(r, p)
+            if current["vert_align"] in ("superscript", "subscript"):
+                continue
+            if current["size_pt"] not in keep:
+                _set_size(r, params["size_pt"])
+    return [{"paragraph": i} for i in params["paragraphs"]]
+
+
 def format_heading(ctx, params):
     for idx in params["paragraphs"]:
         p = ctx.paragraph(idx)
         for r in _text_runs(p):
-            _set_size(r, params["size_pt"])
+            if params.get("size_pt"):
+                _set_size(r, params["size_pt"])
             if params.get("bold") is not None:
                 _set_toggle(r, "b", params["bold"])
                 _set_toggle(r, "bCs", params["bold"])
@@ -206,6 +229,8 @@ def format_reference(ctx, params):
 
 
 FIXERS = {
+    "set_left_indent": set_left_indent,
+    "format_small_text": format_small_text,
     "set_paragraph_gap": set_paragraph_gap,
     "set_page_size": set_page_size,
     "set_margin": set_margin,

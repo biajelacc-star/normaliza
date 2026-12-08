@@ -5,6 +5,8 @@
     {
       "id": "UFMG-REF-001",
       "normative_force": "required",
+      "normative_force_confirmed": false,
+      "normative_force_basis": "Classificação provisória; fonte ainda não conferida por pessoa.",
       "title": "Apresentação da lista de referências",
       "description": "Referências alinhadas à esquerda e com espaçamento simples entre linhas. Esta regra trata só da apresentação; o conteúdo das referências (NBR 6023:2025) é módulo da Fase 4.",
       "check": "references.layout",
@@ -26,13 +28,16 @@
       "exceptions": [
         "O sistema nunca altera o texto de uma referência."
       ],
+      "engine_behavior": "Nos parágrafos da lista de referências, verifica alinhamento à esquerda e espaço simples; nunca altera o texto das referências.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
         "norm": "ABNT NBR 6023:2025",
-        "location": "p. 29"
+        "location": "p. 29",
+        "excerpt": null,
+        "excerpt_verified": false
       },
       "confidence": "high",
       "validation": {

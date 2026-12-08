@@ -55,7 +55,8 @@ def _sep(problem):
 def test_paragraph_separation_offers_both_valid_forms(problem):
     f = _sep(problem)
     assert f["fix"] is None
-    assert [o["id"] for o in f["fix_options"]] == ["recuo", "espaco"]
+    assert [o["id"] for o in f["fix_options"]] == ["espaco", "recuo_primeira_linha", "recuo_paragrafo"]
+    # a fonte não diz "primeira linha": nenhuma opção é imposta como a única certa
     assert f["normative_force"] == "required"
 
 
@@ -66,7 +67,7 @@ def test_choice_is_mandatory(problem, problem_bytes):
         apply_corrections(problem_bytes, problem["diagnosis"], [_sep(problem)["id"]], {_sep(problem)["id"]: "outra"})
 
 
-@pytest.mark.parametrize("choice", ["recuo", "espaco"])
+@pytest.mark.parametrize("choice", ["espaco", "recuo_primeira_linha", "recuo_paragrafo"])
 def test_each_option_resolves_the_finding(problem, problem_bytes, choice):
     fid = _sep(problem)["id"]
     out = apply_corrections(problem_bytes, problem["diagnosis"], [fid], {fid: choice})

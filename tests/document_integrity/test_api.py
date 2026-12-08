@@ -96,7 +96,10 @@ def test_real_profile_produces_no_normative_findings_until_human_verification(re
     assert normative == []
     statuses = {r["rule_id"]: r for r in body["diagnosis"]["rule_results"]}
     assert statuses["UFMG-PAG-002"]["status"] == "disabled"
-    assert "conferência humana" in statuses["UFMG-PAG-002"]["reason"]
+    # conteúdo conferido por Bianca, mas sem trecho literal e classificação confirmada
+    assert "registro está incompleto" in statuses["UFMG-PAG-002"]["reason"]
+    assert "trecho literal" in statuses["UFMG-PAG-002"]["reason"]
+    assert "conferência humana" in statuses["UFMG-NUM-001"]["reason"]  # ainda só localizada
     assert not body["meta"]["profile_id"].endswith("SIMULACAO_DE_TESTE")
 
 

@@ -1,12 +1,19 @@
 from conftest import findings
 
 
-def test_long_quote_detected_by_indent_and_flagged(problem):
+def test_long_quote_small_text_flagged(problem):
     (f,) = findings(problem, "UFMG-CIT-001")
     assert f["severity"] == "attention"
-    assert "recuo 3 cm" in f["detected_value"]
-    assert "tamanho 12" in f["detected_value"]
-    assert f["fix"]["params"]["left_cm"] == 4.0
+    assert "tamanho 12" in f["detected_value"] and "entrelinha" in f["detected_value"]
+    assert "recuo" not in f["detected_value"]  # recuo é a regra CIT-002
+    assert f["fix"]["action"] == "format_small_text"
+
+
+def test_long_quote_indent_is_a_recommendation(problem):
+    (f,) = findings(problem, "UFMG-CIT-002")
+    assert f["severity"] == "attention" and f["normative_force"] == "recommended"
+    assert f["detected_value"] == "recuo 3 cm"
+    assert f["fix"] == {"action": "set_left_indent", "params": {"paragraphs": [p["index"] for p in f["location"]["paragraphs"]], "value_cm": 4.0}}
 
 
 def test_long_quote_excluded_from_body_rules(problem):
@@ -18,3 +25,4 @@ def test_long_quote_excluded_from_body_rules(problem):
 
 def test_conforming_quote(conform):
     assert findings(conform, "UFMG-CIT-001") == []
+    assert findings(conform, "UFMG-CIT-002") == []

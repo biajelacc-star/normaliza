@@ -5,7 +5,8 @@ def test_primary_heading_issues(problem):
     fs = findings(problem, "UFMG-TIT-001")
     by_text = {p["excerpt"]: f["detected_value"] for f in fs for p in f["location"]["paragraphs"]}
     assert "sem caixa alta" in by_text["1 Introdução"]
-    assert "tamanho 14" in by_text["REFERÊNCIAS"]
+    # o tamanho do título não foi confirmado na conferência: não é exigido
+    assert all("tamanho" not in v for v in by_text.values())
 
 
 def test_pretextual_titles_not_evaluated(problem):

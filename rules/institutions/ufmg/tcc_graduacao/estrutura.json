@@ -5,6 +5,8 @@
     {
       "id": "UFMG-EST-001",
       "normative_force": "informational",
+      "normative_force_confirmed": false,
+      "normative_force_basis": "Classificação provisória; fonte ainda não conferida por pessoa.",
       "title": "Partes textual e pós-textual identificáveis",
       "description": "O sistema procura os títulos INTRODUÇÃO e REFERÊNCIAS para delimitar as partes do trabalho. Sem eles, as regras do texto principal são aplicadas com confiança reduzida.",
       "check": "structure.landmarks",
@@ -25,13 +27,16 @@
       "exceptions": [
         "Trabalhos que usam outro título para a introdução devem marcá-lo com estilo de título de nível 1."
       ],
+      "engine_behavior": "Procura os títulos INTRODUÇÃO e REFERÊNCIAS. Sem eles, avisa e reduz a confiança das verificações do texto.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
         "norm": "ABNT NBR 14724:2024",
-        "location": "seção sobre estrutura do trabalho"
+        "location": "seção sobre estrutura do trabalho",
+        "excerpt": null,
+        "excerpt_verified": false
       },
       "confidence": "medium",
       "validation": {
@@ -47,6 +52,8 @@
     {
       "id": "UFMG-EST-002",
       "normative_force": "conditional",
+      "normative_force_confirmed": false,
+      "normative_force_basis": "Classificação provisória; fonte ainda não conferida por pessoa.",
       "title": "Ficha catalográfica em TCC",
       "description": "As Diretrizes exigem ficha catalográfica para teses e dissertações e remetem monografias às normas de cada curso. Para TCC de graduação, consulte a regra do seu curso; o sistema não marca ausência como erro.",
       "check": "structure.catalog_card_notice",
@@ -61,13 +68,16 @@
         ]
       },
       "exceptions": [],
+      "engine_behavior": "Sempre avisa, sem apontar erro, que a ficha catalográfica de TCC depende da norma do curso.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
         "norm": "ABNT NBR 14724:2024",
-        "location": "p. 10"
+        "location": "p. 10",
+        "excerpt": null,
+        "excerpt_verified": false
       },
       "confidence": "high",
       "validation": {
@@ -83,6 +93,8 @@
     {
       "id": "UFMG-SUM-001",
       "normative_force": "required",
+      "normative_force_confirmed": false,
+      "normative_force_basis": "Classificação provisória; fonte ainda não conferida por pessoa.",
       "title": "Sumário automático e correspondente aos títulos",
       "description": "Hipótese de validação para a Fase 3 (NBR 6027:2012): sumário gerado por campo e correspondente aos títulos. Desativada até implementação e conferência.",
       "check": "toc.consistency",
@@ -96,13 +108,16 @@
         ]
       },
       "exceptions": [],
+      "engine_behavior": "Hipótese; sem verificação implementada nesta branch.",
       "source": {
         "institution": "ABNT",
         "document": "ABNT NBR 6027",
         "edition": "2012",
         "year": 2012,
         "norm": "ABNT NBR 6027:2012",
-        "location": null
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false
       },
       "confidence": "low",
       "validation": {

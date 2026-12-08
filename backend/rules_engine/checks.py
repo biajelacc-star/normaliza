@@ -249,41 +249,43 @@ def check_body_alignment(rule, model):
 
 
 def check_paragraph_separation(rule, model):
+    """Espaço de 1,5 cm entre parágrafos OU recuo de 1,25 cm à esquerda.
+
+    A fonte não diz se o recuo é só da primeira linha; por isso são aceitos o
+    recuo da primeira linha e o recuo esquerdo do parágrafo inteiro."""
     exp = rule["expected_value"]
     tol = exp["tolerance_cm"]
     pairs = []
     for p in _targets(model, rule):
         first = _cm(p.props["first_line_twips"])
+        left = _cm(p.props["left_indent_twips"])
         gap = _cm(max(p.props["space_before_twips"], p.props["space_after_twips"]))
-        if abs(first - exp["first_line_indent_cm"]) <= tol:
+        if abs(first - exp["left_indent_cm"]) <= tol or abs(left - exp["left_indent_cm"]) <= tol:
             continue
         if abs(gap - exp["space_between_cm"]) <= tol:
             continue
-        pairs.append((p, f"recuo {_fmt(first)} cm, espaço {_fmt(gap)} cm"))
-    return [
-        {
+        pairs.append((p, f"recuo {_fmt(max(first, left))} cm, espaço {_fmt(gap)} cm"))
+    out = []
+    for det, ps in _group(pairs).items():
+        idx = [p.index for p in ps]
+        out.append({
             "detected": det,
-            "expected": "recuo de 1,25 cm na primeira linha ou 1,5 cm entre parágrafos",
+            "expected": "espaço de 1,5 cm entre parágrafos ou recuo de 1,25 cm à esquerda",
             "locations": {"paragraphs": [_ploc(p) for p in ps]},
-            "explanation": "O parágrafo não usa nenhum dos dois modos de separação previstos.",
-            "suggested_action": "Escolher um dos dois modos aceitos e aplicar aos parágrafos indicados. O sistema não escolhe por você.",
+            "explanation": "O parágrafo não usa nenhuma das duas formas de separação previstas nas Diretrizes. A fonte não especifica se o recuo é só da primeira linha.",
+            "suggested_action": "Escolher a forma que o trabalho adota. O sistema não escolhe por você.",
             "fix": None,
             "fix_options": [
-                {
-                    "id": "recuo",
-                    "label": "Recuo de 1,25 cm na primeira linha",
-                    "fix": {"action": "set_first_line_indent", "params": {"paragraphs": [p.index for p in ps], "value_cm": exp["first_line_indent_cm"]}},
-                },
-                {
-                    "id": "espaco",
-                    "label": "Espaço de 1,5 cm entre parágrafos, sem recuo",
-                    "fix": {"action": "set_paragraph_gap", "params": {"paragraphs": [p.index for p in ps], "gap_cm": exp["space_between_cm"]}},
-                },
+                {"id": "espaco", "label": "Espaço de 1,5 cm entre parágrafos, sem recuo",
+                 "fix": {"action": "set_paragraph_gap", "params": {"paragraphs": idx, "gap_cm": exp["space_between_cm"]}}},
+                {"id": "recuo_primeira_linha", "label": "Recuo de 1,25 cm à esquerda só na primeira linha",
+                 "fix": {"action": "set_first_line_indent", "params": {"paragraphs": idx, "value_cm": exp["left_indent_cm"]}}},
+                {"id": "recuo_paragrafo", "label": "Recuo de 1,25 cm à esquerda em todo o parágrafo",
+                 "fix": {"action": "set_left_indent", "params": {"paragraphs": idx, "value_cm": exp["left_indent_cm"]}}},
             ],
             "confidence": _confidence(model) or rule["confidence"],
-        }
-        for det, ps in _group(pairs).items()
-    ]
+        })
+    return out
 
 
 def check_footnotes(rule, model):
@@ -316,25 +318,26 @@ def check_title_primary(rule, model):
     for p in _targets(model, rule):
         issues = []
         runs = _run_filter(p.runs)
-        if any(r.size_pt != exp["size_pt"] for r in runs):
+        if "size_pt" in exp and any(r.size_pt != exp["size_pt"] for r in runs):
             issues.append("tamanho " + "/".join(sorted({_fmt(r.size_pt) for r in runs})))
-        if not all(r.bold for r in runs):
+        if exp.get("bold") and not all(r.bold for r in runs):
             issues.append("sem negrito")
         letters = re.sub(r"[^A-Za-zÀ-ÿ]", "", p.text)
-        if letters and letters != letters.upper() and not all(r.caps for r in runs):
+        if exp.get("caps") and letters and letters != letters.upper() and not all(r.caps for r in runs):
             issues.append("sem caixa alta")
         if p.props["left_indent_twips"] != 0 or p.props["first_line_twips"] != 0:
             issues.append("com recuo")
         if issues:
             pairs.append((p, "; ".join(issues)))
+    expected = ", ".join(([f"{exp['size_pt']} pt"] if "size_pt" in exp else []) + ["caixa alta", "negrito", "sem recuo"])
     return [
         {
             "detected": det,
-            "expected": "12 pt, caixa alta, negrito, sem recuo",
+            "expected": expected,
             "locations": {"paragraphs": [_ploc(p) for p in ps]},
             "explanation": "Título de seção primária fora do padrão das Diretrizes.",
-            "suggested_action": "Aplicar 12 pt, negrito, caixa alta (como formatação, sem reescrever o texto) e remover recuo.",
-            "fix": {"action": "format_heading", "params": {"paragraphs": [p.index for p in ps], "size_pt": 12, "bold": True, "caps": True}},
+            "suggested_action": "Aplicar negrito e caixa alta (como formatação, sem reescrever o texto) e remover recuo.",
+            "fix": {"action": "format_heading", "params": {"paragraphs": [p.index for p in ps], "size_pt": exp.get("size_pt"), "bold": True, "caps": True}},
         }
         for det, ps in _group(pairs).items()
     ]
@@ -346,7 +349,7 @@ def check_title_secondary(rule, model):
     for p in _targets(model, rule):
         issues = []
         runs = _run_filter(p.runs)
-        if any(r.size_pt != exp["size_pt"] for r in runs):
+        if "size_pt" in exp and any(r.size_pt != exp["size_pt"] for r in runs):
             issues.append("tamanho " + "/".join(sorted({_fmt(r.size_pt) for r in runs})))
         if any(r.bold for r in runs):
             issues.append("em negrito")
@@ -354,14 +357,15 @@ def check_title_secondary(rule, model):
             issues.append("com recuo")
         if issues:
             pairs.append((p, "; ".join(issues)))
+    expected = ", ".join(([f"{exp['size_pt']} pt"] if "size_pt" in exp else []) + ["sem negrito", "sem recuo"])
     return [
         {
             "detected": det,
-            "expected": "12 pt, sem negrito, sem recuo",
+            "expected": expected,
             "locations": {"paragraphs": [_ploc(p) for p in ps]},
-            "explanation": "Título de seção secundária (ou seguinte) fora do padrão das Diretrizes.",
-            "suggested_action": "Aplicar 12 pt, remover negrito e recuo.",
-            "fix": {"action": "format_heading", "params": {"paragraphs": [p.index for p in ps], "size_pt": 12, "bold": False, "caps": None}},
+            "explanation": "Título de seção secundária a quinária fora do padrão das Diretrizes.",
+            "suggested_action": "Remover negrito e recuo (o texto e o tamanho não mudam).",
+            "fix": {"action": "format_heading", "params": {"paragraphs": [p.index for p in ps], "size_pt": exp.get("size_pt"), "bold": False, "caps": None}},
         }
         for det, ps in _group(pairs).items()
     ]
@@ -388,14 +392,22 @@ def check_title_secondary_case(rule, model):
 
 
 # ------------------------------------------------------------------ citações
-def check_long_quote(rule, model):
+SMALL_TEXT_LABEL = {
+    "long_quote": "citação longa",
+    "caption": "legenda",
+    "source_note": "indicação de fonte",
+}
+
+
+def check_small_text(rule, model):
+    """Elementos de fonte menor: 10 ou 11 e espaçamento simples (Diretrizes, seção 2.2)."""
     exp = rule["expected_value"]
+    targets = _targets(model, rule)
+    if not targets:
+        return [{"not_applicable": True}]
     pairs = []
-    for p in _targets(model, rule):
+    for p in targets:
         issues = []
-        left = _cm(p.props["left_indent_twips"])
-        if abs(left - exp["left_indent_cm"]) > exp["tolerance_cm"]:
-            issues.append(f"recuo {_fmt(left)} cm")
         sizes = sorted({r.size_pt for r in _run_filter(p.runs)})
         if any(s not in exp["sizes_pt"] for s in sizes):
             issues.append("tamanho " + "/".join(_fmt(s) for s in sizes) + " pt")
@@ -403,15 +415,37 @@ def check_long_quote(rule, model):
         if m is None or abs(m - 1.0) > 0.01:
             issues.append("entrelinha " + _line_label(p.props))
         if issues:
-            pairs.append((p, "; ".join(issues)))
+            pairs.append((p, f"{SMALL_TEXT_LABEL.get(p.role, p.role)}: " + "; ".join(issues)))
     return [
         {
             "detected": det,
-            "expected": "recuo de 4 cm, 10 ou 11 pt, espaçamento simples",
+            "expected": "fonte 10 ou 11, espaçamento simples",
             "locations": {"paragraphs": [_ploc(p) for p in ps]},
-            "explanation": "Parágrafo identificado como citação longa (por estilo ou recuo) fora do padrão. Confirme que é mesmo uma citação com mais de três linhas.",
-            "suggested_action": f"Aplicar recuo de 4 cm, tamanho {exp['default_fix_size_pt']} pt (mantém 10 ou 11 se já estiver) e espaçamento simples.",
-            "fix": {"action": "format_long_quote", "params": {"paragraphs": [p.index for p in ps], "left_cm": exp["left_indent_cm"], "size_pt": exp["default_fix_size_pt"], "keep_sizes": exp["sizes_pt"]}},
+            "explanation": "Elemento que as Diretrizes pedem em fonte menor e espaço simples está com outro tamanho ou entrelinha."
+            + (" Confirme que é mesmo uma citação com mais de três linhas." if ps[0].role == "long_quote" else ""),
+            "suggested_action": f"Aplicar {exp['default_fix_size_pt']} pt onde o tamanho estiver fora de 10/11 e espaçamento simples. O texto não muda.",
+            "fix": {"action": "format_small_text", "params": {"paragraphs": [p.index for p in ps], "size_pt": exp["default_fix_size_pt"], "keep_sizes": exp["sizes_pt"]}},
+        }
+        for det, ps in _group(pairs).items()
+    ]
+
+
+def check_long_quote_indent(rule, model):
+    """Recomendação: recuo de 4 cm à esquerda nas citações longas."""
+    exp = rule["expected_value"]
+    pairs = []
+    for p in _targets(model, rule):
+        left = _cm(p.props["left_indent_twips"])
+        if abs(left - exp["left_indent_cm"]) > exp["tolerance_cm"]:
+            pairs.append((p, f"recuo {_fmt(left)} cm"))
+    return [
+        {
+            "detected": det,
+            "expected": "recuo de 4 cm à esquerda (recomendação)",
+            "locations": {"paragraphs": [_ploc(p) for p in ps]},
+            "explanation": "As Diretrizes recomendam recuo de 4 cm para citações com mais de três linhas. É recomendação, não obrigação.",
+            "suggested_action": "Se quiser seguir a recomendação, aplicar recuo de 4 cm à esquerda.",
+            "fix": {"action": "set_left_indent", "params": {"paragraphs": [p.index for p in ps], "value_cm": exp["left_indent_cm"]}},
         }
         for det, ps in _group(pairs).items()
     ]
@@ -542,7 +576,9 @@ CHECKS: dict[str, Callable] = {
     "title.primary": check_title_primary,
     "title.secondary": check_title_secondary,
     "title.secondary_case": check_title_secondary_case,
-    "long_quote.format": check_long_quote,
+    "long_quote.small_text": check_small_text,
+    "small_text.captions": check_small_text,
+    "long_quote.indent": check_long_quote_indent,
     "pagination.page_field": check_page_field,
     "structure.landmarks": check_landmarks,
     "structure.catalog_card_notice": check_catalog_card,

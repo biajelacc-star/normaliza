@@ -5,6 +5,8 @@
     {
       "id": "UFMG-NUM-001",
       "normative_force": "required",
+      "normative_force_confirmed": false,
+      "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
       "title": "Número de página automático",
       "description": "A numeração deve usar campo automático (PAGE) em algarismos arábicos, no canto superior direito, exibida a partir da primeira página textual. Esta versão verifica a existência do campo no cabeçalho e o alinhamento; a página inicial exibida só é confirmável após renderização.",
       "check": "pagination.page_field",
@@ -25,22 +27,76 @@
       "exceptions": [
         "Número digitado como texto fixo é sinalizado; o sistema não insere números como texto."
       ],
+      "engine_behavior": "Procura o campo automático de página no cabeçalho e confere o alinhamento à direita. A página em que a numeração começa a aparecer é declarada não verificável sem renderização.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
         "norm": "ABNT NBR 14724:2024",
-        "location": "seção 2.2, p. 8"
+        "page": 8,
+        "section": "2.2",
+        "location": "seção 2.2, p. 8",
+        "excerpt": null,
+        "excerpt_verified": false
       },
       "confidence": "medium",
       "validation": {
         "status": "source_located",
         "last_verified_at": "2026-12-08",
-        "method": "Leitura automatizada do PDF oficial.",
+        "method": "Leitura automatizada. Não mencionado na conferência de 08/12/2026: confirmar algarismos arábicos, canto superior direito e exibição a partir da introdução.",
         "tests": [
           "tests/formatting/test_pagination_rules.py"
         ]
+      },
+      "enabled": false
+    },
+    {
+      "id": "UFMG-NUM-002",
+      "normative_force": "required",
+      "normative_force_confirmed": false,
+      "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "title": "Número de página: fonte menor",
+      "description": "Paginação em fonte 10 ou 11. Faz parte do grupo: Fonte 10 ou 11 e espaçamento simples para citações com mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas.",
+      "check": "pagination.number_size",
+      "expected_value": {
+        "sizes_pt": [
+          10,
+          11
+        ]
+      },
+      "severity": "error",
+      "automation": "none",
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ]
+      },
+      "exceptions": [
+        "Verificação ainda não implementada; a regra fica registrada e desligada."
+      ],
+      "engine_behavior": "Previsto: ler o tamanho da fonte do campo de página nos cabeçalhos. Ainda não implementado.",
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 14724:2024",
+        "page": 8,
+        "section": "2.2",
+        "location": "seção 2.2, p. 8",
+        "excerpt": null,
+        "excerpt_verified": false
+      },
+      "confidence": "high",
+      "validation": {
+        "status": "human_verified",
+        "verified_by": "Bianca",
+        "last_verified_at": "2026-12-08",
+        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "scope": "conteúdo conferido; trecho literal pendente",
+        "tests": []
       },
       "enabled": false
     }

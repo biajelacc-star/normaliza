@@ -5,8 +5,10 @@
     {
       "id": "UFMG-PAG-001",
       "normative_force": "required",
-      "title": "Tamanho do papel",
-      "description": "As seções em retrato devem usar papel A4 (21 cm × 29,7 cm).",
+      "normative_force_confirmed": false,
+      "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "title": "Papel A4",
+      "description": "Papel A4, com orientação retrato como padrão.",
       "check": "page.size",
       "expected_value": {
         "width_cm": 21.0,
@@ -26,19 +28,26 @@
       "exceptions": [
         "Seções em paisagem são avaliadas pela regra UFMG-PAG-006 e não são alteradas automaticamente."
       ],
+      "engine_behavior": "Mede o tamanho do papel das seções em retrato (tolerância 0,1 cm). Divergência gera ocorrência; a correção define A4 só com autorização. Seções em paisagem ficam de fora.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
         "norm": "ABNT NBR 14724:2024",
-        "location": "seção 2.2, p. 8"
+        "page": 8,
+        "section": "2.2",
+        "location": "seção 2.2, p. 8",
+        "excerpt": null,
+        "excerpt_verified": false
       },
       "confidence": "high",
       "validation": {
-        "status": "source_located",
+        "status": "human_verified",
+        "verified_by": "Bianca",
         "last_verified_at": "2026-12-08",
-        "method": "Leitura automatizada do PDF oficial (repositorio.ufmg.br), duas consultas concordantes.",
+        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_page_rules.py"
         ]
@@ -48,6 +57,8 @@
     {
       "id": "UFMG-PAG-002",
       "normative_force": "required",
+      "normative_force_confirmed": false,
+      "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
       "title": "Margem superior",
       "description": "Margem superior de 3 cm.",
       "check": "page.margin",
@@ -71,19 +82,26 @@
       "exceptions": [
         "Seções em paisagem não são alteradas automaticamente."
       ],
+      "engine_behavior": "Mede a margem superior de cada seção em retrato. Diferença acima de 0,05 cm gera ocorrência; a correção ajusta só a margem da seção e só com autorização. Seções em paisagem não são alteradas.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
         "norm": "ABNT NBR 14724:2024",
-        "location": "seção 2.2, p. 8"
+        "page": 8,
+        "section": "2.2",
+        "location": "seção 2.2, p. 8",
+        "excerpt": null,
+        "excerpt_verified": false
       },
       "confidence": "high",
       "validation": {
-        "status": "source_located",
+        "status": "human_verified",
+        "verified_by": "Bianca",
         "last_verified_at": "2026-12-08",
-        "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.",
+        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_page_rules.py"
         ]
@@ -93,6 +111,8 @@
     {
       "id": "UFMG-PAG-003",
       "normative_force": "required",
+      "normative_force_confirmed": false,
+      "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
       "title": "Margem esquerda",
       "description": "Margem esquerda de 3 cm.",
       "check": "page.margin",
@@ -117,19 +137,26 @@
         "Seções em paisagem não são alteradas automaticamente.",
         "Margens espelhadas (anverso/verso) não são tratadas nesta versão; o documento UFMG não distingue anverso e verso."
       ],
+      "engine_behavior": "Mede a margem esquerda de cada seção em retrato. Diferença acima de 0,05 cm gera ocorrência; a correção ajusta só a margem da seção e só com autorização. Seções em paisagem não são alteradas.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
         "norm": "ABNT NBR 14724:2024",
-        "location": "seção 2.2, p. 8"
+        "page": 8,
+        "section": "2.2",
+        "location": "seção 2.2, p. 8",
+        "excerpt": null,
+        "excerpt_verified": false
       },
       "confidence": "high",
       "validation": {
-        "status": "source_located",
+        "status": "human_verified",
+        "verified_by": "Bianca",
         "last_verified_at": "2026-12-08",
-        "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.",
+        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_page_rules.py"
         ]
@@ -139,6 +166,8 @@
     {
       "id": "UFMG-PAG-004",
       "normative_force": "required",
+      "normative_force_confirmed": false,
+      "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
       "title": "Margem inferior",
       "description": "Margem inferior de 2 cm.",
       "check": "page.margin",
@@ -162,19 +191,26 @@
       "exceptions": [
         "Seções em paisagem não são alteradas automaticamente."
       ],
+      "engine_behavior": "Mede a margem inferior de cada seção em retrato. Diferença acima de 0,05 cm gera ocorrência; a correção ajusta só a margem da seção e só com autorização. Seções em paisagem não são alteradas.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
         "norm": "ABNT NBR 14724:2024",
-        "location": "seção 2.2, p. 8"
+        "page": 8,
+        "section": "2.2",
+        "location": "seção 2.2, p. 8",
+        "excerpt": null,
+        "excerpt_verified": false
       },
       "confidence": "high",
       "validation": {
-        "status": "source_located",
+        "status": "human_verified",
+        "verified_by": "Bianca",
         "last_verified_at": "2026-12-08",
-        "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.",
+        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_page_rules.py"
         ]
@@ -184,6 +220,8 @@
     {
       "id": "UFMG-PAG-005",
       "normative_force": "required",
+      "normative_force_confirmed": false,
+      "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
       "title": "Margem direita",
       "description": "Margem direita de 2 cm.",
       "check": "page.margin",
@@ -207,19 +245,26 @@
       "exceptions": [
         "Seções em paisagem não são alteradas automaticamente."
       ],
+      "engine_behavior": "Mede a margem direita de cada seção em retrato. Diferença acima de 0,05 cm gera ocorrência; a correção ajusta só a margem da seção e só com autorização. Seções em paisagem não são alteradas.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
         "norm": "ABNT NBR 14724:2024",
-        "location": "seção 2.2, p. 8"
+        "page": 8,
+        "section": "2.2",
+        "location": "seção 2.2, p. 8",
+        "excerpt": null,
+        "excerpt_verified": false
       },
       "confidence": "high",
       "validation": {
-        "status": "source_located",
+        "status": "human_verified",
+        "verified_by": "Bianca",
         "last_verified_at": "2026-12-08",
-        "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.",
+        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_page_rules.py"
         ]
@@ -229,12 +274,14 @@
     {
       "id": "UFMG-PAG-006",
       "normative_force": "conditional",
-      "title": "Orientação",
-      "description": "Retrato é o padrão. Paisagem é admitida para quadros, figuras e tabelas que não cabem em retrato; o sistema sinaliza e não altera.",
+      "normative_force_confirmed": false,
+      "normative_force_basis": "Proposta: retrato é o padrão e paisagem é permitida sob condição (informação impossível em retrato). Confirmar no trecho literal.",
+      "title": "Orientação da página",
+      "description": "Retrato é o padrão. A orientação paisagem pode ser usada para qualquer informação impossível de representar em retrato, não apenas quadros, figuras e tabelas.",
       "check": "page.orientation",
       "expected_value": {
         "default": "portrait",
-        "allowed_exception": "landscape para ilustrações e tabelas"
+        "allowed_exception": "landscape para informação impossível de representar em retrato"
       },
       "severity": "attention",
       "automation": "none",
@@ -245,21 +292,28 @@
         ]
       },
       "exceptions": [
-        "Paisagem é legítima quando contém ilustração ou tabela; a decisão é do usuário."
+        "A decisão de usar paisagem é do autor; o sistema não julga o conteúdo da seção."
       ],
+      "engine_behavior": "Lista as seções em paisagem como Atenção e pede ao usuário que confirme a necessidade. Nunca altera a orientação.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
         "norm": "ABNT NBR 14724:2024",
-        "location": "seção 2.2, p. 8"
+        "page": 8,
+        "section": "2.2",
+        "location": "seção 2.2, p. 8",
+        "excerpt": null,
+        "excerpt_verified": false
       },
       "confidence": "high",
       "validation": {
-        "status": "source_located",
+        "status": "human_verified",
+        "verified_by": "Bianca",
         "last_verified_at": "2026-12-08",
-        "method": "Leitura automatizada do PDF oficial.",
+        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_page_rules.py"
         ]
@@ -269,6 +323,8 @@
     {
       "id": "UFMG-PAG-007",
       "normative_force": "informational",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "Verificação técnica do NORMALIZA, sem força normativa.",
       "title": "Seções com configuração distinta",
       "description": "Informa quando o documento tem seções com tamanho, margens ou orientação diferentes entre si, para conferência.",
       "check": "page.distinct_sections",
@@ -282,13 +338,16 @@
         ]
       },
       "exceptions": [],
+      "engine_behavior": "Lista seções com tamanho, margens ou orientação diferentes entre si, sem julgamento normativo.",
       "source": {
         "institution": "NORMALIZA",
         "document": "Verificação auxiliar de integridade (não normativa)",
         "edition": null,
         "year": null,
         "norm": null,
-        "location": null
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false
       },
       "confidence": "high",
       "validation": {

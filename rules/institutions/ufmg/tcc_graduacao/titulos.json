@@ -5,11 +5,12 @@
     {
       "id": "UFMG-TIT-001",
       "normative_force": "required",
+      "normative_force_confirmed": false,
+      "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
       "title": "Títulos de seções primárias",
-      "description": "Seções primárias em tamanho 12, caixa alta, negrito e sem recuo.",
+      "description": "Seções primárias em caixa alta, negrito e sem recuo.",
       "check": "title.primary",
       "expected_value": {
-        "size_pt": 12,
         "bold": true,
         "caps": true,
         "indent_cm": 0
@@ -34,21 +35,29 @@
       },
       "exceptions": [
         "Títulos pré-textuais (RESUMO, SUMÁRIO, listas) não são avaliados por esta regra.",
-        "A caixa alta é aplicada como formatação (propriedade de caracteres), sem reescrever o texto."
+        "A caixa alta é aplicada como formatação, sem reescrever o texto.",
+        "O tamanho do título não foi confirmado na conferência e não é exigido por esta regra."
       ],
+      "engine_behavior": "Nos títulos de nível 1 das partes textual e pós-textual, verifica caixa alta, negrito e ausência de recuo. Correção só com autorização: aplica negrito e caixa alta como formatação e remove recuo; não muda o texto nem o tamanho.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
         "norm": "ABNT NBR 6024:2012",
-        "location": "seção 2.2, p. 8"
+        "page": 8,
+        "section": "2.2",
+        "location": "seção 2.2, p. 8",
+        "excerpt": null,
+        "excerpt_verified": false
       },
       "confidence": "high",
       "validation": {
-        "status": "source_located",
+        "status": "human_verified",
+        "verified_by": "Bianca",
         "last_verified_at": "2026-12-08",
-        "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.",
+        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_heading_rules.py"
         ]
@@ -58,11 +67,12 @@
     {
       "id": "UFMG-TIT-002",
       "normative_force": "required",
-      "title": "Títulos de seções secundárias e seguintes",
-      "description": "Seções secundárias em diante no mesmo tamanho das primárias, sem negrito e sem recuo.",
+      "normative_force_confirmed": false,
+      "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "title": "Títulos de seções secundárias a quinárias: sem negrito e sem recuo",
+      "description": "Seções secundárias, terciárias, quaternárias e quinárias sem negrito e sem recuo.",
       "check": "title.secondary",
       "expected_value": {
-        "size_pt": 12,
         "bold": false,
         "indent_cm": 0
       },
@@ -87,20 +97,29 @@
           "posttextual"
         ]
       },
-      "exceptions": [],
+      "exceptions": [
+        "O tamanho do título não foi confirmado na conferência e não é exigido por esta regra."
+      ],
+      "engine_behavior": "Nos títulos de níveis 2 a 5, verifica ausência de negrito e de recuo. Correção só com autorização; não muda o texto nem o tamanho.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
         "norm": "ABNT NBR 6024:2012",
-        "location": "seção 2.2, p. 8"
+        "page": 8,
+        "section": "2.2",
+        "location": "seção 2.2, p. 8",
+        "excerpt": null,
+        "excerpt_verified": false
       },
       "confidence": "high",
       "validation": {
-        "status": "source_located",
+        "status": "human_verified",
+        "verified_by": "Bianca",
         "last_verified_at": "2026-12-08",
-        "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.",
+        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_heading_rules.py"
         ]
@@ -110,8 +129,10 @@
     {
       "id": "UFMG-TIT-003",
       "normative_force": "required",
-      "title": "Caixa das seções secundárias",
-      "description": "Seções secundárias em minúsculas, exceto a primeira letra. Como corrigir exigiria reescrever o texto, o sistema só sinaliza.",
+      "normative_force_confirmed": false,
+      "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "title": "Títulos de seções secundárias a quinárias: só a primeira letra maiúscula",
+      "description": "Seções secundárias, terciárias, quaternárias e quinárias em minúsculas, exceto a primeira letra.",
       "check": "title.secondary_case",
       "expected_value": {
         "case": "sentence"
@@ -140,19 +161,26 @@
       "exceptions": [
         "Nomes próprios, siglas e termos científicos mantêm maiúsculas; por isso não há correção automática."
       ],
+      "engine_behavior": "Sinaliza como Atenção títulos de níveis 2 a 5 escritos todo em maiúsculas ou com caixa alta aplicada. Nunca corrige, porque exigiria reescrever o texto (nomes próprios e siglas mantêm maiúsculas).",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
         "norm": "ABNT NBR 6024:2012",
-        "location": "seção 2.2, p. 8"
+        "page": 8,
+        "section": "2.2",
+        "location": "seção 2.2, p. 8",
+        "excerpt": null,
+        "excerpt_verified": false
       },
       "confidence": "medium",
       "validation": {
-        "status": "source_located",
+        "status": "human_verified",
+        "verified_by": "Bianca",
         "last_verified_at": "2026-12-08",
-        "method": "Leitura automatizada do PDF oficial.",
+        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_heading_rules.py"
         ]
@@ -162,6 +190,8 @@
     {
       "id": "UFMG-TIT-004",
       "normative_force": "required",
+      "normative_force_confirmed": false,
+      "normative_force_basis": "Classificação provisória; fonte ainda não conferida por pessoa.",
       "title": "Seções primárias em nova página",
       "description": "Hipótese de validação: a NBR 14724:2024 trata do início das seções primárias em nova página; as Diretrizes UFMG (p. 8) não mencionam. Regra desativada até conferência da norma.",
       "check": "title.primary_new_page",
@@ -177,13 +207,16 @@
         ]
       },
       "exceptions": [],
+      "engine_behavior": "Hipótese; sem verificação implementada nesta branch.",
       "source": {
         "institution": "ABNT",
         "document": "ABNT NBR 14724",
         "edition": "2024 (versão corrigida 2025)",
         "year": 2024,
         "norm": "ABNT NBR 14724:2024",
-        "location": null
+        "location": null,
+        "excerpt": null,
+        "excerpt_verified": false
       },
       "confidence": "low",
       "validation": {

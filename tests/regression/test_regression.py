@@ -26,7 +26,9 @@ def test_page_fixes_do_not_touch_paragraphs(problem, problem_bytes):
 
 
 def test_body_fixes_do_not_touch_headings_quotes_or_captions(problem, problem_bytes):
-    out = apply_corrections(problem_bytes, problem["diagnosis"], _ids(problem, "UFMG-TIP"))
+    body_rules = ("UFMG-TIP-001", "UFMG-TIP-002", "UFMG-TIP-003", "UFMG-TIP-004")  # TIP-007 trata legendas de propósito
+    ids = [f["id"] for f in problem["diagnosis"]["findings"] if f["fix"] and f["rule_id"] in body_rules]
+    out = apply_corrections(problem_bytes, problem["diagnosis"], ids)
     before, m = _props(problem_bytes)
     after, _ = _props(out["revised_bytes"])
     for p in m.paragraphs:
@@ -38,7 +40,10 @@ def test_heading_fix_keeps_text_and_uses_caps_property(problem, problem_bytes):
     out = apply_corrections(problem_bytes, problem["diagnosis"], _ids(problem, "UFMG-TIT"))
     _, m = _props(out["revised_bytes"])
     intro = next(p for p in m.paragraphs if p.text == "1 Introdução")
-    assert all(r.caps and r.bold and r.size_pt == 12 for r in intro.runs)
+    before = next(p for p in _props(problem_bytes)[1].paragraphs if p.text == "1 Introdução")
+    assert all(r.caps and r.bold for r in intro.runs)
+    # o tamanho não é exigido (não confirmado na conferência), então não muda
+    assert [r.size_pt for r in intro.runs] == [r.size_pt for r in before.runs]
 
 
 def test_profile_rules_are_valid_and_pending_rules_disabled():

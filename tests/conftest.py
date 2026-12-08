@@ -25,8 +25,12 @@ def simulated_verified_profile(profile_id: str = "UFMG_TCC_GRADUACAO") -> dict:
     profile = deepcopy(load_profile(profile_id))
     profile["id"] = profile["id"] + SIMULATION_TAG
     for rule in profile["rules"]:
-        if rule["validation"]["status"] == "source_located":
-            rule["validation"] = dict(rule["validation"], status="human_verified", method="SIMULAÇÃO DE TESTE — não é conferência real")
+        if rule["validation"]["status"] in ("source_located", "human_verified"):
+            rule["validation"] = dict(rule["validation"], status="human_verified", verified_by="SIMULAÇÃO",
+                                      method="SIMULAÇÃO DE TESTE — não é conferência real")
+            rule["source"] = dict(rule["source"], excerpt="SIMULAÇÃO DE TESTE", excerpt_verified=True,
+                                  page=rule["source"].get("page") or "simulação", section=rule["source"].get("section") or "simulação")
+            rule["normative_force_confirmed"] = True
             rule["enabled"] = True
     return profile
 

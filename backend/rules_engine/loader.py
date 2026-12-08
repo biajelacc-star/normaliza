@@ -8,8 +8,9 @@ ROOT = Path(__file__).resolve().parents[2]
 PROFILES_DIR = ROOT / "profiles"
 
 REQUIRED_RULE_KEYS = {
-    "id", "normative_force", "title", "description", "check", "expected_value", "severity", "automation",
-    "conditions", "exceptions", "source", "confidence", "validation", "enabled",
+    "id", "normative_force", "normative_force_confirmed", "normative_force_basis", "title", "description",
+    "check", "expected_value", "severity", "automation", "conditions", "exceptions", "engine_behavior",
+    "source", "confidence", "validation", "enabled",
 }
 SEVERITIES = {"critical", "error", "attention", "suggestion"}
 AUTOMATIONS = {"safe", "assisted", "none"}
@@ -60,6 +61,22 @@ def validate_rule(rule: dict) -> None:
     # Princípio: só regra conferida por pessoa (ou verificação técnica auxiliar) pode estar ativa.
     if rule["enabled"] and status not in ENABLED_STATUSES:
         raise RuleConfigError(f"Regra {rule['id']} está ativa com status {status}; só {sorted(ENABLED_STATUSES)} podem ser ativados.")
+    # Registro completo da conferência para ativar regra normativa:
+    # trecho literal conferido, página e seção, classificação confirmada e quem conferiu.
+    if rule["enabled"] and status == "human_verified":
+        gaps = []
+        if not (src.get("excerpt") or "").strip():
+            gaps.append("trecho literal da fonte (source.excerpt)")
+        if src.get("excerpt_verified") is not True:
+            gaps.append("conferência literal do trecho (source.excerpt_verified)")
+        if not src.get("page") or not src.get("section"):
+            gaps.append("página e seção (source.page, source.section)")
+        if rule["normative_force_confirmed"] is not True:
+            gaps.append("classificação normativa confirmada (normative_force_confirmed)")
+        if not validation.get("verified_by"):
+            gaps.append("quem conferiu (validation.verified_by)")
+        if gaps:
+            raise RuleConfigError(f"Regra {rule['id']} não pode ser ativada sem: {'; '.join(gaps)}.")
 
 
 def list_profiles() -> list[dict]:

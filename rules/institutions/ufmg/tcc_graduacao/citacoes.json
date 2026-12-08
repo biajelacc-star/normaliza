@@ -5,17 +5,17 @@
     {
       "id": "UFMG-CIT-001",
       "normative_force": "conditional",
-      "title": "Formatação de citação longa",
-      "description": "Citações com mais de três linhas: recuo de 4 cm à esquerda, tamanho 10 ou 11, espaçamento simples. A identificação é heurística (estilo de citação ou recuo esquerdo de 3 cm ou mais na parte textual).",
-      "check": "long_quote.format",
+      "normative_force_confirmed": false,
+      "normative_force_basis": "Proposta: exigência aplicável sob a condição de a citação ter mais de três linhas, que o sistema não confirma sozinho. Confirmar no trecho literal.",
+      "title": "Citação longa: fonte menor e espaço simples",
+      "description": "Citações com mais de três linhas em fonte 10 ou 11 e espaçamento simples. Faz parte do grupo: Fonte 10 ou 11 e espaçamento simples para citações com mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas.",
+      "check": "long_quote.small_text",
       "expected_value": {
-        "left_indent_cm": 4.0,
         "sizes_pt": [
           10,
           11
         ],
         "line_spacing": 1.0,
-        "tolerance_cm": 0.05,
         "default_fix_size_pt": 10
       },
       "severity": "attention",
@@ -33,23 +33,85 @@
         ]
       },
       "exceptions": [
-        "A contagem de \"mais de três linhas\" depende da renderização; nesta versão a detecção usa estilo e recuo, por isso a gravidade é Atenção."
+        "A citação longa é reconhecida por estilo de citação ou recuo esquerdo de 3 cm ou mais; a contagem de linhas depende da renderização, por isso a exigência é tratada como condicional."
       ],
+      "engine_behavior": "Nos parágrafos reconhecidos como citação longa, verifica tamanho 10/11 e espaço simples. Ocorrência como Atenção, pedindo confirmação de que é citação com mais de três linhas. Correção só com autorização.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
         "norm": "ABNT NBR 10520:2023",
-        "location": "seção 2.2, p. 8"
+        "page": 8,
+        "section": "2.2",
+        "location": "seção 2.2, p. 8",
+        "excerpt": null,
+        "excerpt_verified": false
       },
       "confidence": "medium",
       "validation": {
-        "status": "source_located",
+        "status": "human_verified",
+        "verified_by": "Bianca",
         "last_verified_at": "2026-12-08",
-        "method": "Leitura automatizada do PDF oficial, duas consultas concordantes.",
+        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_quote_rules.py"
+        ]
+      },
+      "enabled": false
+    },
+    {
+      "id": "UFMG-CIT-002",
+      "normative_force": "recommended",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "Confirmado na conferência: as Diretrizes recomendam o recuo de 4 cm para citações longas.",
+      "title": "Citação longa: recuo de 4 cm (recomendação)",
+      "description": "Para citações com mais de três linhas, as Diretrizes recomendam recuo de 4 cm à esquerda.",
+      "check": "long_quote.indent",
+      "expected_value": {
+        "left_indent_cm": 4.0,
+        "tolerance_cm": 0.05
+      },
+      "severity": "attention",
+      "automation": "assisted",
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ],
+        "paragraph_roles": [
+          "long_quote"
+        ],
+        "regions": [
+          "textual"
+        ]
+      },
+      "exceptions": [
+        "É recomendação: nunca gera Erro."
+      ],
+      "engine_behavior": "Nos parágrafos reconhecidos como citação longa, verifica o recuo esquerdo de 4 cm. Ocorrência como Atenção; correção só se o usuário marcar.",
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "norm": "ABNT NBR 10520:2023",
+        "page": 8,
+        "section": "2.2",
+        "location": "seção 2.2, p. 8",
+        "excerpt": null,
+        "excerpt_verified": false
+      },
+      "confidence": "medium",
+      "validation": {
+        "status": "human_verified",
+        "verified_by": "Bianca",
+        "last_verified_at": "2026-12-08",
+        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "scope": "conteúdo conferido; trecho literal pendente",
+        "tests": [
+          "tests/formatting/test_reviewed_rules.py"
         ]
       },
       "enabled": false
