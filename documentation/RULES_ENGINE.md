@@ -50,10 +50,11 @@ Quando há regras travadas, o diagnóstico traz o aviso: *a ausência de ocorrê
 | Página e seção | `source.page`, `source.section` |
 | Classificação (obrigatória, recomendada, condicional) | `normative_force` + `normative_force_confirmed: true` + `normative_force_basis` |
 | Validação humana | `validation.status: human_verified`, `verified_by`, `last_verified_at`, `method` |
+| Localização | `source.location` |
 | Exceções e observações | `exceptions` |
 | Comportamento esperado do motor | `engine_behavior` |
 
-O carregador recusa `enabled: true` sem qualquer um desses itens, e o motor repete a checagem para perfis montados em memória. O registro legível de cada regra está em `documentation/VERIFICACAO_HUMANA.md`.
+O critério está numa função única, `rules_engine/verification.py` (`execution_gaps`), usada pelo carregador (recusa `enabled: true` com lacunas) e pelo motor (não executa regra desligada ou com lacunas, inclusive em perfis montados em memória). Os dois não podem divergir: `tests/rules_engine/test_record_parity.py` remove cada item do registro, um por vez, e confirma que o carregador recusa e o motor bloqueia, sem ocorrência nem correção. Também bloqueia regra normativa marcada como `auxiliary_check`. O registro legível de cada regra está em `documentation/VERIFICACAO_HUMANA.md`.
 
 ## Estado atual das regras (08/12/2026)
 

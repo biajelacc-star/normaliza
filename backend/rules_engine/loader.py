@@ -4,6 +4,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from .verification import EXECUTABLE_STATUSES, auxiliary_check_problem, execution_gaps
+
 ROOT = Path(__file__).resolve().parents[2]
 PROFILES_DIR = ROOT / "profiles"
 
@@ -15,7 +17,7 @@ REQUIRED_RULE_KEYS = {
 SEVERITIES = {"critical", "error", "attention", "suggestion"}
 AUTOMATIONS = {"safe", "assisted", "none"}
 VALIDATION_STATUSES = {"pending_source_verification", "source_located", "human_verified", "auxiliary_check"}
-ENABLED_STATUSES = {"human_verified", "auxiliary_check"}
+ENABLED_STATUSES = EXECUTABLE_STATUSES  # compatibilidade
 # RULES-003: força normativa da exigência
 NORMATIVE_FORCES = {"required", "recommended", "conditional", "informational"}
 
@@ -48,8 +50,8 @@ def validate_rule(rule: dict) -> None:
     validation = rule["validation"]
 
     # auxiliary_check é só para verificações técnicas do próprio NORMALIZA,
-    # nunca para afirmações ABNT/institucionais.
-    if status == "auxiliary_check" and (src.get("institution") != "NORMALIZA" or src.get("norm")):
+    # nunca para afirmações ABNT/institucionais (critério em verification.py).
+    if status == "auxiliary_check" and auxiliary_check_problem(rule):
         raise RuleConfigError(f"Regra {rule['id']}: auxiliary_check só vale para verificação técnica do NORMALIZA, sem norma.")
     # Conferência humana exige localização precisa, data e registro de como foi feita.
     if status == "human_verified":
@@ -58,26 +60,15 @@ def validate_rule(rule: dict) -> None:
             raise RuleConfigError(f"Regra {rule['id']} marcada human_verified sem: {', '.join(missing)}.")
     if status == "source_located" and not src.get("location"):
         raise RuleConfigError(f"Regra {rule['id']}: source_located exige a localização da fonte.")
-    # Princípio: só regra conferida por pessoa (ou verificação técnica auxiliar) pode estar ativa.
-    if rule["enabled"] and status not in ENABLED_STATUSES:
-        raise RuleConfigError(f"Regra {rule['id']} está ativa com status {status}; só {sorted(ENABLED_STATUSES)} podem ser ativados.")
-    # Registro completo da conferência para ativar regra normativa:
-    # trecho literal conferido, página e seção, classificação confirmada e quem conferiu.
-    if rule["enabled"] and status == "human_verified":
-        gaps = []
-        if not (src.get("excerpt") or "").strip():
-            gaps.append("trecho literal da fonte (source.excerpt)")
-        if src.get("excerpt_verified") is not True:
-            gaps.append("conferência literal do trecho (source.excerpt_verified)")
-        if not src.get("page") or not src.get("section"):
-            gaps.append("página e seção (source.page, source.section)")
-        if rule["normative_force_confirmed"] is not True:
-            gaps.append("classificação normativa confirmada (normative_force_confirmed)")
-        if not validation.get("verified_by"):
-            gaps.append("quem conferiu (validation.verified_by)")
+    # Princípio: só regra conferida por pessoa (ou verificação técnica auxiliar),
+    # com registro completo, pode estar ativa. Critério único em verification.py,
+    # o mesmo que o motor aplica.
+    if rule["enabled"]:
+        if status not in EXECUTABLE_STATUSES:
+            raise RuleConfigError(f"Regra {rule['id']} está ativa com status {status}; só {sorted(EXECUTABLE_STATUSES)} podem ser ativados.")
+        gaps = execution_gaps(rule)
         if gaps:
             raise RuleConfigError(f"Regra {rule['id']} não pode ser ativada sem: {'; '.join(gaps)}.")
-
 
 def list_profiles() -> list[dict]:
     out = []

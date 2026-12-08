@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from document_analyzer.structure import DocumentModel
 
 from .checks import CHECKS
+from .verification import execution_gaps
 
 SEVERITY_ORDER = {"critical": 0, "error": 1, "attention": 2, "suggestion": 3}
 
@@ -38,23 +39,6 @@ def scope_label(src: dict) -> str:
     return SCOPE_LABELS.get(src.get("institution"), f"Fonte: {src.get('institution') or 'não informada'}")
 
 
-def verification_gaps(rule: dict) -> list[str]:
-    """O que falta no registro de conferência para uma regra human_verified rodar.
-    Mesmo critério do carregador; repetido aqui porque o motor pode receber
-    perfis montados em memória."""
-    src, val = rule.get("source") or {}, rule.get("validation") or {}
-    gaps = []
-    if not (src.get("excerpt") or "").strip() or src.get("excerpt_verified") is not True:
-        gaps.append("trecho literal conferido")
-    if not src.get("page") or not src.get("section"):
-        gaps.append("página e seção")
-    if rule.get("normative_force_confirmed") is not True:
-        gaps.append("classificação normativa confirmada")
-    if not val.get("verified_by"):
-        gaps.append("quem conferiu")
-    return gaps
-
-
 def diagnose(model: DocumentModel, profile: dict) -> dict:
     findings = []
     rule_results = []
@@ -65,12 +49,16 @@ def diagnose(model: DocumentModel, profile: dict) -> dict:
         # foi conferida por uma pessoa. Somente regras human_verified podem gerar
         # não conformidades ou correções normativas. auxiliary_check é reservado
         # a verificações técnicas próprias do NORMALIZA, não a afirmações ABNT.
-        record_gaps = verification_gaps(rule) if validation_status == "human_verified" else []
-        if not rule["enabled"] or validation_status not in {"human_verified", "auxiliary_check"} or record_gaps:
+        # Critério único (verification.py), o mesmo do carregador; vale também
+        # para perfis montados em memória, que não passam pelo carregador.
+        gaps = execution_gaps(rule)
+        if not rule.get("enabled") or gaps:
             if validation_status == "source_located":
                 reason = "Regra ainda não validada por conferência humana; fonte apenas localizada."
-            elif record_gaps:
-                reason = "Conteúdo conferido por pessoa, mas o registro está incompleto: falta " + "; ".join(record_gaps) + "."
+            elif validation_status == "human_verified" and gaps:
+                reason = "Conteúdo conferido por pessoa, mas o registro está incompleto: falta " + "; ".join(gaps) + "."
+            elif validation_status == "auxiliary_check" and gaps:
+                reason = "Bloqueada: " + "; ".join(gaps) + "."
             else:
                 reason = "Regra desativada ou sem validação suficiente; não aplicada."
             rule_results.append({**base, "status": "disabled", "reason": reason})
