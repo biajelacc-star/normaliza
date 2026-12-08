@@ -137,6 +137,29 @@ export async function getProfiles(): Promise<ProfileSummary[]> {
   return res.json();
 }
 
+export interface ProfileRule {
+  id: string;
+  title: string;
+  enabled: boolean;
+  validation: { status: string };
+}
+
+export interface ProfileDetail extends ProfileSummary {
+  rules: ProfileRule[];
+}
+
+export async function getProfileDetail(profileId: string): Promise<ProfileDetail> {
+  const res = await fetch(`${API_URL}/api/profiles/${encodeURIComponent(profileId)}/rules`);
+  if (!res.ok) return parseError(res);
+  return res.json();
+}
+
+export async function getHealth(): Promise<{ status: string; retention_hours?: number }> {
+  const res = await fetch(`${API_URL}/api/health`);
+  if (!res.ok) return parseError(res);
+  return res.json();
+}
+
 export async function uploadDocument(file: File, profileId: string): Promise<AnalysisResult> {
   const form = new FormData();
   form.append("file", file);

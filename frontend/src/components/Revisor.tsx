@@ -8,8 +8,11 @@ import {
   Revision,
   Severity,
   RuleResult,
+  ProfileDetail,
   createRevision,
   deleteDocument,
+  getHealth,
+  getProfileDetail,
   diagnosisReportUrl,
   downloadUrl,
   getProfiles,
@@ -62,6 +65,18 @@ export default function Revisor() {
   const [onlyFixable, setOnlyFixable] = useState(false);
   const [revision, setRevision] = useState<Revision | null>(null);
   const [choices, setChoices] = useState<Record<string, string>>({});
+  const [profileDetail, setProfileDetail] = useState<ProfileDetail | null>(null);
+  const [retention, setRetention] = useState<number | null>(null);
+
+  useEffect(() => {
+    getProfileDetail(profileId).then(setProfileDetail).catch(() => setProfileDetail(null));
+  }, [profileId]);
+
+  useEffect(() => {
+    getHealth()
+      .then((h) => setRetention(h.retention_hours ?? null))
+      .catch(() => setRetention(null));
+  }, []);
 
   useEffect(() => {
     getProfiles()
@@ -182,9 +197,10 @@ export default function Revisor() {
         <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16">
           <h2 className="font-serif text-3xl leading-tight">Envie o trabalho já escrito.</h2>
           <p className="mt-3 text-muted">
-            O NORMALIZA verifica a apresentação, explica cada ocorrência com a fonte normativa e aplica só as correções que você autorizar.
+            O NORMALIZA verifica a apresentação, explica cada ocorrência com a regra e a fonte e só aplica as correções que você autorizar.
             O texto e as ideias continuam seus; o arquivo original nunca é alterado.
           </p>
+          <VersionNotice detail={profileDetail} retention={retention} />
 
           <div className="mt-10 space-y-6">
             <label className="block">
@@ -204,7 +220,7 @@ export default function Revisor() {
             <label className="block rounded border border-dashed border-muted/40 bg-surface px-6 py-10 text-center hover:border-accent">
               <span className="text-sm font-medium">{file ? file.name : "Escolher arquivo .docx"}</span>
               <span className="mt-1 block text-xs text-muted">Até 30 MB. Processado no servidor do NORMALIZA, sem envio a serviços de IA externos nesta versão.</span>
-              <input type="file" accept=".docx" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+              <input type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
             </label>
 
             <button
@@ -379,6 +395,37 @@ function Summary({ result }: { result: AnalysisResult }) {
         </div>
       ) : null}
     </div>
+  );
+}
+
+function VersionNotice({ detail, retention }: { detail: ProfileDetail | null; retention: number | null }) {
+  const rules = detail?.rules ?? [];
+  const normativeActive = rules.filter((r) => r.enabled && r.validation.status !== "auxiliary_check");
+  const technical = rules.filter((r) => r.enabled && r.validation.status === "auxiliary_check");
+  const pending = rules.filter((r) => !r.enabled);
+  return (
+    <section aria-label="Sobre esta versão" className="mt-8 rounded border border-rule bg-surface px-5 py-4 text-sm">
+      <h3 className="font-medium">Sobre esta versão{detail?.version ? ` (${detail.version})` : ""}</h3>
+      {detail ? (
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
+          <li>
+            Regras normativas conferidas e ativas:{" "}
+            <strong className="text-ink">{normativeActive.length === 0 ? "nenhuma ainda" : normativeActive.map((r) => r.id).join(", ")}</strong>.
+            {normativeActive.length === 0 && " O diagnóstico ainda não aponta exigências das Diretrizes."}
+          </li>
+          <li>
+            Verificações técnicas ativas (não normativas): {technical.map((r) => r.title.toLowerCase()).join("; ") || "nenhuma"}.
+          </li>
+          <li>{pending.length} regra(s) cadastrada(s) aguardam conferência da fonte e não são aplicadas; o diagnóstico lista cada uma com o motivo.</li>
+          <li>Exigem conferência manual: a página em que a numeração começa a aparecer e o número de linhas das citações.</li>
+          <li>Não avaliados (preservados na cópia): caixas de texto, formatação interna de tabelas, equações, SmartArt, gráficos, objetos incorporados, notas de fim e alterações controladas.</li>
+          <li>O NORMALIZA não garante aprovação acadêmica. Revise os resultados antes de usar o documento final.</li>
+          {retention ? <li>Seu arquivo e as cópias são apagados automaticamente em {retention} h; você pode excluir antes.</li> : null}
+        </ul>
+      ) : (
+        <p className="mt-2 text-muted">Não foi possível carregar o estado das regras deste perfil.</p>
+      )}
+    </section>
   );
 }
 

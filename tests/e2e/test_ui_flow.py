@@ -74,6 +74,8 @@ def test_upload_shows_gate_and_scope_notice(servers, problem_bytes, tmp_path):
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(servers)
         page.wait_for_load_state("networkidle")
+        page.wait_for_selector("text=Regras normativas conferidas e ativas", timeout=30_000)
+        notice = page.inner_text("section[aria-label='Sobre esta versão']")
         page.set_input_files("input[type=file]", str(docx))
         page.click("text=Confirmar perfil e analisar")
         page.wait_for_selector("text=Selecionar todas as correções seguras", timeout=60_000)
@@ -92,6 +94,9 @@ def test_upload_shows_gate_and_scope_notice(servers, problem_bytes, tmp_path):
     assert "Verificação não implementada no motor" in body
     assert "parágrafo(s) dentro de tabelas" in body  # elemento não avaliado, declarado
     assert "## Limitações desta análise" in report
+    assert "nenhuma ainda" in notice and "seções com configuração distinta" in notice
+    assert "25 regra(s) cadastrada(s) aguardam conferência" in notice
+    assert "não garante aprovação acadêmica" in notice and "apagados automaticamente em 24 h" in notice
     assert "não inclui exigências do seu curso" in body
     assert "aguardam conferência humana" in body
     assert "UFMG-PAG-007" in findings_list          # verificação técnica gera ocorrência
@@ -164,3 +169,31 @@ def test_user_reviews_chooses_and_exports_corrected_copy(servers, storage, probl
     assert not errors, errors
     assert "2 correção(ões) aplicada(s)" in panel and "opção escolhida por você" in panel
     assert "Arial" in panel and "PDF para conferência" in panel
+
+
+def test_ipad_layout_upload_and_results(servers, problem_bytes, tmp_path):
+    """iPad (viewport, toque e agente do Safari), emulado no Chromium: o motor WebKit
+    não está disponível neste ambiente, então isto NÃO substitui um teste no Safari real."""
+    from playwright.sync_api import sync_playwright
+
+    docx = tmp_path / "tcc.docx"
+    docx.write_bytes(problem_bytes)
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        ipad = {k: v for k, v in p.devices["iPad (gen 7)"].items() if k != "default_browser_type"}
+        context = browser.new_context(**ipad)
+        page = context.new_page()
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        overflow = "() => document.scrollingElement.scrollWidth - window.innerWidth"
+        page.goto(servers)
+        page.wait_for_selector("text=Regras normativas conferidas e ativas", timeout=30_000)
+        assert page.evaluate(overflow) <= 1
+        page.set_input_files("input[type=file]", str(docx))
+        page.tap("text=Confirmar perfil e analisar")
+        page.wait_for_selector("text=Verificações deste diagnóstico", timeout=60_000)
+        assert page.evaluate(overflow) <= 1
+        assert page.is_visible("text=Baixar relatório do diagnóstico")
+        page.screenshot(path=str(tmp_path / "ipad.png"), full_page=True)
+        browser.close()
+    assert not errors, errors
