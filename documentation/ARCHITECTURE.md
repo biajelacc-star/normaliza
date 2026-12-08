@@ -52,4 +52,15 @@ Upload limitado a 30 MB enviados, 300 MB descompactados no total, 100 MB por ent
 
 O LibreOffice roda com perfil próprio em diretório temporário apagado ao fim, com tempo limite e sem rede quando `unshare -n` está disponível (o resultado registra se o isolamento ocorreu).
 
-Pendente para produção: autenticação e permissões, criptografia em repouso, política de retenção automática, contêiner com limites de CPU/memória para a análise e a renderização, limites de taxa, tempo limite por requisição na análise.
+### Limites de processamento (produção)
+
+| Onde | Limite | Variável (padrão) |
+|---|---|---|
+| Análise e aplicação das correções | processo isolado (spawn) com tempo de relógio, CPU e memória; estouro encerra o processo e devolve `limit_timeout`, `limit_cpu` ou `limit_memory` | `NORMALIZA_PROCESS_TIMEOUT_S` (120), `NORMALIZA_PROCESS_CPU_S` (90), `NORMALIZA_PROCESS_MEMORY_MB` (2048), `NORMALIZA_SANDBOX` (1) |
+| Vagas de processamento na API | no máximo N análises/correções ao mesmo tempo; fila cheia = 503 com `Retry-After` | `NORMALIZA_PROCESSING_CONCURRENCY` (4), `NORMALIZA_PROCESSING_QUEUE_WAIT_S` (30) |
+| LibreOffice | CPU, memória e tamanho máximo de arquivo gravado; no máximo N renderizações simultâneas; ocupado = conferência inconclusiva = cópia não entregue | `NORMALIZA_RENDER_CPU_S` (120), `NORMALIZA_RENDER_MEMORY_MB` (4096), `NORMALIZA_RENDER_MAX_FILE_MB` (200), `NORMALIZA_RENDER_CONCURRENCY` (2), `NORMALIZA_RENDER_QUEUE_WAIT_S` (60) |
+| Requisições por cliente | janela deslizante em memória nos POST de documento e revisão; excesso = 429 com `Retry-After` | `NORMALIZA_RATE_LIMIT` ("20/600"; "0" desliga), `NORMALIZA_TRUST_PROXY` |
+
+Os limites usam `setrlimit` (Linux). O limite de requisições vale por processo do servidor; com várias instâncias, trocar por armazenamento compartilhado.
+
+Pendente para produção: autenticação e permissões, criptografia em repouso, política de retenção automática, contêiner sem rede e com cotas também no nível do sistema (defesa em profundidade além do `setrlimit`), limite de requisições compartilhado entre instâncias.

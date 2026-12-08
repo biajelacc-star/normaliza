@@ -9,7 +9,7 @@ NORMALIZA_E2E=1 scripts/run_tests.sh      # inclui o teste de interface (Playwri
 
 O script imprime a linha final do pytest, o caminho do log e o commit. Números de testes não devem ser copiados à mão para a documentação: valem o log e o resultado do CI (`.github/workflows/tests.yml`, artefato `relatorio-testes`).
 
-Última execução registrada nesta etapa: **104 passed** em 12,4 s, com `NORMALIZA_E2E=1`, no commit `b58fbf1` (antes dos commits só de CI e documentação), no ambiente de desenvolvimento do Claude (Python 3.13, LibreOffice, poppler). O CI no GitHub ainda não tinha resultado visível quando esta página foi escrita.
+Execuções registradas: veja os logs em `reports/` gerados pelo script e o histórico do CI. O CI do GitHub passou nos commits `92e29cd` e `179003f`.
 
 ## Perfil real × conferência simulada
 
@@ -21,6 +21,7 @@ Gerados em tempo de execução (nenhum trabalho real de estudante no repositóri
 
 - `tests/fixtures/builders.py` — TCC com problemas (Carta, margens 2,5, Calibri 11, entrelinha 1,15, títulos fora do padrão, citação longa, tabela, imagem, hyperlink, nota de rodapé, lista, seção em paisagem, campo PAGE centralizado, referências justificadas) e TCC conforme.
 - `tests/fixtures/complex_builder.py` — recursos avançados: caixa de texto em `mc:AlternateContent`, equação OMML, comentário, células mescladas (`gridSpan`, `vMerge`), marcador, cabeçalho de primeira página diferente, quebra de seção contínua, hyperlink, nota, imagem e alteração de formatação controlada pendente.
+- `tests/fixtures/objects_builder.py` — SmartArt (4 partes de diagrama), objeto OLE incorporado com pré-visualização e imagem ancorada com quebra de texto.
 - O TCC com problemas regravado pelo LibreOffice (XML de outro editor).
 
 ## Cobertura por critério da especificação
@@ -46,8 +47,9 @@ Gerados em tempo de execução (nenhum trabalho real de estudante no repositóri
 |---|---|
 | REGRA-001 | `tests/rules_engine/test_validation_gate.py` |
 | REGRA-002 | `tests/rules_engine/test_loader_coherence.py` |
-| DOCX-001/002 | `tests/document_integrity/test_complex_preservation.py` (preservação e 9 adulterações detectadas), `tests/rendering/test_render.py` (fail-closed) |
+| DOCX-001/002 | `tests/document_integrity/test_complex_preservation.py` e `test_objects_preservation.py` (preservação e 16 adulterações detectadas), `tests/rendering/test_render.py` (fail-closed) |
 | SECURITY-001 | `tests/document_integrity/test_upload_validation.py` |
+| Limites de produção | `tests/document_integrity/test_processing_limits.py` (tempo, memória, CPU, exceções), `tests/rendering/test_render.py` (limites e fila do LibreOffice), `test_api.py` (429, tempo limite, processo isolado) |
 | RULES-003 | `tests/rules_engine/test_normative_force.py` |
 | PROFILE-001 | `tests/rules_engine/test_normative_force.py` (avisos e rótulos) |
 | TEST-001 | `scripts/run_tests.sh`, CI, `tests/e2e/test_ui_flow.py` |
@@ -60,5 +62,4 @@ Gerados em tempo de execução (nenhum trabalho real de estudante no repositóri
 
 - Corpus real anonimizado (com autorização) gerado no Word (Windows e macOS) e no Google Docs.
 - Abrir as cópias no Microsoft Word de fato.
-- Fixtures de SmartArt, objeto OLE incorporado e imagem ancorada.
 - Confirmar a primeira execução do CI no GitHub.

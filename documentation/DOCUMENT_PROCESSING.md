@@ -47,4 +47,4 @@ Texto, ordem de parágrafos, relações, imagens, tabelas (estrutura e conteúdo
 - Inserção ou reposicionamento de número de página não é automatizado (exige manipular cabeçalhos e seções com cuidado; previsto para a Fase 3).
 - Página de cada ocorrência não é informada nesta branch (UX-001); a localização é por parágrafo (§) e seção. O mapeamento por PDF existe na branch pausada `wip/fase3-etapa2`.
 - A conferência do PDF não compara imagens pixel a pixel: correções de margem e entrelinha mudam a paginação de propósito, então a comparação é por texto e número de imagens.
-- Ainda sem fixture de SmartArt, objeto OLE incorporado e imagem ancorada; a comparação estrutural bloquearia qualquer alteração neles, mas não há teste específico.
+- SmartArt, objeto OLE incorporado e imagem ancorada têm teste próprio (`tests/document_integrity/test_objects_preservation.py`): nada muda neles e adulterações são detectadas. O LibreOffice não desenha SmartArt sem o cache de desenho que o Word grava (`word/diagrams/drawing*.xml`); nesses casos a conferência do PDF não cobre o diagrama, e a garantia vem da comparação estrutural e da cópia byte a byte das partes do diagrama.
