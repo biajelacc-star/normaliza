@@ -108,6 +108,10 @@
           "basis": "Critério técnico do NORMALIZA: um número digitado não acompanha a paginação real. Sem evidência de que a fonte exija campo automático.",
           "implemented": true
         }
+      ],
+      "open_questions": [
+        "Confirmar na fonte cada critério normativo: contagem desde a folha de rosto, exibição a partir da Introdução, canto superior direito, algarismos arábicos.",
+        "Leitura automatizada não conferida indica que a fonte não menciona campo automático; por isso esse critério é técnico."
       ]
     },
     {

@@ -30,7 +30,7 @@
   "scope_notice": "Este perfil aplica as Diretrizes gerais da UFMG. A correspondência de cada regra com normas ABNT ainda não foi conferida e não é presumida. O perfil não inclui exigências do seu curso, da sua unidade nem do seu orientador, que podem ser diferentes ou adicionais. Confirme essas exigências antes de entregar.",
   "notes": [
     "Curso e unidade não informados: o perfil aplica apenas regras gerais com fonte localizada.",
-    "Ficha catalográfica não é presumida obrigatória para TCC de graduação (Diretrizes UFMG, p. 10, remete às normas de cada curso).",
+    "Ficha catalográfica não é presumida obrigatória para TCC de graduação. Leitura automatizada das Diretrizes UFMG, ainda não conferida, indica que monografias seguem as normas de cada curso.",
     "Regras com validation.status = pending_source_verification permanecem desativadas."
   ]
 }

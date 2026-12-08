@@ -269,6 +269,16 @@ def criteria_problems(rule: dict) -> list[str]:
     return problems
 
 
+def open_questions_problems(rule: dict) -> list[str]:
+    """Pendências documentais da regra (lista de textos), mostradas nas fichas."""
+    q = rule.get("open_questions")
+    if q is None:
+        return []
+    if not isinstance(q, list) or not all(isinstance(x, str) and x.strip() for x in q):
+        return ["open_questions precisa ser uma lista de textos"]
+    return []
+
+
 def provenance_gaps(rule: dict) -> list[str]:
     """Para executar, a origem da exigência precisa estar determinada e coerente
     e a localização da fonte bem formada."""

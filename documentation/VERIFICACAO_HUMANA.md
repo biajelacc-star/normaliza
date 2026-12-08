@@ -298,7 +298,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** condicional (provisória, confirmar). Classificação provisória; fonte ainda não conferida por pessoa.
 - **Validação humana:** fonte só localizada (leitura automatizada); conferido por: —
-- **O que se espera:** As Diretrizes exigem ficha catalográfica para teses e dissertações e remetem monografias às normas de cada curso. Para TCC de graduação, consulte a regra do seu curso; o sistema não marca ausência como erro.
+- **O que se espera:** Segundo leitura automatizada ainda não conferida, as Diretrizes exigem ficha catalográfica para teses e dissertações e remetem as monografias às normas de cada curso. Para TCC de graduação, consulte a regra do seu curso; o sistema não marca ausência como erro. Nada disso está confirmado até a conferência literal.
 - **Exceções e observações:** —
 - **Comportamento do motor:** Sempre avisa, sem apontar erro, que a ficha catalográfica de TCC depende da norma do curso. Gravidade: attention; correção: none.
 

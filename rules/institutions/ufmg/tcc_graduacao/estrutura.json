@@ -79,7 +79,12 @@
           "tests/formatting/test_structure_rules.py"
         ]
       },
-      "enabled": false
+      "enabled": false,
+      "open_questions": [
+        "Fonte: o local registrado é vago. Leitura automatizada não conferida aponta a seção 3 (estrutura), a 3.3 (partes textuais) e a 3.4.1 (referências).",
+        "Declarado × executado: a verificação procura os títulos INTRODUÇÃO e REFERÊNCIAS marcados com estilo de título, o que é critério técnico (estilo do Word). A redução de confiança das outras regras é feita pelo analisador mesmo com EST-001 desligada. Os nomes procurados estão no código, não em expected_value.",
+        "Classificação mantida até autorização (ver relatório: alternativas e recomendação)."
+      ]
     },
     {
       "id": "UFMG-EST-002",
@@ -88,7 +93,7 @@
       "normative_force_basis": "Classificação provisória; fonte ainda não conferida por pessoa.",
       "normative_layer": "ufmg_guideline",
       "title": "Ficha catalográfica em TCC",
-      "description": "As Diretrizes exigem ficha catalográfica para teses e dissertações e remetem monografias às normas de cada curso. Para TCC de graduação, consulte a regra do seu curso; o sistema não marca ausência como erro.",
+      "description": "Segundo leitura automatizada ainda não conferida, as Diretrizes exigem ficha catalográfica para teses e dissertações e remetem as monografias às normas de cada curso. Para TCC de graduação, consulte a regra do seu curso; o sistema não marca ausência como erro. Nada disso está confirmado até a conferência literal.",
       "check": "structure.catalog_card_notice",
       "expected_value": {
         "required": "depende do curso"
@@ -152,7 +157,12 @@
           "tests/formatting/test_structure_rules.py"
         ]
       },
-      "enabled": false
+      "enabled": false,
+      "open_questions": [
+        "Conferência literal da página 10 pendente; o número veio de leitura automatizada não conferida e não diz se é a página impressa ou a do PDF.",
+        "Leitura automatizada não conferida também cita a seção 3.2.2 (ficha catalográfica como elemento obrigatório para teses e dissertações), outra página a conferir.",
+        "Até a conferência, nada do que a regra diz sobre a ficha catalográfica é tratado como confirmado."
+      ]
     },
     {
       "id": "UFMG-SUM-001",
@@ -245,6 +255,9 @@
           "basis": "Critério técnico do NORMALIZA: facilita manter a correspondência. Sem evidência de que a fonte exija campo automático.",
           "implemented": false
         }
+      ],
+      "open_questions": [
+        "Localizar a fonte. Leitura automatizada não conferida aponta a seção 3.2.10 das Diretrizes UFMG e uma remissão a norma ABNT; nada disso foi conferido, e nenhuma correspondência ABNT foi registrada."
       ]
     }
   ]

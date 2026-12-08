@@ -564,7 +564,8 @@ def check_catalog_card(rule, model):
         "detected": "requisito dependente do curso",
         "expected": "consultar a regra do curso",
         "locations": {"document": True},
-        "explanation": "As Diretrizes UFMG exigem ficha catalográfica para teses e dissertações e remetem monografias às normas de cada curso.",
+        "explanation": "Segundo leitura automatizada das Diretrizes UFMG, ainda não conferida por pessoa, a ficha catalográfica é exigida "
+                       "para teses e dissertações e, nas monografias, segue as normas de cada curso. Nada disso está confirmado.",
         "suggested_action": "Confirmar com o colegiado ou a biblioteca da sua unidade se o TCC precisa de ficha catalográfica.",
         "fix": None,
         "unverifiable": True,
