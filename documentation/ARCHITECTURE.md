@@ -31,6 +31,9 @@ Pastas `ai_reviewer/`, `citation_engine/`, `reference_engine/` e `visual_analyze
 | Identidade de parágrafo = posição na iteração de `w:p` do corpo | Estável porque o original nunca muda; o diagnóstico guarda o SHA-256 do original e a correção recusa diagnóstico de outro arquivo. |
 | Armazenamento em disco (`storage/`) nesta etapa | O fluxo vertical não exige banco. PostgreSQL/Supabase entra quando houver usuários e projetos (Fase 6). |
 | Sem IA nesta etapa | O primeiro fluxo é inteiramente determinístico; nenhum dado sai do servidor. |
+| Trava de validação em duas camadas (auditoria REGRA-001/002) | Regra normativa só roda com conferência humana registrada; carregador e motor recusam o resto. |
+| Integridade por comparação estrutural estrita (DOCX-002) | Fora das propriedades de formatação permitidas, o XML canônico da cópia precisa ser idêntico ao do original, e toda mudança precisa estar em trecho autorizado. |
+| Conferência do PDF em modo fail-closed | Sem LibreOffice, sem ferramentas do poppler ou com divergência, a cópia não é entregue. |
 
 ## Riscos técnicos na preservação do DOCX
 
@@ -45,6 +48,8 @@ Pastas `ai_reviewer/`, `citation_engine/`, `reference_engine/` e `visual_analyze
 
 ## Segurança
 
-Upload limitado a 30 MB e 300 MB descompactados; recusa de `.doc`/`.docm`, arquivo criptografado (assinatura OLE), ZIP criptografado, caminhos com `..`, DTD/entidades externas, taxa de compressão anômala. Macros (`vbaProject.bin`) nunca são executadas. O original é gravado somente leitura. A API não registra conteúdo do documento em log. `DELETE /api/documents/{id}` apaga original, cópias e relatórios.
+Upload limitado a 30 MB enviados, 300 MB descompactados no total, 100 MB por entrada e 60 MB por parte XML; taxa de compressão acima de 200× em entradas a partir de 1 MB é recusada. Recusa também `.doc`/`.docm`, arquivo criptografado (assinatura OLE), ZIP criptografado, caminhos com `..` ou barra invertida, nomes de parte repetidos (inclusive variando maiúsculas), DTD/entidades externas. Macros (`vbaProject.bin`) nunca são executadas. O original é gravado somente leitura. A API não registra conteúdo do documento em log. `DELETE /api/documents/{id}` apaga original, cópias e relatórios.
 
-Pendente para produção: autenticação e permissões, criptografia em repouso, política de retenção automática, execução do LibreOffice em contêiner sem rede, limites de taxa.
+O LibreOffice roda com perfil próprio em diretório temporário apagado ao fim, com tempo limite e sem rede quando `unshare -n` está disponível (o resultado registra se o isolamento ocorreu).
+
+Pendente para produção: autenticação e permissões, criptografia em repouso, política de retenção automática, contêiner com limites de CPU/memória para a análise e a renderização, limites de taxa, tempo limite por requisição na análise.

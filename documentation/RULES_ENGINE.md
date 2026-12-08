@@ -2,9 +2,10 @@
 
 ## Onde ficam as regras
 
-- Perfil: `profiles/ufmg_tcc_graduacao.json` (camadas, notas, lista de arquivos de regras).
+- Perfil: `profiles/ufmg_tcc_graduacao.json` (camadas, aviso de abrangência, lista de arquivos de regras).
 - Regras: `rules/institutions/ufmg/tcc_graduacao/*.json`, uma categoria por arquivo.
-- Implementação das verificações: `backend/rules_engine/checks.py`, uma função por valor de `check`.
+- Verificações: `backend/rules_engine/checks.py`, uma função por valor de `check`.
+- Correções: `backend/correction_engine/fixes.py`.
 
 Os valores esperados (3 cm, 12 pt, 1,5…) vivem no JSON. O código só sabe *como* medir.
 
@@ -13,64 +14,85 @@ Os valores esperados (3 cm, 12 pt, 1,5…) vivem no JSON. O código só sabe *co
 | Campo | Uso |
 |---|---|
 | `id` | Identificador único (`UFMG-PAG-002`). |
+| `normative_force` | `required`, `recommended`, `conditional` ou `informational` (RULES-003). |
 | `title`, `description` | Texto original do NORMALIZA, não copiado das normas. |
 | `check`, `params` | Qual verificação executar e com quais parâmetros. |
-| `expected_value` | Valor ou condição esperada. |
+| `expected_value` | Valor ou condição esperada; alternativas válidas ficam aqui (ex.: recuo **ou** espaço). |
 | `severity` | `critical`, `error`, `attention`, `suggestion`. |
-| `automation` | `safe` (determinística), `assisted` (aplicável com revisão), `none` (manual). |
-| `conditions` | Tipos de documento, papéis e regiões de parágrafo, níveis de título. |
-| `exceptions` | Exceções conhecidas, exibidas ao usuário. |
+| `automation` | `safe`, `assisted` ou `none`. |
+| `conditions`, `exceptions` | Onde a regra se aplica e exceções conhecidas. |
 | `source` | Instituição, documento, edição, ano, norma de base, localização (página/seção). |
 | `confidence` | `high`, `medium`, `low`. |
-| `validation.status` | `pending_source_verification`, `source_located`, `human_verified`, `auxiliary_check`. |
-| `validation.method`, `last_verified_at`, `tests` | Como e quando a fonte foi conferida; testes associados. |
-| `enabled` | Só pode ser `true` com fonte localizada (o carregador recusa o contrário). |
+| `validation` | `status`, `last_verified_at`, `method`, `tests`. |
+| `enabled` | Só `true` com `human_verified` (ou `auxiliary_check` para verificação técnica). |
 
-## Garantias do carregador
+## Trava de validação (REGRA-001 e REGRA-002)
 
-`loader.validate_rule()` recusa: campos ausentes, severidade ou automação inválidas, regra ativa com `pending_source_verification`, regra ativa (não auxiliar) sem `source.location`, IDs duplicados. Há teste que tenta ativar `UFMG-TIT-004` e espera recusa.
+Duas camadas, independentes:
 
-## Estados de validação usados hoje
+1. **Carregador** (`loader.validate_rule`) recusa o perfil se:
+   - uma regra ativa não estiver em `human_verified` ou `auxiliary_check`;
+   - `human_verified` vier sem `source.location`, `validation.last_verified_at` ou `validation.method`;
+   - `auxiliary_check` tiver norma ou fonte que não seja o próprio NORMALIZA;
+   - `source_located` vier sem localização;
+   - `recommended`/`informational` forem `error`/`critical` ou tiverem correção `safe`;
+   - `conditional` for `error`/`critical`;
+   - houver campos ausentes, valores inválidos ou IDs repetidos.
+2. **Motor** (`engine.diagnose`) só executa `human_verified` e `auxiliary_check`, mesmo que receba um perfil montado em memória. As demais aparecem como "não aplicada (aguarda conferência humana da fonte)".
 
-- `source_located`: fonte e página encontradas por leitura automatizada do PDF oficial das Diretrizes UFMG (3. ed., 2025), com duas consultas concordantes em 08/12/2026. **Falta conferência humana página a página**; a interface mostra “conferência humana recomendada”. Quem conferir deve mudar para `human_verified` e preencher `method`.
-- `pending_source_verification`: `UFMG-TIT-004` (seções primárias em nova página, NBR 14724:2024) e `UFMG-SUM-001` (sumário, NBR 6027:2012). Desativadas.
-- `auxiliary_check`: `UFMG-PAG-007`, verificação técnica sem pretensão normativa.
+Quando há regras travadas, o diagnóstico traz o aviso: *a ausência de ocorrências nessas regras não significa conformidade*.
 
-## Regras ativas na v0.1
+## Estado atual das regras (08/12/2026)
 
-| ID | Verifica | Gravidade | Correção |
-|---|---|---|---|
-| PAG-001 | Papel A4 (seções em retrato) | Erro | segura |
-| PAG-002…005 | Margens 3/3/2/2 cm | Erro | segura |
-| PAG-006 | Seções em paisagem | Atenção | manual |
-| PAG-007 | Seções com configuração distinta | Atenção | manual |
-| TIP-001 | Arial ou Times New Roman (sugestão nas Diretrizes) | Atenção | assistida |
-| TIP-002 | Corpo 12 pt | Erro | segura |
-| TIP-003 | Entrelinha 1,5 | Erro | segura |
-| TIP-004 | Justificado | Erro | segura |
-| TIP-005 | Recuo 1,25 cm ou 1,5 cm entre parágrafos | Erro | assistida |
-| TIP-006 | Notas de rodapé 10/11 pt, simples | Erro | manual (v0.1) |
-| TIT-001 | Primárias: 12 pt, caixa alta, negrito, sem recuo | Erro | assistida |
-| TIT-002 | Secundárias: 12 pt, sem negrito, sem recuo | Erro | assistida |
-| TIT-003 | Secundárias só com inicial maiúscula | Atenção | manual |
-| CIT-001 | Citação longa: recuo 4 cm, 10/11 pt, simples | Atenção | assistida |
-| NUM-001 | Campo PAGE no cabeçalho, à direita | Atenção | manual |
-| EST-001 | Marcos INTRODUÇÃO e REFERÊNCIAS | Atenção | manual |
-| EST-002 | Ficha catalográfica depende do curso | Atenção | manual |
-| REF-001 | Referências à esquerda, espaço simples | Erro | segura |
+- **Nenhuma regra normativa está ativa.** As 20 regras `source_located` tiveram a fonte encontrada por leitura automatizada do PDF oficial das Diretrizes UFMG, mas ainda não foram conferidas por uma pessoa. Estão com `enabled: false`.
+- `UFMG-TIT-004` e `UFMG-SUM-001` são hipóteses (`pending_source_verification`).
+- Só `UFMG-PAG-007` roda: verificação técnica (`auxiliary_check`) de seções com configuração distinta, sem pretensão normativa.
+- A lista para conferência fica em `documentation/VERIFICACAO_HUMANA.md`, gerada por `scripts/verification_checklist.py`.
 
-## Papéis de parágrafo
+## Regras do perfil
 
-`heading`, `body`, `list_item`, `long_quote`, `caption`, `source_note`, `reference`, `toc`, `table_cell`, `textbox`, `pretextual`, `posttextual`, `image_holder`, `empty`. A região (`pretextual`, `textual`, `posttextual`) é delimitada pelos títulos INTRODUÇÃO e REFERÊNCIAS. Sem esses marcos, as regras de corpo rodam a partir do primeiro título de nível 1 e as ocorrências saem com confiança `low`.
+| ID | Verifica | Força | Gravidade | Correção |
+|---|---|---|---|---|
+| PAG-001 | Papel A4 (seções em retrato) | obrigatória | Erro | segura |
+| PAG-002…005 | Margens 3/3/2/2 cm | obrigatória | Erro | segura |
+| PAG-006 | Seções em paisagem | condicional | Atenção | manual |
+| PAG-007 | Seções com configuração distinta | informativa | Atenção | manual (técnica, ativa) |
+| TIP-001 | Arial ou Times New Roman ("sugere-se") | recomendada | Atenção | assistida |
+| TIP-002 | Corpo 12 pt | obrigatória | Erro | segura |
+| TIP-003 | Entrelinha 1,5 | obrigatória | Erro | segura |
+| TIP-004 | Justificado | obrigatória | Erro | segura |
+| TIP-005 | Recuo 1,25 cm **ou** 1,5 cm entre parágrafos | obrigatória | Erro | escolha do usuário entre as duas formas |
+| TIP-006 | Notas de rodapé 10/11 pt, simples | obrigatória | Erro | manual |
+| TIT-001 | Primárias: 12 pt, caixa alta, negrito, sem recuo | obrigatória | Erro | assistida |
+| TIT-002 | Secundárias: 12 pt, sem negrito, sem recuo | obrigatória | Erro | assistida |
+| TIT-003 | Secundárias só com inicial maiúscula | obrigatória | Atenção | manual |
+| TIT-004 | Seção primária em nova página (hipótese) | obrigatória | Atenção | — |
+| CIT-001 | Citação longa: recuo 4 cm, 10/11 pt, simples | condicional | Atenção | assistida |
+| NUM-001 | Campo PAGE no cabeçalho, à direita | obrigatória | Atenção | manual |
+| EST-001 | Marcos INTRODUÇÃO e REFERÊNCIAS | informativa | Atenção | manual |
+| EST-002 | Ficha catalográfica depende do curso | condicional | Atenção | manual |
+| SUM-001 | Sumário (hipótese) | obrigatória | Atenção | — |
+| REF-001 | Referências à esquerda, espaço simples | obrigatória | Erro | segura |
 
-## Como adicionar uma regra
+## Alternativas válidas (`fix_options`)
 
-1. Localize a fonte e anote página/seção.
-2. Acrescente a regra ao JSON da categoria com `enabled: false` e `pending_source_verification`.
-3. Implemente a verificação em `checks.py` (e a correção em `correction_engine/fixes.py`, se houver).
-4. Escreva testes com documento que viola e documento que cumpre.
-5. Só então mude para `source_located` ou `human_verified` e `enabled: true`.
+Quando a norma aceita mais de uma forma, a ocorrência não traz `fix`, e sim `fix_options`. A correção só é aplicada com a escolha explícita (`choices` na API, `--escolha ID=opcao` na linha de comando, botões na interface). O histórico registra a opção.
+
+## Abrangência (PROFILE-001)
+
+Cada ocorrência informa `scope_label` (Diretrizes gerais da UFMG, ABNT ou verificação técnica) e `normative_force_label`. O perfil traz `scope_notice`, exibido em todo diagnóstico: as Diretrizes gerais não cobrem exigências do curso, da unidade ou do orientador.
+
+## Testes de lógica com conferência simulada
+
+Para testar verificações e correções sem ativar regras, `tests/conftest.py` monta em memória uma cópia do perfil com as regras `source_located` marcadas como `human_verified` e ID terminado em `__SIMULACAO_DE_TESTE`. Os arquivos não mudam. Há testes que confirmam que o perfil real não gera ocorrência normativa.
+
+## Como ativar uma regra
+
+1. Conferir a fonte na página indicada (`documentation/VERIFICACAO_HUMANA.md`).
+2. Corrigir o valor esperado, se divergir.
+3. Mudar para `human_verified` com localização exata, data e método; `enabled: true`.
+4. Rodar `scripts/run_tests.sh`.
 
 ## Camadas e conflitos
 
-O perfil declara as camadas ABNT → instituição → curso → trabalho. Nesta versão só há a camada institucional ativa, então não há conflito a resolver. Quando houver regra de curso ou de professor, a decisão de projeto é: nunca escolher em silêncio; exibir as fontes em conflito e pedir decisão do usuário.
+O perfil declara ABNT → instituição → curso → trabalho. Hoje nenhuma camada normativa está ativa, então não há conflito. Quando houver, a regra de projeto continua: nunca escolher em silêncio; mostrar as fontes e pedir decisão.
