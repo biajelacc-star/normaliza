@@ -56,3 +56,36 @@ def test_lost_image_in_render_blocks_export(problem, problem_bytes, monkeypatch)
 def test_explicit_no_render_is_marked_unverified(problem, problem_bytes):
     out = correct_bytes(problem_bytes, problem["diagnosis"], _ids(problem), render=False)
     assert out["render"]["ok"] is None and "não" in out["render"]["note"]
+
+
+# ------------------------------------------------- limites da renderização
+@needs_lo
+def test_render_reports_resource_limits(problem_bytes):
+    from export_engine.render import render_pdf
+
+    rd = render_pdf(problem_bytes)
+    assert rd["ok"] and rd["resource_limits"]["memory_mb"] >= 1024
+
+
+@needs_lo
+def test_render_output_size_limit_fails_closed(problem, problem_bytes, monkeypatch):
+    import export_engine.render as render
+
+    monkeypatch.setattr(render, "RENDER_MAX_FILE_MB", 0)  # o LibreOffice não consegue gravar o PDF
+    with pytest.raises(CorrectionRejected):
+        correct_bytes(problem_bytes, problem["diagnosis"], _ids(problem), render=True)
+
+
+@needs_lo
+def test_busy_renderer_fails_closed(problem, problem_bytes, monkeypatch):
+    import threading
+
+    import export_engine.render as render
+
+    full = threading.BoundedSemaphore(1)
+    full.acquire()
+    monkeypatch.setattr(render, "_RENDER_SLOTS", full)
+    monkeypatch.setattr(render, "RENDER_QUEUE_WAIT_S", 0.1)
+    with pytest.raises(CorrectionRejected) as exc:
+        correct_bytes(problem_bytes, problem["diagnosis"], _ids(problem), render=True)
+    assert any("ocupado" in c["detail"] for c in exc.value.details["checks"])

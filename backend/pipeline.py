@@ -9,6 +9,7 @@ from document_processor.ooxml import DocxPackage, w
 from export_engine.render import compare_renders, render_pdf
 from rules_engine.engine import diagnose
 from rules_engine.loader import load_profile
+from security.limits import run_limited
 from security.upload_validation import validate_upload
 
 
@@ -18,16 +19,24 @@ def analyze_bytes(
     profile_id: str = "UFMG_TCC_GRADUACAO",
     content_type: str | None = None,
     profile: dict | None = None,
+    sandbox: bool = False,
 ) -> dict:
     """Diagnostica o documento com o perfil indicado.
 
     `profile` permite passar um perfil já carregado (testes, extensões futuras).
     A trava de validação humana fica no motor (engine.diagnose) e vale para
-    qualquer perfil, inclusive este."""
+    qualquer perfil, inclusive este. Com sandbox=True (API), a análise roda num
+    processo com limites de tempo, CPU e memória (security/limits.py)."""
+    profile = profile if profile is not None else load_profile(profile_id)
+    if sandbox:
+        return run_limited(_analyze_impl, filename, data, content_type, profile)
+    return _analyze_impl(filename, data, content_type, profile)
+
+
+def _analyze_impl(filename: str, data: bytes, content_type: str | None, profile: dict) -> dict:
     info = validate_upload(filename, data, content_type)
     pkg = DocxPackage.from_bytes(data)
     model = analyze(pkg)
-    profile = profile if profile is not None else load_profile(profile_id)
     profile_id = profile["id"]
     diagnosis = diagnose(model, profile)
     digest = sha256(data)
@@ -43,7 +52,12 @@ def analyze_bytes(
 
 
 def correct_bytes(
-    original: bytes, diagnosis: dict, finding_ids: list[str], render: bool = True, choices: dict[str, str] | None = None
+    original: bytes,
+    diagnosis: dict,
+    finding_ids: list[str],
+    render: bool = True,
+    choices: dict[str, str] | None = None,
+    sandbox: bool = False,
 ) -> dict:
     """Aplica as correções autorizadas e confere o resultado.
 
@@ -51,8 +65,12 @@ def correct_bytes(
     renderizados em PDF e comparados; se a conferência falhar ou for
     inconclusiva, a cópia NÃO é entregue (CorrectionRejected). render=False
     existe só para a linha de comando (--sem-pdf) e marca a revisão como não
-    conferida visualmente."""
-    result = apply_corrections(original, diagnosis, finding_ids, choices)
+    conferida visualmente. Com sandbox=True (API), a aplicação das correções roda
+    num processo limitado; a renderização tem limites próprios (render.py)."""
+    if sandbox:
+        result = run_limited(apply_corrections, original, diagnosis, finding_ids, choices)
+    else:
+        result = apply_corrections(original, diagnosis, finding_ids, choices)
     if not render:
         result["render"] = {"ok": None, "checks": [], "note": "PDF não gerado nem conferido (opção explícita)."}
         return result

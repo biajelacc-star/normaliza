@@ -10,13 +10,33 @@ Em produção, rodar também em contêiner sem rede e com limites de CPU/memóri
 from __future__ import annotations
 
 import functools
+import os
 import re
+import resource
 import shutil
 import subprocess
 import tempfile
+import threading
 from pathlib import Path
 
 MIN_TEXT_COVERAGE = 0.95
+
+# Limites da renderização (produção). Ajustáveis por ambiente.
+RENDER_CPU_S = int(os.environ.get("NORMALIZA_RENDER_CPU_S", 120))
+RENDER_MEMORY_MB = int(os.environ.get("NORMALIZA_RENDER_MEMORY_MB", 4096))
+RENDER_MAX_FILE_MB = int(os.environ.get("NORMALIZA_RENDER_MAX_FILE_MB", 200))
+RENDER_QUEUE_WAIT_S = float(os.environ.get("NORMALIZA_RENDER_QUEUE_WAIT_S", 60))
+_RENDER_SLOTS = threading.BoundedSemaphore(int(os.environ.get("NORMALIZA_RENDER_CONCURRENCY", 2)))
+
+
+def _render_rlimits() -> None:  # roda no processo do LibreOffice, antes do exec
+    for res, value in (
+        (resource.RLIMIT_CPU, RENDER_CPU_S),
+        (resource.RLIMIT_AS, RENDER_MEMORY_MB * 1024 * 1024),
+        (resource.RLIMIT_FSIZE, RENDER_MAX_FILE_MB * 1024 * 1024),
+    ):
+        _soft, hard = resource.getrlimit(res)
+        resource.setrlimit(res, (value if hard == resource.RLIM_INFINITY else min(value, hard), hard))
 
 
 def libreoffice_available() -> bool:
@@ -40,6 +60,16 @@ def _netns_prefix() -> tuple[str, ...]:
 def render_pdf(docx_bytes: bytes, timeout: int = 180) -> dict:
     if not libreoffice_available():
         return {"ok": False, "error": "LibreOffice não está instalado no servidor."}
+    # Concorrência limitada: servidor ocupado = renderização inconclusiva (fail-closed)
+    if not _RENDER_SLOTS.acquire(timeout=RENDER_QUEUE_WAIT_S):
+        return {"ok": False, "error": "Servidor ocupado com outras renderizações; tente de novo em alguns minutos."}
+    try:
+        return _render_pdf(docx_bytes, timeout)
+    finally:
+        _RENDER_SLOTS.release()
+
+
+def _render_pdf(docx_bytes: bytes, timeout: int) -> dict:
     prefix = _netns_prefix()
     with tempfile.TemporaryDirectory(prefix="normaliza_render_") as tmp:
         tmpdir = Path(tmp)
@@ -51,7 +81,7 @@ def render_pdf(docx_bytes: bytes, timeout: int = 180) -> dict:
             "--nolockcheck", "--convert-to", "pdf", "--outdir", str(tmpdir), str(src),
         ]
         try:
-            subprocess.run(cmd, capture_output=True, timeout=timeout, check=False)
+            subprocess.run(cmd, capture_output=True, timeout=timeout, check=False, preexec_fn=_render_rlimits)
         except subprocess.TimeoutExpired:
             return {"ok": False, "error": "Tempo de renderização esgotado."}
         pdf = tmpdir / "documento.pdf"
@@ -73,6 +103,7 @@ def render_pdf(docx_bytes: bytes, timeout: int = 180) -> dict:
         return {
             "ok": True, "pdf_bytes": data, "pages": pages, "text": text, "images": images,
             "network_isolated": bool(prefix),
+            "resource_limits": {"cpu_s": RENDER_CPU_S, "memory_mb": RENDER_MEMORY_MB, "max_file_mb": RENDER_MAX_FILE_MB},
         }
 
 

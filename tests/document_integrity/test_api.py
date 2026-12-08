@@ -5,8 +5,11 @@ import pytest
 from fastapi.testclient import TestClient
 
 
-def _client(tmp_path, monkeypatch, simulate_verification: bool):
+def _client(tmp_path, monkeypatch, simulate_verification: bool, env: dict | None = None):
     monkeypatch.setenv("NORMALIZA_STORAGE", str(tmp_path))
+    monkeypatch.setenv("NORMALIZA_RATE_LIMIT", "0")
+    for k, v in (env or {}).items():
+        monkeypatch.setenv(k, v)
     import importlib
 
     import api.main as main
@@ -95,3 +98,37 @@ def test_real_profile_produces_no_normative_findings_until_human_verification(re
     assert statuses["UFMG-PAG-002"]["status"] == "disabled"
     assert "conferência humana" in statuses["UFMG-PAG-002"]["reason"]
     assert not body["meta"]["profile_id"].endswith("SIMULACAO_DE_TESTE")
+
+
+# ------------------------------------------------------- segurança de produção
+def test_rate_limit_returns_429_with_retry_after(tmp_path, monkeypatch):
+    c, _ = _client(tmp_path, monkeypatch, simulate_verification=False, env={"NORMALIZA_RATE_LIMIT": "2/600"})
+    codes = [c.post("/api/documents", files={"file": ("x.doc", b"a", "application/msword")}).status_code for _ in range(3)]
+    assert codes == [422, 422, 429]
+    r = c.post("/api/documents", files={"file": ("x.doc", b"a", "application/msword")})
+    assert r.status_code == 429 and int(r.headers["Retry-After"]) > 0
+    assert r.json()["detail"]["code"] == "rate_limited"
+
+
+def test_processing_timeout_is_reported_clearly(tmp_path, monkeypatch, problem_bytes):
+    c, storage = _client(tmp_path, monkeypatch, simulate_verification=False, env={"NORMALIZA_PROCESS_TIMEOUT_S": "0.05"})
+    r = c.post("/api/documents", files={"file": ("t.docx", problem_bytes, DOCX)})
+    assert r.status_code == 422
+    assert r.json()["detail"]["code"] == "limit_timeout"
+    assert list(storage.iterdir()) == []  # nada gravado
+
+
+def test_analysis_runs_in_sandbox_by_default(tmp_path, monkeypatch, problem_bytes):
+    import pipeline
+
+    calls = []
+    real = pipeline.run_limited
+
+    def spy(fn, *a, **k):
+        calls.append(fn.__name__)
+        return real(fn, *a, **k)
+
+    monkeypatch.setattr(pipeline, "run_limited", spy)
+    c, _ = _client(tmp_path, monkeypatch, simulate_verification=False)
+    assert c.post("/api/documents", files={"file": ("t.docx", problem_bytes, DOCX)}).status_code == 200
+    assert calls == ["_analyze_impl"]

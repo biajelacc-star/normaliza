@@ -10,23 +10,33 @@ import json
 import os
 import shutil
 import stat
+import threading
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, PlainTextResponse
 from pydantic import BaseModel
+from starlette.concurrency import run_in_threadpool
 
 from correction_engine.apply import CorrectionRejected
 from export_engine.report import build_markdown
 from pipeline import analyze_bytes, correct_bytes
 from rules_engine.loader import RuleConfigError, list_profiles, load_profile
+from security.limits import ProcessingLimitExceeded
+from security.rate_limit import RateLimiter, client_key
 from security.upload_validation import MAX_UPLOAD_BYTES, UploadRejected
 
 STORAGE = Path(os.environ.get("NORMALIZA_STORAGE", Path(__file__).resolve().parents[2] / "storage" / "documents"))
 STORAGE.mkdir(parents=True, exist_ok=True)
+
+# Segurança de produção (ver security/limits.py, security/rate_limit.py, export_engine/render.py)
+SANDBOX = os.environ.get("NORMALIZA_SANDBOX", "1") != "0"
+RATE_LIMITER = RateLimiter.from_env()
+_PROCESSING_SLOTS = threading.BoundedSemaphore(int(os.environ.get("NORMALIZA_PROCESSING_CONCURRENCY", 4)))
+PROCESSING_QUEUE_WAIT_S = float(os.environ.get("NORMALIZA_PROCESSING_QUEUE_WAIT_S", 30))
 
 app = FastAPI(title="NORMALIZA API", version="0.1.0")
 app.add_middleware(
@@ -46,6 +56,28 @@ def _doc_dir(doc_id: str) -> Path:
     if not d.exists():
         raise HTTPException(404, "Documento não encontrado.")
     return d
+
+
+def rate_limited(request: Request) -> None:
+    wait = RATE_LIMITER.check(client_key(request))
+    if wait:
+        raise HTTPException(
+            429,
+            {"code": "rate_limited", "message": f"Muitas solicitações em pouco tempo. Tente de novo em {int(wait)} s."},
+            headers={"Retry-After": str(int(wait))},
+        )
+
+
+def _limited(fn, *args, **kwargs):
+    """Executa processamento pesado com vaga limitada; servidor cheio = 503."""
+    if not _PROCESSING_SLOTS.acquire(timeout=PROCESSING_QUEUE_WAIT_S):
+        raise HTTPException(503, {"code": "busy", "message": "Servidor ocupado processando outros documentos. Tente de novo em alguns minutos."}, headers={"Retry-After": "60"})
+    try:
+        return fn(*args, **kwargs)
+    except ProcessingLimitExceeded as exc:
+        raise HTTPException(422, {"code": f"limit_{exc.code}", "message": exc.message})
+    finally:
+        _PROCESSING_SLOTS.release()
 
 
 def _read_json(path: Path) -> dict:
@@ -75,11 +107,15 @@ def profile_rules(profile_id: str):
     return {k: v for k, v in p.items() if k != "rule_files"}
 
 
-@app.post("/api/documents")
+@app.post("/api/documents", dependencies=[Depends(rate_limited)])
 async def upload(file: UploadFile = File(...), profile_id: str = Form("UFMG_TCC_GRADUACAO")):
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     try:
-        result = analyze_bytes(file.filename or "", data, profile_id, file.content_type)
+        result = await run_in_threadpool(
+            _limited, analyze_bytes, file.filename or "", data, profile_id, file.content_type, sandbox=SANDBOX
+        )
+    except HTTPException:
+        raise
     except UploadRejected as exc:
         raise HTTPException(422, {"code": exc.code, "message": exc.message})
     except RuleConfigError as exc:
@@ -127,13 +163,14 @@ class CorrectionRequest(BaseModel):
     choices: dict[str, str] = {}  # ocorrência -> opção escolhida, quando há mais de uma forma correta
 
 
-@app.post("/api/documents/{doc_id}/revisions")
+@app.post("/api/documents/{doc_id}/revisions", dependencies=[Depends(rate_limited)])
 def create_revision(doc_id: str, req: CorrectionRequest):
     d = _doc_dir(doc_id)
     original = (d / "original.docx").read_bytes()
     diagnosis = _read_json(d / "diagnosis.json")
     try:
-        result = correct_bytes(original, diagnosis, req.finding_ids, render=True, choices=req.choices)  # conferência do PDF é obrigatória
+        # conferência do PDF é obrigatória
+        result = _limited(correct_bytes, original, diagnosis, req.finding_ids, render=True, choices=req.choices, sandbox=SANDBOX)
     except CorrectionRejected as exc:
         raise HTTPException(422, {"code": "correction_rejected", "message": exc.message, "details": exc.details})
 

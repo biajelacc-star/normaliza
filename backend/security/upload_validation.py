@@ -29,6 +29,9 @@ class UploadRejected(Exception):
         self.code = code
         self.message = message
 
+    def __reduce__(self):  # atravessa o processo isolado (security/limits.py)
+        return (type(self), (self.code, self.message))
+
 
 @dataclass
 class UploadInfo:

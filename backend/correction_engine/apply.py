@@ -33,6 +33,9 @@ class CorrectionRejected(Exception):
         self.message = message
         self.details = details or {}
 
+    def __reduce__(self):  # atravessa o processo isolado (security/limits.py)
+        return (type(self), (self.message, self.details))
+
 
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
