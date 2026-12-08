@@ -39,6 +39,8 @@ def build_markdown(meta: dict, structure: dict, diagnosis: dict, revision: dict 
     L.append(f"**Gerado em:** {diagnosis['generated_at']}  ")
     L.append(f"**SHA-256 do original:** `{meta['sha256']}`\n")
     L.append("> Este relatório é uma revisão técnica assistida. Não equivale a aprovação pela universidade, pelo curso ou pelo orientador.\n")
+    for n in diagnosis.get("notices", []):
+        L.append(f"> **Atenção:** {n['text']}\n")
 
     L.append("## Resumo\n")
     L.append("| Indicador | Quantidade |\n|---|---|")
@@ -73,9 +75,14 @@ def build_markdown(meta: dict, structure: dict, diagnosis: dict, revision: dict 
         L.append(f"- **Onde:** {_loc(f['location'])}")
         L.append(f"- **Explicação:** {f['explanation']}")
         L.append(f"- **Fonte:** {f['source_label']} ({VALIDATION_LABEL.get(f['validation_status'], f['validation_status'])})")
+        if f.get("scope_label"):
+            L.append(f"- **Abrangência:** {f['scope_label']}; exigência {f.get('normative_force_label', '')}")
         L.append(f"- **Confiança:** {CONF_LABEL.get(f['confidence'], f['confidence'])}")
         L.append(f"- **Ação sugerida:** {f['suggested_action']}")
-        L.append(f"- **Correção automática:** {'sim (' + f['automation'] + ')' if f['fix'] else 'não, ação manual'}\n")
+        if f.get("fix_options"):
+            L.append("- **Correção:** escolha necessária entre " + "; ".join(o["label"] for o in f["fix_options"]) + "\n")
+        else:
+            L.append(f"- **Correção automática:** {'sim (' + f['automation'] + ')' if f['fix'] else 'não, ação manual'}\n")
 
     L.append("## Situação de cada regra\n")
     L.append("| Regra | Título | Situação | Validação da fonte |\n|---|---|---|---|")

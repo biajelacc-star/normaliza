@@ -33,6 +33,10 @@ export interface Finding {
   suggested_action: string;
   automation: "safe" | "assisted" | "none";
   fix: { action: string; params: Record<string, unknown> } | null;
+  fix_options?: { id: string; label: string }[] | null;
+  normative_force?: string;
+  normative_force_label?: string;
+  scope_label?: string;
   unverifiable: boolean;
 }
 
@@ -64,7 +68,14 @@ export interface AnalysisResult {
     landmarks: { introducao: number | null; referencias: number | null; textual_region_confident: boolean };
     outline: { index: number; level: number; text: string; region: string }[];
   };
-  diagnosis: { summary: Summary; findings: Finding[]; rule_results: RuleResult[]; profile_id: string; profile_version: string };
+  diagnosis: {
+    summary: Summary;
+    findings: Finding[];
+    rule_results: RuleResult[];
+    profile_id: string;
+    profile_version: string;
+    notices?: { kind: string; text: string }[];
+  };
 }
 
 export interface Revision {
@@ -118,11 +129,11 @@ export async function uploadDocument(file: File, profileId: string): Promise<Ana
   return res.json();
 }
 
-export async function createRevision(docId: string, findingIds: string[]): Promise<Revision> {
+export async function createRevision(docId: string, findingIds: string[], choices: Record<string, string> = {}): Promise<Revision> {
   const res = await fetch(`${API_URL}/api/documents/${docId}/revisions`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ finding_ids: findingIds }),
+    body: JSON.stringify({ finding_ids: findingIds, choices }),
   });
   if (!res.ok) return parseError(res);
   return res.json();

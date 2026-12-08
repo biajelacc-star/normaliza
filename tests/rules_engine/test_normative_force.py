@@ -75,3 +75,20 @@ def test_each_option_resolves_the_finding(problem, problem_bytes, choice):
     assert entry["choice"] == choice
     again = analyze_simulated("r.docx", out["revised_bytes"])
     assert findings(again, "UFMG-TIP-005") == []
+
+
+# ---------------------------------------------------------------- PROFILE-001
+def test_scope_notice_and_labels(problem):
+    kinds = [n["kind"] for n in problem["diagnosis"]["notices"]]
+    assert "scope" in kinds
+    f = findings(problem, "UFMG-PAG-002")[0]
+    assert "não substituem regras do curso" in f["scope_label"]
+    assert f["normative_force_label"] == "obrigatória"
+
+
+def test_real_profile_warns_that_unverified_rules_are_not_conformity(problem_bytes):
+    from pipeline import analyze_bytes
+
+    res = analyze_bytes("t.docx", problem_bytes)
+    texts = " ".join(n["text"] for n in res["diagnosis"]["notices"])
+    assert "aguardam conferência humana" in texts and "não significa conformidade" in texts

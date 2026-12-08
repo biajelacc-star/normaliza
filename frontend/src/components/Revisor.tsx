@@ -59,6 +59,7 @@ export default function Revisor() {
   const [filterCat, setFilterCat] = useState<string>("all");
   const [onlyFixable, setOnlyFixable] = useState(false);
   const [revision, setRevision] = useState<Revision | null>(null);
+  const [choices, setChoices] = useState<Record<string, string>>({});
 
   useEffect(() => {
     getProfiles()
@@ -72,7 +73,7 @@ export default function Revisor() {
     (f) =>
       (filterSev === "all" || f.severity === filterSev) &&
       (filterCat === "all" || f.category_label === filterCat) &&
-      (!onlyFixable || f.fix),
+      (!onlyFixable || f.fix || f.fix_options),
   );
   const activeFinding = findings.find((f) => f.id === active) ?? null;
 
@@ -85,6 +86,7 @@ export default function Revisor() {
       const r = await uploadDocument(file, profileId);
       setResult(r);
       setSelected(new Set());
+      setChoices({});
       setActive(r.diagnosis.findings[0]?.id ?? null);
     } catch (e) {
       setError((e as Error).message);
@@ -98,7 +100,7 @@ export default function Revisor() {
     setBusy("Gerando cópia corrigida e conferindo integridade…");
     setError(null);
     try {
-      setRevision(await createRevision(result.meta.id, Array.from(selected)));
+      setRevision(await createRevision(result.meta.id, Array.from(selected), choices));
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -123,6 +125,16 @@ export default function Revisor() {
       else next.add(id);
       return next;
     });
+  }
+
+  function choose(id: string, option: string) {
+    setRevision(null);
+    setChoices((prev) => ({ ...prev, [id]: option }));
+    setSelected((prev) => new Set(prev).add(id));
+  }
+
+  function canSelect(f: Finding) {
+    return !!f.fix || (!!f.fix_options && !!choices[f.id]);
   }
 
   function selectSafe() {
@@ -152,6 +164,16 @@ export default function Revisor() {
           <p className="rounded border border-error/30 bg-error-soft px-4 py-3 text-sm text-error">{error}</p>
         </div>
       )}
+
+      {result?.diagnosis.notices?.length ? (
+        <div className="border-b border-attention/20 bg-attention-soft">
+          <div className="mx-auto max-w-[1400px] space-y-1 px-6 py-2 text-xs text-attention" role="note">
+            {result.diagnosis.notices.map((n) => (
+              <p key={n.kind}>{n.text}</p>
+            ))}
+          </div>
+        </div>
+      ) : null}
 
       {!result ? (
         <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16">
@@ -217,7 +239,11 @@ export default function Revisor() {
           {/* Centro: detalhe */}
           <section className="border-r border-rule px-8 py-6">
             <Summary result={result} />
-            {activeFinding ? <FindingDetail f={activeFinding} /> : <p className="mt-10 text-muted">Selecione uma ocorrência.</p>}
+            {activeFinding ? (
+              <FindingDetail f={activeFinding} choice={choices[activeFinding.id]} onChoose={(o) => choose(activeFinding.id, o)} />
+            ) : (
+              <p className="mt-10 text-muted">Selecione uma ocorrência.</p>
+            )}
             {revision && <RevisionPanel docId={result.meta.id} rev={revision} />}
           </section>
 
@@ -248,7 +274,8 @@ export default function Revisor() {
                     <input
                       type="checkbox"
                       aria-label={`Autorizar correção ${f.id}`}
-                      disabled={!f.fix}
+                      disabled={!canSelect(f)}
+                      title={f.fix_options && !choices[f.id] ? "Escolha uma das opções no detalhe da ocorrência" : undefined}
                       checked={selected.has(f.id)}
                       onChange={() => toggle(f.id)}
                       className="mt-1 disabled:opacity-20"
@@ -319,7 +346,7 @@ function Summary({ result }: { result: AnalysisResult }) {
   );
 }
 
-function FindingDetail({ f }: { f: Finding }) {
+function FindingDetail({ f, choice, onChoose }: { f: Finding; choice?: string; onChoose: (option: string) => void }) {
   return (
     <article className="mt-8">
       <div className="flex items-center gap-2">
@@ -332,8 +359,20 @@ function FindingDetail({ f }: { f: Finding }) {
         <dt className="text-muted">Esperado</dt><dd>{f.expected_value}</dd>
         <dt className="text-muted">Por quê</dt><dd>{f.explanation}</dd>
         <dt className="text-muted">Fonte</dt><dd>{f.source_label}<span className="block text-xs text-muted">{VALIDATION[f.validation_status] ?? f.validation_status}</span></dd>
+        {f.scope_label && (<><dt className="text-muted">Abrangência</dt><dd>{f.scope_label}<span className="block text-xs text-muted">Exigência {f.normative_force_label}</span></dd></>)}
         <dt className="text-muted">Ação</dt><dd>{f.suggested_action}<span className="block text-xs text-muted">{AUTOMATION[f.automation]}</span></dd>
       </dl>
+      {f.fix_options && (
+        <fieldset className="mt-5 rounded border border-rule bg-surface px-4 py-3">
+          <legend className="px-1 text-xs font-semibold uppercase tracking-wider text-muted">Escolha a forma que o seu trabalho adota</legend>
+          {f.fix_options.map((o) => (
+            <label key={o.id} className="mt-1 flex items-center gap-2 text-sm">
+              <input type="radio" name={`opt-${f.id}`} checked={choice === o.id} onChange={() => onChoose(o.id)} />
+              {o.label}
+            </label>
+          ))}
+        </fieldset>
+      )}
       {f.location.paragraphs && (
         <div className="mt-6">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">Trechos afetados</h3>

@@ -26,6 +26,18 @@ def source_label(src: dict) -> str:
     return "; ".join(parts)
 
 
+SCOPE_LABELS = {
+    "UFMG": "Diretrizes gerais da UFMG (não substituem regras do curso, da unidade ou do orientador)",
+    "ABNT": "Norma ABNT",
+    "NORMALIZA": "Verificação técnica do NORMALIZA (não normativa)",
+}
+FORCE_LABELS = {"required": "obrigatória", "recommended": "recomendada", "conditional": "condicional", "informational": "informativa"}
+
+
+def scope_label(src: dict) -> str:
+    return SCOPE_LABELS.get(src.get("institution"), f"Fonte: {src.get('institution') or 'não informada'}")
+
+
 def diagnose(model: DocumentModel, profile: dict) -> dict:
     findings = []
     rule_results = []
@@ -78,6 +90,8 @@ def diagnose(model: DocumentModel, profile: dict) -> dict:
                 "fix": r.get("fix"),
                 "fix_options": r.get("fix_options"),
                 "normative_force": rule["normative_force"],
+                "normative_force_label": FORCE_LABELS[rule["normative_force"]],
+                "scope_label": scope_label(rule["source"]),
                 "unverifiable": bool(r.get("unverifiable")),
                 "status": "pending",
             })
@@ -103,7 +117,17 @@ def diagnose(model: DocumentModel, profile: dict) -> dict:
         "auto_fixable": sum(1 for f in findings if f["fix"] or f["fix_options"]),
         "note": "Contagens de regras, não nota de aprovação. Regras desativadas e itens não verificáveis não entram como conformidade.",
     }
+    notices = []
+    if profile.get("scope_notice"):
+        notices.append({"kind": "scope", "text": profile["scope_notice"]})
+    if summary["rules_disabled"]:
+        notices.append({
+            "kind": "verification",
+            "text": f"{summary['rules_disabled']} regra(s) aguardam conferência humana da fonte e não foram aplicadas. "
+                    "A ausência de ocorrências nessas regras não significa conformidade.",
+        })
     return {
+        "notices": notices,
         "profile_id": profile["id"],
         "profile_version": profile["version"],
         "generated_at": datetime.now(timezone.utc).isoformat(),
