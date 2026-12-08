@@ -55,5 +55,6 @@ Não escreve, completa nem reescreve conteúdo; não inventa dados bibliográfic
 - `documentation/ESTADO_MVP.md` — versão candidata: como foi testada, estado de cada componente, limitações e o que falta
 - `documentation/CONFERENCIA_REGRAS.md` — fichas para aprovar as regras conferidas (gerado por `scripts/conference.py`)
 - `documentation/VALIDACAO_DOCUMENTOS.md` — bateria com documentos reais (`scripts/validate_documents.py`) e o que ainda não foi validado
+- `documentation/COMUNIDADE_ESPECIFICACAO.md` — Comunidade (Feedbacks e Apoie o NORMALIZA): especificação, viabilidade e arquitetura; **não implementada**, prevista para depois do MVP
 - `documentation/INVENTARIO_REGRAS.md` — as 26 regras, origem e histórico
 - `documentation/AUDITORIA_TECNICA_2026-12-08.md` e `AUDITORIA_RESPOSTA_2026-12-08.md` — auditoria e andamento
