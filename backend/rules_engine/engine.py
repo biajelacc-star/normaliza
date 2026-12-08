@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from document_analyzer.structure import DocumentModel
 
 from .checks import CHECKS
-from .verification import execution_gaps
+from .verification import execution_gaps, implementation_gap
 
 SEVERITY_ORDER = {"critical": 0, "error": 1, "attention": 2, "suggestion": 3}
 
@@ -53,6 +53,12 @@ def diagnose(model: DocumentModel, profile: dict) -> dict:
         # para perfis montados em memória, que não passam pelo carregador.
         gaps = execution_gaps(rule)
         if not rule.get("enabled") or gaps:
+            missing_impl = implementation_gap(rule)
+            if missing_impl:
+                reason = ("Verificação não implementada no motor: a regra está cadastrada, mas não pode ser executada "
+                          "nem ligada. Bloqueada até a implementação ser feita e testada.")
+                rule_results.append({**base, "status": "disabled", "implemented": False, "reason": reason})
+                continue
             if validation_status == "source_located":
                 reason = "Regra ainda não validada por conferência humana; fonte apenas localizada."
             elif validation_status == "human_verified" and gaps:
@@ -61,13 +67,15 @@ def diagnose(model: DocumentModel, profile: dict) -> dict:
                 reason = "Bloqueada: " + "; ".join(gaps) + "."
             else:
                 reason = "Regra desativada ou sem validação suficiente; não aplicada."
-            rule_results.append({**base, "status": "disabled", "reason": reason})
+            rule_results.append({**base, "status": "disabled", "implemented": True, "reason": reason})
             continue
         fn = CHECKS.get(rule["check"])
         if fn is None:
-            rule_results.append({**base, "status": "not_implemented"})
+            # Defesa extra: inalcançável enquanto execution_gaps exigir a implementação.
+            rule_results.append({**base, "status": "not_implemented", "implemented": False})
             continue
         raw = fn(rule, model)
+        base["implemented"] = True
         if raw and all(r.get("not_applicable") for r in raw):
             rule_results.append({**base, "status": "not_applicable"})
             continue
@@ -121,6 +129,7 @@ def diagnose(model: DocumentModel, profile: dict) -> dict:
         "rules_unverifiable": statuses.count("unverifiable"),
         "rules_not_applicable": statuses.count("not_applicable"),
         "rules_disabled": statuses.count("disabled"),
+        "rules_not_implemented": sum(1 for r in rule_results if r.get("implemented") is False),
         "findings_by_severity": by_sev,
         "findings_unverifiable": sum(f["unverifiable"] for f in findings),
         "auto_fixable": sum(1 for f in findings if f["fix"] or f["fix_options"]),

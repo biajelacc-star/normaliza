@@ -4,12 +4,18 @@ Usado pelo carregador (ao ler os arquivos) e pelo motor (ao diagnosticar,
 inclusive com perfis montados em memória). Nenhum dos dois testa esses campos
 por conta própria: mudar o critério aqui muda os dois lugares.
 
+Além do registro de conferência, a regra só executa se a verificação que ela
+declara (`check`) existir no motor: regra cadastrada e carregada não é regra
+executada.
+
 Proteção contra regressão: tests/rules_engine/test_verification_contract.py
 guarda uma cópia independente da lista de exigências. Remover ou renomear um
 item aqui quebra esse teste, então a mudança só passa se for intencional e
 revisada.
 """
 from __future__ import annotations
+
+from .checks import CHECKS
 
 EXECUTABLE_STATUSES = {"human_verified", "auxiliary_check"}
 
@@ -64,6 +70,21 @@ def auxiliary_check_problem(rule: dict) -> str | None:
     return None
 
 
+def implementation_gap(rule: dict) -> str | None:
+    """A verificação declarada em `check` precisa existir no motor (CHECKS).
+
+    Sem ela a regra pode ser cadastrada e carregada, mas nunca executada:
+    o carregador recusa `enabled: true` e o motor a trata como bloqueada."""
+    check = rule.get("check")
+    if check not in CHECKS:
+        return f"verificação implementada no motor (a verificação '{check}' não existe)"
+    return None
+
+
+def is_implemented(rule: dict) -> bool:
+    return implementation_gap(rule) is None
+
+
 def status_record_gaps(rule: dict) -> list[str]:
     """Coerência mínima do registro conforme o status, independente de `enabled`."""
     status = _get(rule, "validation.status")
@@ -83,12 +104,18 @@ def execution_gaps(rule: dict) -> list[str]:
     Não olha `enabled`: quem chama decide (o carregador recusa `enabled: true`
     com lacunas; o motor não executa regra desligada nem com lacunas)."""
     status = _get(rule, "validation.status")
+    gaps: list[str]
     if status == "auxiliary_check":
         problem = auxiliary_check_problem(rule)
-        return [problem] if problem else []
-    if status != "human_verified":
-        return [f"conferência humana (status atual: {status})"]
-    return _gaps(rule, {path for path, _, _ in HUMAN_RECORD})
+        gaps = [problem] if problem else []
+    elif status != "human_verified":
+        gaps = [f"conferência humana (status atual: {status})"]
+    else:
+        gaps = _gaps(rule, {path for path, _, _ in HUMAN_RECORD})
+    missing_impl = implementation_gap(rule)
+    if missing_impl:
+        gaps.append(missing_impl)
+    return gaps
 
 
 def can_execute(rule: dict) -> bool:
