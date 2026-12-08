@@ -4,8 +4,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .verification import (EXECUTABLE_STATUSES, abnt_basis_problems, execution_gaps, layer_problems, location_problems,
-                           status_record_gaps)
+from .verification import (EXECUTABLE_STATUSES, abnt_basis_problems, criteria_problems, execution_gaps, layer_problems,
+                           location_problems, status_record_gaps)
 
 ROOT = Path(__file__).resolve().parents[2]
 PROFILES_DIR = ROOT / "profiles"
@@ -56,6 +56,11 @@ def validate_rule(rule: dict) -> None:
     location = location_problems(rule["source"])
     if location:
         raise RuleConfigError(f"Regra {rule['id']}: localização da fonte mal registrada: {'; '.join(location)}.")
+
+    # Critérios internos: normativos separados dos técnicos (critério em verification.py).
+    criteria = criteria_problems(rule)
+    if criteria:
+        raise RuleConfigError(f"Regra {rule['id']}: critérios mal declarados: {'; '.join(criteria)}.")
 
     # Coerência mínima por status (critério em verification.py, sem cópia local).
     status_gaps = status_record_gaps(rule)

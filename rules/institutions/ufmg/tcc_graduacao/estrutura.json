@@ -160,8 +160,8 @@
       "normative_force_confirmed": false,
       "normative_force_basis": "Classificação provisória; fonte ainda não conferida por pessoa.",
       "normative_layer": "undetermined",
-      "title": "Sumário automático e correspondente aos títulos",
-      "description": "Pista de pesquisa, não verificada: conferir em que fonte (Diretrizes UFMG ou norma ABNT) estão as exigências para o sumário. Esboço da verificação: sumário gerado por campo e correspondente aos títulos. Desativada até implementação e conferência.",
+      "title": "Sumário correspondente aos títulos",
+      "description": "Pista de pesquisa, não verificada: conferir em que fonte estão as exigências para o sumário (apresentação e correspondência com os títulos do texto). Critérios técnicos previstos, separados da exigência: comparar automaticamente entradas e títulos; verificar uso de campo automático de sumário, que não é tratado como exigência sem evidência na fonte. Desativada até implementação e conferência.",
       "check": "toc.consistency",
       "expected_value": null,
       "severity": "attention",
@@ -222,7 +222,30 @@
         "method": null,
         "tests": []
       },
-      "enabled": false
+      "enabled": false,
+      "criteria": [
+        {
+          "id": "correspondencia",
+          "kind": "normative",
+          "description": "Apresentação do sumário e correspondência das entradas com os títulos e subtítulos do texto, como a fonte determinar.",
+          "basis": "Fonte ainda não localizada nem conferida.",
+          "implemented": false
+        },
+        {
+          "id": "comparacao_entradas",
+          "kind": "technical",
+          "description": "Comparação automática entre as entradas do sumário e os títulos do documento (meio de verificar a correspondência; não substitui a conferência normativa).",
+          "basis": "Critério técnico do NORMALIZA, método de verificação.",
+          "implemented": false
+        },
+        {
+          "id": "campo_toc",
+          "kind": "technical",
+          "description": "Sumário gerado por campo automático (TOC).",
+          "basis": "Critério técnico do NORMALIZA: facilita manter a correspondência. Sem evidência de que a fonte exija campo automático.",
+          "implemented": false
+        }
+      ]
     }
   ]
 }

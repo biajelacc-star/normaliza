@@ -263,7 +263,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 
 ## Fonte só localizada; falta a conferência (4)
 
-### UFMG-NUM-001 — Número de página automático
+### UFMG-NUM-001 — Paginação: exibição e posição do número
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
@@ -272,9 +272,9 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
 - **Validação humana:** fonte só localizada (leitura automatizada); conferido por: —
-- **O que se espera:** A numeração deve usar campo automático (PAGE) em algarismos arábicos, no canto superior direito, exibida a partir da primeira página textual. Esta versão verifica a existência do campo no cabeçalho e o alinhamento; a página inicial exibida só é confirmável após renderização.
-- **Exceções e observações:** Número digitado como texto fixo é sinalizado; o sistema não insere números como texto.
-- **Comportamento do motor:** Procura o campo automático de página no cabeçalho e confere o alinhamento à direita. A página em que a numeração começa a aparecer é declarada não verificável sem renderização. Gravidade: attention; correção: none.
+- **O que se espera:** Exigências a confirmar na fonte: contagem das folhas desde a folha de rosto, número visível a partir da primeira página textual (Introdução), no canto superior direito, em algarismos arábicos. Separado delas, um critério técnico do NORMALIZA sinaliza número digitado como texto; usar campo automático não é tratado como exigência da fonte.
+- **Exceções e observações:** O sistema não insere nem altera números de página.
+- **Comportamento do motor:** Critérios normativos (a confirmar): procura número de página nos cabeçalhos e confere o alinhamento à direita; a página em que a numeração começa a aparecer é declarada não verificável sem renderização; algarismos arábicos ainda não são verificados. Critério técnico, à parte e como sugestão: número digitado como texto em vez de campo automático. Gravidade: attention; correção: none.
 
 ### UFMG-EST-001 — Partes textual e pós-textual identificáveis
 
@@ -330,7 +330,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 - **Exceções e observações:** —
 - **Comportamento do motor:** Hipótese; sem verificação implementada nesta branch. Gravidade: attention; correção: none.
 
-### UFMG-SUM-001 — Sumário automático e correspondente aos títulos
+### UFMG-SUM-001 — Sumário correspondente aos títulos
 
 - **Pode rodar hoje:** não
 - **Trecho exato da fonte:** **pendente**: colar do PDF
@@ -339,7 +339,7 @@ Conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2, p. 8
 - **Correspondência com norma ABNT:** não estabelecida. Origem não determinada. Pesquisa documental pendente: localizar se a exigência está nas Diretrizes UFMG, em norma ABNT ou em nenhuma das duas.
 - **Classificação:** obrigatória (provisória, confirmar). Classificação provisória; fonte ainda não conferida por pessoa.
 - **Validação humana:** hipótese; fonte não localizada; conferido por: —
-- **O que se espera:** Pista de pesquisa, não verificada: conferir em que fonte (Diretrizes UFMG ou norma ABNT) estão as exigências para o sumário. Esboço da verificação: sumário gerado por campo e correspondente aos títulos. Desativada até implementação e conferência.
+- **O que se espera:** Pista de pesquisa, não verificada: conferir em que fonte estão as exigências para o sumário (apresentação e correspondência com os títulos do texto). Critérios técnicos previstos, separados da exigência: comparar automaticamente entradas e títulos; verificar uso de campo automático de sumário, que não é tratado como exigência sem evidência na fonte. Desativada até implementação e conferência.
 - **Exceções e observações:** —
 - **Comportamento do motor:** Hipótese; sem verificação implementada nesta branch. Gravidade: attention; correção: none.
 

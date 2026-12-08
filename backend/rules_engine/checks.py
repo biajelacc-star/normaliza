@@ -486,47 +486,51 @@ def check_long_quote_indent(rule, model):
 
 # ------------------------------------------------------------------ paginação
 def check_page_field(rule, model):
-    if not model.headers:
-        return [{
-            "detected": "nenhum cabeçalho com numeração",
-            "expected": "campo PAGE no cabeçalho, à direita",
-            "locations": {"document": True},
-            "explanation": "Não foi encontrado cabeçalho com número de página automático.",
-            "suggested_action": "Inserir número de página no cabeçalho (Inserir > Número de página > Início da página, à direita) a partir da Introdução, usando quebras de seção.",
-            "fix": None,
-        }]
-    out = []
+    """NUM-001, separada por critério (declarados na regra, em `criteria`).
+
+    Normativos, a confirmar na fonte: número visível (exibicao) e posição
+    (posicao). Técnico do NORMALIZA: número gerado por campo automático
+    (campo_automatico), sinalizado como sugestão e nunca como exigência."""
+    exp = rule["expected_value"]
+    alignment = exp["alignment"]
     with_field = [h for h in model.headers if h.has_page_field]
     fixed = [h for h in model.headers if h.fixed_number_text and not h.has_page_field]
-    if not with_field:
+    out = []
+    if not with_field and not fixed:
         out.append({
-            "detected": "cabeçalho sem campo PAGE",
-            "expected": "campo PAGE no cabeçalho, à direita",
-            "locations": {"headers": [h.part for h in model.headers]},
-            "explanation": "Os cabeçalhos não têm número de página automático.",
-            "suggested_action": "Inserir número de página automático no cabeçalho.",
+            "criterion": "exibicao",
+            "detected": "nenhum número de página no cabeçalho" if model.headers else "nenhum cabeçalho",
+            "expected": "número de página no cabeçalho",
+            "locations": {"headers": [h.part for h in model.headers]} if model.headers else {"document": True},
+            "explanation": "Não foi encontrado número de página nos cabeçalhos.",
+            "suggested_action": "Inserir o número de página no cabeçalho a partir da Introdução, usando quebras de seção.",
             "fix": None,
         })
-    misaligned = [h for h in with_field if h.page_field_alignment not in ("right",)]
+    misaligned = [h for h in with_field if h.page_field_alignment != alignment]
     if misaligned:
         out.append({
+            "criterion": "posicao",
             "detected": "número alinhado " + ", ".join(sorted({ALIGN_LABEL.get(h.page_field_alignment or "left", h.page_field_alignment or "?") for h in misaligned})),
-            "expected": "canto superior direito",
+            "expected": "canto superior " + {"right": "direito", "left": "esquerdo"}.get(alignment, alignment),
             "locations": {"headers": [h.part for h in misaligned]},
-            "explanation": "O campo de número de página não está alinhado à direita.",
+            "explanation": "O número de página não está na posição prevista.",
             "suggested_action": "Alinhar o número de página à direita no cabeçalho.",
             "fix": None,
         })
     if fixed:
         out.append({
+            "criterion": "campo_automatico",
             "detected": "número de página digitado como texto",
-            "expected": "campo automático PAGE",
+            "expected": "número gerado por campo automático (critério técnico)",
             "locations": {"headers": [h.part for h in fixed]},
-            "explanation": "Número digitado manualmente não acompanha a paginação real.",
-            "suggested_action": "Substituir o número digitado por um campo automático de página.",
+            "explanation": "Critério técnico do NORMALIZA, não exigência da fonte: número digitado não acompanha a paginação "
+                           "real quando o texto muda. Não há evidência conferida de que a fonte exija campo automático.",
+            "suggested_action": "Se quiser, substituir o número digitado por um campo automático de página.",
             "fix": None,
+            "severity": "suggestion",
         })
     out.append({
+        "criterion": "exibicao",
         "detected": "não verificável sem renderização",
         "expected": "contagem desde a folha de rosto; número visível a partir da Introdução",
         "locations": {"document": True},

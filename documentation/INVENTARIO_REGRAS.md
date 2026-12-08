@@ -66,10 +66,10 @@ Origem: `v0.1` = cadastrada no commit `5de5d81`; `conferência` = criada no comm
 | UFMG-TIT-004 | Seções primárias em nova página | v0.1 | — | normativa |
 | UFMG-CIT-001 | Citação longa: fonte menor e espaço simples | v0.1 (reduzida na conferência) | grupo de fonte menor; dividida com CIT-002 | normativa |
 | UFMG-CIT-002 | Citação longa: recuo de 4 cm | conferência | subdivisão de CIT-001 | normativa |
-| UFMG-NUM-001 | Número de página automático | v0.1 | — | normativa |
+| UFMG-NUM-001 | Paginação: exibição e posição do número | v0.1 (título revisto) | critérios normativos e técnico separados | normativa |
 | UFMG-NUM-002 | Número de página: fonte menor | conferência | grupo de fonte menor | normativa |
 | UFMG-EST-001 | Partes textual e pós-textual identificáveis | v0.1 | — | normativa |
 | UFMG-EST-002 | Ficha catalográfica em TCC | v0.1 | — | normativa |
-| UFMG-SUM-001 | Sumário automático e correspondente aos títulos | v0.1 | — | normativa |
+| UFMG-SUM-001 | Sumário correspondente aos títulos | v0.1 (título revisto) | critérios normativo e técnicos separados | normativa |
 | UFMG-REF-001 | Apresentação da lista de referências | v0.1 | — | normativa |
 <!-- inventario:fim -->

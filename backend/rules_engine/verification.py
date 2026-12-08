@@ -237,6 +237,38 @@ def auxiliary_check_problem(rule: dict) -> str | None:
     return None
 
 
+# ------------------------------------------------- critérios dentro de uma regra
+# Uma regra pode declarar critérios separados: o que a fonte exige (normative)
+# e o que é só técnica do NORMALIZA (technical), sem força normativa.
+CRITERION_KINDS = {"normative", "technical"}
+
+
+def criteria_problems(rule: dict) -> list[str]:
+    criteria = rule.get("criteria")
+    if criteria is None:
+        return []
+    if not isinstance(criteria, list) or not criteria:
+        return ["criteria precisa ser uma lista não vazia"]
+    problems, seen = [], set()
+    for c in criteria:
+        if not isinstance(c, dict):
+            problems.append("critério malformado")
+            continue
+        cid = c.get("id")
+        if not _present(cid) or cid in seen:
+            problems.append(f"critério sem id ou com id repetido ({cid})")
+        seen.add(cid)
+        if c.get("kind") not in CRITERION_KINDS:
+            problems.append(f"critério {cid}: kind inválido ({c.get('kind')})")
+        if not _present(c.get("description")) or not _present(c.get("basis")):
+            problems.append(f"critério {cid}: descrição e base são obrigatórias")
+        if not isinstance(c.get("implemented"), bool):
+            problems.append(f"critério {cid}: implemented precisa ser true ou false")
+        if c.get("kind") == "technical" and "técnico" not in str(c.get("basis", "")).lower():
+            problems.append(f"critério {cid}: critério técnico precisa dizer na base que é técnico, não exigência da fonte")
+    return problems
+
+
 def provenance_gaps(rule: dict) -> list[str]:
     """Para executar, a origem da exigência precisa estar determinada e coerente
     e a localização da fonte bem formada."""

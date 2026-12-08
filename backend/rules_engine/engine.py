@@ -53,6 +53,7 @@ LAYER_LABELS = {
     "normaliza_technical": "Verificação técnica do NORMALIZA (não normativa)",
     "undetermined": "Origem normativa ainda não determinada",
 }
+TECHNICAL_CRITERION_LABEL = "Critério técnico do NORMALIZA (não é exigência da fonte)"
 FORCE_LABELS = {"required": "obrigatória", "recommended": "recomendada", "conditional": "condicional", "informational": "informativa"}
 
 
@@ -118,7 +119,10 @@ def diagnose(model: DocumentModel, profile: dict) -> dict:
             continue
         unverifiable_only = all(r.get("unverifiable") for r in raw)
         rule_results.append({**base, "status": "unverifiable" if unverifiable_only else "nonconform", "occurrences": len(raw)})
+        criteria = {c["id"]: c for c in rule.get("criteria") or []}
         for r in raw:
+            criterion = criteria.get(r.get("criterion"))
+            technical = bool(criterion and criterion["kind"] == "technical")
             findings.append({
                 "rule_id": rule["id"],
                 "rule_title": rule["title"],
@@ -139,8 +143,10 @@ def diagnose(model: DocumentModel, profile: dict) -> dict:
                 "fix": r.get("fix"),
                 "fix_options": r.get("fix_options"),
                 "normative_force": rule["normative_force"],
-                "normative_force_label": FORCE_LABELS[rule["normative_force"]],
-                "scope_label": scope_label(rule),
+                "normative_force_label": "não normativa (critério técnico)" if technical else FORCE_LABELS[rule["normative_force"]],
+                "scope_label": TECHNICAL_CRITERION_LABEL if technical else scope_label(rule),
+                "criterion": r.get("criterion"),
+                "criterion_kind": criterion["kind"] if criterion else None,
                 "normative_layer": rule.get("normative_layer", "undetermined"),
                 "abnt_label": abnt_label(rule),
                 "source_excerpt": rule["source"].get("excerpt"),

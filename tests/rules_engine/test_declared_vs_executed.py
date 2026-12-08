@@ -152,3 +152,15 @@ def test_changing_the_declared_value_changes_what_the_engine_checks(profile, mod
     assert fs and all("7,77" in f["expected_value"] for f in fs)
     # a correção oferecida aplica o valor declarado na regra
     assert all(7.77 in f["fix"]["params"].values() for f in fs)
+
+
+def test_findings_name_only_declared_and_implemented_criteria(profile, results):
+    """Critério citado numa ocorrência precisa estar declarado na regra e marcado como implementado."""
+    rules = _implemented(profile)
+    for res in results.values():
+        for f in res["findings"]:
+            declared = {c["id"]: c for c in rules[f["rule_id"]].get("criteria") or []}
+            if declared:
+                assert f["criterion"] in declared and declared[f["criterion"]]["implemented"], f["rule_id"]
+            else:
+                assert f["criterion"] is None, f["rule_id"]
