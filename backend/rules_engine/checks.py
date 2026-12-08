@@ -129,10 +129,10 @@ def check_page_orientation(rule, model):
         return []
     return [{
         "detected": "paisagem",
-        "expected": "retrato (paisagem admitida para ilustrações e tabelas)",
+        "expected": "retrato (paisagem admitida para informação impossível de representar em retrato)",
         "locations": {"sections": [i + 1 for i in land]},
-        "explanation": "Há seções em paisagem. Isso é aceito quando a seção contém quadro, figura ou tabela que não cabe em retrato.",
-        "suggested_action": "Confirmar se cada seção em paisagem contém ilustração ou tabela. O sistema não altera essas seções.",
+        "explanation": "Há seções em paisagem. Retrato é o padrão; paisagem pode ser usada para qualquer informação impossível de representar em retrato, não apenas quadros, figuras e tabelas.",
+        "suggested_action": "Confirmar se cada seção em paisagem contém informação que não cabe em retrato. O sistema não altera essas seções.",
         "fix": None,
     }]
 
@@ -154,6 +154,17 @@ def check_distinct_sections(rule, model):
         "suggested_action": "Conferir as seções listadas. As regras de margem e papel já apontam o que diverge do perfil.",
         "fix": None,
     }]
+
+
+def _force_note(rule) -> str:
+    """O texto da ocorrência acompanha a força declarada na regra, nunca o contrário."""
+    if rule.get("normative_force") == "recommended":
+        return " Por ser sugestão, a ocorrência é de Atenção."
+    return ""
+
+
+def _suggest(rule, action: str) -> str:
+    return ("Se quiser seguir a sugestão, " + action[0].lower() + action[1:]) if rule.get("normative_force") == "recommended" else action
 
 
 # --------------------------------------------------------------- tipografia
@@ -190,7 +201,7 @@ def check_body_font_family(rule, model):
             "detected": det,
             "expected": " ou ".join(allowed),
             "locations": {"paragraphs": [_ploc(p) for p in ps]},
-            "explanation": "As Diretrizes UFMG sugerem Arial ou Times New Roman no texto. Por ser sugestão, a ocorrência é de Atenção.",
+            "explanation": "As Diretrizes UFMG sugerem Arial ou Times New Roman no texto." + _force_note(rule),
             "suggested_action": "Se quiser seguir a sugestão, escolher uma das duas fontes. O sistema não escolhe por você.",
             "fix": None,
             "fix_options": [
@@ -214,10 +225,10 @@ def check_body_font_size(rule, model):
     return [
         {
             "detected": det,
-            "expected": f"{exp} pt",
+            "expected": f"{_fmt(exp)} pt",
             "locations": {"paragraphs": [_ploc(p) for p in ps]},
-            "explanation": "O tamanho da fonte do texto principal difere de 12.",
-            "suggested_action": f"Aplicar tamanho {exp} às letras dos parágrafos indicados (sem alterar o texto).",
+            "explanation": f"O tamanho da fonte do texto principal difere de {_fmt(exp)}, valor previsto nas Diretrizes." + _force_note(rule),
+            "suggested_action": _suggest(rule, f"Aplicar tamanho {_fmt(exp)} às letras dos parágrafos indicados (sem alterar o texto)."),
             "fix": {"action": "set_run_size", "params": {"paragraphs": [p.index for p in ps], "size_pt": exp}},
             "confidence": _confidence(model),
         }
@@ -237,8 +248,8 @@ def check_body_line_spacing(rule, model):
             "detected": det,
             "expected": _fmt(exp),
             "locations": {"paragraphs": [_ploc(p) for p in ps]},
-            "explanation": "A entrelinha do texto principal difere de 1,5.",
-            "suggested_action": "Definir entrelinha 1,5 nos parágrafos indicados.",
+            "explanation": f"A entrelinha do texto principal difere de {_fmt(exp)}, valor previsto nas Diretrizes." + _force_note(rule),
+            "suggested_action": _suggest(rule, f"Definir entrelinha {_fmt(exp)} nos parágrafos indicados."),
             "fix": {"action": "set_line_spacing", "params": {"paragraphs": [p.index for p in ps], "multiple": exp}},
             "confidence": _confidence(model),
         }
@@ -254,8 +265,8 @@ def check_body_alignment(rule, model):
             "detected": det,
             "expected": rule["expected_value"]["label"],
             "locations": {"paragraphs": [_ploc(p) for p in ps]},
-            "explanation": "O texto principal deve ser justificado.",
-            "suggested_action": "Justificar os parágrafos indicados.",
+            "explanation": "O texto principal não está " + rule["expected_value"]["label"] + ", como preveem as Diretrizes." + _force_note(rule),
+            "suggested_action": _suggest(rule, "Aplicar o alinhamento " + rule["expected_value"]["label"] + " aos parágrafos indicados."),
             "fix": {"action": "set_alignment", "params": {"paragraphs": [p.index for p in ps], "value": exp}},
             "confidence": _confidence(model),
         }
@@ -463,10 +474,10 @@ def check_long_quote_indent(rule, model):
     return [
         {
             "detected": det,
-            "expected": "recuo de 4 cm à esquerda (recomendação)",
+            "expected": f"recuo de {_fmt(exp['left_indent_cm'])} cm à esquerda" + (" (recomendação)" if rule.get("normative_force") == "recommended" else ""),
             "locations": {"paragraphs": [_ploc(p) for p in ps]},
-            "explanation": "As Diretrizes recomendam recuo de 4 cm para citações com mais de três linhas. É recomendação, não obrigação.",
-            "suggested_action": "Se quiser seguir a recomendação, aplicar recuo de 4 cm à esquerda.",
+            "explanation": f"As Diretrizes preveem recuo de {_fmt(exp['left_indent_cm'])} cm para citações com mais de três linhas." + _force_note(rule),
+            "suggested_action": _suggest(rule, f"Aplicar recuo de {_fmt(exp['left_indent_cm'])} cm à esquerda."),
             "fix": {"action": "set_left_indent", "params": {"paragraphs": [p.index for p in ps], "value_cm": exp["left_indent_cm"]}},
         }
         for det, ps in _group(pairs).items()
