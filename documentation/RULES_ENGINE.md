@@ -72,9 +72,21 @@ Proteção contra regressão (`tests/rules_engine/test_verification_contract.py`
 - **Hipóteses:** TIT-004, SUM-001.
 - **Roda hoje:** só PAG-007, verificação técnica sem força normativa.
 
+## Origem da exigência e correspondência com a ABNT
+
+Cada regra tem dois eixos separados:
+- `normative_force`: obrigatória, recomendada, condicional ou informativa;
+- `normative_layer`: de onde vem a exigência. Os valores são `abnt_requirement` (norma ABNT), `ufmg_guideline` (Diretrizes UFMG), `course_unit_specific` (curso, unidade ou orientador), `normaliza_technical` (verificação técnica) e `undetermined` (origem não determinada).
+
+`abnt_basis` só cita norma ABNT com `status: verified` e evidência: norma, localização e trecho conferido. Sem isso fica `not_established`, e nada é mostrado como "base". O carregador recusa `source.norm`, norma sem evidência e camada incoerente com a fonte. O motor não executa regra com origem não determinada.
+
+## Regra cadastrada, carregada, implementada e executada
+
+Uma regra pode estar cadastrada e carregada (desligada) sem que sua verificação exista no motor. O critério único (`execution_gaps`) exige que `check` exista em `CHECKS`. Sem isso, o carregador recusa `enabled: true` e o motor bloqueia a regra. `rules_engine/inventory.py` mostra os estágios de cada regra. Hoje TIT-004, SUM-001 e NUM-002 não têm verificação. `tests/rules_engine/test_declared_vs_executed.py` exige uma sonda de violação para cada regra implementada. Detalhes em `documentation/CORRECOES_2026-12-08_INVENTARIO_E_MOTOR.md`.
+
 ## Alternativas válidas (`fix_options`)
 
-Quando a norma aceita mais de uma forma, a ocorrência não traz `fix`, e sim `fix_options`. A correção só é aplicada com a escolha explícita (`choices` na API, `--escolha ID=opcao` na linha de comando, botões na interface). O histórico registra a opção.
+Quando a norma aceita mais de uma forma, a ocorrência não traz `fix`, e sim `fix_options`. É o caso da separação de parágrafos, da fonte (Arial ou Times New Roman) e do tamanho da fonte menor (10 ou 11). Nenhuma regra declara padrão entre alternativas. A correção só é aplicada com a escolha explícita (`choices` na API, `--escolha ID=opcao` na linha de comando, botões na interface). O histórico registra a opção.
 
 ## Abrangência (PROFILE-001)
 
