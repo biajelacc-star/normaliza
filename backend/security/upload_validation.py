@@ -11,7 +11,10 @@ from dataclasses import dataclass
 
 MAX_UPLOAD_BYTES = 30 * 1024 * 1024          # 30 MB enviados
 MAX_UNCOMPRESSED_BYTES = 300 * 1024 * 1024   # 300 MB descompactados
-MAX_COMPRESSION_RATIO = 200                  # por entrada XML/texto
+MAX_COMPRESSION_RATIO = 200                  # por entrada
+RATIO_CHECK_MIN_BYTES = 1 * 1024 * 1024      # taxa só é avaliada acima de 1 MB descompactado
+MAX_ENTRY_BYTES = 100 * 1024 * 1024          # por entrada descompactada
+MAX_XML_PART_BYTES = 60 * 1024 * 1024        # por parte XML (document.xml etc.)
 MAX_ENTRIES = 5000
 
 DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
@@ -80,13 +83,19 @@ def validate_upload(filename: str, data: bytes, content_type: str | None = None)
         total = 0
         names = set()
         for info in infos:
-            if info.filename.startswith("/") or ".." in info.filename.split("/"):
+            if info.filename.startswith("/") or ".." in info.filename.split("/") or "\\" in info.filename:
                 raise UploadRejected("unsafe_path", "O pacote contém caminhos inválidos.")
+            if info.filename.lower() in {n.lower() for n in names}:
+                raise UploadRejected("duplicate_part", "O pacote contém partes com nome repetido; o arquivo foi recusado por segurança.")
+            if info.file_size > MAX_ENTRY_BYTES:
+                raise UploadRejected("entry_too_large", "Uma parte do pacote é grande demais para um documento; o arquivo foi recusado por segurança.")
+            if info.filename.lower().endswith((".xml", ".rels")) and info.file_size > MAX_XML_PART_BYTES:
+                raise UploadRejected("xml_too_large", "Uma parte XML do pacote é grande demais; o arquivo foi recusado por segurança.")
             if info.flag_bits & 0x1:
                 raise UploadRejected("encrypted_zip", "O pacote ZIP está criptografado.")
             total += info.file_size
             names.add(info.filename)
-            if info.compress_size and info.file_size / max(info.compress_size, 1) > MAX_COMPRESSION_RATIO and info.file_size > 10 * 1024 * 1024:
+            if info.file_size > RATIO_CHECK_MIN_BYTES and info.file_size / max(info.compress_size, 1) > MAX_COMPRESSION_RATIO:
                 raise UploadRejected("zip_bomb", "Taxa de compressão anômala; o arquivo foi recusado por segurança.")
         if total > MAX_UNCOMPRESSED_BYTES:
             raise UploadRejected("zip_bomb", "Conteúdo descompactado grande demais; o arquivo foi recusado por segurança.")
