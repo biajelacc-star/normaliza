@@ -5,8 +5,8 @@
     {
       "id": "UFMG-TIT-001",
       "normative_force": "required",
-      "normative_force_confirmed": false,
-      "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "Trecho da seção 2.2 em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
       "normative_layer": "ufmg_guideline",
       "title": "Títulos de seções primárias",
       "description": "Seções primárias em caixa alta, negrito e sem recuo.",
@@ -47,18 +47,18 @@
         "year": 2025,
         "section": "2.2",
         "page_printed": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 8,
+          "note": "Número impresso no topo da página da seção 2.2."
         },
         "page_pdf": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 9,
+          "note": "Página 9 de 35 do PDF oficial."
         },
         "locator": null,
-        "excerpt": null,
-        "excerpt_verified": false
+        "excerpt": "primárias: fonte Arial ou Times New Roman no tamanho 12, letras em caixa alta, negritado e sem recuo;",
+        "excerpt_verified": true
       },
       "abnt_basis": {
         "status": "not_established",
@@ -84,9 +84,9 @@
       "confidence": "high",
       "validation": {
         "status": "human_verified",
-        "verified_by": "Bianca",
-        "last_verified_at": "2026-12-08",
-        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "verified_by": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+        "last_verified_at": "2026-12-15",
+        "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff",
         "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_heading_rules.py"
@@ -108,8 +108,8 @@
     {
       "id": "UFMG-TIT-002",
       "normative_force": "required",
-      "normative_force_confirmed": false,
-      "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "Trecho da seção 2.2 em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
       "normative_layer": "ufmg_guideline",
       "title": "Títulos de seções secundárias a quinárias: sem negrito e sem recuo",
       "description": "Seções secundárias, terciárias, quaternárias e quinárias sem negrito e sem recuo.",
@@ -150,18 +150,18 @@
         "year": 2025,
         "section": "2.2",
         "page_printed": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 8,
+          "note": "Número impresso no topo da página da seção 2.2."
         },
         "page_pdf": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 9,
+          "note": "Página 9 de 35 do PDF oficial."
         },
         "locator": null,
-        "excerpt": null,
-        "excerpt_verified": false
+        "excerpt": "secundárias, terciárias, quaternárias e quinarias: mesma fonte e tamanho utilizado na seção primária, letras minúsculas, exceto a primeira, sem negrito e sem recuo;",
+        "excerpt_verified": true
       },
       "abnt_basis": {
         "status": "not_established",
@@ -187,9 +187,9 @@
       "confidence": "high",
       "validation": {
         "status": "human_verified",
-        "verified_by": "Bianca",
-        "last_verified_at": "2026-12-08",
-        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "verified_by": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+        "last_verified_at": "2026-12-15",
+        "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff",
         "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_heading_rules.py"
@@ -208,8 +208,8 @@
     {
       "id": "UFMG-TIT-003",
       "normative_force": "required",
-      "normative_force_confirmed": false,
-      "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "Trecho da seção 2.2 em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
       "normative_layer": "ufmg_guideline",
       "title": "Títulos de seções secundárias a quinárias: só a primeira letra maiúscula",
       "description": "Seções secundárias, terciárias, quaternárias e quinárias em minúsculas, exceto a primeira letra.",
@@ -249,18 +249,18 @@
         "year": 2025,
         "section": "2.2",
         "page_printed": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 8,
+          "note": "Número impresso no topo da página da seção 2.2."
         },
         "page_pdf": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 9,
+          "note": "Página 9 de 35 do PDF oficial."
         },
         "locator": null,
-        "excerpt": null,
-        "excerpt_verified": false
+        "excerpt": "secundárias, terciárias, quaternárias e quinarias: mesma fonte e tamanho utilizado na seção primária, letras minúsculas, exceto a primeira, sem negrito e sem recuo;",
+        "excerpt_verified": true
       },
       "abnt_basis": {
         "status": "not_established",
@@ -286,15 +286,15 @@
       "confidence": "medium",
       "validation": {
         "status": "human_verified",
-        "verified_by": "Bianca",
-        "last_verified_at": "2026-12-08",
-        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "verified_by": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+        "last_verified_at": "2026-12-15",
+        "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff",
         "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_heading_rules.py"
         ]
       },
-      "enabled": false,
+      "enabled": true,
       "false_positive_risks": [
         "Títulos formados só por siglas ou nomes próprios em maiúsculas (ex.: '2.1 ABNT E UFMG') são apontados."
       ],

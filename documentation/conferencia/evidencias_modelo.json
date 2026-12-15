@@ -2,266 +2,266 @@
   {
     "id": "UFMG-PAG-001",
     "titulo": "Papel A4",
-    "trecho_literal": "",
-    "trecho_conferido": false,
+    "trecho_literal": "Formato: A4 na posição retrato.",
+    "trecho_conferido": true,
     "secao": "2.2",
     "pagina_impressa": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 8,
+      "note": "Número impresso no topo da página da seção 2.2."
     },
     "pagina_pdf": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 9,
+      "note": "Página 9 de 35 do PDF oficial."
     },
     "classificacao": "required",
-    "classificacao_confirmada": false,
+    "classificacao_confirmada": true,
     "mudanca_classificacao_autorizada": false,
-    "justificativa_classificacao": "",
-    "conferido_por": "",
-    "data": "",
-    "metodo": ""
+    "justificativa_classificacao": "Trecho da seção 2.2 em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
+    "conferido_por": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+    "data": "2026-12-15",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff"
   },
   {
     "id": "UFMG-PAG-002",
     "titulo": "Margem superior",
-    "trecho_literal": "",
-    "trecho_conferido": false,
+    "trecho_literal": "Margem: margens superior e esquerda 3 cm, e margens inferior e direita 2 cm;",
+    "trecho_conferido": true,
     "secao": "2.2",
     "pagina_impressa": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 8,
+      "note": "Número impresso no topo da página da seção 2.2."
     },
     "pagina_pdf": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 9,
+      "note": "Página 9 de 35 do PDF oficial."
     },
     "classificacao": "required",
-    "classificacao_confirmada": false,
+    "classificacao_confirmada": true,
     "mudanca_classificacao_autorizada": false,
-    "justificativa_classificacao": "",
-    "conferido_por": "",
-    "data": "",
-    "metodo": ""
+    "justificativa_classificacao": "Trecho da seção 2.2 em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
+    "conferido_por": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+    "data": "2026-12-15",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff"
   },
   {
     "id": "UFMG-PAG-003",
     "titulo": "Margem esquerda",
-    "trecho_literal": "",
-    "trecho_conferido": false,
+    "trecho_literal": "Margem: margens superior e esquerda 3 cm, e margens inferior e direita 2 cm;",
+    "trecho_conferido": true,
     "secao": "2.2",
     "pagina_impressa": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 8,
+      "note": "Número impresso no topo da página da seção 2.2."
     },
     "pagina_pdf": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 9,
+      "note": "Página 9 de 35 do PDF oficial."
     },
     "classificacao": "required",
-    "classificacao_confirmada": false,
+    "classificacao_confirmada": true,
     "mudanca_classificacao_autorizada": false,
-    "justificativa_classificacao": "",
-    "conferido_por": "",
-    "data": "",
-    "metodo": ""
+    "justificativa_classificacao": "Trecho da seção 2.2 em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
+    "conferido_por": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+    "data": "2026-12-15",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff"
   },
   {
     "id": "UFMG-PAG-004",
     "titulo": "Margem inferior",
-    "trecho_literal": "",
-    "trecho_conferido": false,
+    "trecho_literal": "Margem: margens superior e esquerda 3 cm, e margens inferior e direita 2 cm;",
+    "trecho_conferido": true,
     "secao": "2.2",
     "pagina_impressa": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 8,
+      "note": "Número impresso no topo da página da seção 2.2."
     },
     "pagina_pdf": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 9,
+      "note": "Página 9 de 35 do PDF oficial."
     },
     "classificacao": "required",
-    "classificacao_confirmada": false,
+    "classificacao_confirmada": true,
     "mudanca_classificacao_autorizada": false,
-    "justificativa_classificacao": "",
-    "conferido_por": "",
-    "data": "",
-    "metodo": ""
+    "justificativa_classificacao": "Trecho da seção 2.2 em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
+    "conferido_por": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+    "data": "2026-12-15",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff"
   },
   {
     "id": "UFMG-PAG-005",
     "titulo": "Margem direita",
-    "trecho_literal": "",
-    "trecho_conferido": false,
+    "trecho_literal": "Margem: margens superior e esquerda 3 cm, e margens inferior e direita 2 cm;",
+    "trecho_conferido": true,
     "secao": "2.2",
     "pagina_impressa": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 8,
+      "note": "Número impresso no topo da página da seção 2.2."
     },
     "pagina_pdf": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 9,
+      "note": "Página 9 de 35 do PDF oficial."
     },
     "classificacao": "required",
-    "classificacao_confirmada": false,
+    "classificacao_confirmada": true,
     "mudanca_classificacao_autorizada": false,
-    "justificativa_classificacao": "",
-    "conferido_por": "",
-    "data": "",
-    "metodo": ""
+    "justificativa_classificacao": "Trecho da seção 2.2 em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
+    "conferido_por": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+    "data": "2026-12-15",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff"
   },
   {
     "id": "UFMG-PAG-006",
     "titulo": "Orientação da página",
-    "trecho_literal": "",
-    "trecho_conferido": false,
+    "trecho_literal": "A opção paisagem poderá ser utilizada para apresentação de quadros, figuras, tabelas e/ou qualquer outra informação impossível de ser representada na posição retrato;",
+    "trecho_conferido": true,
     "secao": "2.2",
     "pagina_impressa": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 8,
+      "note": "Número impresso no topo da página da seção 2.2."
     },
     "pagina_pdf": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 9,
+      "note": "Página 9 de 35 do PDF oficial."
     },
     "classificacao": "conditional",
-    "classificacao_confirmada": false,
+    "classificacao_confirmada": true,
     "mudanca_classificacao_autorizada": false,
-    "justificativa_classificacao": "",
-    "conferido_por": "",
-    "data": "",
-    "metodo": ""
+    "justificativa_classificacao": "Enunciado direto condicionado ao caso descrito no trecho, sem sugere-se ou recomenda-se para este item.",
+    "conferido_por": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+    "data": "2026-12-15",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff"
   },
   {
     "id": "UFMG-TIP-001",
     "titulo": "Família tipográfica do texto",
-    "trecho_literal": "",
-    "trecho_conferido": false,
+    "trecho_literal": "sugere-se a fonte Arial ou Times New Roman no tamanho 12",
+    "trecho_conferido": true,
     "secao": "2.2",
     "pagina_impressa": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 8,
+      "note": "Número impresso no topo da página da seção 2.2."
     },
     "pagina_pdf": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 9,
+      "note": "Página 9 de 35 do PDF oficial."
     },
     "classificacao": "recommended",
     "classificacao_confirmada": true,
     "mudanca_classificacao_autorizada": false,
-    "justificativa_classificacao": "",
-    "conferido_por": "",
-    "data": "",
-    "metodo": ""
+    "justificativa_classificacao": "O próprio trecho usa sugere-se ou recomenda-se.",
+    "conferido_por": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+    "data": "2026-12-15",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff"
   },
   {
     "id": "UFMG-TIP-002",
     "titulo": "Tamanho da fonte do texto",
-    "trecho_literal": "",
-    "trecho_conferido": false,
+    "trecho_literal": "sugere-se a fonte Arial ou Times New Roman no tamanho 12",
+    "trecho_conferido": true,
     "secao": "2.2",
     "pagina_impressa": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 8,
+      "note": "Número impresso no topo da página da seção 2.2."
     },
     "pagina_pdf": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 9,
+      "note": "Página 9 de 35 do PDF oficial."
     },
     "classificacao": "recommended",
     "classificacao_confirmada": true,
     "mudanca_classificacao_autorizada": false,
-    "justificativa_classificacao": "",
-    "conferido_por": "",
-    "data": "",
-    "metodo": ""
+    "justificativa_classificacao": "O próprio trecho usa sugere-se ou recomenda-se.",
+    "conferido_por": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+    "data": "2026-12-15",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff"
   },
   {
     "id": "UFMG-TIP-003",
     "titulo": "Entrelinha do texto",
-    "trecho_literal": "",
-    "trecho_conferido": false,
+    "trecho_literal": "espaçamento entre linhas de 1,5 e alinhamento justificado.",
+    "trecho_conferido": true,
     "secao": "2.2",
     "pagina_impressa": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 8,
+      "note": "Número impresso no topo da página da seção 2.2."
     },
     "pagina_pdf": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 9,
+      "note": "Página 9 de 35 do PDF oficial."
     },
     "classificacao": "recommended",
     "classificacao_confirmada": true,
     "mudanca_classificacao_autorizada": false,
-    "justificativa_classificacao": "",
-    "conferido_por": "",
-    "data": "",
-    "metodo": ""
+    "justificativa_classificacao": "O próprio trecho usa sugere-se ou recomenda-se.",
+    "conferido_por": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+    "data": "2026-12-15",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff"
   },
   {
     "id": "UFMG-TIP-004",
     "titulo": "Alinhamento do texto",
-    "trecho_literal": "",
-    "trecho_conferido": false,
+    "trecho_literal": "espaçamento entre linhas de 1,5 e alinhamento justificado.",
+    "trecho_conferido": true,
     "secao": "2.2",
     "pagina_impressa": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 8,
+      "note": "Número impresso no topo da página da seção 2.2."
     },
     "pagina_pdf": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 9,
+      "note": "Página 9 de 35 do PDF oficial."
     },
     "classificacao": "recommended",
     "classificacao_confirmada": true,
     "mudanca_classificacao_autorizada": false,
-    "justificativa_classificacao": "",
-    "conferido_por": "",
-    "data": "",
-    "metodo": ""
+    "justificativa_classificacao": "O próprio trecho usa sugere-se ou recomenda-se.",
+    "conferido_por": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+    "data": "2026-12-15",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff"
   },
   {
     "id": "UFMG-TIP-005",
     "titulo": "Separação de parágrafos",
-    "trecho_literal": "",
-    "trecho_conferido": false,
+    "trecho_literal": "Para a separação entre parágrafos, utilizar um espaço de 1,5 centímetros entre os parágrafos ou empregar recuo de 1,25 cm à esquerda sem a linha de divisão entre eles.",
+    "trecho_conferido": true,
     "secao": "2.2",
     "pagina_impressa": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 8,
+      "note": "Número impresso no topo da página da seção 2.2."
     },
     "pagina_pdf": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 9,
+      "note": "Página 9 de 35 do PDF oficial."
     },
     "classificacao": "required",
-    "classificacao_confirmada": false,
+    "classificacao_confirmada": true,
     "mudanca_classificacao_autorizada": false,
-    "justificativa_classificacao": "",
-    "conferido_por": "",
-    "data": "",
-    "metodo": ""
+    "justificativa_classificacao": "Trecho da seção 2.2 em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
+    "conferido_por": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+    "data": "2026-12-15",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff"
   },
   {
     "id": "UFMG-TIP-006",
@@ -272,20 +272,20 @@
     "pagina_impressa": {
       "status": "pending",
       "value": null,
-      "note": null
+      "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
     },
     "pagina_pdf": {
       "status": "pending",
       "value": null,
-      "note": null
+      "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
     },
     "classificacao": "required",
     "classificacao_confirmada": false,
     "mudanca_classificacao_autorizada": false,
-    "justificativa_classificacao": "",
-    "conferido_por": "",
-    "data": "",
-    "metodo": ""
+    "justificativa_classificacao": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+    "conferido_por": "Bianca",
+    "data": "2026-12-08",
+    "metodo": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado."
   },
   {
     "id": "UFMG-TIP-007",
@@ -296,140 +296,140 @@
     "pagina_impressa": {
       "status": "pending",
       "value": null,
-      "note": null
+      "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
     },
     "pagina_pdf": {
       "status": "pending",
       "value": null,
-      "note": null
+      "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
     },
     "classificacao": "required",
     "classificacao_confirmada": false,
     "mudanca_classificacao_autorizada": false,
-    "justificativa_classificacao": "",
-    "conferido_por": "",
-    "data": "",
-    "metodo": ""
+    "justificativa_classificacao": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+    "conferido_por": "Bianca",
+    "data": "2026-12-08",
+    "metodo": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado."
   },
   {
     "id": "UFMG-TIT-001",
     "titulo": "Títulos de seções primárias",
-    "trecho_literal": "",
-    "trecho_conferido": false,
+    "trecho_literal": "primárias: fonte Arial ou Times New Roman no tamanho 12, letras em caixa alta, negritado e sem recuo;",
+    "trecho_conferido": true,
     "secao": "2.2",
     "pagina_impressa": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 8,
+      "note": "Número impresso no topo da página da seção 2.2."
     },
     "pagina_pdf": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 9,
+      "note": "Página 9 de 35 do PDF oficial."
     },
     "classificacao": "required",
-    "classificacao_confirmada": false,
+    "classificacao_confirmada": true,
     "mudanca_classificacao_autorizada": false,
-    "justificativa_classificacao": "",
-    "conferido_por": "",
-    "data": "",
-    "metodo": ""
+    "justificativa_classificacao": "Trecho da seção 2.2 em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
+    "conferido_por": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+    "data": "2026-12-15",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff"
   },
   {
     "id": "UFMG-TIT-002",
     "titulo": "Títulos de seções secundárias a quinárias: sem negrito e sem recuo",
-    "trecho_literal": "",
-    "trecho_conferido": false,
+    "trecho_literal": "secundárias, terciárias, quaternárias e quinarias: mesma fonte e tamanho utilizado na seção primária, letras minúsculas, exceto a primeira, sem negrito e sem recuo;",
+    "trecho_conferido": true,
     "secao": "2.2",
     "pagina_impressa": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 8,
+      "note": "Número impresso no topo da página da seção 2.2."
     },
     "pagina_pdf": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 9,
+      "note": "Página 9 de 35 do PDF oficial."
     },
     "classificacao": "required",
-    "classificacao_confirmada": false,
+    "classificacao_confirmada": true,
     "mudanca_classificacao_autorizada": false,
-    "justificativa_classificacao": "",
-    "conferido_por": "",
-    "data": "",
-    "metodo": ""
+    "justificativa_classificacao": "Trecho da seção 2.2 em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
+    "conferido_por": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+    "data": "2026-12-15",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff"
   },
   {
     "id": "UFMG-TIT-003",
     "titulo": "Títulos de seções secundárias a quinárias: só a primeira letra maiúscula",
-    "trecho_literal": "",
-    "trecho_conferido": false,
+    "trecho_literal": "secundárias, terciárias, quaternárias e quinarias: mesma fonte e tamanho utilizado na seção primária, letras minúsculas, exceto a primeira, sem negrito e sem recuo;",
+    "trecho_conferido": true,
     "secao": "2.2",
     "pagina_impressa": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 8,
+      "note": "Número impresso no topo da página da seção 2.2."
     },
     "pagina_pdf": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 9,
+      "note": "Página 9 de 35 do PDF oficial."
     },
     "classificacao": "required",
-    "classificacao_confirmada": false,
+    "classificacao_confirmada": true,
     "mudanca_classificacao_autorizada": false,
-    "justificativa_classificacao": "",
-    "conferido_por": "",
-    "data": "",
-    "metodo": ""
+    "justificativa_classificacao": "Trecho da seção 2.2 em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
+    "conferido_por": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+    "data": "2026-12-15",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff"
   },
   {
     "id": "UFMG-CIT-001",
     "titulo": "Citação longa: fonte menor e espaço simples",
-    "trecho_literal": "",
-    "trecho_conferido": false,
+    "trecho_literal": "para citações de mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas: fonte Arial ou Times New Roman no tamanho (10 ou 11) com espaçamento simples.",
+    "trecho_conferido": true,
     "secao": "2.2",
     "pagina_impressa": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 8,
+      "note": "Número impresso no topo da página da seção 2.2."
     },
     "pagina_pdf": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 9,
+      "note": "Página 9 de 35 do PDF oficial."
     },
     "classificacao": "conditional",
-    "classificacao_confirmada": false,
+    "classificacao_confirmada": true,
     "mudanca_classificacao_autorizada": false,
-    "justificativa_classificacao": "",
-    "conferido_por": "",
-    "data": "",
-    "metodo": ""
+    "justificativa_classificacao": "Enunciado direto condicionado ao caso descrito no trecho, sem sugere-se ou recomenda-se para este item.",
+    "conferido_por": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+    "data": "2026-12-15",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff"
   },
   {
     "id": "UFMG-CIT-002",
     "titulo": "Citação longa: recuo de 4 cm (recomendação)",
-    "trecho_literal": "",
-    "trecho_conferido": false,
+    "trecho_literal": "Para as citações de mais de três linhas recomenda-se o uso de recuo à esquerda, de 4 centímetros;",
+    "trecho_conferido": true,
     "secao": "2.2",
     "pagina_impressa": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 8,
+      "note": "Número impresso no topo da página da seção 2.2."
     },
     "pagina_pdf": {
-      "status": "pending",
-      "value": null,
-      "note": null
+      "status": "recorded",
+      "value": 9,
+      "note": "Página 9 de 35 do PDF oficial."
     },
     "classificacao": "recommended",
     "classificacao_confirmada": true,
     "mudanca_classificacao_autorizada": false,
-    "justificativa_classificacao": "",
-    "conferido_por": "",
-    "data": "",
-    "metodo": ""
+    "justificativa_classificacao": "O próprio trecho usa sugere-se ou recomenda-se.",
+    "conferido_por": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+    "data": "2026-12-15",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff"
   },
   {
     "id": "UFMG-NUM-002",
@@ -440,19 +440,19 @@
     "pagina_impressa": {
       "status": "pending",
       "value": null,
-      "note": null
+      "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
     },
     "pagina_pdf": {
       "status": "pending",
       "value": null,
-      "note": null
+      "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
     },
     "classificacao": "required",
     "classificacao_confirmada": false,
     "mudanca_classificacao_autorizada": false,
-    "justificativa_classificacao": "",
-    "conferido_por": "",
-    "data": "",
-    "metodo": ""
+    "justificativa_classificacao": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+    "conferido_por": "Bianca",
+    "data": "2026-12-08",
+    "metodo": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado."
   }
 ]

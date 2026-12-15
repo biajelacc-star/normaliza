@@ -5,8 +5,8 @@
     {
       "id": "UFMG-PAG-001",
       "normative_force": "required",
-      "normative_force_confirmed": false,
-      "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "Trecho da seção 2.2 em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
       "normative_layer": "ufmg_guideline",
       "title": "Papel A4",
       "description": "Papel A4, com orientação retrato como padrão.",
@@ -37,18 +37,18 @@
         "year": 2025,
         "section": "2.2",
         "page_printed": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 8,
+          "note": "Número impresso no topo da página da seção 2.2."
         },
         "page_pdf": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 9,
+          "note": "Página 9 de 35 do PDF oficial."
         },
         "locator": null,
-        "excerpt": null,
-        "excerpt_verified": false
+        "excerpt": "Formato: A4 na posição retrato.",
+        "excerpt_verified": true
       },
       "abnt_basis": {
         "status": "not_established",
@@ -74,15 +74,15 @@
       "confidence": "high",
       "validation": {
         "status": "human_verified",
-        "verified_by": "Bianca",
-        "last_verified_at": "2026-12-08",
-        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "verified_by": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+        "last_verified_at": "2026-12-15",
+        "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff",
         "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_page_rules.py"
         ]
       },
-      "enabled": false,
+      "enabled": true,
       "false_positive_risks": [
         "Seções em paisagem não são avaliadas (podem ter papel diferente sem aviso).",
         "Capa em seção com papel diferente é apontada."
@@ -92,8 +92,8 @@
     {
       "id": "UFMG-PAG-002",
       "normative_force": "required",
-      "normative_force_confirmed": false,
-      "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "Trecho da seção 2.2 em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
       "normative_layer": "ufmg_guideline",
       "title": "Margem superior",
       "description": "Margem superior de 3 cm.",
@@ -126,18 +126,18 @@
         "year": 2025,
         "section": "2.2",
         "page_printed": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 8,
+          "note": "Número impresso no topo da página da seção 2.2."
         },
         "page_pdf": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 9,
+          "note": "Página 9 de 35 do PDF oficial."
         },
         "locator": null,
-        "excerpt": null,
-        "excerpt_verified": false
+        "excerpt": "Margem: margens superior e esquerda 3 cm, e margens inferior e direita 2 cm;",
+        "excerpt_verified": true
       },
       "abnt_basis": {
         "status": "not_established",
@@ -163,15 +163,15 @@
       "confidence": "high",
       "validation": {
         "status": "human_verified",
-        "verified_by": "Bianca",
-        "last_verified_at": "2026-12-08",
-        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "verified_by": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+        "last_verified_at": "2026-12-15",
+        "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff",
         "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_page_rules.py"
         ]
       },
-      "enabled": false,
+      "enabled": true,
       "false_positive_risks": [
         "Seções da capa ou da parte pré-textual com margens próprias são avaliadas como qualquer seção em retrato.",
         "Documentos com margens espelhadas ou medianiz (gutter) podem ter a margem esquerda medida de outro jeito.",
@@ -182,8 +182,8 @@
     {
       "id": "UFMG-PAG-003",
       "normative_force": "required",
-      "normative_force_confirmed": false,
-      "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "Trecho da seção 2.2 em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
       "normative_layer": "ufmg_guideline",
       "title": "Margem esquerda",
       "description": "Margem esquerda de 3 cm.",
@@ -217,18 +217,18 @@
         "year": 2025,
         "section": "2.2",
         "page_printed": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 8,
+          "note": "Número impresso no topo da página da seção 2.2."
         },
         "page_pdf": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 9,
+          "note": "Página 9 de 35 do PDF oficial."
         },
         "locator": null,
-        "excerpt": null,
-        "excerpt_verified": false
+        "excerpt": "Margem: margens superior e esquerda 3 cm, e margens inferior e direita 2 cm;",
+        "excerpt_verified": true
       },
       "abnt_basis": {
         "status": "not_established",
@@ -254,15 +254,15 @@
       "confidence": "high",
       "validation": {
         "status": "human_verified",
-        "verified_by": "Bianca",
-        "last_verified_at": "2026-12-08",
-        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "verified_by": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+        "last_verified_at": "2026-12-15",
+        "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff",
         "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_page_rules.py"
         ]
       },
-      "enabled": false,
+      "enabled": true,
       "false_positive_risks": [
         "Seções da capa ou da parte pré-textual com margens próprias são avaliadas como qualquer seção em retrato.",
         "Documentos com margens espelhadas ou medianiz (gutter) podem ter a margem esquerda medida de outro jeito.",
@@ -273,8 +273,8 @@
     {
       "id": "UFMG-PAG-004",
       "normative_force": "required",
-      "normative_force_confirmed": false,
-      "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "Trecho da seção 2.2 em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
       "normative_layer": "ufmg_guideline",
       "title": "Margem inferior",
       "description": "Margem inferior de 2 cm.",
@@ -307,18 +307,18 @@
         "year": 2025,
         "section": "2.2",
         "page_printed": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 8,
+          "note": "Número impresso no topo da página da seção 2.2."
         },
         "page_pdf": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 9,
+          "note": "Página 9 de 35 do PDF oficial."
         },
         "locator": null,
-        "excerpt": null,
-        "excerpt_verified": false
+        "excerpt": "Margem: margens superior e esquerda 3 cm, e margens inferior e direita 2 cm;",
+        "excerpt_verified": true
       },
       "abnt_basis": {
         "status": "not_established",
@@ -344,15 +344,15 @@
       "confidence": "high",
       "validation": {
         "status": "human_verified",
-        "verified_by": "Bianca",
-        "last_verified_at": "2026-12-08",
-        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "verified_by": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+        "last_verified_at": "2026-12-15",
+        "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff",
         "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_page_rules.py"
         ]
       },
-      "enabled": false,
+      "enabled": true,
       "false_positive_risks": [
         "Seções da capa ou da parte pré-textual com margens próprias são avaliadas como qualquer seção em retrato.",
         "Documentos com margens espelhadas ou medianiz (gutter) podem ter a margem esquerda medida de outro jeito.",
@@ -363,8 +363,8 @@
     {
       "id": "UFMG-PAG-005",
       "normative_force": "required",
-      "normative_force_confirmed": false,
-      "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "Trecho da seção 2.2 em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
       "normative_layer": "ufmg_guideline",
       "title": "Margem direita",
       "description": "Margem direita de 2 cm.",
@@ -397,18 +397,18 @@
         "year": 2025,
         "section": "2.2",
         "page_printed": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 8,
+          "note": "Número impresso no topo da página da seção 2.2."
         },
         "page_pdf": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 9,
+          "note": "Página 9 de 35 do PDF oficial."
         },
         "locator": null,
-        "excerpt": null,
-        "excerpt_verified": false
+        "excerpt": "Margem: margens superior e esquerda 3 cm, e margens inferior e direita 2 cm;",
+        "excerpt_verified": true
       },
       "abnt_basis": {
         "status": "not_established",
@@ -434,15 +434,15 @@
       "confidence": "high",
       "validation": {
         "status": "human_verified",
-        "verified_by": "Bianca",
-        "last_verified_at": "2026-12-08",
-        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "verified_by": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+        "last_verified_at": "2026-12-15",
+        "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff",
         "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_page_rules.py"
         ]
       },
-      "enabled": false,
+      "enabled": true,
       "false_positive_risks": [
         "Seções da capa ou da parte pré-textual com margens próprias são avaliadas como qualquer seção em retrato.",
         "Documentos com margens espelhadas ou medianiz (gutter) podem ter a margem esquerda medida de outro jeito.",
@@ -453,8 +453,8 @@
     {
       "id": "UFMG-PAG-006",
       "normative_force": "conditional",
-      "normative_force_confirmed": false,
-      "normative_force_basis": "Proposta: retrato é o padrão e paisagem é permitida sob condição (informação impossível em retrato). Confirmar no trecho literal.",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "Enunciado direto condicionado ao caso descrito no trecho, sem sugere-se ou recomenda-se para este item.",
       "normative_layer": "ufmg_guideline",
       "title": "Orientação da página",
       "description": "Retrato é o padrão. A orientação paisagem pode ser usada para qualquer informação impossível de representar em retrato, não apenas quadros, figuras e tabelas.",
@@ -482,18 +482,18 @@
         "year": 2025,
         "section": "2.2",
         "page_printed": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 8,
+          "note": "Número impresso no topo da página da seção 2.2."
         },
         "page_pdf": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 9,
+          "note": "Página 9 de 35 do PDF oficial."
         },
         "locator": null,
-        "excerpt": null,
-        "excerpt_verified": false
+        "excerpt": "A opção paisagem poderá ser utilizada para apresentação de quadros, figuras, tabelas e/ou qualquer outra informação impossível de ser representada na posição retrato;",
+        "excerpt_verified": true
       },
       "abnt_basis": {
         "status": "not_established",
@@ -519,15 +519,15 @@
       "confidence": "high",
       "validation": {
         "status": "human_verified",
-        "verified_by": "Bianca",
-        "last_verified_at": "2026-12-08",
-        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "verified_by": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+        "last_verified_at": "2026-12-15",
+        "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff",
         "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_page_rules.py"
         ]
       },
-      "enabled": false,
+      "enabled": true,
       "false_positive_risks": [
         "Toda seção em paisagem gera Atenção, inclusive as legítimas: o sistema pede confirmação, não julga o conteúdo."
       ],

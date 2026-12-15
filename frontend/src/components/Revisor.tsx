@@ -365,16 +365,14 @@ export default function Revisor() {
 function Summary({ result }: { result: AnalysisResult }) {
   const s = result.diagnosis.summary;
   const items = [
-    ["Regras avaliadas", s.rules_evaluated],
-    ["Conformes", s.rules_conform],
     ["Erros", s.findings_by_severity.error],
     ["Atenções", s.findings_by_severity.attention],
-    ["Não verificáveis", s.rules_unverifiable],
+    ["Regras avaliadas", s.rules_evaluated],
     ["Aguardam conferência", s.rules_disabled],
   ];
   return (
     <div>
-      <div className="grid grid-cols-3 gap-px overflow-hidden rounded border border-rule bg-rule sm:grid-cols-6">
+      <div className="grid grid-cols-2 gap-px overflow-hidden rounded border border-rule bg-rule sm:grid-cols-4">
         {items.map(([k, v]) => (
           <div key={k as string} className="bg-surface px-3 py-2">
             <div className="font-serif text-xl">{v}</div>
@@ -405,25 +403,28 @@ function VersionNotice({ detail, retention }: { detail: ProfileDetail | null; re
   const pending = rules.filter((r) => !r.enabled);
   return (
     <section aria-label="Sobre esta versão" className="mt-8 rounded border border-rule bg-surface px-5 py-4 text-sm">
-      <h3 className="font-medium">Sobre esta versão{detail?.version ? ` (${detail.version})` : ""}</h3>
       {detail ? (
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
-          <li>
-            Regras normativas conferidas e ativas:{" "}
-            <strong className="text-ink">{normativeActive.length === 0 ? "nenhuma ainda" : normativeActive.map((r) => r.id).join(", ")}</strong>.
-            {normativeActive.length === 0 && " O diagnóstico ainda não aponta exigências das Diretrizes."}
-          </li>
-          <li>
-            Verificações técnicas ativas (não normativas): {technical.map((r) => r.title.toLowerCase()).join("; ") || "nenhuma"}.
-          </li>
-          <li>{pending.length} regra(s) cadastrada(s) aguardam conferência da fonte e não são aplicadas; o diagnóstico lista cada uma com o motivo.</li>
-          <li>Exigem conferência manual: a página em que a numeração começa a aparecer e o número de linhas das citações.</li>
-          <li>Não avaliados (preservados na cópia): caixas de texto, formatação interna de tabelas, equações, SmartArt, gráficos, objetos incorporados, notas de fim e alterações controladas.</li>
-          <li>O NORMALIZA não garante aprovação acadêmica. Revise os resultados antes de usar o documento final.</li>
-          {retention ? <li>Seu arquivo e as cópias são apagados automaticamente em {retention} h; você pode excluir antes.</li> : null}
-        </ul>
+        <>
+          <p className="text-muted">
+            <strong className="text-ink">{normativeActive.length} regras das Diretrizes UFMG conferidas e ativas</strong>
+            {technical.length ? `, mais ${technical.length} verificação técnica` : ""}.{" "}
+            {pending.length} regras ainda aguardam conferência da fonte e não são aplicadas, então ausência de ocorrência nelas não significa conformidade.
+            O NORMALIZA não garante aprovação acadêmica.
+          </p>
+          <details className="mt-3">
+            <summary className="cursor-pointer font-medium">Detalhes desta versão{detail.version ? ` (${detail.version})` : ""}</summary>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
+              <li>Regras normativas ativas: {normativeActive.map((r) => r.id).join(", ") || "nenhuma ainda"}.</li>
+              <li>Verificações técnicas ativas (não normativas): {technical.map((r) => r.title.toLowerCase()).join("; ") || "nenhuma"}.</li>
+              <li>{pending.length} regra(s) cadastrada(s) aguardam conferência da fonte e não são aplicadas; o diagnóstico lista cada uma com o motivo.</li>
+              <li>Exigem conferência manual: a página em que a numeração começa a aparecer e o número de linhas das citações.</li>
+              <li>Não avaliados (preservados na cópia): caixas de texto, formatação interna de tabelas, equações, SmartArt, gráficos, objetos incorporados, notas de fim e alterações controladas.</li>
+              {retention ? <li>Seu arquivo e as cópias são apagados automaticamente em {retention} h; você pode excluir antes.</li> : null}
+            </ul>
+          </details>
+        </>
       ) : (
-        <p className="mt-2 text-muted">Não foi possível carregar o estado das regras deste perfil.</p>
+        <p className="text-muted">Não foi possível carregar o estado das regras deste perfil.</p>
       )}
     </section>
   );
@@ -473,18 +474,23 @@ function FindingDetail({ f, choice, onChoose }: { f: Finding; choice?: string; o
     <article className="mt-8">
       <div className="flex items-center gap-2">
         <SeverityTag s={f.severity} />
-        <span className="text-xs text-muted">{f.category_label} · {f.rule_id} · confiança {CONFIDENCE[f.confidence] ?? f.confidence}</span>
+        <span className="text-xs text-muted">{f.category_label} · {f.rule_id}</span>
       </div>
       <h2 className="mt-2 font-serif text-2xl">{f.rule_title}</h2>
-      <dl className="mt-5 grid grid-cols-[110px_1fr] gap-x-4 gap-y-2 text-sm">
-        <dt className="text-muted">Encontrado</dt><dd>{f.detected_value}</dd>
-        <dt className="text-muted">Esperado</dt><dd>{f.expected_value}</dd>
-        <dt className="text-muted">Por quê</dt><dd>{f.explanation}</dd>
-        <dt className="text-muted">Fonte</dt><dd>{f.source_label}<span className="block text-xs text-muted">{VALIDATION[f.validation_status] ?? f.validation_status}</span></dd>
-        {f.source_excerpt && (<><dt className="text-muted">Trecho</dt><dd className="font-serif italic">“{f.source_excerpt}”</dd></>)}
-        {f.engine_behavior && (<><dt className="text-muted">Verificação</dt><dd className="text-xs text-muted">{f.engine_behavior}</dd></>)}
-        {f.scope_label && (<><dt className="text-muted">Abrangência</dt><dd>{f.scope_label}<span className="block text-xs text-muted">Exigência {f.normative_force_label}</span>{f.abnt_label && <span className="block text-xs text-muted">Norma ABNT: {f.abnt_label}</span>}</dd></>)}
-        <dt className="text-muted">Ação</dt><dd>{f.suggested_action}<span className="block text-xs text-muted">{AUTOMATION[f.automation]}</span></dd>
+      <dl className="mt-5 space-y-3 text-sm">
+        <div className="rounded border border-rule bg-surface px-4 py-3">
+          <dt className="text-xs font-semibold uppercase tracking-wider text-muted">O que está errado</dt>
+          <dd className="mt-1"><strong>{f.detected_value}</strong> <span className="text-muted">em {locationText(f).toLowerCase()}</span></dd>
+          <dd className="mt-1 text-muted">{f.explanation}</dd>
+        </div>
+        <div className="rounded border border-rule bg-surface px-4 py-3">
+          <dt className="text-xs font-semibold uppercase tracking-wider text-muted">Como deve ficar</dt>
+          <dd className="mt-1">{f.expected_value}</dd>
+        </div>
+        <div className="rounded border border-accent/40 bg-accent-soft/40 px-4 py-3">
+          <dt className="text-xs font-semibold uppercase tracking-wider text-muted">Como arrumar</dt>
+          <dd className="mt-1">{f.suggested_action}<span className="block text-xs text-muted">{AUTOMATION[f.automation]}</span></dd>
+        </div>
       </dl>
       {f.fix_options && (
         <fieldset className="mt-5 rounded border border-rule bg-surface px-4 py-3">
@@ -499,7 +505,7 @@ function FindingDetail({ f, choice, onChoose }: { f: Finding; choice?: string; o
       )}
       {f.location.paragraphs && (
         <div className="mt-6">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">Trechos afetados</h3>
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">Onde está</h3>
           <ol className="mt-2 space-y-2">
             {f.location.paragraphs.slice(0, 30).map((p) => (
               <li key={p.index} className="rounded border-l-2 border-rule bg-surface px-3 py-2 font-serif text-[15px]">
@@ -511,6 +517,16 @@ function FindingDetail({ f, choice, onChoose }: { f: Finding; choice?: string; o
           {f.location.paragraphs.length > 30 && <p className="mt-2 text-xs text-muted">+{f.location.paragraphs.length - 30} trechos</p>}
         </div>
       )}
+      <details className="mt-6 rounded border border-rule bg-surface px-4 py-3 text-sm">
+        <summary className="cursor-pointer font-medium">Ficha técnica e fonte</summary>
+        <dl className="mt-3 grid grid-cols-[110px_1fr] gap-x-4 gap-y-2">
+          <dt className="text-muted">Confiança</dt><dd>{CONFIDENCE[f.confidence] ?? f.confidence}</dd>
+          <dt className="text-muted">Fonte</dt><dd>{f.source_label}<span className="block text-xs text-muted">{VALIDATION[f.validation_status] ?? f.validation_status}</span></dd>
+          {f.source_excerpt && (<><dt className="text-muted">Trecho</dt><dd className="font-serif italic">“{f.source_excerpt}”</dd></>)}
+          {f.engine_behavior && (<><dt className="text-muted">Verificação</dt><dd className="text-xs text-muted">{f.engine_behavior}</dd></>)}
+          {f.scope_label && (<><dt className="text-muted">Abrangência</dt><dd>{f.scope_label}<span className="block text-xs text-muted">Exigência {f.normative_force_label}</span>{f.abnt_label && <span className="block text-xs text-muted">Norma ABNT: {f.abnt_label}</span>}</dd></>)}
+        </dl>
+      </details>
     </article>
   );
 }

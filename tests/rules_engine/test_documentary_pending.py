@@ -21,7 +21,10 @@ def test_est001_classification_is_kept_until_authorization():
 def test_tit001_scope_unchanged_and_blocked_with_pending_question():
     r = _rules()["UFMG-TIT-001"]
     assert r["conditions"]["regions"] == ["textual", "posttextual"] and r["conditions"]["heading_levels"] == [1]
-    assert r["enabled"] is False and r["source"]["excerpt"] is None
+    # evidência literal registrada em 15/12/2026, mas a regra continua
+    # desligada: alcance pendente e divergência texto × modelo
+    assert r["enabled"] is False and r["source"]["excerpt"] and r["source"]["excerpt_verified"] is True
+    assert r["source"]["page_printed"]["value"] == 8 and r["source"]["page_pdf"]["value"] == 9
     assert any("sem indicativo numérico" in q for q in r["open_questions"])
 
 
@@ -80,4 +83,5 @@ def test_title_rules_preserve_the_text_versus_model_divergence():
     for rid in ("UFMG-TIT-001", "UFMG-TIT-002"):
         r = _rules()[rid]
         assert any("representação gráfica" in q and "nenhuma solução normativa" in q for q in r["open_questions"]), rid
-        assert r["enabled"] is False
+        # registro completo não basta: a divergência mantém as duas desligadas
+        assert r["enabled"] is False and r["source"]["excerpt_verified"] is True

@@ -99,8 +99,12 @@ def _stages(r: dict) -> dict:
     else:
         approval = f"{STATUS[val['status']]}; classificação {force}"
     gaps = execution_gaps(r)
-    activation = ("ativa" if r["enabled"] else "desligada") + (
-        "; para poder ativar falta: " + "; ".join(gaps) if gaps else "; registro completo (ativação depende de autorização)")
+    if gaps:
+        activation = ("ativa" if r["enabled"] else "desligada") + "; para poder ativar falta: " + "; ".join(gaps)
+    elif r["enabled"]:
+        activation = "ativa; registro completo"
+    else:
+        activation = "desligada; registro completo (ativação depende de autorização e das pendências registradas)"
     return {"impl": impl, "loc_text": loc_text, "loc_state": loc_state, "literal": literal, "approval": approval,
             "activation": activation, "implemented": implemented, "gaps": gaps}
 
@@ -135,7 +139,7 @@ OUTPUT = ROOT / "documentation" / "VERIFICACAO_HUMANA.md"
 def build() -> str:
     rules = load_profile("UFMG_TCC_GRADUACAO")["rules"]
     groups = {
-        "Conteúdo conferido por pessoa; faltam trecho literal, páginas e, em alguns casos, a classificação": [r for r in rules if r["validation"]["status"] == "human_verified"],
+        "Conteúdo conferido por pessoa (registro completo ou incompleto, conforme cada ficha)": [r for r in rules if r["validation"]["status"] == "human_verified"],
         "Fonte só localizada por leitura automatizada; falta a conferência": [r for r in rules if r["validation"]["status"] == "source_located"],
         "Origem não determinada; dependem de pesquisa documental": [r for r in rules if r["validation"]["status"] == "pending_source_verification"],
         "Verificações técnicas (rodam hoje, sem força normativa)": [r for r in rules if r["validation"]["status"] == "auxiliary_check"],
@@ -147,6 +151,7 @@ def build() -> str:
         "Gerado por `scripts/verification_checklist.py` a partir dos arquivos de regra. Não edite à mão.",
         "",
         f"{len(rules)} regras: {len(normative)} normativas e {len(rules) - len(normative)} técnica(s). "
+        f"{sum(r['enabled'] for r in rules)} ativa(s) e {sum(not r['enabled'] for r in rules)} desligada(s). "
         f"Ativas: {', '.join(r['id'] for r in rules if r['enabled']) or 'nenhuma'}.",
         "",
         "Cada ficha separa cinco etapas, que não se confundem:",
@@ -158,7 +163,10 @@ def build() -> str:
         "5. **Autorização para ativação:** decisão separada, só possível com as quatro anteriores completas.",
         "",
         "A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) registrou \"página 8\" sem dizer se é "
-        "a impressa ou a do PDF; por isso as duas páginas estão pendentes, com o número só na nota.",
+        "a impressa ou a do PDF. Em 15/12/2026 a evidência literal da seção 2.2 foi registrada para 16 regras "
+        "(PAG-001 a 006, TIP-001 a 005, TIT-001 a 003, CIT-001 e CIT-002), com página impressa 8 e página do PDF 9; "
+        "dessas, TIT-001 e TIT-002 continuam desligadas pela divergência registrada entre texto e modelo. Nas demais "
+        "regras as páginas seguem pendentes, com qualquer número antigo só na nota.",
         "",
         "## Quadro geral",
         "",

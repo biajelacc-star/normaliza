@@ -1,4 +1,5 @@
-"""Regras ajustadas pela conferência de Bianca (Diretrizes UFMG, seção 2.2, p. 8, 08/12/2026)."""
+"""Regras conferidas nas Diretrizes UFMG, seção 2.2: conteúdo conferido por
+Bianca em 08/12/2026 e evidência literal registrada em 15/12/2026 para 16 regras."""
 import io
 
 from docx import Document
@@ -16,21 +17,42 @@ def _rules():
 
 
 # ---------------------------------------------------- registro da conferência
+# Evidência literal da seção 2.2 registrada em 15/12/2026 (página impressa 8,
+# página do PDF 9). TIT-001 e TIT-002 têm evidência, mas seguem desligadas.
+WITH_EVIDENCE = {
+    "UFMG-PAG-001", "UFMG-PAG-002", "UFMG-PAG-003", "UFMG-PAG-004", "UFMG-PAG-005", "UFMG-PAG-006",
+    "UFMG-TIP-001", "UFMG-TIP-002", "UFMG-TIP-003", "UFMG-TIP-004", "UFMG-TIP-005",
+    "UFMG-TIT-001", "UFMG-TIT-002", "UFMG-TIT-003", "UFMG-CIT-001", "UFMG-CIT-002",
+}
+STILL_INCOMPLETE = {"UFMG-TIP-006", "UFMG-TIP-007", "UFMG-NUM-002"}
+
+
 def test_reviewed_rules_record_who_where_and_behavior():
     rules = _rules()
     reviewed = [r for r in rules.values() if r["validation"]["status"] == "human_verified"]
-    assert {r["id"] for r in reviewed} >= {"UFMG-PAG-001", "UFMG-TIP-005", "UFMG-TIT-001", "UFMG-CIT-002"}
+    assert {r["id"] for r in reviewed} == WITH_EVIDENCE | STILL_INCOMPLETE
     for r in reviewed:
-        assert r["validation"]["verified_by"] == "Bianca"
         assert r["source"]["section"] == "2.2"
-        # "página 8" da conferência não diz se é impressa ou do PDF: nenhum dos dois é preenchido
-        for key in ("page_printed", "page_pdf"):
-            assert r["source"][key]["status"] == "pending" and r["source"][key]["value"] is None
-            assert "página 8" in r["source"][key]["note"]
         assert r["engine_behavior"]
-        # trecho literal ainda não registrado: nada pode estar ligado
-        assert r["source"]["excerpt"] is None and r["source"]["excerpt_verified"] is False
-        assert r["enabled"] is False
+        if r["id"] in WITH_EVIDENCE:
+            # registro feito por Camille a partir do conteúdo já conferido por Bianca
+            assert r["validation"]["verified_by"] == \
+                "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08"
+            assert r["source"]["page_printed"]["status"] == "recorded" and r["source"]["page_printed"]["value"] == 8
+            assert r["source"]["page_pdf"]["status"] == "recorded" and r["source"]["page_pdf"]["value"] == 9
+            assert r["source"]["excerpt"] and r["source"]["excerpt_verified"] is True
+            assert r["normative_force_confirmed"] is True
+            # só TIT-001 e TIT-002 seguem desligadas, pela divergência texto × modelo
+            assert r["enabled"] is (r["id"] not in ("UFMG-TIT-001", "UFMG-TIT-002"))
+        else:
+            assert r["validation"]["verified_by"] == "Bianca"
+            # "página 8" da conferência de 08/12 não diz se é impressa ou do PDF:
+            # nenhum dos dois campos é preenchido sem a evidência literal
+            for key in ("page_printed", "page_pdf"):
+                assert r["source"][key]["status"] == "pending" and r["source"][key]["value"] is None
+                assert "página 8" in r["source"][key]["note"]
+            assert r["source"]["excerpt"] is None and r["source"]["excerpt_verified"] is False
+            assert r["enabled"] is False
 
 
 def test_item_not_mentioned_in_review_stays_unverified():

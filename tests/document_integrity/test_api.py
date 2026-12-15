@@ -89,17 +89,27 @@ def test_path_traversal_on_ids(client):
     assert c.get("/api/documents/../../etc").status_code == 404
 
 
-def test_real_profile_produces_no_normative_findings_until_human_verification(real_client, problem_bytes):
+def test_real_profile_produces_normative_findings_only_from_conferred_rules(real_client, problem_bytes):
     c, _ = real_client
     body = c.post("/api/documents", files={"file": ("t.docx", problem_bytes, DOCX)}).json()
     normative = [f for f in body["diagnosis"]["findings"] if f["validation_status"] != "auxiliary_check"]
-    assert normative == []
+    # as 14 normativas conferidas e ativas geram ocorrência no documento problema;
+    # nenhuma regra desligada ou incompleta gera
+    assert {f["rule_id"] for f in normative} == {
+        "UFMG-PAG-001", "UFMG-PAG-002", "UFMG-PAG-003", "UFMG-PAG-004", "UFMG-PAG-005", "UFMG-PAG-006",
+        "UFMG-TIP-001", "UFMG-TIP-002", "UFMG-TIP-003", "UFMG-TIP-004", "UFMG-TIP-005",
+        "UFMG-TIT-003", "UFMG-CIT-001", "UFMG-CIT-002"}
     statuses = {r["rule_id"]: r for r in body["diagnosis"]["rule_results"]}
-    assert statuses["UFMG-PAG-002"]["status"] == "disabled"
-    # conteúdo conferido por Bianca, mas sem trecho literal e classificação confirmada
-    assert "registro está incompleto" in statuses["UFMG-PAG-002"]["reason"]
-    assert "trecho literal" in statuses["UFMG-PAG-002"]["reason"]
+    assert statuses["UFMG-PAG-002"]["status"] == "nonconform"
+    assert statuses["UFMG-TIT-001"]["status"] == "disabled"  # divergência texto × modelo
+    assert statuses["UFMG-TIT-002"]["status"] == "disabled"
+    # TIP-006: conteúdo conferido por Bianca, mas sem trecho literal e páginas
+    assert statuses["UFMG-TIP-006"]["status"] == "disabled"
+    assert "registro está incompleto" in statuses["UFMG-TIP-006"]["reason"]
+    assert "trecho literal" in statuses["UFMG-TIP-006"]["reason"]
     assert "conferência humana" in statuses["UFMG-NUM-001"]["reason"]  # ainda só localizada
+    assert body["diagnosis"]["summary"]["rules_evaluated"] == 15
+    assert body["diagnosis"]["summary"]["rules_disabled"] == 11
     assert not body["meta"]["profile_id"].endswith("SIMULACAO_DE_TESTE")
 
 

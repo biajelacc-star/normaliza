@@ -156,11 +156,12 @@ def test_loader_and_engine_use_the_shared_function_objects():
 def test_new_requirement_added_to_shared_list_reaches_both_flows(model, monkeypatch):
     """Uma exigência nova, só na função compartilhada, passa a bloquear o carregador e o motor."""
     extra = ("validation.reviewed_by_second_person", "segunda conferência (teste)", verification._present)
-    monkeypatch.setattr(verification, "HUMAN_RECORD", verification.HUMAN_RECORD + [extra])
     rule = _complete()
+    profile = _only(rule)  # montado antes: recarregar o perfil com a exigência nova já seria recusado
+    monkeypatch.setattr(verification, "HUMAN_RECORD", verification.HUMAN_RECORD + [extra])
     with pytest.raises(RuleConfigError, match="segunda conferência"):
         validate_rule(rule)
-    assert not _executes(model, rule)
+    assert not any(f["rule_id"] == TARGET for f in diagnose(model, profile)["findings"])
 
 
 # ------------------------------- 4. nenhuma cópia local da lógica nos dois fluxos
@@ -199,11 +200,12 @@ def test_missing_implementation_blocks_both_flows(model, monkeypatch):
     """Registro completo não basta: sem a verificação no motor, nada roda.
     Remover a exigência de implementação de execution_gaps quebra este teste."""
     rule = _complete()
+    profile = _only(rule)  # montado antes: recarregar o perfil sem a verificação já seria recusado
     monkeypatch.setattr(verification, "CHECKS", {k: v for k, v in verification.CHECKS.items() if k != rule["check"]})
     assert verification.implementation_gap(rule) in verification.execution_gaps(rule)
     with pytest.raises(RuleConfigError, match="verificação implementada no motor"):
         validate_rule(rule)
-    assert not _executes(model, rule)
+    assert not any(f["rule_id"] == TARGET for f in diagnose(model, profile)["findings"])
 
 
 def test_implementation_registry_is_the_engines_registry():

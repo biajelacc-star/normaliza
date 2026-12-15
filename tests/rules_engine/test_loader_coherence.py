@@ -81,15 +81,18 @@ def test_engine_refuses_incomplete_record_even_in_memory(problem_bytes):
     from document_processor.ooxml import DocxPackage
     from rules_engine.engine import diagnose
 
+    # regras ainda incompletas (sem trecho literal nem páginas): forçar
+    # enabled em memória não faz o motor executar nenhuma delas
+    incomplete = {"UFMG-TIP-006", "UFMG-TIP-007", "UFMG-NUM-002"}
     profile = deepcopy(load_profile("UFMG_TCC_GRADUACAO"))
     for rule in profile["rules"]:
-        if rule["validation"]["status"] == "human_verified":
-            rule["enabled"] = True  # sem trecho literal nem classificação confirmada
+        if rule["id"] in incomplete:
+            rule["enabled"] = True
     res = diagnose(analyze(DocxPackage.from_bytes(problem_bytes)), profile)
-    normative = [f for f in res["findings"] if f["validation_status"] == "human_verified"]
-    assert normative == []
+    assert [f for f in res["findings"] if f["rule_id"] in incomplete] == []
     reasons = {r["rule_id"]: r.get("reason", "") for r in res["rule_results"]}
-    assert "registro está incompleto" in reasons["UFMG-TIP-002"]
+    for rid in incomplete:
+        assert "registro está incompleto" in reasons[rid], rid
 
 
 def test_auxiliary_check_cannot_carry_a_norm():
@@ -108,8 +111,25 @@ def test_source_located_requires_location():
         validate_rule(rule)
 
 
-def test_shipped_profile_has_no_active_normative_rule():
-    active = [r for r in load_profile("UFMG_TCC_GRADUACAO")["rules"] if r["enabled"]]
-    assert all(r["validation"]["status"] == "auxiliary_check" for r in active)
+def test_shipped_profile_active_rules_are_exactly_the_conferred_ones():
+    rules = load_profile("UFMG_TCC_GRADUACAO")["rules"]
+    active = [r for r in rules if r["enabled"]]
+    # 15 ativas: 14 normativas conferidas e a verificação técnica PAG-007
+    assert {r["id"] for r in active} == {
+        "UFMG-PAG-001", "UFMG-PAG-002", "UFMG-PAG-003", "UFMG-PAG-004", "UFMG-PAG-005", "UFMG-PAG-006",
+        "UFMG-PAG-007", "UFMG-TIP-001", "UFMG-TIP-002", "UFMG-TIP-003", "UFMG-TIP-004", "UFMG-TIP-005",
+        "UFMG-TIT-003", "UFMG-CIT-001", "UFMG-CIT-002"}
+    assert {r["id"] for r in rules if not r["enabled"]} == {
+        "UFMG-TIP-006", "UFMG-TIP-007", "UFMG-TIT-001", "UFMG-TIT-002", "UFMG-TIT-004",
+        "UFMG-NUM-001", "UFMG-NUM-002", "UFMG-EST-001", "UFMG-EST-002", "UFMG-SUM-001", "UFMG-REF-001"}
+    normative = [r for r in active if r["validation"]["status"] != "auxiliary_check"]
+    assert len(normative) == 14
+    for r in normative:
+        assert r["validation"]["status"] == "human_verified"
+        assert r["source"]["excerpt"] and r["source"]["excerpt_verified"] is True
+        assert r["source"]["page_printed"]["value"] == 8 and r["source"]["page_pdf"]["value"] == 9
+        assert r["normative_force_confirmed"] is True
+    technical = [r for r in active if r["validation"]["status"] == "auxiliary_check"]
+    assert [r["id"] for r in technical] == ["UFMG-PAG-007"]
     assert all(r["source"]["institution"] == "NORMALIZA" and r["normative_layer"] == "normaliza_technical"
-               and r["abnt_basis"]["status"] == "not_applicable" and not r["abnt_basis"]["norm"] for r in active)
+               and r["abnt_basis"]["status"] == "not_applicable" and not r["abnt_basis"]["norm"] for r in technical)

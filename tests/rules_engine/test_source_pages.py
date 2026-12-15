@@ -52,12 +52,25 @@ def test_no_rule_keeps_the_old_ambiguous_fields():
         assert {"section", "page_printed", "page_pdf", "locator"} <= set(r["source"]), rid
 
 
-def test_no_page_number_was_invented_during_migration():
-    """Nenhum número de página da fonte foi registrado: todos estão pendentes ou não se aplicam."""
+def test_page_numbers_only_where_evidence_was_recorded():
+    """Página registrada só nas 16 regras com evidência literal da seção 2.2
+    (impressa 8, PDF 9); nas demais, pendente ou não se aplica, sem número."""
+    with_evidence = {
+        "UFMG-PAG-001", "UFMG-PAG-002", "UFMG-PAG-003", "UFMG-PAG-004", "UFMG-PAG-005", "UFMG-PAG-006",
+        "UFMG-TIP-001", "UFMG-TIP-002", "UFMG-TIP-003", "UFMG-TIP-004", "UFMG-TIP-005",
+        "UFMG-TIT-001", "UFMG-TIT-002", "UFMG-TIT-003", "UFMG-CIT-001", "UFMG-CIT-002"}
     for rid, r in _rules().items():
-        for key in ("page_printed", "page_pdf"):
-            assert r["source"][key]["status"] in ("pending", "not_applicable"), rid
-            assert r["source"][key]["value"] is None, rid
+        if rid in with_evidence:
+            assert r["source"]["page_printed"] == {
+                "status": "recorded", "value": 8,
+                "note": "Número impresso no topo da página da seção 2.2."}, rid
+            assert r["source"]["page_pdf"] == {
+                "status": "recorded", "value": 9,
+                "note": "Página 9 de 35 do PDF oficial."}, rid
+        else:
+            for key in ("page_printed", "page_pdf"):
+                assert r["source"][key]["status"] in ("pending", "not_applicable"), rid
+                assert r["source"][key]["value"] is None, rid
 
 
 def test_ambiguous_pages_are_kept_only_as_notes():
@@ -141,7 +154,8 @@ def test_label_names_each_kind_of_page():
 
 
 def test_label_never_shows_a_pending_page_as_number():
-    src = _rules()[TARGET]["source"]
+    # TIP-006 continua sem página registrada: o rótulo não inventa número
+    src = _rules()["UFMG-TIP-006"]["source"]
     label = source_label(src)
     assert "8" not in label.replace("2025", "") and "página ainda não registrada" in label
 

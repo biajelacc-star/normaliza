@@ -2,8 +2,8 @@
 
 Roda só com NORMALIZA_E2E=1, porque precisa do build do frontend
 (`npm run build` em frontend/), de Node e do navegador do Playwright.
-Usa o perfil real: confirma que, sem conferência humana, só a verificação
-técnica aparece e os avisos de abrangência ficam visíveis.
+Usa o perfil real: confirma que as 14 regras normativas conferidas e a
+verificação técnica aparecem, e que os avisos de abrangência ficam visíveis.
 """
 import os
 import socket
@@ -74,41 +74,46 @@ def test_upload_shows_gate_and_scope_notice(servers, problem_bytes, tmp_path):
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(servers)
         page.wait_for_load_state("networkidle")
-        page.wait_for_selector("text=Regras normativas conferidas e ativas", timeout=30_000)
+        page.wait_for_selector("text=14 regras das Diretrizes UFMG conferidas e ativas", timeout=30_000)
         notice = page.inner_text("section[aria-label='Sobre esta versão']")
+        page.click("text=Detalhes desta versão")
+        notice_detail = page.inner_text("section[aria-label='Sobre esta versão']")
         page.set_input_files("input[type=file]", str(docx))
         page.click("text=Confirmar perfil e analisar")
         page.wait_for_selector("text=Selecionar todas as correções seguras", timeout=60_000)
         page.click("text=Verificações deste diagnóstico")
         body = page.inner_text("body")
         findings_list = page.inner_text("aside")
-        assert page.is_disabled("text=Selecionar todas as correções seguras")
+        assert not page.is_disabled("text=Selecionar todas as correções seguras")  # há correção segura disponível
         with page.expect_download() as dl:
             page.click("text=Baixar relatório do diagnóstico")
         report = Path(dl.value.path()).read_text(encoding="utf-8")
         browser.close()
     assert not errors, errors
-    assert "Nenhuma ocorrência desta análise tem correção automática" in body
-    assert "1 aplicada(s), 25 não aplicada(s)" in body
+    assert "Nenhuma ocorrência desta análise tem correção automática" not in body
+    assert "15 aplicada(s), 11 não aplicada(s)" in body
     assert "Regra ainda não validada por conferência humana" in body or "registro está incompleto" in body
     assert "Verificação não implementada no motor" in body
     assert "parágrafo(s) dentro de tabelas" in body  # elemento não avaliado, declarado
     assert "## Limitações desta análise" in report
-    assert "nenhuma ainda" in notice and "seções com configuração distinta" in notice
-    assert "25 regra(s) cadastrada(s) aguardam conferência" in notice
-    assert "não garante aprovação acadêmica" in notice and "apagados automaticamente em 24 h" in notice
+    assert "14 regras das Diretrizes UFMG conferidas e ativas" in notice
+    assert "mais 1 verificação técnica" in notice
+    assert "11 regras ainda aguardam conferência da fonte" in notice
+    assert "Regras normativas ativas: UFMG-PAG-001" in notice_detail and "UFMG-CIT-002" in notice_detail
+    assert "11 regra(s) cadastrada(s) aguardam conferência" in notice_detail
+    assert "não garante aprovação acadêmica" in notice and "apagados automaticamente em 24 h" in notice_detail
     assert "não inclui exigências do seu curso" in body
-    assert "aguardam conferência humana" in body
+    assert "11 regra(s) não foram aplicadas: aguardam conferência humana" in body
     assert "UFMG-PAG-007" in findings_list          # verificação técnica gera ocorrência
-    assert "UFMG-PAG-002" not in findings_list      # regra normativa sem conferência não gera ocorrência
-    assert "UFMG-PAG-002 Margem superior" in body   # ...mas aparece entre as não aplicadas, com o motivo
+    assert "UFMG-PAG-002" in findings_list          # regra normativa conferida e ativa também
+    assert "UFMG-TIT-001" not in findings_list      # divergência texto × modelo: não gera ocorrência
+    assert "UFMG-TIT-001" in body                   # ...mas aparece entre as não aplicadas, com o motivo
 
 
 def test_user_reviews_chooses_and_exports_corrected_copy(servers, storage, problem_bytes, tmp_path):
     """Fluxo de correção pela interface, com conferência humana SIMULADA.
 
-    O perfil real não tem regra normativa conferida, então a interface nunca
-    recebe ocorrência corrigível. Para exercitar a tela de correção, o teste
+    Para exercitar também as regras ainda desligadas na tela de correção, o teste
     troca o diagnóstico guardado pela API pelo da simulação (só neste armazenamento
     temporário); a cópia é gerada pela API real, com a conferência do PDF."""
     import json
@@ -187,7 +192,7 @@ def test_ipad_layout_upload_and_results(servers, problem_bytes, tmp_path):
         page.on("pageerror", lambda e: errors.append(str(e)))
         overflow = "() => document.scrollingElement.scrollWidth - window.innerWidth"
         page.goto(servers)
-        page.wait_for_selector("text=Regras normativas conferidas e ativas", timeout=30_000)
+        page.wait_for_selector("text=14 regras das Diretrizes UFMG conferidas e ativas", timeout=30_000)
         assert page.evaluate(overflow) <= 1
         page.set_input_files("input[type=file]", str(docx))
         page.tap("text=Confirmar perfil e analisar")

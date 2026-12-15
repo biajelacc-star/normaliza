@@ -89,11 +89,12 @@ def test_unimplemented_rule_stays_loadable_while_disabled():
 def test_removing_a_check_from_the_engine_blocks_its_rule_in_both_flows(model, monkeypatch):
     """O critério é dinâmico: some a verificação, some a execução (carregador e motor)."""
     rule = _complete(_rules()["UFMG-PAG-002"])
-    assert any(f["rule_id"] == "UFMG-PAG-002" for f in diagnose(model, _only(rule))["findings"])  # controle
+    profile = _only(rule)  # montado antes: recarregar o perfil sem a verificação já seria recusado
+    assert any(f["rule_id"] == "UFMG-PAG-002" for f in diagnose(model, profile)["findings"])  # controle
     monkeypatch.delitem(checks_mod.CHECKS, "page.margin")
     with pytest.raises(RuleConfigError, match="verificação implementada"):
         validate_rule(rule)
-    assert not any(f["rule_id"] == "UFMG-PAG-002" for f in diagnose(model, _only(rule))["findings"])
+    assert not any(f["rule_id"] == "UFMG-PAG-002" for f in diagnose(model, profile)["findings"])
 
 
 def test_invented_check_name_is_blocked(model):
@@ -123,7 +124,11 @@ def test_stages_are_nested_in_the_real_profile(model):
         assert s["loaded"]
         assert not s["executed"] or s["executable"], s
         assert not s["executable"] or s["implemented"], s
-    assert {s["rule_id"] for s in stages if s["executed"]} == {"UFMG-PAG-007"}
+    # 15 ativas executam: 14 normativas conferidas e a técnica PAG-007
+    assert {s["rule_id"] for s in stages if s["executed"]} == {
+        "UFMG-PAG-001", "UFMG-PAG-002", "UFMG-PAG-003", "UFMG-PAG-004", "UFMG-PAG-005", "UFMG-PAG-006",
+        "UFMG-PAG-007", "UFMG-TIP-001", "UFMG-TIP-002", "UFMG-TIP-003", "UFMG-TIP-004", "UFMG-TIP-005",
+        "UFMG-TIT-003", "UFMG-CIT-001", "UFMG-CIT-002"}
     assert {s["rule_id"] for s in stages if not s["implemented"]} == NOT_IMPLEMENTED
 
 

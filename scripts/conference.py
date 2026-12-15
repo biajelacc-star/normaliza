@@ -7,11 +7,14 @@
 
     python3 scripts/conference.py aplicar EVIDENCIAS.json [--gravar]
         Confere as evidências preenchidas e mostra o que mudaria em cada regra.
-        Só grava nos arquivos de regra com --gravar. NUNCA liga uma regra
-        (enabled continua false): ativar é decisão separada, com autorização.
+        Só grava nos arquivos de regra com --gravar. NUNCA liga nem desliga uma
+        regra (enabled é preservado como está): ativar é decisão separada, com
+        autorização.
 
 Regras de aplicação:
 - só campos preenchidos são aplicados (trecho, páginas, seção, conferência);
+- evidência igual à já registrada não conta como mudança (idempotente): aplicar
+  o modelo gerado a partir do estado atual não muda nada;
 - número de página só com status "recorded"; "not_applicable"/"unavailable" exigem nota;
 - mudar a classificação exige "mudanca_classificacao_autorizada": true e justificativa;
   as consequências obrigatórias (recomendação não pode ser Erro nem correção segura)
@@ -49,30 +52,35 @@ def _page(p: dict) -> str:
 
 
 def sheet(rules: list[dict]) -> str:
+    active = [r for r in rules if r["enabled"]]
+    complete_disabled = [r for r in rules if not r["enabled"] and not execution_gaps(r)]
+    incomplete = [r for r in rules if execution_gaps(r)]
     L = [
         "# Conferência normativa: fichas para aprovação",
         "",
         "Gerado por `scripts/conference.py ficha` a partir dos arquivos de regra. Não edite à mão.",
         "",
-        f"{len(rules)} regras com conteúdo conferido por Bianca (Diretrizes UFMG, 3. ed., 2025, seção 2.2) e verificação "
-        "implementada. Nenhuma está ativa. Para cada uma faltam o trecho literal, a página impressa e a do PDF e, nas "
-        "provisórias, a confirmação da classificação.",
+        f"{len(rules)} regras com conteúdo conferido por pessoa (Diretrizes UFMG, 3. ed., 2025, seção 2.2) e verificação "
+        f"implementada: {len(active)} ativa(s) ({', '.join(r['id'] for r in active) or 'nenhuma'}), "
+        f"{len(complete_disabled)} com registro completo mas desligada(s) "
+        f"({', '.join(r['id'] for r in complete_disabled) or 'nenhuma'}) e {len(incomplete)} com registro incompleto "
+        f"({', '.join(r['id'] for r in incomplete) or 'nenhuma'}). O estado de cada uma está na ficha dela, abaixo.",
         "",
         "**Como aprovar:** preencha `documentation/conferencia/evidencias_modelo.json` (uma entrada por regra) copiando o trecho "
         "da fonte. Depois rode `python3 scripts/conference.py aplicar documentation/conferencia/evidencias_modelo.json` para ver o "
-        "resultado e, se estiver certo, repita com `--gravar`. As regras continuam desligadas; ligar cada uma é uma "
-        "autorização separada.",
+        "resultado e, se estiver certo, repita com `--gravar`. Aplicar evidência não liga nem desliga regra alguma; "
+        "ligar cada uma é uma autorização separada.",
         "",
         "Sobre o trecho literal: registre só a frase que fundamenta a regra, com a citação da fonte, e não páginas inteiras.",
         "",
         "## Quadro",
         "",
-        "| ID | Regra | Classificação atual | Gravidade | Correção | Falta |",
-        "|---|---|---|---|---|---|",
+        "| ID | Regra | Estado | Classificação atual | Gravidade | Correção | Falta |",
+        "|---|---|---|---|---|---|---|",
     ]
     for r in rules:
         gaps = execution_gaps(r)
-        L.append(f"| {r['id']} | {r['title']} | {FORCE[r['normative_force']]}"
+        L.append(f"| {r['id']} | {r['title']} | {'ativa' if r['enabled'] else 'desligada'} | {FORCE[r['normative_force']]}"
                  f"{'' if r['normative_force_confirmed'] else ' (provisória)'} | {SEV[r['severity']]} | {r['automation']} | "
                  f"{len(gaps)} item(ns) |")
     L.append("")
@@ -98,7 +106,15 @@ def sheet(rules: list[dict]) -> str:
         ]
         if r.get("open_questions"):
             L += ["- **Pendências registradas:**", *[f"  - {q}" for q in r["open_questions"]]]
-        L += ["- **Falta para poder ativar:** " + ("; ".join(execution_gaps(r)) or "nada; só a autorização"), ""]
+        gaps = execution_gaps(r)
+        if r["enabled"]:
+            state = "ativa, com registro completo" if not gaps else "ativa, mas com registro incompleto: " + "; ".join(gaps)
+        elif gaps:
+            state = "desligada; falta para poder ativar: " + "; ".join(gaps)
+        else:
+            state = ("desligada, com registro completo; ativação depende de autorização separada"
+                     + (" e da resolução das pendências registradas acima" if r.get("open_questions") else ""))
+        L += [f"- **Estado:** {state}.", ""]
     return "\n".join(L)
 
 
@@ -112,15 +128,15 @@ def template(rules: list[dict]) -> list[dict]:
             trecho_literal=src.get("excerpt") or "",
             trecho_conferido=bool(src.get("excerpt_verified")),
             secao=src.get("section") or "",
-            pagina_impressa={"status": src["page_printed"]["status"], "value": src["page_printed"]["value"], "note": None},
-            pagina_pdf={"status": src["page_pdf"]["status"], "value": src["page_pdf"]["value"], "note": None},
+            pagina_impressa=dict(src["page_printed"]),
+            pagina_pdf=dict(src["page_pdf"]),
             classificacao=r["normative_force"],
             classificacao_confirmada=bool(r["normative_force_confirmed"]),
             mudanca_classificacao_autorizada=False,
-            justificativa_classificacao="",
-            conferido_por="",
-            data="",
-            metodo="",
+            justificativa_classificacao=r.get("normative_force_basis") or "",
+            conferido_por=r["validation"].get("verified_by") or "",
+            data=r["validation"].get("last_verified_at") or "",
+            metodo=r["validation"].get("method") or "",
         ))
     return out
 
@@ -130,9 +146,10 @@ def apply_entry(rule: dict, e: dict) -> tuple[dict, list[str]]:
     new, changes = deepcopy(rule), []
     src, val = new["source"], new["validation"]
     if e.get("trecho_literal", "").strip():
-        src["excerpt"] = e["trecho_literal"].strip()
-        changes.append("trecho literal registrado")
-        if e.get("trecho_conferido") is True:
+        if e["trecho_literal"].strip() != (src.get("excerpt") or "").strip():
+            src["excerpt"] = e["trecho_literal"].strip()
+            changes.append("trecho literal registrado")
+        if e.get("trecho_conferido") is True and src.get("excerpt_verified") is not True:
             src["excerpt_verified"] = True
             changes.append("trecho marcado como conferido literalmente")
     elif e.get("trecho_conferido"):
@@ -143,8 +160,10 @@ def apply_entry(rule: dict, e: dict) -> tuple[dict, list[str]]:
     for key, field in (("pagina_impressa", "page_printed"), ("pagina_pdf", "page_pdf")):
         page = e.get(key)
         if page and page.get("status") and page["status"] != "pending":
-            src[field] = {"status": page["status"], "value": page.get("value"), "note": page.get("note")}
-            changes.append(f"{key} = {_page(src[field])}")
+            new_page = {"status": page["status"], "value": page.get("value"), "note": page.get("note")}
+            if new_page != src[field]:
+                src[field] = new_page
+                changes.append(f"{key} = {_page(src[field])}")
     force = e.get("classificacao") or new["normative_force"]
     if force != new["normative_force"]:
         if not e.get("mudanca_classificacao_autorizada") or not e.get("justificativa_classificacao", "").strip():
@@ -162,13 +181,17 @@ def apply_entry(rule: dict, e: dict) -> tuple[dict, list[str]]:
             raise ValueError("confirmar a classificação exige justificativa_classificacao")
         new["normative_force_confirmed"] = True
         changes.append("classificação confirmada")
-    if e.get("justificativa_classificacao", "").strip():
+    if e.get("justificativa_classificacao", "").strip() and \
+            e["justificativa_classificacao"].strip() != (new.get("normative_force_basis") or "").strip():
         new["normative_force_basis"] = e["justificativa_classificacao"].strip()
+        changes.append("justificativa da classificação atualizada")
     if any(e.get(k, "").strip() for k in ("conferido_por", "data", "metodo")):
         if not all(e.get(k, "").strip() for k in ("conferido_por", "data", "metodo")):
             raise ValueError("conferido_por, data e metodo vão juntos")
-        val.update(verified_by=e["conferido_por"].strip(), last_verified_at=e["data"].strip(), method=e["metodo"].strip())
-        changes.append(f"conferência registrada: {val['verified_by']}, {val['last_verified_at']}")
+        recorded = (e["conferido_por"].strip(), e["data"].strip(), e["metodo"].strip())
+        if recorded != (val.get("verified_by"), val.get("last_verified_at"), val.get("method")):
+            val.update(verified_by=recorded[0], last_verified_at=recorded[1], method=recorded[2])
+            changes.append(f"conferência registrada: {val['verified_by']}, {val['last_verified_at']}")
     new["enabled"] = rule["enabled"]  # nunca liga
     return new, changes
 
@@ -195,7 +218,12 @@ def apply_file(evidence_path: Path, write: bool, rules_root: Path = ROOT) -> tup
         if changes:
             updated[rid] = (by_id[rid]["rule_file"], clean)
         gaps = execution_gaps(clean)
-        state = "registro completo; ativação depende de autorização" if not gaps else f"ainda falta: {'; '.join(gaps)}"
+        if gaps:
+            state = f"ainda falta: {'; '.join(gaps)}"
+        elif clean["enabled"]:
+            state = "registro completo; regra ativa"
+        else:
+            state = "registro completo; regra desligada, ativação depende de autorização"
         report.append(f"{rid}: {', '.join(changes) or 'sem mudança'}. {state}.")
     if write and ok and updated:
         files: dict[str, list] = {}
@@ -207,7 +235,7 @@ def apply_file(evidence_path: Path, write: bool, rules_root: Path = ROOT) -> tup
             repl = {r["id"]: r for r in rules}
             data["rules"] = [repl.get(r["id"], r) for r in data["rules"]]
             path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        report.append(f"Gravado em {len(files)} arquivo(s). Nenhuma regra foi ligada.")
+        report.append(f"Gravado em {len(files)} arquivo(s). Nenhuma regra foi ligada nem desligada.")
     elif write and not ok:
         report.append("Nada foi gravado: corrija as entradas recusadas.")
     return report, ok

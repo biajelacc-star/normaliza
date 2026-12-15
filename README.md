@@ -4,7 +4,7 @@ Plataforma de revisão técnica e normalização de trabalhos acadêmicos. O est
 
 **Versão 0.1 + auditoria** — primeiro fluxo vertical, perfil `UFMG_TCC_GRADUACAO` (ABNT + Diretrizes UFMG, 3. ed., 2025).
 
-> **Estado atual (versão candidata 0.2.0-rc1, tag local):** o fluxo completo funciona e está testado (562 testes, incluindo 2 pela interface): envio, leitura, diagnóstico, revisão, correção autorizada e exportação. **Ainda não está normativamente concluída:** nenhuma regra normativa está ativa até a conferência literal (`documentation/CONFERENCIA_REGRAS.md`), e a leitura não foi validada com trabalhos reais (`documentation/VALIDACAO_DOCUMENTOS.md`). Estado, limitações e o que falta: `documentation/ESTADO_MVP.md`.
+> **Estado atual (versão candidata 0.2.0-rc1, tag local):** o fluxo completo funciona e está testado (578 testes em 15/12/2026, incluindo interface): envio, leitura, diagnóstico, revisão, correção autorizada e exportação. **Ainda não está normativamente concluída:** 14 regras normativas da seção 2.2 estão ativas com trecho literal conferido no PDF oficial (página impressa 8, página 9 do PDF), 11 seguem desligadas aguardando conferência ou implementação, e a leitura não foi validada com trabalhos reais (`documentation/VALIDACAO_DOCUMENTOS.md`). Estado, limitações e o que falta: `documentation/ESTADO_MVP.md`.
 
 ## Rodar
 
@@ -33,7 +33,7 @@ Testes: `scripts/run_tests.sh` (grava log em `reports/`); com interface: `NORMAL
 
 - Recusa com mensagem clara: .doc, .docm, arquivo com senha, corrompido, ZIP bomb, XML com DTD.
 - Lê a estrutura sem reconstruir o documento: seções, estilos efetivos, títulos, regiões pré-textual/textual/pós-textual, tabelas, imagens, notas, links, campos.
-- Tem 25 regras normativas cadastradas (página, margens, tipografia, parágrafo, títulos, citação longa, paginação, estrutura, apresentação das referências), todas travadas até conferência humana, e 1 verificação técnica ativa. A v0.1 tinha 22 normativas; a conferência de 08/12/2026 acrescentou três. Origem de cada regra: `documentation/INVENTARIO_REGRAS.md`. Fichas de conferência, com implementação, localização (página impressa e do PDF separadas), conferência literal, aprovação e ativação em etapas distintas: `documentation/VERIFICACAO_HUMANA.md`.
+- Tem 25 regras normativas cadastradas (página, margens, tipografia, parágrafo, títulos, citação longa, paginação, estrutura, apresentação das referências), 14 ativas com evidência literal da seção 2.2 e 11 travadas até conferência humana ou implementação, e 1 verificação técnica ativa. A v0.1 tinha 22 normativas; a conferência de 08/12/2026 acrescentou três. Origem de cada regra: `documentation/INVENTARIO_REGRAS.md`. Fichas de conferência, com implementação, localização (página impressa e do PDF separadas), conferência literal, aprovação e ativação em etapas distintas: `documentation/VERIFICACAO_HUMANA.md`.
 - Gera cópia corrigida só com as ocorrências marcadas, confere integridade por comparação estrutural estrita e confere o PDF da cópia contra o do original; se qualquer conferência falhar ou for inconclusiva, a cópia não é entregue.
 - Exporta DOCX, PDF, relatório em Markdown (do diagnóstico, a qualquer momento, e de cada revisão) e histórico em JSON.
 - Declara, sem descartar, o que não avalia: caixas de texto, tabelas, equações, SmartArt, gráficos, objetos OLE, notas de fim, alterações controladas.

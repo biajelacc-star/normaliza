@@ -1,5 +1,9 @@
 # NORMALIZA — versão candidata 0.2.0-rc1 (08/12/2026)
 
+
+> **Atualização de 15/12/2026, branch `feat/pacote-minimo-regras-e-ux`:** evidência literal da seção 2.2 das Diretrizes UFMG, 3. ed., 2025, página impressa 8 e página 9 do PDF oficial, registrada para 16 regras. Ativas: 14 normativas, PAG-001 a 006, TIP-001 a 005, TIT-003, CIT-001 e CIT-002, mais a técnica PAG-007. TIT-001 e TIT-002 têm evidência registrada mas seguem desligadas pela divergência entre texto e modelo e pelo alcance pendente. Suíte completa: 578 testes passando. O texto abaixo descreve o estado do rc1 em 08/12/2026 e fica como histórico.
+
+
 - **Branch:** `fix/inventario-e-coerencia-motor`, local, sem push, merge ou deploy. A `main` continua em `5de5d81`.
 - **Marca:** tag local `v0.2.0-rc1`, não enviada.
 - **Situação normativa:** a versão é candidata no plano técnico, mas **não está normativamente concluída**:

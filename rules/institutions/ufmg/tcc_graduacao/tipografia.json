@@ -6,7 +6,7 @@
       "id": "UFMG-TIP-001",
       "normative_force": "recommended",
       "normative_force_confirmed": true,
-      "normative_force_basis": "Confirmado na conferência: as Diretrizes apresentam este item como sugestão.",
+      "normative_force_basis": "O próprio trecho usa sugere-se ou recomenda-se.",
       "normative_layer": "ufmg_guideline",
       "title": "Família tipográfica do texto",
       "description": "As Diretrizes sugerem Arial ou Times New Roman para o texto.",
@@ -39,18 +39,18 @@
         "year": 2025,
         "section": "2.2",
         "page_printed": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 8,
+          "note": "Número impresso no topo da página da seção 2.2."
         },
         "page_pdf": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 9,
+          "note": "Página 9 de 35 do PDF oficial."
         },
         "locator": null,
-        "excerpt": null,
-        "excerpt_verified": false
+        "excerpt": "sugere-se a fonte Arial ou Times New Roman no tamanho 12",
+        "excerpt_verified": true
       },
       "abnt_basis": {
         "status": "not_established",
@@ -76,15 +76,15 @@
       "confidence": "high",
       "validation": {
         "status": "human_verified",
-        "verified_by": "Bianca",
-        "last_verified_at": "2026-12-08",
-        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "verified_by": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+        "last_verified_at": "2026-12-15",
+        "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff",
         "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_typography_rules.py"
         ]
       },
-      "enabled": false,
+      "enabled": true,
       "false_positive_risks": [
         "Trechos em outra fonte por necessidade (código, símbolos, idioma com outro alfabeto) são apontados.",
         "Legendas ou citações não reconhecidas como tais são tratadas como texto principal."
@@ -95,7 +95,7 @@
       "id": "UFMG-TIP-002",
       "normative_force": "recommended",
       "normative_force_confirmed": true,
-      "normative_force_basis": "Confirmado na conferência: as Diretrizes apresentam este item como sugestão.",
+      "normative_force_basis": "O próprio trecho usa sugere-se ou recomenda-se.",
       "normative_layer": "ufmg_guideline",
       "title": "Tamanho da fonte do texto",
       "description": "As Diretrizes sugerem tamanho 12 para o texto.",
@@ -127,18 +127,18 @@
         "year": 2025,
         "section": "2.2",
         "page_printed": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 8,
+          "note": "Número impresso no topo da página da seção 2.2."
         },
         "page_pdf": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 9,
+          "note": "Página 9 de 35 do PDF oficial."
         },
         "locator": null,
-        "excerpt": null,
-        "excerpt_verified": false
+        "excerpt": "sugere-se a fonte Arial ou Times New Roman no tamanho 12",
+        "excerpt_verified": true
       },
       "abnt_basis": {
         "status": "not_established",
@@ -164,15 +164,15 @@
       "confidence": "high",
       "validation": {
         "status": "human_verified",
-        "verified_by": "Bianca",
-        "last_verified_at": "2026-12-08",
-        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "verified_by": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+        "last_verified_at": "2026-12-15",
+        "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff",
         "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_typography_rules.py"
         ]
       },
-      "enabled": false,
+      "enabled": true,
       "false_positive_risks": [
         "Citações longas sem estilo e com recuo menor que 3 cm, ou legendas fora do padrão 'Figura 1', são lidas como texto principal e apontadas por terem fonte menor.",
         "Tamanho herdado de estilo de tema pode diferir do mostrado na tela em documentos do Google Docs (não validado)."
@@ -183,7 +183,7 @@
       "id": "UFMG-TIP-003",
       "normative_force": "recommended",
       "normative_force_confirmed": true,
-      "normative_force_basis": "Confirmado na conferência: as Diretrizes apresentam este item como sugestão.",
+      "normative_force_basis": "O próprio trecho usa sugere-se ou recomenda-se.",
       "normative_layer": "ufmg_guideline",
       "title": "Entrelinha do texto",
       "description": "As Diretrizes sugerem entrelinha 1,5 para o texto.",
@@ -215,18 +215,18 @@
         "year": 2025,
         "section": "2.2",
         "page_printed": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 8,
+          "note": "Número impresso no topo da página da seção 2.2."
         },
         "page_pdf": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 9,
+          "note": "Página 9 de 35 do PDF oficial."
         },
         "locator": null,
-        "excerpt": null,
-        "excerpt_verified": false
+        "excerpt": "espaçamento entre linhas de 1,5 e alinhamento justificado.",
+        "excerpt_verified": true
       },
       "abnt_basis": {
         "status": "not_established",
@@ -252,15 +252,15 @@
       "confidence": "high",
       "validation": {
         "status": "human_verified",
-        "verified_by": "Bianca",
-        "last_verified_at": "2026-12-08",
-        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "verified_by": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+        "last_verified_at": "2026-12-15",
+        "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff",
         "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_typography_rules.py"
         ]
       },
-      "enabled": false,
+      "enabled": true,
       "false_positive_risks": [
         "Entrelinha 'exatamente 18 pt' é apontada mesmo parecendo 1,5 na tela.",
         "Citações longas e legendas não reconhecidas são apontadas."
@@ -271,7 +271,7 @@
       "id": "UFMG-TIP-004",
       "normative_force": "recommended",
       "normative_force_confirmed": true,
-      "normative_force_basis": "Confirmado na conferência: as Diretrizes apresentam este item como sugestão.",
+      "normative_force_basis": "O próprio trecho usa sugere-se ou recomenda-se.",
       "normative_layer": "ufmg_guideline",
       "title": "Alinhamento do texto",
       "description": "As Diretrizes sugerem alinhamento justificado para o texto.",
@@ -302,18 +302,18 @@
         "year": 2025,
         "section": "2.2",
         "page_printed": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 8,
+          "note": "Número impresso no topo da página da seção 2.2."
         },
         "page_pdf": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 9,
+          "note": "Página 9 de 35 do PDF oficial."
         },
         "locator": null,
-        "excerpt": null,
-        "excerpt_verified": false
+        "excerpt": "espaçamento entre linhas de 1,5 e alinhamento justificado.",
+        "excerpt_verified": true
       },
       "abnt_basis": {
         "status": "not_established",
@@ -339,15 +339,15 @@
       "confidence": "high",
       "validation": {
         "status": "human_verified",
-        "verified_by": "Bianca",
-        "last_verified_at": "2026-12-08",
-        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "verified_by": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+        "last_verified_at": "2026-12-15",
+        "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff",
         "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_typography_rules.py"
         ]
       },
-      "enabled": false,
+      "enabled": true,
       "false_positive_risks": [
         "Linhas curtas centralizadas de propósito dentro do texto (fórmula digitada, epígrafe não reconhecida) são apontadas."
       ],
@@ -356,8 +356,8 @@
     {
       "id": "UFMG-TIP-005",
       "normative_force": "required",
-      "normative_force_confirmed": false,
-      "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "Trecho da seção 2.2 em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
       "normative_layer": "ufmg_guideline",
       "title": "Separação de parágrafos",
       "description": "Parágrafos separados por espaço de 1,5 cm entre eles ou por recuo de 1,25 cm à esquerda, sem linha de divisão. As Diretrizes não dizem se o recuo é só da primeira linha.",
@@ -391,18 +391,18 @@
         "year": 2025,
         "section": "2.2",
         "page_printed": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 8,
+          "note": "Número impresso no topo da página da seção 2.2."
         },
         "page_pdf": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 9,
+          "note": "Página 9 de 35 do PDF oficial."
         },
         "locator": null,
-        "excerpt": null,
-        "excerpt_verified": false
+        "excerpt": "Para a separação entre parágrafos, utilizar um espaço de 1,5 centímetros entre os parágrafos ou empregar recuo de 1,25 cm à esquerda sem a linha de divisão entre eles.",
+        "excerpt_verified": true
       },
       "abnt_basis": {
         "status": "not_established",
@@ -428,15 +428,15 @@
       "confidence": "medium",
       "validation": {
         "status": "human_verified",
-        "verified_by": "Bianca",
-        "last_verified_at": "2026-12-08",
-        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "verified_by": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+        "last_verified_at": "2026-12-15",
+        "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff",
         "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_typography_rules.py"
         ]
       },
-      "enabled": false,
+      "enabled": true,
       "false_positive_risks": [
         "Primeiro parágrafo depois de título, sem recuo por estilo do modelo, pode ser apontado.",
         "Parágrafos que seguem figura ou tabela e itens de lista mal reconhecidos."

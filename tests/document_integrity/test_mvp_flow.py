@@ -2,8 +2,9 @@
 envio → leitura → diagnóstico → revisão → correção autorizada → exportação.
 
 Dois cenários:
-- perfil real (como em produção): sem regra normativa conferida, o diagnóstico
-  diz o que foi e o que não foi aplicado, e o relatório pode ser baixado;
+- perfil real (como em produção): 14 regras normativas conferidas e ativas e
+  1 verificação técnica, o diagnóstico diz o que foi e o que não foi aplicado,
+  e o relatório pode ser baixado;
 - conferência SIMULADA (só em teste): correções escolhidas pelo usuário,
   inclusive entre alternativas, aplicadas numa cópia, com o original intacto e
   o relatório igual ao que aconteceu."""
@@ -52,15 +53,23 @@ def test_real_profile_diagnosis_explains_what_was_and_was_not_applied(real, prob
     d = body["diagnosis"]
     applied = [r for r in d["rule_results"] if r["status"] not in ("disabled", "not_implemented")]
     not_applied = [r for r in d["rule_results"] if r["status"] == "disabled"]
-    assert [r["rule_id"] for r in applied] == ["UFMG-PAG-007"]
-    assert len(not_applied) == 25 and all(r["reason"] for r in not_applied)
-    assert all(f["rule_id"] == "UFMG-PAG-007" for f in d["findings"])
-    assert not any(f["fix"] or f["fix_options"] for f in d["findings"])  # nada a corrigir sem conferência
+    # 15 avaliadas (14 normativas conferidas + técnica PAG-007), 11 não aplicadas
+    assert [r["rule_id"] for r in applied] == [
+        "UFMG-PAG-001", "UFMG-PAG-002", "UFMG-PAG-003", "UFMG-PAG-004", "UFMG-PAG-005", "UFMG-PAG-006",
+        "UFMG-PAG-007", "UFMG-TIP-001", "UFMG-TIP-002", "UFMG-TIP-003", "UFMG-TIP-004", "UFMG-TIP-005",
+        "UFMG-TIT-003", "UFMG-CIT-001", "UFMG-CIT-002"]
+    assert len(not_applied) == 11 and all(r["reason"] for r in not_applied)
+    assert {r["rule_id"] for r in not_applied} == {
+        "UFMG-TIP-006", "UFMG-TIP-007", "UFMG-TIT-001", "UFMG-TIT-002", "UFMG-TIT-004",
+        "UFMG-NUM-001", "UFMG-NUM-002", "UFMG-EST-001", "UFMG-EST-002", "UFMG-SUM-001", "UFMG-REF-001"}
+    # ocorrências normativas presentes, e só das regras ativas
+    assert {f["rule_id"] for f in d["findings"]} == {r["rule_id"] for r in applied}
+    assert any(f["fix"] or f["fix_options"] for f in d["findings"])  # há correção segura disponível
 
     rep = c.get(f"/api/documents/{body['meta']['id']}/report?download=1")
     assert rep.status_code == 200
     assert 'attachment; filename="Trabalho_Final_diagnostico_NORMALIZA.md"' == rep.headers["content-disposition"]
-    assert "## Limitações desta análise" in rep.text and "25 regra(s) do perfil não foram aplicadas" in rep.text
+    assert "## Limitações desta análise" in rep.text and "11 regra(s) do perfil não foram aplicadas" in rep.text
     for r in not_applied:
         assert f"| {r['rule_id']} |" in rep.text and r["reason"] in rep.text
     assert "parágrafo(s) dentro de tabelas" in rep.text  # elemento não avaliado, declarado
@@ -153,7 +162,7 @@ def test_each_revision_starts_from_the_untouched_original(simulated, problem_byt
 
 
 # ------------------------------------------------------------ linha de comando
-def test_cli_real_profile_diagnoses_and_explains_why_nothing_is_corrected(tmp_path, problem_bytes):
+def test_cli_real_profile_diagnoses_and_corrects_the_safe_findings(tmp_path, problem_bytes):
     import subprocess
     import sys
     from pathlib import Path
@@ -163,7 +172,12 @@ def test_cli_real_profile_diagnoses_and_explains_why_nothing_is_corrected(tmp_pa
     src.write_bytes(problem_bytes)
     diag = subprocess.run([sys.executable, "cli.py", "diagnosticar", str(src)], cwd=backend, capture_output=True, text=True)
     assert diag.returncode == 0 and "## Limitações desta análise" in diag.stdout
+    assert "11 regra(s) do perfil não foram aplicadas" in diag.stdout
+    # com regras normativas conferidas e ativas, há correção segura: o CLI gera
+    # a cópia corrigida e o relatório, sem tocar o original
     fix = subprocess.run([sys.executable, "cli.py", "corrigir", str(src), "--todas-seguras", "--sem-pdf"],
                          cwd=backend, capture_output=True, text=True)
-    assert fix.returncode == 3 and "nenhuma ocorrência autorizada tem correção segura disponível" in fix.stderr
-    assert not (tmp_path / "tcc_NORMALIZA.docx").exists() and src.read_bytes() == problem_bytes
+    assert fix.returncode == 0, fix.stderr
+    assert (tmp_path / "tcc_NORMALIZA.docx").read_bytes()[:2] == b"PK"
+    assert (tmp_path / "tcc_NORMALIZA_relatorio.md").exists()
+    assert src.read_bytes() == problem_bytes

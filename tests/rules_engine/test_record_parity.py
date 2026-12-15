@@ -165,15 +165,25 @@ def test_source_located_rule_forced_on_in_memory_is_blocked(model):
     _assert_blocked(_run(model, rule), "conferência humana")
 
 
-def test_whole_shipped_profile_forced_on_in_memory_yields_nothing_normative(model):
+def test_whole_shipped_profile_forced_on_in_memory_yields_only_complete_records(model):
+    """Forçar enabled em tudo não fura a trava: só executa quem tem registro
+    completo (as 16 com evidência registrada e a técnica PAG-007). As 9
+    restantes, incompletas ou sem conferência, não geram ocorrência nem correção."""
+    complete = {
+        "UFMG-PAG-001", "UFMG-PAG-002", "UFMG-PAG-003", "UFMG-PAG-004", "UFMG-PAG-005", "UFMG-PAG-006",
+        "UFMG-PAG-007", "UFMG-TIP-001", "UFMG-TIP-002", "UFMG-TIP-003", "UFMG-TIP-004", "UFMG-TIP-005",
+        "UFMG-TIT-001", "UFMG-TIT-002", "UFMG-TIT-003", "UFMG-CIT-001", "UFMG-CIT-002"}
     profile = deepcopy(load_profile("UFMG_TCC_GRADUACAO"))
     for rule in profile["rules"]:
         rule["enabled"] = True
     res = diagnose(model, profile)
-    assert [f for f in res["findings"] if f["validation_status"] != "auxiliary_check"] == []
-    assert not any(f["fix"] or f["fix_options"] for f in res["findings"])
+    assert {f["rule_id"] for f in res["findings"]} <= complete
+    assert {r["rule_id"] for r in res["rule_results"] if r["status"] == "disabled"} == \
+        {r["id"] for r in profile["rules"]} - complete
 
 
-def test_no_rule_is_enabled_in_files_except_technical_check():
+def test_enabled_rules_in_files_are_exactly_the_conferred_ones():
     on = [r["id"] for r in load_profile("UFMG_TCC_GRADUACAO")["rules"] if r["enabled"]]
-    assert on == ["UFMG-PAG-007"]
+    assert on == ["UFMG-PAG-001", "UFMG-PAG-002", "UFMG-PAG-003", "UFMG-PAG-004", "UFMG-PAG-005",
+                  "UFMG-PAG-006", "UFMG-PAG-007", "UFMG-TIP-001", "UFMG-TIP-002", "UFMG-TIP-003",
+                  "UFMG-TIP-004", "UFMG-TIP-005", "UFMG-TIT-003", "UFMG-CIT-001", "UFMG-CIT-002"]

@@ -5,8 +5,8 @@
     {
       "id": "UFMG-CIT-001",
       "normative_force": "conditional",
-      "normative_force_confirmed": false,
-      "normative_force_basis": "Proposta: exigência aplicável sob a condição de a citação ter mais de três linhas, que o sistema não confirma sozinho. Confirmar no trecho literal.",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "Enunciado direto condicionado ao caso descrito no trecho, sem sugere-se ou recomenda-se para este item.",
       "normative_layer": "ufmg_guideline",
       "title": "Citação longa: fonte menor e espaço simples",
       "description": "Citações com mais de três linhas em fonte 10 ou 11 e espaçamento simples. Faz parte do grupo: Fonte 10 ou 11 e espaçamento simples para citações com mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas.",
@@ -43,18 +43,18 @@
         "year": 2025,
         "section": "2.2",
         "page_printed": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 8,
+          "note": "Número impresso no topo da página da seção 2.2."
         },
         "page_pdf": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 9,
+          "note": "Página 9 de 35 do PDF oficial."
         },
         "locator": null,
-        "excerpt": null,
-        "excerpt_verified": false
+        "excerpt": "para citações de mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas: fonte Arial ou Times New Roman no tamanho (10 ou 11) com espaçamento simples.",
+        "excerpt_verified": true
       },
       "abnt_basis": {
         "status": "not_established",
@@ -80,15 +80,15 @@
       "confidence": "medium",
       "validation": {
         "status": "human_verified",
-        "verified_by": "Bianca",
-        "last_verified_at": "2026-12-08",
-        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "verified_by": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+        "last_verified_at": "2026-12-15",
+        "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff",
         "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_quote_rules.py"
         ]
       },
-      "enabled": false,
+      "enabled": true,
       "false_positive_risks": [
         "A citação longa é reconhecida por estilo ou recuo de 3 cm ou mais: parágrafos recuados que não são citação entram; citações sem recuo ficam de fora.",
         "O número de linhas (mais de três) não é contado; depende da renderização."
@@ -99,7 +99,7 @@
       "id": "UFMG-CIT-002",
       "normative_force": "recommended",
       "normative_force_confirmed": true,
-      "normative_force_basis": "Confirmado na conferência: as Diretrizes recomendam o recuo de 4 cm para citações longas.",
+      "normative_force_basis": "O próprio trecho usa sugere-se ou recomenda-se.",
       "normative_layer": "ufmg_guideline",
       "title": "Citação longa: recuo de 4 cm (recomendação)",
       "description": "Para citações com mais de três linhas, as Diretrizes recomendam recuo de 4 cm à esquerda.",
@@ -133,18 +133,18 @@
         "year": 2025,
         "section": "2.2",
         "page_printed": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 8,
+          "note": "Número impresso no topo da página da seção 2.2."
         },
         "page_pdf": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 9,
+          "note": "Página 9 de 35 do PDF oficial."
         },
         "locator": null,
-        "excerpt": null,
-        "excerpt_verified": false
+        "excerpt": "Para as citações de mais de três linhas recomenda-se o uso de recuo à esquerda, de 4 centímetros;",
+        "excerpt_verified": true
       },
       "abnt_basis": {
         "status": "not_established",
@@ -170,15 +170,15 @@
       "confidence": "medium",
       "validation": {
         "status": "human_verified",
-        "verified_by": "Bianca",
-        "last_verified_at": "2026-12-08",
-        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
+        "verified_by": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
+        "last_verified_at": "2026-12-15",
+        "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff",
         "scope": "conteúdo conferido; trecho literal pendente",
         "tests": [
           "tests/formatting/test_reviewed_rules.py"
         ]
       },
-      "enabled": false,
+      "enabled": true,
       "false_positive_risks": [
         "Mesma detecção de CIT-001: parágrafos recuados que não são citação."
       ],

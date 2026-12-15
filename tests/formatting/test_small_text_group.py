@@ -49,9 +49,13 @@ def test_four_separate_identifiers_with_their_own_check_names():
 def test_each_rule_keeps_its_own_record():
     """Força, validação e ativação são campos de cada regra, não do grupo."""
     rules = _rules()
+    # ativação independente: CIT-001 foi conferida e ligada; as outras três
+    # seguem desligadas, sem trecho literal nem páginas registradas
+    assert {rid: rules[rid]["enabled"] for rid in GROUP} == {
+        "UFMG-CIT-001": True, "UFMG-TIP-006": False, "UFMG-TIP-007": False, "UFMG-NUM-002": False}
     for rid in GROUP:
         r = rules[rid]
-        assert r["enabled"] is False and "normative_force" in r and "validation" in r
+        assert "normative_force" in r and "validation" in r
 
 
 def test_implementation_status_per_rule():
