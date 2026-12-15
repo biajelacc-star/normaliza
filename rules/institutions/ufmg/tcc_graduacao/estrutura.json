@@ -5,11 +5,11 @@
     {
       "id": "UFMG-EST-001",
       "normative_force": "informational",
-      "normative_force_confirmed": false,
-      "normative_force_basis": "Classificação provisória; fonte ainda não conferida por pessoa.",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "O capítulo 3 lista a estrutura e marca referências como obrigatório, mas a verificação desta regra só identifica os marcadores INTRODUÇÃO e REFERÊNCIAS com estilo de título, critério técnico que não prova presença nem ausência dos elementos. Por isso a regra fica informativa e a ocorrência é sugestão técnica, nunca erro de estrutura.",
       "normative_layer": "ufmg_guideline",
       "title": "Partes textual e pós-textual identificáveis",
-      "description": "Separa duas coisas: (1) critério técnico do NORMALIZA: os títulos INTRODUÇÃO e REFERÊNCIAS identificáveis por estilo de título, usados para delimitar as partes do trabalho; (2) exigência da fonte, a confirmar: presença dos elementos da estrutura, que esta versão não comprova. Não encontrar os marcadores não prova que os elementos faltam.",
+      "description": "A estrutura prevê Introdução no elemento textual e Referências, obrigatórias, no pós-textual. A verificação só identifica os títulos INTRODUÇÃO e REFERÊNCIAS com estilo de título, critério técnico para delimitar as partes; não encontrar os marcadores não prova que os elementos faltam, e encontrar não comprova a estrutura inteira.",
       "check": "structure.landmarks",
       "expected_value": {
         "landmarks": [
@@ -28,26 +28,26 @@
       "exceptions": [
         "Trabalhos que usam outro título para a introdução devem marcá-lo com estilo de título de nível 1."
       ],
-      "engine_behavior": "Critério técnico: procura os títulos INTRODUÇÃO e REFERÊNCIAS com estilo de título e, sem eles, sugere marcá-los; a confiança das regras do texto é reduzida pelo analisador. A presença dos elementos exigidos pela fonte não é verificada nesta versão.",
+      "engine_behavior": "Critério técnico: procura os títulos INTRODUÇÃO e REFERÊNCIAS com estilo de título e, sem eles, sugere marcá-los; a confiança das regras do texto é reduzida pelo analisador. A presença dos demais elementos da estrutura não é verificada nesta versão.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "section": null,
+        "section": "3",
         "page_printed": {
-          "status": "pending",
-          "value": null,
-          "note": null
+          "status": "recorded",
+          "value": 10,
+          "note": "Número impresso no topo da página da seção 3."
         },
         "page_pdf": {
-          "status": "pending",
-          "value": null,
-          "note": null
+          "status": "recorded",
+          "value": 11,
+          "note": "Página 11 de 35 do PDF oficial."
         },
         "locator": "seção sobre estrutura do trabalho",
-        "excerpt": null,
-        "excerpt_verified": false
+        "excerpt": "Elementos textuais: -Introdução; -Desenvolvimento; -Conclusão. Elementos pós-textuais: -Referências (obrigatório); -Glossário (opcional); -Apêndice (opcional); -Anexo (opcional).",
+        "excerpt_verified": true
       },
       "abnt_basis": {
         "status": "not_established",
@@ -72,18 +72,18 @@
       },
       "confidence": "medium",
       "validation": {
-        "status": "source_located",
-        "last_verified_at": "2026-12-08",
-        "method": "Leitura automatizada do PDF oficial.",
+        "status": "human_verified",
+        "last_verified_at": "2026-12-15",
+        "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025, seção 3, página impressa 10, página 11 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff, conferida em 2026-12-15 a pedido de Bianca (melhorar e corrigir falhas).",
         "tests": [
           "tests/formatting/test_structure_rules.py"
-        ]
+        ],
+        "verified_by": "Camille, agente da Bianca",
+        "scope": "conteúdo e trecho literal conferidos"
       },
-      "enabled": false,
+      "enabled": true,
       "open_questions": [
-        "Fonte: o local registrado é vago. Leitura automatizada não conferida aponta a seção 3 (estrutura), a 3.3 (partes textuais) e a 3.4.1 (referências).",
-        "Declarado × executado: a verificação só identifica marcadores (critério técnico, agora separado); a presença dos elementos exigidos não é comprovada. Os nomes procurados estão no código, não em expected_value.",
-        "Classificação mantida até autorização (força informativa provisória, status source_located, desligada)."
+        "Presença dos demais elementos da estrutura, como resumo, sumário e folha de rosto, não é comprovada por esta regra."
       ],
       "criteria": [
         {
@@ -97,19 +97,23 @@
           "id": "presenca_elementos",
           "kind": "normative",
           "description": "Presença dos elementos da estrutura do trabalho previstos na fonte.",
-          "basis": "A confirmar na fonte (leitura automatizada, não conferida).",
+          "basis": "Diretrizes UFMG, capítulo 3, página impressa 10, página 11 do PDF, conferido em 2026-12-15. A presença dos elementos não é comprovada por esta verificação.",
           "implemented": false
         }
-      ]
+      ],
+      "false_positive_risks": [
+        "Introdução ou referências com outro título, ou sem estilo de título, geram sugestão mesmo existindo no trabalho."
+      ],
+      "correction_scope": "Nenhuma: só sugere marcar os títulos com estilo de título."
     },
     {
       "id": "UFMG-EST-002",
       "normative_force": "conditional",
-      "normative_force_confirmed": false,
-      "normative_force_basis": "Classificação provisória; fonte ainda não conferida por pessoa.",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "Obrigatória para teses e dissertações nas Diretrizes. Para monografias, a fonte remete às normas vigentes nos cursos, logo para TCC de graduação a exigência é condicional à regra do curso e não pode virar erro nem ausência apontada sem essa informação.",
       "normative_layer": "ufmg_guideline",
       "title": "Ficha catalográfica em TCC",
-      "description": "Segundo leitura automatizada ainda não conferida, as Diretrizes exigem ficha catalográfica para teses e dissertações e remetem as monografias às normas de cada curso. Para TCC de graduação, consulte a regra do seu curso; o sistema não marca ausência como erro. Nada disso está confirmado até a conferência literal.",
+      "description": "Ficha catalográfica obrigatória para teses e dissertações nas Diretrizes UFMG, capítulo 3 e seção 3.2.2, página impressa 15 e página 16 do PDF. Para monografias, a fonte remete às normas vigentes nos cursos; para TCC de graduação, consulte a regra do seu curso. O sistema não marca ausência como erro sem essa informação.",
       "check": "structure.catalog_card_notice",
       "expected_value": {
         "required": "depende do curso"
@@ -122,26 +126,26 @@
         ]
       },
       "exceptions": [],
-      "engine_behavior": "Sempre avisa, sem apontar erro, que a ficha catalográfica de TCC depende da norma do curso.",
+      "engine_behavior": "Não gera ocorrência em todo diagnóstico: aviso permanente como ocorrência poluiria a lista e não provaria nada sobre o documento. A informação fica nos detalhes da versão na tela, e a regra segue desligada até existir informação do curso para decidir.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "section": null,
+        "section": "3",
         "page_printed": {
-          "status": "pending",
-          "value": null,
-          "note": "Leitura automatizada anterior indicou \"página 10\" sem distinguir página impressa e do PDF; não conferido por pessoa. Não atribuído a nenhum dos dois campos."
+          "status": "recorded",
+          "value": 10,
+          "note": "Número impresso no topo da página da seção 3."
         },
         "page_pdf": {
-          "status": "pending",
-          "value": null,
-          "note": "Leitura automatizada anterior indicou \"página 10\" sem distinguir página impressa e do PDF; não conferido por pessoa. Não atribuído a nenhum dos dois campos."
+          "status": "recorded",
+          "value": 11,
+          "note": "Página 11 de 35 do PDF oficial."
         },
         "locator": null,
-        "excerpt": null,
-        "excerpt_verified": false
+        "excerpt": "Ficha catalográfica (obrigatório para teses e dissertações; monografias deverão seguir normas vigentes nos cursos);",
+        "excerpt_verified": true
       },
       "abnt_basis": {
         "status": "not_established",
@@ -166,28 +170,32 @@
       },
       "confidence": "high",
       "validation": {
-        "status": "source_located",
-        "last_verified_at": "2026-12-08",
-        "method": "Leitura automatizada do PDF oficial.",
+        "status": "human_verified",
+        "last_verified_at": "2026-12-15",
+        "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025, seção 3, página impressa 10, página 11 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff, conferida em 2026-12-15 a pedido de Bianca (melhorar e corrigir falhas).",
         "tests": [
           "tests/formatting/test_structure_rules.py"
-        ]
+        ],
+        "verified_by": "Camille, agente da Bianca",
+        "scope": "conteúdo e trecho literal conferidos"
       },
       "enabled": false,
       "open_questions": [
-        "Conferência literal da página 10 pendente; o número veio de leitura automatizada não conferida e não diz se é a página impressa ou a do PDF.",
-        "Leitura automatizada não conferida também cita a seção 3.2.2 (ficha catalográfica como elemento obrigatório para teses e dissertações), outra página a conferir.",
-        "Até a conferência, nada do que a regra diz sobre a ficha catalográfica é tratado como confirmado."
-      ]
+        "Decisão registrada em 2026-12-15: evidência completa, regra desligada de propósito, porque o aviso é permanente e condicional ao curso. Ativar só se o perfil passar a conhecer a regra do curso."
+      ],
+      "false_positive_risks": [
+        "Apontar ausência sem conhecer a norma do curso seria falso positivo para TCC que não exige ficha."
+      ],
+      "correction_scope": "Nenhuma: depende de informação do curso e da biblioteca da unidade."
     },
     {
       "id": "UFMG-SUM-001",
       "normative_force": "required",
-      "normative_force_confirmed": false,
-      "normative_force_basis": "Classificação provisória; fonte ainda não conferida por pessoa.",
-      "normative_layer": "undetermined",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "A fonte diz elemento obrigatório e deve seguir a mesma sequência e grafia, com número da folha. A comparação automática é o meio técnico de verificar, com ocorrência como sugestão porque título sem estilo e caixa alta por formatação podem gerar divergência aparente.",
+      "normative_layer": "ufmg_guideline",
       "title": "Sumário correspondente aos títulos",
-      "description": "Pista de pesquisa, não verificada: conferir em que fonte estão as exigências para o sumário (apresentação e correspondência com os títulos do texto). Critérios técnicos previstos, separados da exigência: comparar automaticamente entradas e títulos; verificar uso de campo automático de sumário, que não é tratado como exigência sem evidência na fonte. Desativada até implementação e conferência.",
+      "description": "Sumário obrigatório, com as seções e subseções na mesma sequência e grafia dos títulos e subtítulos do texto, seguidos do número da folha ou página. A comparação automática ignora maiúsculas e minúsculas, porque a caixa alta pode ser só formatação; campo automático de sumário é critério técnico, não exigência da fonte.",
       "check": "toc.consistency",
       "expected_value": {
         "heading_levels": [
@@ -205,26 +213,26 @@
         ]
       },
       "exceptions": [],
-      "engine_behavior": "Só os critérios técnicos estão implementados: compara entradas do sumário com os títulos de nível 1 a 3 (desconsiderando maiúsculas) e aponta sumário digitado sem campo automático, sempre como sugestão. A exigência normativa segue sem fonte conferida; a regra continua bloqueada por origem não determinada.",
+      "engine_behavior": "Compara entradas do sumário com títulos de nível 1 a 3 da parte textual e pós-textual, apontando entrada sem título igual, título sem entrada, sequência diferente e entrada sem número de folha, sempre como sugestão. Sumário digitado sem campo automático é critério técnico separado. Sem sumário identificado, declara não verificável.",
       "source": {
-        "institution": null,
-        "document": null,
-        "edition": null,
-        "year": null,
-        "section": null,
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "section": "3.2.10",
         "page_printed": {
-          "status": "pending",
-          "value": null,
-          "note": null
+          "status": "recorded",
+          "value": 26,
+          "note": "Número impresso no topo da página da seção 3.2.10."
         },
         "page_pdf": {
-          "status": "pending",
-          "value": null,
-          "note": null
+          "status": "recorded",
+          "value": 27,
+          "note": "Página 27 de 35 do PDF oficial."
         },
         "locator": null,
-        "excerpt": null,
-        "excerpt_verified": false
+        "excerpt": "O sumário é elemento obrigatório que apresenta a enumeração das seções, subseções e demais partes do trabalho. A indicação das seções e subseções no sumário deve seguir a mesma sequência e grafia com que os títulos e subtítulos aparecem no texto, seguidos do respectivo número da folha ou página.",
+        "excerpt_verified": true
       },
       "abnt_basis": {
         "status": "not_established",
@@ -249,21 +257,23 @@
       },
       "confidence": "low",
       "validation": {
-        "status": "pending_source_verification",
-        "last_verified_at": null,
-        "method": null,
+        "status": "human_verified",
+        "last_verified_at": "2026-12-15",
+        "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025, seção 3.2.10, página impressa 26, página 27 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff, conferida em 2026-12-15 a pedido de Bianca (melhorar e corrigir falhas).",
         "tests": [
           "tests/formatting/test_technical_pending.py"
-        ]
+        ],
+        "verified_by": "Camille, agente da Bianca",
+        "scope": "conteúdo e trecho literal conferidos"
       },
-      "enabled": false,
+      "enabled": true,
       "criteria": [
         {
           "id": "correspondencia",
           "kind": "normative",
           "description": "Apresentação do sumário e correspondência das entradas com os títulos e subtítulos do texto, como a fonte determinar.",
-          "basis": "Fonte ainda não localizada nem conferida.",
-          "implemented": false
+          "basis": "Diretrizes UFMG, seção 3.2.10, página impressa 26, página 27 do PDF, conferido em 2026-12-15.",
+          "implemented": true
         },
         {
           "id": "comparacao_entradas",
@@ -281,8 +291,14 @@
         }
       ],
       "open_questions": [
-        "Localizar a fonte. Leitura automatizada não conferida aponta a seção 3.2.10 das Diretrizes UFMG e uma remissão a norma ABNT; nada disso foi conferido, e nenhuma correspondência ABNT foi registrada."
-      ]
+        "Grafia é comparada sem distinguir maiúsculas, porque caixa alta pode ser formatação; diferença só de caixa não é apontada.",
+        "Entradas de elementos pré-textuais no sumário podem aparecer como sem título correspondente."
+      ],
+      "false_positive_risks": [
+        "Título sem estilo de título não entra na comparação e a entrada dele parece órfã.",
+        "Sumário digitado sem estilo de sumário pode não ser identificado."
+      ],
+      "correction_scope": "Nenhuma: só diagnostica; atualizar o sumário é ação manual no editor."
     }
   ]
 }

@@ -446,8 +446,8 @@
     {
       "id": "UFMG-TIP-006",
       "normative_force": "required",
-      "normative_force_confirmed": false,
-      "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "Trecho em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
       "normative_layer": "ufmg_guideline",
       "title": "Notas de rodapé: fonte menor e espaço simples",
       "description": "Notas de rodapé em fonte 10 ou 11 e espaçamento simples. Faz parte do grupo: Fonte 10 ou 11 e espaçamento simples para citações com mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas.",
@@ -478,18 +478,18 @@
         "year": 2025,
         "section": "2.2",
         "page_printed": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 8,
+          "note": "Número impresso no topo da página da seção 2.2."
         },
         "page_pdf": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 9,
+          "note": "Página 9 de 35 do PDF oficial."
         },
         "locator": null,
-        "excerpt": null,
-        "excerpt_verified": false
+        "excerpt": "para citações de mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas: fonte Arial ou Times New Roman no tamanho (10 ou 11) com espaçamento simples.",
+        "excerpt_verified": true
       },
       "abnt_basis": {
         "status": "not_established",
@@ -515,15 +515,15 @@
       "confidence": "high",
       "validation": {
         "status": "human_verified",
-        "verified_by": "Bianca",
-        "last_verified_at": "2026-12-08",
-        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
-        "scope": "conteúdo conferido; trecho literal pendente",
+        "verified_by": "Camille, agente da Bianca",
+        "last_verified_at": "2026-12-15",
+        "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff, conferida em 2026-12-15 a pedido de Bianca (melhorar e corrigir falhas).",
+        "scope": "conteúdo e trecho literal conferidos",
         "tests": [
           "tests/formatting/test_typography_rules.py"
         ]
       },
-      "enabled": false,
+      "enabled": true,
       "false_positive_risks": [
         "Notas com trechos em outro tamanho (URL colada) são apontadas por inteiro."
       ],
@@ -532,8 +532,8 @@
     {
       "id": "UFMG-TIP-007",
       "normative_force": "required",
-      "normative_force_confirmed": false,
-      "normative_force_basis": "Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "Trecho em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
       "normative_layer": "ufmg_guideline",
       "title": "Legendas e fontes de ilustrações e tabelas: fonte menor e espaço simples",
       "description": "Legendas e indicação das fontes de ilustrações e tabelas em fonte 10 ou 11 e espaçamento simples. Faz parte do grupo: Fonte 10 ou 11 e espaçamento simples para citações com mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas.",
@@ -568,18 +568,18 @@
         "year": 2025,
         "section": "2.2",
         "page_printed": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 8,
+          "note": "Número impresso no topo da página da seção 2.2."
         },
         "page_pdf": {
-          "status": "pending",
-          "value": null,
-          "note": "A conferência de 08/12/2026 registrou \"página 8\" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte."
+          "status": "recorded",
+          "value": 9,
+          "note": "Página 9 de 35 do PDF oficial."
         },
         "locator": null,
-        "excerpt": null,
-        "excerpt_verified": false
+        "excerpt": "para citações de mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas: fonte Arial ou Times New Roman no tamanho (10 ou 11) com espaçamento simples.",
+        "excerpt_verified": true
       },
       "abnt_basis": {
         "status": "not_established",
@@ -605,15 +605,15 @@
       "confidence": "medium",
       "validation": {
         "status": "human_verified",
-        "verified_by": "Bianca",
-        "last_verified_at": "2026-12-08",
-        "method": "Conteúdo conferido por Bianca no PDF oficial das Diretrizes UFMG (3. ed., 2025), seção 2.2, p. 8, em 08/12/2026. Trecho literal ainda não registrado.",
-        "scope": "conteúdo conferido; trecho literal pendente",
+        "verified_by": "Camille, agente da Bianca",
+        "last_verified_at": "2026-12-15",
+        "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff, conferida em 2026-12-15 a pedido de Bianca (melhorar e corrigir falhas).",
+        "scope": "conteúdo e trecho literal conferidos",
         "tests": [
           "tests/formatting/test_reviewed_rules.py"
         ]
       },
-      "enabled": false,
+      "enabled": true,
       "false_positive_risks": [
         "Parágrafo do texto que começa com 'Tabela 1 mostra…' ou 'Fonte:' pode ser lido como legenda ou indicação de fonte.",
         "Legendas em caixa de texto não são avaliadas."

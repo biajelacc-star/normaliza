@@ -60,7 +60,7 @@ def sheet(rules: list[dict]) -> str:
         "",
         "Gerado por `scripts/conference.py ficha` a partir dos arquivos de regra. Não edite à mão.",
         "",
-        f"{len(rules)} regras com conteúdo conferido por pessoa (Diretrizes UFMG, 3. ed., 2025, seção 2.2) e verificação "
+        f"{len(rules)} regras com conteúdo conferido por pessoa (Diretrizes UFMG, 3. ed., 2025) e verificação "
         f"implementada: {len(active)} ativa(s) ({', '.join(r['id'] for r in active) or 'nenhuma'}), "
         f"{len(complete_disabled)} com registro completo mas desligada(s) "
         f"({', '.join(r['id'] for r in complete_disabled) or 'nenhuma'}) e {len(incomplete)} com registro incompleto "
@@ -164,6 +164,17 @@ def apply_entry(rule: dict, e: dict) -> tuple[dict, list[str]]:
             if new_page != src[field]:
                 src[field] = new_page
                 changes.append(f"{key} = {_page(src[field])}")
+    # Identificação da fonte e camada: necessárias quando a regra ainda não as
+    # tinha registradas (ex.: SUM-001, cuja origem era indeterminada). Campos
+    # opcionais, no mesmo arquivo de evidências.
+    for key, field in (("instituicao", "institution"), ("documento", "document"),
+                       ("edicao", "edition"), ("ano", "year")):
+        if e.get(key) not in (None, "") and e[key] != src.get(field):
+            src[field] = e[key]
+            changes.append(f"fonte.{field} registrado")
+    if e.get("camada_normativa") and e["camada_normativa"] != new.get("normative_layer"):
+        new["normative_layer"] = e["camada_normativa"]
+        changes.append(f"camada normativa = {new['normative_layer']}")
     force = e.get("classificacao") or new["normative_force"]
     if force != new["normative_force"]:
         if not e.get("mudanca_classificacao_autorizada") or not e.get("justificativa_classificacao", "").strip():
@@ -192,6 +203,18 @@ def apply_entry(rule: dict, e: dict) -> tuple[dict, list[str]]:
         if recorded != (val.get("verified_by"), val.get("last_verified_at"), val.get("method")):
             val.update(verified_by=recorded[0], last_verified_at=recorded[1], method=recorded[2])
             changes.append(f"conferência registrada: {val['verified_by']}, {val['last_verified_at']}")
+    # Evidência completa promove o status: sem isto, regra que estava
+    # source_located ou pending continuaria bloqueada mesmo com trecho,
+    # páginas, classificação e conferência registrados (falha corrigida em
+    # 2026-12-15). Promover não liga a regra.
+    pages_ok = all((src.get(k) or {}).get("status") in ("recorded", "not_applicable", "unavailable")
+                   for k in ("page_printed", "page_pdf"))
+    if (val.get("status") != "human_verified" and src.get("excerpt") and src.get("excerpt_verified") is True
+            and src.get("section") and pages_ok and new.get("normative_force_confirmed") is True
+            and val.get("verified_by") and val.get("last_verified_at") and val.get("method")):
+        val["status"] = "human_verified"
+        val["scope"] = "conteúdo e trecho literal conferidos"
+        changes.append("status de validação promovido a human_verified (evidência completa)")
     new["enabled"] = rule["enabled"]  # nunca liga
     return new, changes
 

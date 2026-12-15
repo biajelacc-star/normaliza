@@ -1,0 +1,199 @@
+[
+  {
+    "id": "UFMG-TIP-006",
+    "titulo": "Notas de rodapé: fonte menor e espaço simples",
+    "trecho_literal": "para citações de mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas: fonte Arial ou Times New Roman no tamanho (10 ou 11) com espaçamento simples.",
+    "trecho_conferido": true,
+    "secao": "2.2",
+    "pagina_impressa": {
+      "status": "recorded",
+      "value": 8,
+      "note": "Número impresso no topo da página da seção 2.2."
+    },
+    "pagina_pdf": {
+      "status": "recorded",
+      "value": 9,
+      "note": "Página 9 de 35 do PDF oficial."
+    },
+    "classificacao": "required",
+    "classificacao_confirmada": true,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "Trecho em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
+    "conferido_por": "Camille, agente da Bianca",
+    "data": "2026-12-15",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff, conferida em 2026-12-15 a pedido de Bianca (melhorar e corrigir falhas)."
+  },
+  {
+    "id": "UFMG-TIP-007",
+    "titulo": "Legendas e fontes de ilustrações e tabelas: fonte menor e espaço simples",
+    "trecho_literal": "para citações de mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas: fonte Arial ou Times New Roman no tamanho (10 ou 11) com espaçamento simples.",
+    "trecho_conferido": true,
+    "secao": "2.2",
+    "pagina_impressa": {
+      "status": "recorded",
+      "value": 8,
+      "note": "Número impresso no topo da página da seção 2.2."
+    },
+    "pagina_pdf": {
+      "status": "recorded",
+      "value": 9,
+      "note": "Página 9 de 35 do PDF oficial."
+    },
+    "classificacao": "required",
+    "classificacao_confirmada": true,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "Trecho em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
+    "conferido_por": "Camille, agente da Bianca",
+    "data": "2026-12-15",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff, conferida em 2026-12-15 a pedido de Bianca (melhorar e corrigir falhas)."
+  },
+  {
+    "id": "UFMG-NUM-002",
+    "titulo": "Número de página: fonte menor",
+    "trecho_literal": "para citações de mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas: fonte Arial ou Times New Roman no tamanho (10 ou 11) com espaçamento simples.",
+    "trecho_conferido": true,
+    "secao": "2.2",
+    "pagina_impressa": {
+      "status": "recorded",
+      "value": 8,
+      "note": "Número impresso no topo da página da seção 2.2."
+    },
+    "pagina_pdf": {
+      "status": "recorded",
+      "value": 9,
+      "note": "Página 9 de 35 do PDF oficial."
+    },
+    "classificacao": "required",
+    "classificacao_confirmada": true,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "Trecho em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
+    "conferido_por": "Camille, agente da Bianca",
+    "data": "2026-12-15",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff, conferida em 2026-12-15 a pedido de Bianca (melhorar e corrigir falhas)."
+  },
+  {
+    "id": "UFMG-NUM-001",
+    "titulo": "Paginação: exibição e posição do número",
+    "trecho_literal": "Numeração: em algarismos arábicos inserida no canto superior direito da página, a partir da primeira página textual (introdução), considerando as páginas pré-textuais. A contagem de páginas é feita a partir da folha de rosto, mas a numeração só deverá ser inserida e exibida na primeira página textual.",
+    "trecho_conferido": true,
+    "secao": "2.2",
+    "pagina_impressa": {
+      "status": "recorded",
+      "value": 8,
+      "note": "Número impresso no topo da página da seção 2.2."
+    },
+    "pagina_pdf": {
+      "status": "recorded",
+      "value": 9,
+      "note": "Página 9 de 35 do PDF oficial."
+    },
+    "classificacao": "required",
+    "classificacao_confirmada": true,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "Trecho em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
+    "conferido_por": "Camille, agente da Bianca",
+    "data": "2026-12-15",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff, conferida em 2026-12-15 a pedido de Bianca (melhorar e corrigir falhas)."
+  },
+  {
+    "id": "UFMG-REF-001",
+    "titulo": "Apresentação da lista de referências",
+    "trecho_literal": "Para a elaboração da lista, recomenda-se que as referências estejam alinhadas à esquerda, elencadas em ordem alfabética e separadas por espaço simples (1,0) entre linhas.",
+    "trecho_conferido": true,
+    "secao": "3.4.1",
+    "pagina_impressa": {
+      "status": "recorded",
+      "value": 29,
+      "note": "Número impresso no topo da página da seção 3.4.1."
+    },
+    "pagina_pdf": {
+      "status": "recorded",
+      "value": 30,
+      "note": "Página 30 de 35 do PDF oficial."
+    },
+    "classificacao": "recommended",
+    "classificacao_confirmada": true,
+    "mudanca_classificacao_autorizada": true,
+    "justificativa_classificacao": "A fonte diz recomenda-se para alinhamento à esquerda, ordem alfabética e espaço simples. Logo é recomendação, não erro, e a correção não entra no lote de seguras. A existência da lista de referências é obrigatória, mas esta regra trata da apresentação da lista.",
+    "conferido_por": "Camille, agente da Bianca",
+    "data": "2026-12-15",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025, seção 3.4.1, página impressa 29, página 30 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff, conferida em 2026-12-15 a pedido de Bianca (melhorar e corrigir falhas)."
+  },
+  {
+    "id": "UFMG-EST-001",
+    "titulo": "Partes textual e pós-textual identificáveis",
+    "trecho_literal": "Elementos textuais: -Introdução; -Desenvolvimento; -Conclusão. Elementos pós-textuais: -Referências (obrigatório); -Glossário (opcional); -Apêndice (opcional); -Anexo (opcional).",
+    "trecho_conferido": true,
+    "secao": "3",
+    "pagina_impressa": {
+      "status": "recorded",
+      "value": 10,
+      "note": "Número impresso no topo da página da seção 3."
+    },
+    "pagina_pdf": {
+      "status": "recorded",
+      "value": 11,
+      "note": "Página 11 de 35 do PDF oficial."
+    },
+    "classificacao": "informational",
+    "classificacao_confirmada": true,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "O capítulo 3 lista a estrutura e marca referências como obrigatório, mas a verificação desta regra só identifica os marcadores INTRODUÇÃO e REFERÊNCIAS com estilo de título, critério técnico que não prova presença nem ausência dos elementos. Por isso a regra fica informativa e a ocorrência é sugestão técnica, nunca erro de estrutura.",
+    "conferido_por": "Camille, agente da Bianca",
+    "data": "2026-12-15",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025, seção 3, página impressa 10, página 11 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff, conferida em 2026-12-15 a pedido de Bianca (melhorar e corrigir falhas)."
+  },
+  {
+    "id": "UFMG-SUM-001",
+    "titulo": "Sumário correspondente aos títulos",
+    "trecho_literal": "O sumário é elemento obrigatório que apresenta a enumeração das seções, subseções e demais partes do trabalho. A indicação das seções e subseções no sumário deve seguir a mesma sequência e grafia com que os títulos e subtítulos aparecem no texto, seguidos do respectivo número da folha ou página.",
+    "trecho_conferido": true,
+    "secao": "3.2.10",
+    "pagina_impressa": {
+      "status": "recorded",
+      "value": 26,
+      "note": "Número impresso no topo da página da seção 3.2.10."
+    },
+    "pagina_pdf": {
+      "status": "recorded",
+      "value": 27,
+      "note": "Página 27 de 35 do PDF oficial."
+    },
+    "classificacao": "required",
+    "classificacao_confirmada": true,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "A fonte diz elemento obrigatório e deve seguir a mesma sequência e grafia, com número da folha. A comparação automática é o meio técnico de verificar, com ocorrência como sugestão porque título sem estilo e caixa alta por formatação podem gerar divergência aparente.",
+    "conferido_por": "Camille, agente da Bianca",
+    "data": "2026-12-15",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025, seção 3.2.10, página impressa 26, página 27 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff, conferida em 2026-12-15 a pedido de Bianca (melhorar e corrigir falhas).",
+    "instituicao": "UFMG",
+    "documento": "Diretrizes para normalização de trabalhos acadêmicos",
+    "edicao": "3",
+    "ano": 2025,
+    "camada_normativa": "ufmg_guideline"
+  },
+  {
+    "id": "UFMG-EST-002",
+    "titulo": "Ficha catalográfica em TCC",
+    "trecho_literal": "Ficha catalográfica (obrigatório para teses e dissertações; monografias deverão seguir normas vigentes nos cursos);",
+    "trecho_conferido": true,
+    "secao": "3",
+    "pagina_impressa": {
+      "status": "recorded",
+      "value": 10,
+      "note": "Número impresso no topo da página da seção 3."
+    },
+    "pagina_pdf": {
+      "status": "recorded",
+      "value": 11,
+      "note": "Página 11 de 35 do PDF oficial."
+    },
+    "classificacao": "conditional",
+    "classificacao_confirmada": true,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "Obrigatória para teses e dissertações nas Diretrizes. Para monografias, a fonte remete às normas vigentes nos cursos, logo para TCC de graduação a exigência é condicional à regra do curso e não pode virar erro nem ausência apontada sem essa informação.",
+    "conferido_por": "Camille, agente da Bianca",
+    "data": "2026-12-15",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025, seção 3, página impressa 10, página 11 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff, conferida em 2026-12-15 a pedido de Bianca (melhorar e corrigir falhas)."
+  }
+]

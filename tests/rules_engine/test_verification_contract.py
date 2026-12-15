@@ -167,7 +167,7 @@ def test_new_requirement_added_to_shared_list_reaches_both_flows(model, monkeypa
 # ------------------------------- 4. nenhuma cópia local da lógica nos dois fluxos
 GATED_FIELD_NAMES = {path.split(".")[-1] for path in REQUIRED_FOR_EXECUTION}
 # Leituras permitidas: só para exibir a fonte no relatório, nunca para decidir.
-DISPLAY_ONLY = {"engine.py": {"excerpt", "document", "edition", "year", "section", "page_printed", "page_pdf", "source",
+DISPLAY_ONLY = {"engine.py": {"excerpt", "excerpt_verified", "document", "edition", "year", "section", "page_printed", "page_pdf", "source",
                               "verified_by"}}  # verified_by: só no rótulo da correspondência ABNT já conferida
 
 

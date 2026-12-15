@@ -40,17 +40,15 @@ def test_sheets_cover_conferred_and_implemented_rules_and_are_current():
     m = _mod()
     rules = m.conference_rules(load_profile("UFMG_TCC_GRADUACAO")["rules"])
     ids = {r["id"] for r in rules}
-    assert len(ids) == 19 and "UFMG-NUM-002" in ids and "UFMG-NUM-001" not in ids
-    # estado conferido em 15/12/2026: 14 normativas ativas, TIT-001/002 completas
-    # mas desligadas pela divergência texto × modelo, 3 ainda incompletas
-    assert {r["id"] for r in rules if r["enabled"]} == {
-        "UFMG-PAG-001", "UFMG-PAG-002", "UFMG-PAG-003", "UFMG-PAG-004", "UFMG-PAG-005", "UFMG-PAG-006",
-        "UFMG-TIP-001", "UFMG-TIP-002", "UFMG-TIP-003", "UFMG-TIP-004", "UFMG-TIP-005",
-        "UFMG-TIT-003", "UFMG-CIT-001", "UFMG-CIT-002"}
-    assert {r["id"] for r in rules if not r["enabled"] and not execution_gaps(r)} == {"UFMG-TIT-001", "UFMG-TIT-002"}
-    assert {r["id"] for r in rules if execution_gaps(r)} == {"UFMG-TIP-006", "UFMG-TIP-007", "UFMG-NUM-002"}
+    assert len(ids) == 24 and "UFMG-NUM-001" in ids and "UFMG-TIT-004" not in ids
+    # estado em 15/12/2026, depois das regras restantes: 21 normativas ativas,
+    # TIT-001/002 e EST-002 completas mas desligadas por decisão registrada
+    assert len([r for r in rules if r["enabled"]]) == 21
+    assert {r["id"] for r in rules if not r["enabled"] and not execution_gaps(r)} == {
+        "UFMG-TIT-001", "UFMG-TIT-002", "UFMG-EST-002"}
+    assert {r["id"] for r in rules if execution_gaps(r)} == set()
     sheet = m.sheet(rules)
-    assert "14 ativa(s)" in sheet and "Nenhuma está ativa" not in sheet
+    assert "21 ativa(s)" in sheet and "Nenhuma está ativa" not in sheet
     assert (ROOT / "documentation" / "CONFERENCIA_REGRAS.md").read_text(encoding="utf-8") == m.sheet(rules), \
         "rode scripts/conference.py ficha"
     tpl = json.loads((ROOT / "documentation" / "conferencia" / "evidencias_modelo.json").read_text(encoding="utf-8"))
@@ -65,9 +63,18 @@ def test_every_conference_rule_lists_false_positive_risks_and_correction_scope()
 
 
 def test_complete_evidence_completes_the_record_but_never_enables():
-    # TIP-006 ainda está incompleta e desligada: completar o registro não liga
-    new, changes = _mod().apply_entry(_rules()["UFMG-TIP-006"], _evidence("UFMG-TIP-006"))
+    # regra sintética incompleta e desligada: completar o registro não liga,
+    # e evidência completa promove o status que estava só localizado
+    from copy import deepcopy
+    rule = deepcopy(_rules()["UFMG-TIT-001"])
+    rule["validation"].update(status="source_located", verified_by=None)
+    rule["source"].update(excerpt=None, excerpt_verified=False,
+                          page_printed={"status": "pending", "value": None, "note": None},
+                          page_pdf={"status": "pending", "value": None, "note": None})
+    rule["normative_force_confirmed"] = False
+    new, changes = _mod().apply_entry(rule, _evidence("UFMG-TIT-001"))
     assert execution_gaps(new) == [] and new["enabled"] is False
+    assert new["validation"]["status"] == "human_verified"
     assert "classificação confirmada" in changes
 
 
@@ -77,7 +84,7 @@ def test_template_from_current_state_changes_nothing(tmp_path):
     f = tmp_path / "e.json"
     f.write_text(json.dumps(m.template(rules)), encoding="utf-8")
     report, ok = m.apply_file(f, write=False)
-    assert ok and len(report) == 19 and all("sem mudança" in line for line in report)
+    assert ok and len(report) == 24 and all("sem mudança" in line for line in report)
 
 
 def test_applying_already_registered_evidence_changes_nothing():
@@ -104,10 +111,11 @@ def test_classification_change_needs_authorization_and_brings_consequences():
     ({"justificativa_classificacao": ""}, "justificativa"),
 ])
 def test_incoherent_entries_are_refused(over, match):
-    # TIP-006: classificação ainda não confirmada, então confirmar sem
-    # justificativa continua sendo recusado
+    from copy import deepcopy
+    rule = deepcopy(_rules()["UFMG-TIP-006"])
+    rule["normative_force_confirmed"] = False  # confirmar sem justificativa é recusado
     with pytest.raises(ValueError, match=match):
-        _mod().apply_entry(_rules()["UFMG-TIP-006"], _evidence("UFMG-TIP-006", **over))
+        _mod().apply_entry(rule, _evidence("UFMG-TIP-006", **over))
 
 
 def test_invalid_page_is_refused_and_nothing_is_written(tmp_path):
@@ -128,11 +136,18 @@ def test_written_evidence_round_trips_and_rule_stays_disabled(tmp_path):
     root = tmp_path / "repo"
     shutil.copytree(ROOT / "rules", root / "rules")
     f = tmp_path / "e.json"
-    f.write_text(json.dumps([_evidence("UFMG-TIP-006")]), encoding="utf-8")
+    f.write_text(json.dumps([_evidence("UFMG-TIT-001")]), encoding="utf-8")
     report, ok = m.apply_file(f, write=True, rules_root=root)
     assert ok and "Nenhuma regra foi ligada nem desligada" in report[-1]
-    data = json.loads((root / "rules/institutions/ufmg/tcc_graduacao/tipografia.json").read_text(encoding="utf-8"))
-    rule = next(r for r in data["rules"] if r["id"] == "UFMG-TIP-006")
+    data = json.loads((root / "rules/institutions/ufmg/tcc_graduacao/titulos.json").read_text(encoding="utf-8"))
+    rule = next(r for r in data["rules"] if r["id"] == "UFMG-TIT-001")
     assert rule["enabled"] is False and rule["source"]["excerpt_verified"] is True
     assert rule["source"]["page_printed"]["value"] == 8 and rule["source"]["page_pdf"]["value"] == 10
     assert execution_gaps(rule) == []
+
+
+def test_remaining_rules_evidence_is_registered_and_idempotent():
+    m = _mod()
+    f = ROOT / "documentation" / "conferencia" / "evidencias_regras_restantes_2026-12-15.json"
+    report, ok = m.apply_file(f, write=False)
+    assert ok and len(report) == 8 and all("sem mudança" in line for line in report)

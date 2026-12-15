@@ -60,11 +60,11 @@ def test_page_number_size_not_applicable_without_page_field():
     assert next(r for r in res["rule_results"] if r["rule_id"] == "UFMG-NUM-002")["status"] == "not_applicable"
 
 
-# ------------------------------------------------- SUM-001 (só critérios técnicos)
-def test_toc_rule_is_implemented_but_blocked_by_undetermined_origin():
+# ------------------------------------------------- SUM-001 (correspondência conferida)
+def test_toc_rule_executes_with_conferred_origin():
     res = diagnose(analyze(DocxPackage.from_bytes(build_layout_doc())), simulated_verified_profile())
     r = next(r for r in res["rule_results"] if r["rule_id"] == "UFMG-SUM-001")
-    assert r["status"] == "disabled" and r["implemented"] is True
+    assert r["status"] == "conform" and r["implemented"] is True
     assert not [f for f in res["findings"] if f["rule_id"] == "UFMG-SUM-001"]
 
 
@@ -112,3 +112,24 @@ def test_no_toc_is_declared_unverifiable():
     doc.save(buf)
     (o,) = check_toc(_rule("UFMG-SUM-001"), analyze(DocxPackage.from_bytes(buf.getvalue())))
     assert o.get("unverifiable") and o["detected"] == "sumário não identificado"
+
+
+def test_toc_out_of_sequence_and_without_page_number_are_flagged():
+    doc = Document()
+    toc_style = doc.styles.add_style("toc 1", 1)
+    doc.add_paragraph("SUMÁRIO")
+    doc.add_paragraph("2 MÉTODO ........ 5", style=toc_style)
+    doc.add_paragraph("1 INTRODUÇÃO", style=toc_style)
+    doc.add_heading("1 INTRODUÇÃO", level=1)
+    doc.add_paragraph("Texto.")
+    doc.add_heading("2 MÉTODO", level=1)
+    doc.add_paragraph("Texto.")
+    buf = io.BytesIO(); doc.save(buf)
+    out = check_toc(_rule("UFMG-SUM-001"), analyze(DocxPackage.from_bytes(buf.getvalue())))
+    assert any("fora da sequência" in o["detected"] for o in out)
+    assert any("sem número de folha" in o["detected"] for o in out)
+
+
+def test_page_number_in_footer_does_not_duplicate_unverifiable_notice():
+    fs = _findings(build_layout_doc(number_zone="footer"), "UFMG-NUM-001")
+    assert not [f for f in fs if f["unverifiable"]]

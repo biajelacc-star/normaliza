@@ -53,31 +53,30 @@ def test_no_rule_keeps_the_old_ambiguous_fields():
 
 
 def test_page_numbers_only_where_evidence_was_recorded():
-    """Página registrada só nas 16 regras com evidência literal da seção 2.2
-    (impressa 8, PDF 9); nas demais, pendente ou não se aplica, sem número."""
-    with_evidence = {
-        "UFMG-PAG-001", "UFMG-PAG-002", "UFMG-PAG-003", "UFMG-PAG-004", "UFMG-PAG-005", "UFMG-PAG-006",
-        "UFMG-TIP-001", "UFMG-TIP-002", "UFMG-TIP-003", "UFMG-TIP-004", "UFMG-TIP-005",
-        "UFMG-TIT-001", "UFMG-TIT-002", "UFMG-TIT-003", "UFMG-CIT-001", "UFMG-CIT-002"}
+    """Página registrada nas 24 regras com evidência literal conferida, cada
+    uma na sua seção; TIT-004 pendente e PAG-007 técnica, sem número inventado."""
+    pages = {rid: (8, 9) for rid in _rules()}
+    pages.update({"UFMG-EST-001": (10, 11), "UFMG-EST-002": (10, 11),
+                  "UFMG-SUM-001": (26, 27), "UFMG-REF-001": (29, 30)})
     for rid, r in _rules().items():
-        if rid in with_evidence:
-            assert r["source"]["page_printed"] == {
-                "status": "recorded", "value": 8,
-                "note": "Número impresso no topo da página da seção 2.2."}, rid
-            assert r["source"]["page_pdf"] == {
-                "status": "recorded", "value": 9,
-                "note": "Página 9 de 35 do PDF oficial."}, rid
-        else:
+        if rid in ("UFMG-TIT-004", "UFMG-PAG-007"):
             for key in ("page_printed", "page_pdf"):
                 assert r["source"][key]["status"] in ("pending", "not_applicable"), rid
                 assert r["source"][key]["value"] is None, rid
+        else:
+            printed, pdf = pages[rid]
+            assert r["source"]["page_printed"]["status"] == "recorded"
+            assert r["source"]["page_printed"]["value"] == printed, rid
+            assert r["source"]["page_pdf"]["status"] == "recorded"
+            assert r["source"]["page_pdf"]["value"] == pdf, rid
 
 
-def test_ambiguous_pages_are_kept_only_as_notes():
+def test_conferred_pages_resolved_the_old_ambiguity():
     rules = _rules()
-    assert "página 10" in rules["UFMG-EST-002"]["source"]["page_printed"]["note"]
-    assert "página 29" in rules["UFMG-REF-001"]["source"]["page_pdf"]["note"]
-    assert "leitura automatizada" in rules["UFMG-EST-002"]["source"]["page_printed"]["note"].lower()
+    assert rules["UFMG-EST-002"]["source"]["page_printed"]["value"] == 10
+    assert rules["UFMG-EST-002"]["source"]["page_pdf"]["value"] == 11
+    assert rules["UFMG-REF-001"]["source"]["page_printed"]["value"] == 29
+    assert rules["UFMG-REF-001"]["source"]["page_pdf"]["value"] == 30
 
 
 # ------------------------------- ausência justificada não bloqueia (cenário 6)
@@ -154,8 +153,10 @@ def test_label_names_each_kind_of_page():
 
 
 def test_label_never_shows_a_pending_page_as_number():
-    # TIP-006 continua sem página registrada: o rótulo não inventa número
-    src = _rules()["UFMG-TIP-006"]["source"]
+    # página pendente sintética: o rótulo não inventa número
+    src = deepcopy(_rules()["UFMG-TIP-006"]["source"])
+    src["page_printed"] = {"status": "pending", "value": None, "note": None}
+    src["page_pdf"] = {"status": "pending", "value": None, "note": None}
     label = source_label(src)
     assert "8" not in label.replace("2025", "") and "página ainda não registrada" in label
 

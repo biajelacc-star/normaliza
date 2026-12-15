@@ -4,19 +4,19 @@
   "rules": [
     {
       "id": "UFMG-REF-001",
-      "normative_force": "required",
-      "normative_force_confirmed": false,
-      "normative_force_basis": "Classificação provisória; fonte ainda não conferida por pessoa.",
+      "normative_force": "recommended",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "A fonte diz recomenda-se para alinhamento à esquerda, ordem alfabética e espaço simples. Logo é recomendação, não erro, e a correção não entra no lote de seguras. A existência da lista de referências é obrigatória, mas esta regra trata da apresentação da lista.",
       "normative_layer": "ufmg_guideline",
       "title": "Apresentação da lista de referências",
-      "description": "Referências alinhadas à esquerda e com espaçamento simples entre linhas. Esta regra trata só da apresentação da lista; o conteúdo das referências não é verificado nesta versão.",
+      "description": "Recomenda-se lista de referências alinhada à esquerda, em ordem alfabética e com espaço simples entre linhas. Esta regra trata só da apresentação da lista; o conteúdo das referências não é verificado nesta versão.",
       "check": "references.layout",
       "expected_value": {
         "alignment": "left",
         "line_spacing": 1.0
       },
-      "severity": "error",
-      "automation": "safe",
+      "severity": "attention",
+      "automation": "assisted",
       "conditions": {
         "document_types": [
           "tcc",
@@ -29,26 +29,26 @@
       "exceptions": [
         "O sistema nunca altera o texto de uma referência."
       ],
-      "engine_behavior": "Nos parágrafos da lista de referências, verifica alinhamento à esquerda e espaço simples; nunca altera o texto das referências.",
+      "engine_behavior": "Nos parágrafos da lista de referências, verifica alinhamento à esquerda, espaço simples e ordem alfabética pela primeira palavra de cada referência. Nunca altera o texto nem reordena a lista.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
         "edition": "3",
         "year": 2025,
-        "section": null,
+        "section": "3.4.1",
         "page_printed": {
-          "status": "pending",
-          "value": null,
-          "note": "Leitura automatizada anterior indicou \"página 29\" sem distinguir página impressa e do PDF; não conferido por pessoa. Não atribuído a nenhum dos dois campos."
+          "status": "recorded",
+          "value": 29,
+          "note": "Número impresso no topo da página da seção 3.4.1."
         },
         "page_pdf": {
-          "status": "pending",
-          "value": null,
-          "note": "Leitura automatizada anterior indicou \"página 29\" sem distinguir página impressa e do PDF; não conferido por pessoa. Não atribuído a nenhum dos dois campos."
+          "status": "recorded",
+          "value": 30,
+          "note": "Página 30 de 35 do PDF oficial."
         },
         "locator": null,
-        "excerpt": null,
-        "excerpt_verified": false
+        "excerpt": "Para a elaboração da lista, recomenda-se que as referências estejam alinhadas à esquerda, elencadas em ordem alfabética e separadas por espaço simples (1,0) entre linhas.",
+        "excerpt_verified": true
       },
       "abnt_basis": {
         "status": "not_established",
@@ -73,17 +73,24 @@
       },
       "confidence": "high",
       "validation": {
-        "status": "source_located",
-        "last_verified_at": "2026-12-08",
-        "method": "Leitura automatizada do PDF oficial.",
+        "status": "human_verified",
+        "last_verified_at": "2026-12-15",
+        "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025, seção 3.4.1, página impressa 29, página 30 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff, conferida em 2026-12-15 a pedido de Bianca (melhorar e corrigir falhas).",
         "tests": [
           "tests/references/test_reference_layout.py"
-        ]
+        ],
+        "verified_by": "Camille, agente da Bianca",
+        "scope": "conteúdo e trecho literal conferidos"
       },
-      "enabled": false,
+      "enabled": true,
       "open_questions": [
-        "A fonte institucional (\"página 29\", por leitura automatizada não conferida) ainda não foi conferida. Nenhuma norma ABNT é atribuída a esta regra; a correspondência fica não estabelecida até conferência com trecho e localização."
-      ]
+        "Ordem alfabética é comparada pela primeira palavra; referências que começam por título ou autor repetido precisam de conferência manual."
+      ],
+      "false_positive_risks": [
+        "Referência que começa por título, autor repetido com travessão ou nome com partícula pode parecer fora de ordem.",
+        "Parágrafo depois da lista lido como referência pode gerar ocorrência."
+      ],
+      "correction_scope": "Assistida, por escolha: alinha à esquerda e aplica espaço simples. Não reordena referências."
     }
   ]
 }

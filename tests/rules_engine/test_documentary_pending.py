@@ -11,11 +11,11 @@ def _rules():
     return {r["id"]: r for r in load_profile("UFMG_TCC_GRADUACAO")["rules"]}
 
 
-def test_est001_classification_is_kept_until_authorization():
+def test_est001_classification_confirmed_and_active_as_informational():
     r = _rules()["UFMG-EST-001"]
     assert (r["normative_force"], r["normative_force_confirmed"], r["validation"]["status"], r["enabled"],
-            r["normative_layer"]) == ("informational", False, "source_located", False, "ufmg_guideline")
-    assert any("Declarado × executado" in q for q in r["open_questions"])
+            r["normative_layer"]) == ("informational", True, "human_verified", True, "ufmg_guideline")
+    assert any("não é comprovada" in q for q in r["open_questions"])
 
 
 def test_tit001_scope_unchanged_and_blocked_with_pending_question():
@@ -28,12 +28,13 @@ def test_tit001_scope_unchanged_and_blocked_with_pending_question():
     assert any("sem indicativo numérico" in q for q in r["open_questions"])
 
 
-def test_est002_stays_blocked_and_unconfirmed(problem):
+def test_est002_conferred_but_disabled_by_decision(problem):
     r = _rules()["UFMG-EST-002"]
-    assert r["enabled"] is False and r["validation"]["status"] == "source_located"
-    assert "não conferida" in r["description"]
+    assert r["enabled"] is False and r["validation"]["status"] == "human_verified"
+    assert "normas vigentes nos cursos" in r["description"]
     (f,) = [f for f in problem["diagnosis"]["findings"] if f["rule_id"] == "UFMG-EST-002"]  # só na simulação
-    assert "ainda não conferida" in f["explanation"] and "Nada disso está confirmado" in f["explanation"]
+    assert "obrigatória para teses e dissertações" in f["explanation"]
+    assert "não aponta ausência como erro" in f["explanation"]
 
 
 def test_automated_reading_is_never_presented_as_confirmed():

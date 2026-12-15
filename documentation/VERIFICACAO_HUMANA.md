@@ -2,7 +2,7 @@
 
 Gerado por `scripts/verification_checklist.py` a partir dos arquivos de regra. Não edite à mão.
 
-26 regras: 25 normativas e 1 técnica(s). 15 ativa(s) e 11 desligada(s). Ativas: UFMG-PAG-001, UFMG-PAG-002, UFMG-PAG-003, UFMG-PAG-004, UFMG-PAG-005, UFMG-PAG-006, UFMG-PAG-007, UFMG-TIP-001, UFMG-TIP-002, UFMG-TIP-003, UFMG-TIP-004, UFMG-TIP-005, UFMG-TIT-003, UFMG-CIT-001, UFMG-CIT-002.
+26 regras: 25 normativas e 1 técnica(s). 22 ativa(s) e 4 desligada(s). Ativas: UFMG-PAG-001, UFMG-PAG-002, UFMG-PAG-003, UFMG-PAG-004, UFMG-PAG-005, UFMG-PAG-006, UFMG-PAG-007, UFMG-TIP-001, UFMG-TIP-002, UFMG-TIP-003, UFMG-TIP-004, UFMG-TIP-005, UFMG-TIP-006, UFMG-TIP-007, UFMG-TIT-003, UFMG-CIT-001, UFMG-CIT-002, UFMG-NUM-001, UFMG-NUM-002, UFMG-EST-001, UFMG-SUM-001, UFMG-REF-001.
 
 Cada ficha separa cinco etapas, que não se confundem:
 
@@ -30,22 +30,22 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
 | UFMG-TIP-003 | sim | completa | conferida | conteúdo conferido | ativa |
 | UFMG-TIP-004 | sim | completa | conferida | conteúdo conferido | ativa |
 | UFMG-TIP-005 | sim | completa | conferida | conteúdo conferido | ativa |
-| UFMG-TIP-006 | sim | parcial: falta determinar as páginas | pendente | conteúdo conferido | desligada |
-| UFMG-TIP-007 | sim | parcial: falta determinar as páginas | pendente | conteúdo conferido | desligada |
+| UFMG-TIP-006 | sim | completa | conferida | conteúdo conferido | ativa |
+| UFMG-TIP-007 | sim | completa | conferida | conteúdo conferido | ativa |
 | UFMG-TIT-001 | sim | completa | conferida | conteúdo conferido | desligada |
 | UFMG-TIT-002 | sim | completa | conferida | conteúdo conferido | desligada |
 | UFMG-TIT-003 | sim | completa | conferida | conteúdo conferido | ativa |
 | UFMG-TIT-004 | não | não localizada | pendente | pendente | desligada |
 | UFMG-CIT-001 | sim | completa | conferida | conteúdo conferido | ativa |
 | UFMG-CIT-002 | sim | completa | conferida | conteúdo conferido | ativa |
-| UFMG-NUM-001 | sim | parcial: falta determinar as páginas | pendente | pendente | desligada |
-| UFMG-NUM-002 | sim | parcial: falta determinar as páginas | pendente | conteúdo conferido | desligada |
-| UFMG-EST-001 | sim | parcial: falta determinar as páginas e a seção | pendente | pendente | desligada |
-| UFMG-EST-002 | sim | parcial: falta determinar as páginas e a seção | pendente | pendente | desligada |
-| UFMG-SUM-001 | sim | não localizada | pendente | pendente | desligada |
-| UFMG-REF-001 | sim | parcial: falta determinar as páginas e a seção | pendente | pendente | desligada |
+| UFMG-NUM-001 | sim | completa | conferida | conteúdo conferido | ativa |
+| UFMG-NUM-002 | sim | completa | conferida | conteúdo conferido | ativa |
+| UFMG-EST-001 | sim | completa | conferida | conteúdo conferido | ativa |
+| UFMG-EST-002 | sim | completa | conferida | conteúdo conferido | desligada |
+| UFMG-SUM-001 | sim | completa | conferida | conteúdo conferido | ativa |
+| UFMG-REF-001 | sim | completa | conferida | conteúdo conferido | ativa |
 
-## Conteúdo conferido por pessoa (registro completo ou incompleto, conforme cada ficha) (19)
+## Conteúdo conferido por pessoa (registro completo ou incompleto, conforme cada ficha) (24)
 
 ### UFMG-PAG-001 — Papel A4
 
@@ -217,10 +217,10 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
 **O que verifica:** Notas de rodapé em fonte 10 ou 11 e espaçamento simples. Faz parte do grupo: Fonte 10 ou 11 e espaçamento simples para citações com mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas.
 
 1. **Validação técnica da implementação:** implementada. Testes: tests/formatting/test_typography_rules.py.
-2. **Localização da fonte (parcial: falta determinar as páginas):** UFMG — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025; seção 2.2; página impressa: pendente; página do PDF: pendente Nota: A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.
-3. **Conferência literal:** **pendente**: copiar da fonte
-4. **Aprovação humana:** conteúdo conferido por Bianca em 2026-12-08; classificação obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
-5. **Autorização para ativação:** desligada; para poder ativar falta: página impressa determinada: registrada, não se aplica ou indisponível (source.page_printed); página do PDF determinada: registrada, não se aplica ou indisponível (source.page_pdf); localização suficiente para conferência: seção e ao menos uma página registrada (source); trecho literal da fonte (source.excerpt); conferência literal do trecho (source.excerpt_verified); classificação normativa confirmada (normative_force_confirmed).
+2. **Localização da fonte (completa):** UFMG — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025; seção 2.2; página impressa: 8; página do PDF: 9 Nota: Número impresso no topo da página da seção 2.2. Nota: Página 9 de 35 do PDF oficial.
+3. **Conferência literal:** “para citações de mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas: fonte Arial ou Times New Roman no tamanho (10 ou 11) com espaçamento simples.” — conferido literalmente
+4. **Aprovação humana:** conteúdo conferido por Camille, agente da Bianca em 2026-12-15; classificação obrigatória (confirmada). Trecho em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.
+5. **Autorização para ativação:** ativa; registro completo.
 
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
@@ -232,10 +232,10 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
 **O que verifica:** Legendas e indicação das fontes de ilustrações e tabelas em fonte 10 ou 11 e espaçamento simples. Faz parte do grupo: Fonte 10 ou 11 e espaçamento simples para citações com mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas.
 
 1. **Validação técnica da implementação:** implementada. Testes: tests/formatting/test_reviewed_rules.py.
-2. **Localização da fonte (parcial: falta determinar as páginas):** UFMG — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025; seção 2.2; página impressa: pendente; página do PDF: pendente Nota: A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.
-3. **Conferência literal:** **pendente**: copiar da fonte
-4. **Aprovação humana:** conteúdo conferido por Bianca em 2026-12-08; classificação obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
-5. **Autorização para ativação:** desligada; para poder ativar falta: página impressa determinada: registrada, não se aplica ou indisponível (source.page_printed); página do PDF determinada: registrada, não se aplica ou indisponível (source.page_pdf); localização suficiente para conferência: seção e ao menos uma página registrada (source); trecho literal da fonte (source.excerpt); conferência literal do trecho (source.excerpt_verified); classificação normativa confirmada (normative_force_confirmed).
+2. **Localização da fonte (completa):** UFMG — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025; seção 2.2; página impressa: 8; página do PDF: 9 Nota: Número impresso no topo da página da seção 2.2. Nota: Página 9 de 35 do PDF oficial.
+3. **Conferência literal:** “para citações de mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas: fonte Arial ou Times New Roman no tamanho (10 ou 11) com espaçamento simples.” — conferido literalmente
+4. **Aprovação humana:** conteúdo conferido por Camille, agente da Bianca em 2026-12-15; classificação obrigatória (confirmada). Trecho em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.
+5. **Autorização para ativação:** ativa; registro completo.
 
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
@@ -257,10 +257,9 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
 - **Exceções e observações:** Títulos pré-textuais (RESUMO, SUMÁRIO, listas) não são avaliados por esta regra. A caixa alta é aplicada como formatação, sem reescrever o texto. O tamanho do título não foi confirmado na conferência e não é exigido por esta regra.
 - **Comportamento do motor:** Nos títulos de nível 1 das partes textual e pós-textual, verifica caixa alta, negrito e ausência de recuo. Correção só com autorização: aplica negrito e caixa alta como formatação e remove recuo; não muda o texto nem o tamanho. Gravidade: error; correção: assisted.
 - **Pendências documentais:**
-  - Alcance (pendência 5): a fonte, em leitura automatizada não conferida, descreve o formato das seções primárias (caixa alta, negrito, sem recuo) e não diz se ele vale para títulos sem indicativo numérico (ex.: REFERÊNCIAS, APÊNDICE, ANEXO, RESUMO, SUMÁRIO).
-  - Comportamento atual a decidir: a regra avalia títulos de nível 1 das partes textual e pós-textual. Na pós-textual, os títulos costumam ser não numerados, o que pode estender a regra além do que a fonte diz. A regra fica bloqueada até a conferência; o alcance não foi alterado.
-  - Copiar o trecho literal da seção 2.2 e registrar página impressa e página do PDF.
-  - Divergência registrada por Bianca em 08/12/2026: o texto das Diretrizes e a representação gráfica (modelos) não coincidem quanto aos títulos. A divergência fica preservada; nenhuma solução normativa foi adotada, e a regra segue bloqueada até a conferência.
+  - Alcance (pendência 5): a fonte, conferida na seção 2.2 em 2026-12-15, descreve o formato das seções primárias (caixa alta, negrito, sem recuo) e não diz se ele vale para títulos sem indicativo numérico (ex.: REFERÊNCIAS, APÊNDICE, ANEXO, RESUMO, SUMÁRIO).
+  - Comportamento atual a decidir: a regra avalia títulos de nível 1 das partes textual e pós-textual. Na pós-textual, os títulos costumam ser não numerados, o que pode estender a regra além do que a fonte diz. A regra segue desligada até a decisão de alcance e da divergência; o alcance não foi alterado.
+  - Divergência registrada por Bianca em 08/12/2026: o texto das Diretrizes e a representação gráfica (modelos) não coincidem quanto aos títulos. A divergência fica preservada; nenhuma solução normativa foi adotada, e a regra segue desligada até a decisão.
 
 ### UFMG-TIT-002 — Títulos de seções secundárias a quinárias: sem negrito e sem recuo
 
@@ -277,7 +276,7 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
 - **Exceções e observações:** O tamanho do título não foi confirmado na conferência e não é exigido por esta regra.
 - **Comportamento do motor:** Nos títulos de níveis 2 a 5, verifica ausência de negrito e de recuo. Correção só com autorização; não muda o texto nem o tamanho. Gravidade: error; correção: assisted.
 - **Pendências documentais:**
-  - Divergência registrada por Bianca em 08/12/2026: o texto das Diretrizes e a representação gráfica (modelos) não coincidem quanto aos títulos. A divergência fica preservada; nenhuma solução normativa foi adotada, e a regra segue bloqueada até a conferência.
+  - Divergência registrada por Bianca em 08/12/2026: o texto das Diretrizes e a representação gráfica (modelos) não coincidem quanto aos títulos. A divergência fica preservada; nenhuma solução normativa foi adotada, e a regra segue desligada até a decisão.
 
 ### UFMG-TIT-003 — Títulos de seções secundárias a quinárias: só a primeira letra maiúscula
 
@@ -324,101 +323,112 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
 - **Exceções e observações:** É recomendação: nunca gera Erro.
 - **Comportamento do motor:** Nos parágrafos reconhecidos como citação longa, verifica o recuo esquerdo de 4 cm. Ocorrência como Atenção; correção só se o usuário marcar. Gravidade: attention; correção: assisted.
 
+### UFMG-NUM-001 — Paginação: exibição e posição do número
+
+**O que verifica:** Numeração em algarismos arábicos no canto superior direito, contada desde a folha de rosto e exibida a partir da primeira página textual, a Introdução. Separado disso, um critério técnico do NORMALIZA sinaliza número digitado como texto; usar campo automático não é tratado como exigência da fonte.
+
+1. **Validação técnica da implementação:** implementada; critérios: exibicao (normativo, implementado); posicao (normativo, implementado); algarismos (normativo, implementado); campo_automatico (técnico, implementado). Testes: tests/formatting/test_pagination_rules.py.
+2. **Localização da fonte (completa):** UFMG — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025; seção 2.2; página impressa: 8; página do PDF: 9 Nota: Número impresso no topo da página da seção 2.2. Nota: Página 9 de 35 do PDF oficial.
+3. **Conferência literal:** “Numeração: em algarismos arábicos inserida no canto superior direito da página, a partir da primeira página textual (introdução), considerando as páginas pré-textuais. A contagem de páginas é feita a partir da folha de rosto, mas a numeração só deverá ser inserida e exibida na primeira página textual.” — conferido literalmente
+4. **Aprovação humana:** conteúdo conferido por Camille, agente da Bianca em 2026-12-15; classificação obrigatória (confirmada). Trecho em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.
+5. **Autorização para ativação:** ativa; registro completo.
+
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
+- **Exceções e observações:** O sistema não insere nem altera números de página.
+- **Comportamento do motor:** Procura número de página nos cabeçalhos e confere alinhamento à direita; número só no rodapé é apontado como posição diferente; confere algarismos arábicos nas seções textuais e pós-textuais. Havendo número no cabeçalho, a página em que ele começa a aparecer é declarada não verificável sem renderização. Critério técnico, à parte e como sugestão: número digitado como texto. Gravidade: attention; correção: none.
+- **Pendências documentais:**
+  - A página em que a numeração começa a aparecer depende de renderização e quebras de seção, por isso é conferência manual quando há número no cabeçalho.
+
 ### UFMG-NUM-002 — Número de página: fonte menor
 
 **O que verifica:** Paginação em fonte 10 ou 11. Faz parte do grupo: Fonte 10 ou 11 e espaçamento simples para citações com mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas.
 
 1. **Validação técnica da implementação:** implementada. Testes: tests/formatting/test_technical_pending.py.
-2. **Localização da fonte (parcial: falta determinar as páginas):** UFMG — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025; seção 2.2; página impressa: pendente; página do PDF: pendente Nota: A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.
-3. **Conferência literal:** **pendente**: copiar da fonte
-4. **Aprovação humana:** conteúdo conferido por Bianca em 2026-12-08; classificação obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
-5. **Autorização para ativação:** desligada; para poder ativar falta: página impressa determinada: registrada, não se aplica ou indisponível (source.page_printed); página do PDF determinada: registrada, não se aplica ou indisponível (source.page_pdf); localização suficiente para conferência: seção e ao menos uma página registrada (source); trecho literal da fonte (source.excerpt); conferência literal do trecho (source.excerpt_verified); classificação normativa confirmada (normative_force_confirmed).
+2. **Localização da fonte (completa):** UFMG — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025; seção 2.2; página impressa: 8; página do PDF: 9 Nota: Número impresso no topo da página da seção 2.2. Nota: Página 9 de 35 do PDF oficial.
+3. **Conferência literal:** “para citações de mais de três linhas, notas de rodapé, paginação, legendas e indicação das fontes de ilustrações e tabelas: fonte Arial ou Times New Roman no tamanho (10 ou 11) com espaçamento simples.” — conferido literalmente
+4. **Aprovação humana:** conteúdo conferido por Camille, agente da Bianca em 2026-12-15; classificação obrigatória (confirmada). Trecho em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.
+5. **Autorização para ativação:** ativa; registro completo.
 
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Exceções e observações:** Sem campo de página no documento, a regra não se aplica. Número digitado como texto não é avaliado por esta regra (ver NUM-001).
 - **Comportamento do motor:** Lê o tamanho do número exibido pelo campo de página nos cabeçalhos e rodapés. Fora de 10 ou 11, gera ocorrência. Só diagnostica: corrigir exigiria alterar o cabeçalho, o que a conferência de integridade não autoriza nesta versão. Gravidade: error; correção: none.
 
-## Fonte só localizada por leitura automatizada; falta a conferência (4)
-
-### UFMG-NUM-001 — Paginação: exibição e posição do número
-
-**O que verifica:** Exigências a confirmar na fonte: contagem das folhas desde a folha de rosto, número visível a partir da primeira página textual (Introdução), no canto superior direito, em algarismos arábicos. Separado delas, um critério técnico do NORMALIZA sinaliza número digitado como texto; usar campo automático não é tratado como exigência da fonte.
-
-1. **Validação técnica da implementação:** implementada; critérios: exibicao (normativo, implementado); posicao (normativo, implementado); algarismos (normativo, implementado); campo_automatico (técnico, implementado). Testes: tests/formatting/test_pagination_rules.py.
-2. **Localização da fonte (parcial: falta determinar as páginas):** UFMG — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025; seção 2.2; página impressa: pendente; página do PDF: pendente Nota: A conferência de 08/12/2026 registrou "página 8" sem indicar se é a página impressa ou a do PDF. Não atribuído a nenhum dos dois campos; confirmar na fonte.
-3. **Conferência literal:** **pendente**: copiar da fonte
-4. **Aprovação humana:** fonte só localizada (leitura automatizada); classificação obrigatória (provisória, confirmar). Classificação provisória: Bianca não indicou se a exigência é obrigatória ou recomendação. Confirmar no trecho literal.
-5. **Autorização para ativação:** desligada; para poder ativar falta: conferência humana (status atual: source_located).
-
-- **Camada:** orientação institucional das Diretrizes UFMG
-- **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
-- **Exceções e observações:** O sistema não insere nem altera números de página.
-- **Comportamento do motor:** Critérios normativos (a confirmar): procura número de página nos cabeçalhos e confere o alinhamento à direita; número no rodapé é apontado como posição diferente; confere se a numeração das seções textuais e pós-textuais está em algarismos arábicos (formato da seção ou chave do campo); a página em que a numeração começa a aparecer é declarada não verificável sem renderização. Critério técnico, à parte e como sugestão: número digitado como texto em vez de campo automático. Gravidade: attention; correção: none.
-- **Pendências documentais:**
-  - Confirmar na fonte cada critério normativo: contagem desde a folha de rosto, exibição a partir da Introdução, canto superior direito, algarismos arábicos.
-  - Leitura automatizada não conferida indica que a fonte não menciona campo automático; por isso esse critério é técnico.
-
 ### UFMG-EST-001 — Partes textual e pós-textual identificáveis
 
-**O que verifica:** Separa duas coisas: (1) critério técnico do NORMALIZA: os títulos INTRODUÇÃO e REFERÊNCIAS identificáveis por estilo de título, usados para delimitar as partes do trabalho; (2) exigência da fonte, a confirmar: presença dos elementos da estrutura, que esta versão não comprova. Não encontrar os marcadores não prova que os elementos faltam.
+**O que verifica:** A estrutura prevê Introdução no elemento textual e Referências, obrigatórias, no pós-textual. A verificação só identifica os títulos INTRODUÇÃO e REFERÊNCIAS com estilo de título, critério técnico para delimitar as partes; não encontrar os marcadores não prova que os elementos faltam, e encontrar não comprova a estrutura inteira.
 
 1. **Validação técnica da implementação:** implementada; critérios: marcadores (técnico, implementado); presenca_elementos (normativo, não implementado). Testes: tests/formatting/test_structure_rules.py.
-2. **Localização da fonte (parcial: falta determinar as páginas e a seção):** UFMG — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025; seção não registrada; página impressa: pendente; página do PDF: pendente; local: seção sobre estrutura do trabalho
-3. **Conferência literal:** **pendente**: copiar da fonte
-4. **Aprovação humana:** fonte só localizada (leitura automatizada); classificação informativa (provisória, confirmar). Classificação provisória; fonte ainda não conferida por pessoa.
-5. **Autorização para ativação:** desligada; para poder ativar falta: conferência humana (status atual: source_located).
+2. **Localização da fonte (completa):** UFMG — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025; seção 3; página impressa: 10; página do PDF: 11; local: seção sobre estrutura do trabalho Nota: Número impresso no topo da página da seção 3. Nota: Página 11 de 35 do PDF oficial.
+3. **Conferência literal:** “Elementos textuais: -Introdução; -Desenvolvimento; -Conclusão. Elementos pós-textuais: -Referências (obrigatório); -Glossário (opcional); -Apêndice (opcional); -Anexo (opcional).” — conferido literalmente
+4. **Aprovação humana:** conteúdo conferido por Camille, agente da Bianca em 2026-12-15; classificação informativa (confirmada). O capítulo 3 lista a estrutura e marca referências como obrigatório, mas a verificação desta regra só identifica os marcadores INTRODUÇÃO e REFERÊNCIAS com estilo de título, critério técnico que não prova presença nem ausência dos elementos. Por isso a regra fica informativa e a ocorrência é sugestão técnica, nunca erro de estrutura.
+5. **Autorização para ativação:** ativa; registro completo.
 
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Exceções e observações:** Trabalhos que usam outro título para a introdução devem marcá-lo com estilo de título de nível 1.
-- **Comportamento do motor:** Critério técnico: procura os títulos INTRODUÇÃO e REFERÊNCIAS com estilo de título e, sem eles, sugere marcá-los; a confiança das regras do texto é reduzida pelo analisador. A presença dos elementos exigidos pela fonte não é verificada nesta versão. Gravidade: attention; correção: none.
+- **Comportamento do motor:** Critério técnico: procura os títulos INTRODUÇÃO e REFERÊNCIAS com estilo de título e, sem eles, sugere marcá-los; a confiança das regras do texto é reduzida pelo analisador. A presença dos demais elementos da estrutura não é verificada nesta versão. Gravidade: attention; correção: none.
 - **Pendências documentais:**
-  - Fonte: o local registrado é vago. Leitura automatizada não conferida aponta a seção 3 (estrutura), a 3.3 (partes textuais) e a 3.4.1 (referências).
-  - Declarado × executado: a verificação só identifica marcadores (critério técnico, agora separado); a presença dos elementos exigidos não é comprovada. Os nomes procurados estão no código, não em expected_value.
-  - Classificação mantida até autorização (força informativa provisória, status source_located, desligada).
+  - Presença dos demais elementos da estrutura, como resumo, sumário e folha de rosto, não é comprovada por esta regra.
 
 ### UFMG-EST-002 — Ficha catalográfica em TCC
 
-**O que verifica:** Segundo leitura automatizada ainda não conferida, as Diretrizes exigem ficha catalográfica para teses e dissertações e remetem as monografias às normas de cada curso. Para TCC de graduação, consulte a regra do seu curso; o sistema não marca ausência como erro. Nada disso está confirmado até a conferência literal.
+**O que verifica:** Ficha catalográfica obrigatória para teses e dissertações nas Diretrizes UFMG, capítulo 3 e seção 3.2.2, página impressa 15 e página 16 do PDF. Para monografias, a fonte remete às normas vigentes nos cursos; para TCC de graduação, consulte a regra do seu curso. O sistema não marca ausência como erro sem essa informação.
 
 1. **Validação técnica da implementação:** implementada. Testes: tests/formatting/test_structure_rules.py.
-2. **Localização da fonte (parcial: falta determinar as páginas e a seção):** UFMG — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025; seção não registrada; página impressa: pendente; página do PDF: pendente Nota: Leitura automatizada anterior indicou "página 10" sem distinguir página impressa e do PDF; não conferido por pessoa. Não atribuído a nenhum dos dois campos.
-3. **Conferência literal:** **pendente**: copiar da fonte
-4. **Aprovação humana:** fonte só localizada (leitura automatizada); classificação condicional (provisória, confirmar). Classificação provisória; fonte ainda não conferida por pessoa.
-5. **Autorização para ativação:** desligada; para poder ativar falta: conferência humana (status atual: source_located).
+2. **Localização da fonte (completa):** UFMG — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025; seção 3; página impressa: 10; página do PDF: 11 Nota: Número impresso no topo da página da seção 3. Nota: Página 11 de 35 do PDF oficial.
+3. **Conferência literal:** “Ficha catalográfica (obrigatório para teses e dissertações; monografias deverão seguir normas vigentes nos cursos);” — conferido literalmente
+4. **Aprovação humana:** conteúdo conferido por Camille, agente da Bianca em 2026-12-15; classificação condicional (confirmada). Obrigatória para teses e dissertações nas Diretrizes. Para monografias, a fonte remete às normas vigentes nos cursos, logo para TCC de graduação a exigência é condicional à regra do curso e não pode virar erro nem ausência apontada sem essa informação.
+5. **Autorização para ativação:** desligada; registro completo (ativação depende de autorização e das pendências registradas).
 
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Exceções e observações:** —
-- **Comportamento do motor:** Sempre avisa, sem apontar erro, que a ficha catalográfica de TCC depende da norma do curso. Gravidade: attention; correção: none.
+- **Comportamento do motor:** Não gera ocorrência em todo diagnóstico: aviso permanente como ocorrência poluiria a lista e não provaria nada sobre o documento. A informação fica nos detalhes da versão na tela, e a regra segue desligada até existir informação do curso para decidir. Gravidade: attention; correção: none.
 - **Pendências documentais:**
-  - Conferência literal da página 10 pendente; o número veio de leitura automatizada não conferida e não diz se é a página impressa ou a do PDF.
-  - Leitura automatizada não conferida também cita a seção 3.2.2 (ficha catalográfica como elemento obrigatório para teses e dissertações), outra página a conferir.
-  - Até a conferência, nada do que a regra diz sobre a ficha catalográfica é tratado como confirmado.
+  - Decisão registrada em 2026-12-15: evidência completa, regra desligada de propósito, porque o aviso é permanente e condicional ao curso. Ativar só se o perfil passar a conhecer a regra do curso.
+
+### UFMG-SUM-001 — Sumário correspondente aos títulos
+
+**O que verifica:** Sumário obrigatório, com as seções e subseções na mesma sequência e grafia dos títulos e subtítulos do texto, seguidos do número da folha ou página. A comparação automática ignora maiúsculas e minúsculas, porque a caixa alta pode ser só formatação; campo automático de sumário é critério técnico, não exigência da fonte.
+
+1. **Validação técnica da implementação:** implementada; critérios: correspondencia (normativo, implementado); comparacao_entradas (técnico, implementado); campo_toc (técnico, implementado). Testes: tests/formatting/test_technical_pending.py.
+2. **Localização da fonte (completa):** UFMG — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025; seção 3.2.10; página impressa: 26; página do PDF: 27 Nota: Número impresso no topo da página da seção 3.2.10. Nota: Página 27 de 35 do PDF oficial.
+3. **Conferência literal:** “O sumário é elemento obrigatório que apresenta a enumeração das seções, subseções e demais partes do trabalho. A indicação das seções e subseções no sumário deve seguir a mesma sequência e grafia com que os títulos e subtítulos aparecem no texto, seguidos do respectivo número da folha ou página.” — conferido literalmente
+4. **Aprovação humana:** conteúdo conferido por Camille, agente da Bianca em 2026-12-15; classificação obrigatória (confirmada). A fonte diz elemento obrigatório e deve seguir a mesma sequência e grafia, com número da folha. A comparação automática é o meio técnico de verificar, com ocorrência como sugestão porque título sem estilo e caixa alta por formatação podem gerar divergência aparente.
+5. **Autorização para ativação:** ativa; registro completo.
+
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. Origem não determinada. Pesquisa documental pendente: localizar se a exigência está nas Diretrizes UFMG, em norma ABNT ou em nenhuma das duas.
+- **Exceções e observações:** —
+- **Comportamento do motor:** Compara entradas do sumário com títulos de nível 1 a 3 da parte textual e pós-textual, apontando entrada sem título igual, título sem entrada, sequência diferente e entrada sem número de folha, sempre como sugestão. Sumário digitado sem campo automático é critério técnico separado. Sem sumário identificado, declara não verificável. Gravidade: attention; correção: none.
+- **Pendências documentais:**
+  - Grafia é comparada sem distinguir maiúsculas, porque caixa alta pode ser formatação; diferença só de caixa não é apontada.
+  - Entradas de elementos pré-textuais no sumário podem aparecer como sem título correspondente.
 
 ### UFMG-REF-001 — Apresentação da lista de referências
 
-**O que verifica:** Referências alinhadas à esquerda e com espaçamento simples entre linhas. Esta regra trata só da apresentação da lista; o conteúdo das referências não é verificado nesta versão.
+**O que verifica:** Recomenda-se lista de referências alinhada à esquerda, em ordem alfabética e com espaço simples entre linhas. Esta regra trata só da apresentação da lista; o conteúdo das referências não é verificado nesta versão.
 
 1. **Validação técnica da implementação:** implementada. Testes: tests/references/test_reference_layout.py.
-2. **Localização da fonte (parcial: falta determinar as páginas e a seção):** UFMG — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025; seção não registrada; página impressa: pendente; página do PDF: pendente Nota: Leitura automatizada anterior indicou "página 29" sem distinguir página impressa e do PDF; não conferido por pessoa. Não atribuído a nenhum dos dois campos.
-3. **Conferência literal:** **pendente**: copiar da fonte
-4. **Aprovação humana:** fonte só localizada (leitura automatizada); classificação obrigatória (provisória, confirmar). Classificação provisória; fonte ainda não conferida por pessoa.
-5. **Autorização para ativação:** desligada; para poder ativar falta: conferência humana (status atual: source_located).
+2. **Localização da fonte (completa):** UFMG — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025; seção 3.4.1; página impressa: 29; página do PDF: 30 Nota: Número impresso no topo da página da seção 3.4.1. Nota: Página 30 de 35 do PDF oficial.
+3. **Conferência literal:** “Para a elaboração da lista, recomenda-se que as referências estejam alinhadas à esquerda, elencadas em ordem alfabética e separadas por espaço simples (1,0) entre linhas.” — conferido literalmente
+4. **Aprovação humana:** conteúdo conferido por Camille, agente da Bianca em 2026-12-15; classificação recomendada (confirmada). A fonte diz recomenda-se para alinhamento à esquerda, ordem alfabética e espaço simples. Logo é recomendação, não erro, e a correção não entra no lote de seguras. A existência da lista de referências é obrigatória, mas esta regra trata da apresentação da lista.
+5. **Autorização para ativação:** ativa; registro completo.
 
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Exceções e observações:** O sistema nunca altera o texto de uma referência.
-- **Comportamento do motor:** Nos parágrafos da lista de referências, verifica alinhamento à esquerda e espaço simples; nunca altera o texto das referências. Gravidade: error; correção: safe.
+- **Comportamento do motor:** Nos parágrafos da lista de referências, verifica alinhamento à esquerda, espaço simples e ordem alfabética pela primeira palavra de cada referência. Nunca altera o texto nem reordena a lista. Gravidade: attention; correção: assisted.
 - **Pendências documentais:**
-  - A fonte institucional ("página 29", por leitura automatizada não conferida) ainda não foi conferida. Nenhuma norma ABNT é atribuída a esta regra; a correspondência fica não estabelecida até conferência com trecho e localização.
+  - Ordem alfabética é comparada pela primeira palavra; referências que começam por título ou autor repetido precisam de conferência manual.
 
-## Origem não determinada; dependem de pesquisa documental (2)
+## Origem não determinada; dependem de pesquisa documental (1)
 
 ### UFMG-TIT-004 — Seções primárias em nova página
 
-**O que verifica:** Pista de pesquisa, não verificada: conferir se alguma fonte (Diretrizes UFMG ou norma ABNT) exige que as seções primárias comecem em nova página. As Diretrizes UFMG (seção 2.2, p. 8) não tratam disso. Regra desativada até a fonte ser localizada e conferida.
+**O que verifica:** Hipótese sem fonte localizada: conferir se alguma fonte exige que as seções primárias comecem em nova página. Busca no PDF oficial das Diretrizes UFMG 3. ed. 2025 em 2026-12-15 não encontrou essa exigência, e a seção 2.2 não trata disso. Regra desligada e sem implementação até a fonte ser localizada e conferida.
 
 1. **Validação técnica da implementação:** **não implementada** (bloqueia a ativação). Testes: —.
 2. **Localização da fonte (não localizada):** fonte não determinada — —; seção não registrada; página impressa: pendente; página do PDF: pendente
@@ -431,24 +441,7 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
 - **Exceções e observações:** —
 - **Comportamento do motor:** Hipótese; sem verificação implementada nesta branch. Gravidade: attention; correção: none.
 - **Pendências documentais:**
-  - Leitura automatizada não conferida não encontrou nas Diretrizes UFMG menção ao início das seções primárias em nova página. Origem não determinada.
-
-### UFMG-SUM-001 — Sumário correspondente aos títulos
-
-**O que verifica:** Pista de pesquisa, não verificada: conferir em que fonte estão as exigências para o sumário (apresentação e correspondência com os títulos do texto). Critérios técnicos previstos, separados da exigência: comparar automaticamente entradas e títulos; verificar uso de campo automático de sumário, que não é tratado como exigência sem evidência na fonte. Desativada até implementação e conferência.
-
-1. **Validação técnica da implementação:** implementada; critérios: correspondencia (normativo, não implementado); comparacao_entradas (técnico, implementado); campo_toc (técnico, implementado). Testes: tests/formatting/test_technical_pending.py.
-2. **Localização da fonte (não localizada):** fonte não determinada — —; seção não registrada; página impressa: pendente; página do PDF: pendente
-3. **Conferência literal:** **pendente**: copiar da fonte
-4. **Aprovação humana:** hipótese; fonte não localizada; classificação obrigatória (provisória, confirmar). Classificação provisória; fonte ainda não conferida por pessoa.
-5. **Autorização para ativação:** desligada; para poder ativar falta: conferência humana (status atual: pending_source_verification); camada normativa determinada (normative_layer = undetermined).
-
-- **Camada:** não determinada (pesquisa documental pendente)
-- **Correspondência com norma ABNT:** não estabelecida. Origem não determinada. Pesquisa documental pendente: localizar se a exigência está nas Diretrizes UFMG, em norma ABNT ou em nenhuma das duas.
-- **Exceções e observações:** —
-- **Comportamento do motor:** Só os critérios técnicos estão implementados: compara entradas do sumário com os títulos de nível 1 a 3 (desconsiderando maiúsculas) e aponta sumário digitado sem campo automático, sempre como sugestão. A exigência normativa segue sem fonte conferida; a regra continua bloqueada por origem não determinada. Gravidade: attention; correção: none.
-- **Pendências documentais:**
-  - Localizar a fonte. Leitura automatizada não conferida aponta a seção 3.2.10 das Diretrizes UFMG e uma remissão a norma ABNT; nada disso foi conferido, e nenhuma correspondência ABNT foi registrada.
+  - Busca registrada em 2026-12-15 no PDF oficial de 35 páginas: nenhuma menção a seção primária começar em nova página. Origem não determinada, pode estar em norma de curso ou em nenhuma fonte.
 
 ## Verificações técnicas (rodam hoje, sem força normativa) (1)
 

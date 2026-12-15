@@ -126,4 +126,4 @@ def test_implementation_flags_of_criteria():
     num = {c["id"]: c["implemented"] for c in _rules()["UFMG-NUM-001"]["criteria"]}
     assert num == {"exibicao": True, "posicao": True, "algarismos": True, "campo_automatico": True}
     sum_ = {c["id"]: c["implemented"] for c in _rules()["UFMG-SUM-001"]["criteria"]}
-    assert sum_ == {"correspondencia": False, "comparacao_entradas": True, "campo_toc": True}
+    assert sum_ == {"correspondencia": True, "comparacao_entradas": True, "campo_toc": True}

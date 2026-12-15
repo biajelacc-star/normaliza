@@ -39,7 +39,7 @@ PROBES = {
     "UFMG-TIT-001": "problem", "UFMG-TIT-002": "problem", "UFMG-TIT-003": "problem",
     "UFMG-CIT-001": "problem", "UFMG-CIT-002": "problem",
     "UFMG-NUM-001": "problem", "UFMG-NUM-002": "layout12", "UFMG-EST-001": "no_landmarks", "UFMG-EST-002": "problem",
-    "UFMG-REF-001": "problem",
+    "UFMG-REF-001": "problem", "UFMG-SUM-001": "problem",
 }
 OBLIGATION = re.compile(r"\b(deve|devem|obrigat\w*|exige|exigem|precisa|precisam)\b", re.IGNORECASE)
 
@@ -62,8 +62,7 @@ def results(profile, models):
 
 
 def _implemented(profile):
-    """Implementadas e executáveis na simulação (origem determinada). SUM-001, de origem
-    não determinada, tem os critérios técnicos testados em test_technical_pending.py."""
+    """Implementadas e executáveis na simulação (origem determinada)."""
     return {r["id"]: r for r in profile["rules"] if is_implemented(r) and r["normative_layer"] != "undetermined"}
 
 

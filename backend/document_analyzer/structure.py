@@ -431,12 +431,15 @@ def _classify(paragraphs: list[ParagraphInfo]) -> None:
             p.role = "heading"
 
     intro = next((p.index for p in paragraphs if p.role == "heading" and normalize_title(p.text) in INTRO_KEYS), None)
-    refs = None
-    if intro is not None:
-        refs = next(
-            (p.index for p in paragraphs if p.index > intro and p.role == "heading" and normalize_title(p.text) in REF_KEYS),
-            None,
-        )
+    # Referências delimitam o pós-textual mesmo sem INTRODUÇÃO marcada com
+    # estilo. Antes, título de introdução sem estilo fazia a lista de
+    # referências cair na região textual: REF-001 não avaliava e regras do
+    # corpo apontavam as referências como parágrafo comum.
+    refs = next(
+        (p.index for p in paragraphs
+         if (intro is None or p.index > intro) and p.role == "heading" and normalize_title(p.text) in REF_KEYS),
+        None,
+    )
     first_h1 = next((p.index for p in paragraphs if p.role == "heading" and p.heading_level == 1), None)
     textual_start = intro if intro is not None else (first_h1 if first_h1 is not None else 0)
 

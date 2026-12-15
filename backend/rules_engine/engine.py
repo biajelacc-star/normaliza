@@ -28,6 +28,16 @@ def source_label(src: dict) -> str:
     return "; ".join(parts) or "fonte ainda não localizada"
 
 
+def public_source(src: dict) -> dict:
+    """Fonte para API, tela e relatório, sem o trecho literal.
+
+    O trecho literal fica só na evidência interna (arquivos de regra e
+    documentação de conferência), porque a licença das Diretrizes proíbe uso
+    comercial. Para o usuário vão a descrição parafraseada da regra e a
+    referência a seção e página."""
+    return {k: v for k, v in src.items() if k not in ("excerpt", "excerpt_verified")}
+
+
 PAGE_KIND = {"page_printed": "página impressa", "page_pdf": "página do PDF"}
 
 
@@ -100,6 +110,9 @@ def diagnose(model: DocumentModel, profile: dict) -> dict:
                 reason = "Conteúdo conferido por pessoa, mas o registro está incompleto: falta " + "; ".join(gaps) + "."
             elif validation_status == "auxiliary_check" and gaps:
                 reason = "Bloqueada: " + "; ".join(gaps) + "."
+            elif validation_status == "human_verified" and not gaps:
+                reason = ("Evidência completa e conferida, mas a regra segue desligada por decisão registrada "
+                          "(divergência, alcance ou aviso que não vira ocorrência). Não aplicada.")
             else:
                 reason = "Regra desativada ou sem validação suficiente; não aplicada."
             rule_results.append({**base, "status": "disabled", "implemented": True, "reason": reason})
@@ -135,7 +148,7 @@ def diagnose(model: DocumentModel, profile: dict) -> dict:
                 "detected_value": r["detected"],
                 "expected_value": r["expected"],
                 "explanation": r["explanation"],
-                "source": rule["source"],
+                "source": public_source(rule["source"]),
                 "source_label": source_label(rule["source"]),
                 "validation_status": rule["validation"]["status"],
                 "suggested_action": r["suggested_action"],
@@ -149,7 +162,7 @@ def diagnose(model: DocumentModel, profile: dict) -> dict:
                 "criterion_kind": criterion["kind"] if criterion else None,
                 "normative_layer": rule.get("normative_layer", "undetermined"),
                 "abnt_label": abnt_label(rule),
-                "source_excerpt": rule["source"].get("excerpt"),
+                "rule_description": rule.get("description"),
                 "engine_behavior": rule.get("engine_behavior"),
                 "unverifiable": bool(r.get("unverifiable")),
                 "status": "pending",
@@ -183,9 +196,9 @@ def diagnose(model: DocumentModel, profile: dict) -> dict:
     if summary["rules_disabled"]:
         notices.append({
             "kind": "verification",
-            "text": f"{summary['rules_disabled']} regra(s) não foram aplicadas: aguardam conferência humana da fonte"
-                    + (f" ou, em {summary['rules_not_implemented']}, a implementação da verificação" if summary["rules_not_implemented"] else "")
-                    + ". "
+            "text": f"{summary['rules_disabled']} regra(s) não foram aplicadas, por conferência, decisão ou implementação pendente"
+                    + (f" (em {summary['rules_not_implemented']}, falta implementar a verificação)" if summary["rules_not_implemented"] else "")
+                    + ". O motivo de cada uma está na lista de verificações. "
                     "A ausência de ocorrências nessas regras não significa conformidade.",
         })
     return {

@@ -22,15 +22,27 @@
     "rules/institutions/ufmg/tcc_graduacao/referencias.json"
   ],
   "layers": [
-    {"layer": "abnt", "description": "Normas nacionais ABNT (edições conferidas em 08/12/2026: NBR 14724:2024 versão corrigida 2025, NBR 10520:2023, NBR 6023:2025, NBR 6024:2012, NBR 6027:2012, NBR 6028:2021)."},
-    {"layer": "institution", "description": "Diretrizes para normalização de trabalhos acadêmicos da UFMG, 3. ed., 2025."},
-    {"layer": "course", "description": "Não informado. Requisitos dependentes de curso são sinalizados como Atenção."},
-    {"layer": "assignment", "description": "Sem instruções de professor cadastradas."}
+    {
+      "layer": "abnt",
+      "description": "Normas nacionais ABNT (edições conferidas em 08/12/2026: NBR 14724:2024 versão corrigida 2025, NBR 10520:2023, NBR 6023:2025, NBR 6024:2012, NBR 6027:2012, NBR 6028:2021)."
+    },
+    {
+      "layer": "institution",
+      "description": "Diretrizes para normalização de trabalhos acadêmicos da UFMG, 3. ed., 2025."
+    },
+    {
+      "layer": "course",
+      "description": "Não informado. Requisitos dependentes de curso são sinalizados como Atenção."
+    },
+    {
+      "layer": "assignment",
+      "description": "Sem instruções de professor cadastradas."
+    }
   ],
   "scope_notice": "Este perfil aplica as Diretrizes gerais da UFMG. A correspondência de cada regra com normas ABNT ainda não foi conferida e não é presumida. O perfil não inclui exigências do seu curso, da sua unidade nem do seu orientador, que podem ser diferentes ou adicionais. Confirme essas exigências antes de entregar.",
   "notes": [
-    "Curso e unidade não informados: o perfil aplica apenas regras gerais com fonte localizada.",
-    "Ficha catalográfica não é presumida obrigatória para TCC de graduação. Leitura automatizada das Diretrizes UFMG, ainda não conferida, indica que monografias seguem as normas de cada curso.",
-    "Regras com validation.status = pending_source_verification permanecem desativadas."
+    "Curso e unidade não informados: o perfil aplica apenas regras gerais com fonte conferida.",
+    "Ficha catalográfica: obrigatória para teses e dissertações nas Diretrizes UFMG conferidas; para monografias e TCC, segue a norma do curso, por isso não vira ocorrência sem essa informação.",
+    "TIT-001 e TIT-002 têm evidência completa e seguem desligadas pela divergência entre texto e modelos e pelo alcance pendente. TIT-004 segue sem fonte localizada e sem implementação."
   ]
 }

@@ -49,9 +49,13 @@ async def privacy_headers(request: Request, call_next):
     for k, v in PRIVACY_HEADERS.items():
         response.headers.setdefault(k, v)
     return response
+# Padrão local: localhost e 127.0.0.1 são origens diferentes para o navegador.
+# Em produção, NORMALIZA_CORS define as origens e continua mandando; nada de
+# CORS aberto por padrão.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=os.environ.get("NORMALIZA_CORS", "http://localhost:3000").split(","),
+    allow_origins=[o.strip() for o in os.environ.get(
+        "NORMALIZA_CORS", "http://localhost:3000,http://127.0.0.1:3000").split(",") if o.strip()],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -115,7 +119,19 @@ def profile_rules(profile_id: str):
         p = load_profile(profile_id)
     except RuleConfigError as exc:
         raise HTTPException(404, str(exc))
-    return {k: v for k, v in p.items() if k != "rule_files"}
+    # Sem trecho literal das Diretrizes na API: a evidência interna fica nos
+    # arquivos de regra e na documentação de conferência. Para o usuário vão
+    # descrição parafraseada, seção e página.
+    rules = []
+    for r in p["rules"]:
+        rule = {k: v for k, v in r.items() if k not in ("rule_file", "category")}
+        rule["source"] = {k: v for k, v in r["source"].items() if k not in ("excerpt", "excerpt_verified")}
+        basis = dict(r.get("abnt_basis") or {})
+        basis.pop("excerpt", None)
+        basis.pop("excerpt_verified", None)
+        rule["abnt_basis"] = basis
+        rules.append(rule)
+    return {**{k: v for k, v in p.items() if k not in ("rule_files", "rules")}, "rules": rules}
 
 
 @app.post("/api/documents", dependencies=[Depends(rate_limited)])

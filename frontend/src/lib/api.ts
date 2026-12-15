@@ -1,4 +1,8 @@
-export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+// Sem NEXT_PUBLIC_API_URL, a API acompanha o host da página: abrir em
+// 127.0.0.1:3000 chama 127.0.0.1:8000, e localhost chama localhost.
+export const API_URL =
+  process.env.NEXT_PUBLIC_API_URL ??
+  (typeof window !== "undefined" ? `http://${window.location.hostname}:8000` : "http://localhost:8000");
 
 export type Severity = "critical" | "error" | "attention" | "suggestion";
 
@@ -41,7 +45,7 @@ export interface Finding {
   abnt_label?: string;
   criterion?: string | null;
   criterion_kind?: "normative" | "technical" | null;
-  source_excerpt?: string | null;
+  rule_description?: string | null;
   engine_behavior?: string | null;
   unverifiable: boolean;
 }

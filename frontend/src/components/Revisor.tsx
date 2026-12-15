@@ -47,7 +47,7 @@ function locationText(f: Finding) {
   if (l.sections) return `Seção ${l.sections.join(", ")}`;
   if (l.paragraphs) return `${l.paragraphs.length} parágrafo${l.paragraphs.length > 1 ? "s" : ""}`;
   if (l.footnotes) return `${l.footnotes.length} nota(s) de rodapé`;
-  if (l.headers) return "Cabeçalho";
+  if (l.headers) return "Cabeçalho ou rodapé";
   return "Documento";
 }
 
@@ -86,7 +86,7 @@ export default function Revisor() {
 
   const findings = useMemo(() => result?.diagnosis.findings ?? [], [result]);
   const categories = useMemo(() => Array.from(new Set(findings.map((f) => f.category_label))), [findings]);
-  const visible = findings.filter(
+  const visible = [...findings].sort((a, b) => Number(a.unverifiable) - Number(b.unverifiable)).filter(
     (f) =>
       (filterSev === "all" || f.severity === filterSev) &&
       (filterCat === "all" || f.category_label === filterCat) &&
@@ -368,7 +368,7 @@ function Summary({ result }: { result: AnalysisResult }) {
     ["Erros", s.findings_by_severity.error],
     ["Atenções", s.findings_by_severity.attention],
     ["Regras avaliadas", s.rules_evaluated],
-    ["Aguardam conferência", s.rules_disabled],
+    ["Não aplicadas", s.rules_disabled],
   ];
   return (
     <div>
@@ -408,7 +408,7 @@ function VersionNotice({ detail, retention }: { detail: ProfileDetail | null; re
           <p className="text-muted">
             <strong className="text-ink">{normativeActive.length} regras das Diretrizes UFMG conferidas e ativas</strong>
             {technical.length ? `, mais ${technical.length} verificação técnica` : ""}.{" "}
-            {pending.length} regras ainda aguardam conferência da fonte e não são aplicadas, então ausência de ocorrência nelas não significa conformidade.
+            {pending.length} regras não são aplicadas, por conferência, decisão ou implementação pendente, então ausência de ocorrência nelas não significa conformidade.
             O NORMALIZA não garante aprovação acadêmica.
           </p>
           <details className="mt-3">
@@ -416,7 +416,8 @@ function VersionNotice({ detail, retention }: { detail: ProfileDetail | null; re
             <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
               <li>Regras normativas ativas: {normativeActive.map((r) => r.id).join(", ") || "nenhuma ainda"}.</li>
               <li>Verificações técnicas ativas (não normativas): {technical.map((r) => r.title.toLowerCase()).join("; ") || "nenhuma"}.</li>
-              <li>{pending.length} regra(s) cadastrada(s) aguardam conferência da fonte e não são aplicadas; o diagnóstico lista cada uma com o motivo.</li>
+              <li>{pending.length} regra(s) cadastrada(s) não são aplicadas, por conferência, decisão ou implementação pendente; o diagnóstico lista cada uma com o motivo.</li>
+              <li>Ficha catalográfica: obrigatória para teses e dissertações nas Diretrizes UFMG; para monografia e TCC, vale a norma do curso. Confirme com o colegiado ou a biblioteca da unidade, porque o sistema não aponta ausência sem essa informação.</li>
               <li>Exigem conferência manual: a página em que a numeração começa a aparecer e o número de linhas das citações.</li>
               <li>Não avaliados (preservados na cópia): caixas de texto, formatação interna de tabelas, equações, SmartArt, gráficos, objetos incorporados, notas de fim e alterações controladas.</li>
               {retention ? <li>Seu arquivo e as cópias são apagados automaticamente em {retention} h; você pode excluir antes.</li> : null}
@@ -479,7 +480,7 @@ function FindingDetail({ f, choice, onChoose }: { f: Finding; choice?: string; o
       <h2 className="mt-2 font-serif text-2xl">{f.rule_title}</h2>
       <dl className="mt-5 space-y-3 text-sm">
         <div className="rounded border border-rule bg-surface px-4 py-3">
-          <dt className="text-xs font-semibold uppercase tracking-wider text-muted">O que está errado</dt>
+          <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{f.unverifiable ? "Conferência manual" : "O que está errado"}</dt>
           <dd className="mt-1"><strong>{f.detected_value}</strong> <span className="text-muted">em {locationText(f).toLowerCase()}</span></dd>
           <dd className="mt-1 text-muted">{f.explanation}</dd>
         </div>
@@ -522,7 +523,7 @@ function FindingDetail({ f, choice, onChoose }: { f: Finding; choice?: string; o
         <dl className="mt-3 grid grid-cols-[110px_1fr] gap-x-4 gap-y-2">
           <dt className="text-muted">Confiança</dt><dd>{CONFIDENCE[f.confidence] ?? f.confidence}</dd>
           <dt className="text-muted">Fonte</dt><dd>{f.source_label}<span className="block text-xs text-muted">{VALIDATION[f.validation_status] ?? f.validation_status}</span></dd>
-          {f.source_excerpt && (<><dt className="text-muted">Trecho</dt><dd className="font-serif italic">“{f.source_excerpt}”</dd></>)}
+          {f.rule_description && (<><dt className="text-muted">Resumo</dt><dd>{f.rule_description}</dd></>)}
           {f.engine_behavior && (<><dt className="text-muted">Verificação</dt><dd className="text-xs text-muted">{f.engine_behavior}</dd></>)}
           {f.scope_label && (<><dt className="text-muted">Abrangência</dt><dd>{f.scope_label}<span className="block text-xs text-muted">Exigência {f.normative_force_label}</span>{f.abnt_label && <span className="block text-xs text-muted">Norma ABNT: {f.abnt_label}</span>}</dd></>)}
         </dl>

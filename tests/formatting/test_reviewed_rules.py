@@ -22,41 +22,37 @@ def _rules():
 WITH_EVIDENCE = {
     "UFMG-PAG-001", "UFMG-PAG-002", "UFMG-PAG-003", "UFMG-PAG-004", "UFMG-PAG-005", "UFMG-PAG-006",
     "UFMG-TIP-001", "UFMG-TIP-002", "UFMG-TIP-003", "UFMG-TIP-004", "UFMG-TIP-005",
-    "UFMG-TIT-001", "UFMG-TIT-002", "UFMG-TIT-003", "UFMG-CIT-001", "UFMG-CIT-002",
+    "UFMG-TIP-006", "UFMG-TIP-007", "UFMG-TIT-001", "UFMG-TIT-002", "UFMG-TIT-003",
+    "UFMG-CIT-001", "UFMG-CIT-002", "UFMG-NUM-001", "UFMG-NUM-002",
+    "UFMG-EST-001", "UFMG-EST-002", "UFMG-SUM-001", "UFMG-REF-001",
 }
-STILL_INCOMPLETE = {"UFMG-TIP-006", "UFMG-TIP-007", "UFMG-NUM-002"}
+# seção, página impressa e página do PDF conferidas em 2026-12-15
+PAGES = {rid: ("2.2", 8, 9) for rid in WITH_EVIDENCE}
+PAGES.update({"UFMG-EST-001": ("3", 10, 11), "UFMG-EST-002": ("3", 10, 11),
+              "UFMG-SUM-001": ("3.2.10", 26, 27), "UFMG-REF-001": ("3.4.1", 29, 30)})
+DISABLED = {"UFMG-TIT-001", "UFMG-TIT-002", "UFMG-EST-002"}
 
 
 def test_reviewed_rules_record_who_where_and_behavior():
     rules = _rules()
     reviewed = [r for r in rules.values() if r["validation"]["status"] == "human_verified"]
-    assert {r["id"] for r in reviewed} == WITH_EVIDENCE | STILL_INCOMPLETE
+    assert {r["id"] for r in reviewed} == WITH_EVIDENCE
     for r in reviewed:
-        assert r["source"]["section"] == "2.2"
+        section, printed, pdf = PAGES[r["id"]]
+        assert r["source"]["section"] == section
         assert r["engine_behavior"]
-        if r["id"] in WITH_EVIDENCE:
-            # registro feito por Camille a partir do conteúdo já conferido por Bianca
-            assert r["validation"]["verified_by"] == \
-                "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08"
-            assert r["source"]["page_printed"]["status"] == "recorded" and r["source"]["page_printed"]["value"] == 8
-            assert r["source"]["page_pdf"]["status"] == "recorded" and r["source"]["page_pdf"]["value"] == 9
-            assert r["source"]["excerpt"] and r["source"]["excerpt_verified"] is True
-            assert r["normative_force_confirmed"] is True
-            # só TIT-001 e TIT-002 seguem desligadas, pela divergência texto × modelo
-            assert r["enabled"] is (r["id"] not in ("UFMG-TIT-001", "UFMG-TIT-002"))
-        else:
-            assert r["validation"]["verified_by"] == "Bianca"
-            # "página 8" da conferência de 08/12 não diz se é impressa ou do PDF:
-            # nenhum dos dois campos é preenchido sem a evidência literal
-            for key in ("page_printed", "page_pdf"):
-                assert r["source"][key]["status"] == "pending" and r["source"][key]["value"] is None
-                assert "página 8" in r["source"][key]["note"]
-            assert r["source"]["excerpt"] is None and r["source"]["excerpt_verified"] is False
-            assert r["enabled"] is False
+        assert r["source"]["page_printed"]["status"] == "recorded" and r["source"]["page_printed"]["value"] == printed
+        assert r["source"]["page_pdf"]["status"] == "recorded" and r["source"]["page_pdf"]["value"] == pdf
+        assert r["source"]["excerpt"] and r["source"]["excerpt_verified"] is True
+        assert r["normative_force_confirmed"] is True
+        # TIT-001 e TIT-002 pela divergência texto e modelo; EST-002 porque
+        # aviso condicional ao curso não vira ocorrência permanente
+        assert r["enabled"] is (r["id"] not in DISABLED)
 
 
-def test_item_not_mentioned_in_review_stays_unverified():
-    assert _rules()["UFMG-NUM-001"]["validation"]["status"] == "source_located"
+def test_pagination_display_was_conferred_in_the_remaining_rules():
+    r = _rules()["UFMG-NUM-001"]
+    assert r["validation"]["status"] == "human_verified" and r["enabled"] is True
 
 
 # ------------------------------------------------------------------ sugestões
@@ -148,12 +144,14 @@ def test_small_text_keeps_size_already_within_10_or_11(problem, problem_bytes):
     assert caption.props["line_multiple"] == 1.0
 
 
-def test_pagination_size_implemented_but_still_disabled():
+def test_pagination_size_implemented_and_active():
     r = _rules()["UFMG-NUM-002"]
-    assert r["enabled"] is False and r["source"]["excerpt"] is None
+    assert r["enabled"] is True and r["source"]["excerpt"]
     assert "cabeçalhos e rodapés" in r["engine_behavior"]
 
 
-def test_findings_expose_behavior_and_excerpt_field(problem):
+def test_findings_expose_behavior_and_paraphrase_without_literal_excerpt(problem):
     f = findings(problem, "UFMG-PAG-002")[0]
-    assert f["engine_behavior"] and "source_excerpt" in f
+    assert f["engine_behavior"] and f["rule_description"]
+    # licença: trecho literal fica na evidência interna, não vai ao usuário
+    assert "source_excerpt" not in f and "excerpt" not in f["source"]

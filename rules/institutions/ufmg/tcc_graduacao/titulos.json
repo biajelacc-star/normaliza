@@ -94,10 +94,9 @@
       },
       "enabled": false,
       "open_questions": [
-        "Alcance (pendência 5): a fonte, em leitura automatizada não conferida, descreve o formato das seções primárias (caixa alta, negrito, sem recuo) e não diz se ele vale para títulos sem indicativo numérico (ex.: REFERÊNCIAS, APÊNDICE, ANEXO, RESUMO, SUMÁRIO).",
-        "Comportamento atual a decidir: a regra avalia títulos de nível 1 das partes textual e pós-textual. Na pós-textual, os títulos costumam ser não numerados, o que pode estender a regra além do que a fonte diz. A regra fica bloqueada até a conferência; o alcance não foi alterado.",
-        "Copiar o trecho literal da seção 2.2 e registrar página impressa e página do PDF.",
-        "Divergência registrada por Bianca em 08/12/2026: o texto das Diretrizes e a representação gráfica (modelos) não coincidem quanto aos títulos. A divergência fica preservada; nenhuma solução normativa foi adotada, e a regra segue bloqueada até a conferência."
+        "Alcance (pendência 5): a fonte, conferida na seção 2.2 em 2026-12-15, descreve o formato das seções primárias (caixa alta, negrito, sem recuo) e não diz se ele vale para títulos sem indicativo numérico (ex.: REFERÊNCIAS, APÊNDICE, ANEXO, RESUMO, SUMÁRIO).",
+        "Comportamento atual a decidir: a regra avalia títulos de nível 1 das partes textual e pós-textual. Na pós-textual, os títulos costumam ser não numerados, o que pode estender a regra além do que a fonte diz. A regra segue desligada até a decisão de alcance e da divergência; o alcance não foi alterado.",
+        "Divergência registrada por Bianca em 08/12/2026: o texto das Diretrizes e a representação gráfica (modelos) não coincidem quanto aos títulos. A divergência fica preservada; nenhuma solução normativa foi adotada, e a regra segue desligada até a decisão."
       ],
       "false_positive_risks": [
         "Alcance em aberto: títulos pós-textuais sem indicativo numérico (REFERÊNCIAS, APÊNDICE) são avaliados hoje.",
@@ -197,7 +196,7 @@
       },
       "enabled": false,
       "open_questions": [
-        "Divergência registrada por Bianca em 08/12/2026: o texto das Diretrizes e a representação gráfica (modelos) não coincidem quanto aos títulos. A divergência fica preservada; nenhuma solução normativa foi adotada, e a regra segue bloqueada até a conferência."
+        "Divergência registrada por Bianca em 08/12/2026: o texto das Diretrizes e a representação gráfica (modelos) não coincidem quanto aos títulos. A divergência fica preservada; nenhuma solução normativa foi adotada, e a regra segue desligada até a decisão."
       ],
       "false_positive_risks": [
         "Modelos de curso que pedem negrito nos títulos secundários serão apontados.",
@@ -307,7 +306,7 @@
       "normative_force_basis": "Classificação provisória; fonte ainda não conferida por pessoa.",
       "normative_layer": "undetermined",
       "title": "Seções primárias em nova página",
-      "description": "Pista de pesquisa, não verificada: conferir se alguma fonte (Diretrizes UFMG ou norma ABNT) exige que as seções primárias comecem em nova página. As Diretrizes UFMG (seção 2.2, p. 8) não tratam disso. Regra desativada até a fonte ser localizada e conferida.",
+      "description": "Hipótese sem fonte localizada: conferir se alguma fonte exige que as seções primárias comecem em nova página. Busca no PDF oficial das Diretrizes UFMG 3. ed. 2025 em 2026-12-15 não encontrou essa exigência, e a seção 2.2 não trata disso. Regra desligada e sem implementação até a fonte ser localizada e conferida.",
       "check": "title.primary_new_page",
       "expected_value": {
         "page_break_before": true
@@ -372,8 +371,12 @@
       },
       "enabled": false,
       "open_questions": [
-        "Leitura automatizada não conferida não encontrou nas Diretrizes UFMG menção ao início das seções primárias em nova página. Origem não determinada."
-      ]
+        "Busca registrada em 2026-12-15 no PDF oficial de 35 páginas: nenhuma menção a seção primária começar em nova página. Origem não determinada, pode estar em norma de curso ou em nenhuma fonte."
+      ],
+      "false_positive_risks": [
+        "Sem fonte, qualquer ocorrência seria invenção normativa."
+      ],
+      "correction_scope": "Nenhuma: sem fonte localizada e sem verificação implementada."
     }
   ]
 }

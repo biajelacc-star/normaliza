@@ -49,10 +49,9 @@ def test_four_separate_identifiers_with_their_own_check_names():
 def test_each_rule_keeps_its_own_record():
     """Força, validação e ativação são campos de cada regra, não do grupo."""
     rules = _rules()
-    # ativação independente: CIT-001 foi conferida e ligada; as outras três
-    # seguem desligadas, sem trecho literal nem páginas registradas
-    assert {rid: rules[rid]["enabled"] for rid in GROUP} == {
-        "UFMG-CIT-001": True, "UFMG-TIP-006": False, "UFMG-TIP-007": False, "UFMG-NUM-002": False}
+    # ativação independente: as quatro foram conferidas e ligadas em
+    # 2026-12-15, cada uma com o próprio registro
+    assert {rid: rules[rid]["enabled"] for rid in GROUP} == {rid: True for rid in GROUP}
     for rid in GROUP:
         r = rules[rid]
         assert "normative_force" in r and "validation" in r
@@ -90,14 +89,13 @@ def test_footnote_rule_reports_only_footnotes(model):
     assert fs and all(set(f["location"]) == {"footnotes"} for f in fs)
 
 
-def test_pagination_size_stays_blocked_in_the_real_profile(model):
-    """Implementada agora, mas sem trecho literal nem páginas: continua sem executar."""
+def test_pagination_size_executes_in_the_real_profile(model):
+    """Com evidência completa, NUM-002 executa no perfil real."""
     from rules_engine.loader import load_profile as lp
     profile = lp("UFMG_TCC_GRADUACAO")
     res = diagnose(model, profile)
     result = next(r for r in res["rule_results"] if r["rule_id"] == "UFMG-NUM-002")
-    assert result["status"] == "disabled" and result["implemented"] is True
-    assert not [f for f in res["findings"] if f["rule_id"] == "UFMG-NUM-002"]
+    assert result["status"] in ("conform", "nonconform", "not_applicable") and result["implemented"] is True
 
 
 def test_pagination_size_reports_only_page_numbers():

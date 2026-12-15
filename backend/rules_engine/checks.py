@@ -14,6 +14,7 @@ Ocorrência bruta:
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections import defaultdict
 from typing import Callable
 
@@ -466,8 +467,11 @@ def check_small_text(rule, model):
 def check_long_quote_indent(rule, model):
     """Recomendação: recuo de 4 cm à esquerda nas citações longas."""
     exp = rule["expected_value"]
+    targets = _targets(model, rule)
+    if not targets:
+        return [{"not_applicable": True}]
     pairs = []
-    for p in _targets(model, rule):
+    for p in targets:
         left = _cm(p.props["left_indent_twips"])
         if abs(left - exp["left_indent_cm"]) > exp["tolerance_cm"]:
             pairs.append((p, f"recuo {_fmt(left)} cm"))
@@ -506,6 +510,7 @@ def check_page_field(rule, model):
             "explanation": "O número de página está no rodapé, não na posição prevista.",
             "suggested_action": "Mover o número de página para o cabeçalho, alinhado à direita.",
             "fix": None,
+            "severity": "error",
         })
     elif not with_field and not fixed:
         out.append({
@@ -516,6 +521,7 @@ def check_page_field(rule, model):
             "explanation": "Não foi encontrado número de página nos cabeçalhos.",
             "suggested_action": "Inserir o número de página no cabeçalho a partir da Introdução, usando quebras de seção.",
             "fix": None,
+            "severity": "error",
         })
     misaligned = [h for h in with_field if h.page_field_alignment != alignment]
     if misaligned:
@@ -527,6 +533,7 @@ def check_page_field(rule, model):
             "explanation": "O número de página não está na posição prevista.",
             "suggested_action": "Alinhar o número de página à direita no cabeçalho.",
             "fix": None,
+            "severity": "error",
         })
     textual_sections = {p.section_index for p in model.paragraphs if p.region in ("textual", "posttextual")}
     numbered = [h for h in model.headers + model.footers if h.has_page_field]
@@ -544,6 +551,7 @@ def check_page_field(rule, model):
             "explanation": "Nas seções da parte textual ou pós-textual, o número de página não está em algarismos arábicos.",
             "suggested_action": "No Word, em Formatar números de página, escolher 1, 2, 3 para essas seções.",
             "fix": None,
+            "severity": "error",
         })
     if fixed:
         out.append({
@@ -557,7 +565,11 @@ def check_page_field(rule, model):
             "fix": None,
             "severity": "suggestion",
         })
-    out.append({
+    # Só pede conferência manual da página inicial quando há número no
+    # cabeçalho. Sem número, ou só no rodapé, já existe ocorrência concreta;
+    # somar a não verificável duplicava o aviso em todo diagnóstico.
+    if with_field:
+        out.append({
         "criterion": "exibicao",
         "detected": "não verificável sem renderização",
         "expected": "contagem desde a folha de rosto; número visível a partir da Introdução",
@@ -567,7 +579,7 @@ def check_page_field(rule, model):
         "fix": None,
         "severity": "attention",
         "unverifiable": True,
-    })
+        })
     return out
 
 
@@ -605,11 +617,11 @@ def _same_title(a: str, b: str) -> bool:
 
 
 def check_toc(rule, model):
-    """SUM-001, só os critérios técnicos (a exigência normativa segue sem fonte conferida).
+    """SUM-001: correspondência do sumário com os títulos (seção 3.2.10).
 
-    campo_toc: sumário identificado sem campo automático (sugestão técnica).
-    comparacao_entradas: entradas sem título correspondente e títulos ausentes do
-    sumário, ignorando maiúsculas/minúsculas (a caixa alta pode ser formatação)."""
+    A comparação automática é o meio técnico de verificar sequência e grafia,
+    ignorando maiúsculas/minúsculas porque a caixa alta pode ser só formatação.
+    campo_toc continua critério técnico, sem evidência de exigência na fonte."""
     exp = rule["expected_value"]
     levels = set(exp["heading_levels"])
     entries = [p for p in model.paragraphs if p.role == "toc" and _toc_entry_title(p.text)]
@@ -650,7 +662,7 @@ def check_toc(rule, model):
             "detected": f"{len(orphan)} entrada(s) do sumário sem título igual no texto",
             "expected": "entradas com a mesma sequência e grafia dos títulos",
             "locations": {"paragraphs": [_ploc(p) for p in orphan]},
-            "explanation": "Comparação técnica: a entrada não coincide com nenhum título do texto (desconsiderando maiúsculas). "
+            "explanation": "A entrada não coincide com nenhum título do texto (desconsiderando maiúsculas), e a fonte pede a mesma sequência e grafia dos títulos. "
                            "Pode ser sumário desatualizado ou título reescrito.",
             "suggested_action": "Conferir a grafia do título no texto e no sumário; se o sumário é automático, atualizá-lo.",
             "fix": None,
@@ -662,11 +674,40 @@ def check_toc(rule, model):
             "detected": f"{len(missing)} título(s) do texto sem entrada no sumário",
             "expected": "títulos de nível " + ", ".join(map(str, sorted(levels))) + " presentes no sumário",
             "locations": {"paragraphs": [_ploc(p) for p in missing]},
-            "explanation": "Comparação técnica: o título aparece no texto, mas não no sumário.",
+            "explanation": "O título aparece no texto, mas não no sumário, que deve apresentar as seções e subseções do trabalho.",
             "suggested_action": "Atualizar o sumário ou conferir se o título usa estilo de título.",
             "fix": None,
             "severity": "suggestion",
         })
+    if entries:
+        matched = []
+        for title in titles:
+            idx = next((i for i, h in enumerate(headings) if _same_title(title, h.text)), None)
+            if idx is not None:
+                matched.append(idx)
+        if matched != sorted(matched):
+            out.append({
+                "criterion": "comparacao_entradas",
+                "detected": "entradas do sumário fora da sequência dos títulos no texto",
+                "expected": "entradas na mesma sequência dos títulos",
+                "locations": {"paragraphs": [_ploc(p) for p in entries]},
+                "explanation": "A ordem das entradas que têm título correspondente difere da ordem dos títulos no texto.",
+                "suggested_action": "Atualizar o sumário ou conferir a ordem das entradas digitadas.",
+                "fix": None,
+                "severity": "suggestion",
+            })
+        sem_numero = [p for p in entries if not re.search(r"\d+\s*$", p.text.strip())]
+        if sem_numero:
+            out.append({
+                "criterion": "comparacao_entradas",
+                "detected": f"{len(sem_numero)} entrada(s) do sumário sem número de folha",
+                "expected": "cada entrada seguida do número da folha ou página",
+                "locations": {"paragraphs": [_ploc(p) for p in sem_numero]},
+                "explanation": "A fonte pede o número da folha ou página depois de cada título no sumário.",
+                "suggested_action": "Atualizar o sumário automático ou completar o número das entradas digitadas.",
+                "fix": None,
+                "severity": "suggestion",
+            })
     return out
 
 
@@ -695,8 +736,9 @@ def check_catalog_card(rule, model):
         "detected": "requisito dependente do curso",
         "expected": "consultar a regra do curso",
         "locations": {"document": True},
-        "explanation": "Segundo leitura automatizada das Diretrizes UFMG, ainda não conferida por pessoa, a ficha catalográfica é exigida "
-                       "para teses e dissertações e, nas monografias, segue as normas de cada curso. Nada disso está confirmado.",
+        "explanation": "Nas Diretrizes UFMG conferidas (capítulo 3 e seção 3.2.2), a ficha catalográfica é obrigatória para teses e "
+                       "dissertações e, nas monografias, segue as normas vigentes nos cursos. Sem a regra do curso, o sistema não "
+                       "aponta ausência como erro.",
         "suggested_action": "Confirmar com o colegiado ou a biblioteca da sua unidade se o TCC precisa de ficha catalográfica.",
         "fix": None,
         "unverifiable": True,
@@ -704,10 +746,30 @@ def check_catalog_card(rule, model):
 
 
 # --------------------------------------------------------------- referências
+def _ref_key(text: str) -> str:
+    """Primeira palavra da referência, sem acento, para comparar ordem alfabética."""
+    first = re.split(r"[,.;:\s]", text.strip(), maxsplit=1)[0]
+    plain = unicodedata.normalize("NFKD", first)
+    return "".join(c for c in plain if not unicodedata.combining(c)).casefold()
+
+
 def check_references_layout(rule, model):
     targets = _targets(model, rule)
     if not targets:
         return [{"not_applicable": True}]
+    out = []
+    keys = [_ref_key(p.text) for p in targets]
+    fora = [targets[i] for i in range(1, len(keys)) if keys[i] and keys[i - 1] and keys[i] < keys[i - 1]]
+    if fora:
+        out.append({
+            "detected": "referências fora de ordem alfabética",
+            "expected": "ordem alfabética (recomendação)",
+            "locations": {"paragraphs": [_ploc(p) for p in fora]},
+            "explanation": "A lista não segue a ordem alfabética recomendada nas Diretrizes. A comparação usa a primeira "
+                           "palavra de cada referência, então confira entradas que começam por título ou autor repetido.",
+            "suggested_action": "Se quiser seguir a recomendação, reordenar a lista manualmente. O sistema não reordena referências.",
+            "fix": None,
+        })
     pairs = []
     for p in targets:
         issues = []
@@ -718,17 +780,18 @@ def check_references_layout(rule, model):
             issues.append("entrelinha " + _line_label(p.props))
         if issues:
             pairs.append((p, "; ".join(issues)))
-    return [
+    out += [
         {
             "detected": det,
-            "expected": "alinhadas à esquerda, espaçamento simples",
+            "expected": "alinhadas à esquerda, espaçamento simples (recomendação)",
             "locations": {"paragraphs": [_ploc(p) for p in ps]},
-            "explanation": "A apresentação da lista de referências difere das Diretrizes.",
-            "suggested_action": "Alinhar à esquerda e aplicar espaçamento simples (o texto das referências não é alterado).",
+            "explanation": "A apresentação da lista de referências difere da recomendação das Diretrizes." + _force_note(rule),
+            "suggested_action": _suggest(rule, "Alinhar à esquerda e aplicar espaçamento simples (o texto das referências não é alterado)."),
             "fix": {"action": "format_reference", "params": {"paragraphs": [p.index for p in ps]}},
         }
         for det, ps in _group(pairs).items()
     ]
+    return out
 
 
 CHECKS: dict[str, Callable] = {

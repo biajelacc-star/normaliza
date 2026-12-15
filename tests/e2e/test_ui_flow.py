@@ -2,7 +2,7 @@
 
 Roda só com NORMALIZA_E2E=1, porque precisa do build do frontend
 (`npm run build` em frontend/), de Node e do navegador do Playwright.
-Usa o perfil real: confirma que as 14 regras normativas conferidas e a
+Usa o perfil real: confirma que as 21 regras normativas conferidas e a
 verificação técnica aparecem, e que os avisos de abrangência ficam visíveis.
 """
 import os
@@ -74,7 +74,7 @@ def test_upload_shows_gate_and_scope_notice(servers, problem_bytes, tmp_path):
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(servers)
         page.wait_for_load_state("networkidle")
-        page.wait_for_selector("text=14 regras das Diretrizes UFMG conferidas e ativas", timeout=30_000)
+        page.wait_for_selector("text=21 regras das Diretrizes UFMG conferidas e ativas", timeout=30_000)
         notice = page.inner_text("section[aria-label='Sobre esta versão']")
         page.click("text=Detalhes desta versão")
         notice_detail = page.inner_text("section[aria-label='Sobre esta versão']")
@@ -91,19 +91,19 @@ def test_upload_shows_gate_and_scope_notice(servers, problem_bytes, tmp_path):
         browser.close()
     assert not errors, errors
     assert "Nenhuma ocorrência desta análise tem correção automática" not in body
-    assert "15 aplicada(s), 11 não aplicada(s)" in body
-    assert "Regra ainda não validada por conferência humana" in body or "registro está incompleto" in body
+    assert "22 aplicada(s), 4 não aplicada(s)" in body
+    assert "decisão registrada" in body
     assert "Verificação não implementada no motor" in body
     assert "parágrafo(s) dentro de tabelas" in body  # elemento não avaliado, declarado
     assert "## Limitações desta análise" in report
-    assert "14 regras das Diretrizes UFMG conferidas e ativas" in notice
+    assert "21 regras das Diretrizes UFMG conferidas e ativas" in notice
     assert "mais 1 verificação técnica" in notice
-    assert "11 regras ainda aguardam conferência da fonte" in notice
+    assert "4 regras não são aplicadas, por conferência, decisão ou implementação pendente" in notice
     assert "Regras normativas ativas: UFMG-PAG-001" in notice_detail and "UFMG-CIT-002" in notice_detail
-    assert "11 regra(s) cadastrada(s) aguardam conferência" in notice_detail
+    assert "4 regra(s) cadastrada(s) não são aplicadas" in notice_detail and "Ficha catalográfica" in notice_detail
     assert "não garante aprovação acadêmica" in notice and "apagados automaticamente em 24 h" in notice_detail
     assert "não inclui exigências do seu curso" in body
-    assert "11 regra(s) não foram aplicadas: aguardam conferência humana" in body
+    assert "4 regra(s) não foram aplicadas, por conferência, decisão ou implementação pendente" in body
     assert "UFMG-PAG-007" in findings_list          # verificação técnica gera ocorrência
     assert "UFMG-PAG-002" in findings_list          # regra normativa conferida e ativa também
     assert "UFMG-TIT-001" not in findings_list      # divergência texto × modelo: não gera ocorrência
@@ -192,7 +192,7 @@ def test_ipad_layout_upload_and_results(servers, problem_bytes, tmp_path):
         page.on("pageerror", lambda e: errors.append(str(e)))
         overflow = "() => document.scrollingElement.scrollWidth - window.innerWidth"
         page.goto(servers)
-        page.wait_for_selector("text=14 regras das Diretrizes UFMG conferidas e ativas", timeout=30_000)
+        page.wait_for_selector("text=21 regras das Diretrizes UFMG conferidas e ativas", timeout=30_000)
         assert page.evaluate(overflow) <= 1
         page.set_input_files("input[type=file]", str(docx))
         page.tap("text=Confirmar perfil e analisar")

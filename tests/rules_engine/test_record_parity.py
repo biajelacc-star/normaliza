@@ -167,12 +167,9 @@ def test_source_located_rule_forced_on_in_memory_is_blocked(model):
 
 def test_whole_shipped_profile_forced_on_in_memory_yields_only_complete_records(model):
     """Forçar enabled em tudo não fura a trava: só executa quem tem registro
-    completo (as 16 com evidência registrada e a técnica PAG-007). As 9
-    restantes, incompletas ou sem conferência, não geram ocorrência nem correção."""
-    complete = {
-        "UFMG-PAG-001", "UFMG-PAG-002", "UFMG-PAG-003", "UFMG-PAG-004", "UFMG-PAG-005", "UFMG-PAG-006",
-        "UFMG-PAG-007", "UFMG-TIP-001", "UFMG-TIP-002", "UFMG-TIP-003", "UFMG-TIP-004", "UFMG-TIP-005",
-        "UFMG-TIT-001", "UFMG-TIT-002", "UFMG-TIT-003", "UFMG-CIT-001", "UFMG-CIT-002"}
+    completo (24 regras com evidência e a técnica PAG-007). TIT-004, sem fonte
+    e sem implementação, não gera ocorrência nem correção."""
+    complete = {r["id"] for r in load_profile("UFMG_TCC_GRADUACAO")["rules"]} - {"UFMG-TIT-004"}
     profile = deepcopy(load_profile("UFMG_TCC_GRADUACAO"))
     for rule in profile["rules"]:
         rule["enabled"] = True
@@ -184,6 +181,4 @@ def test_whole_shipped_profile_forced_on_in_memory_yields_only_complete_records(
 
 def test_enabled_rules_in_files_are_exactly_the_conferred_ones():
     on = [r["id"] for r in load_profile("UFMG_TCC_GRADUACAO")["rules"] if r["enabled"]]
-    assert on == ["UFMG-PAG-001", "UFMG-PAG-002", "UFMG-PAG-003", "UFMG-PAG-004", "UFMG-PAG-005",
-                  "UFMG-PAG-006", "UFMG-PAG-007", "UFMG-TIP-001", "UFMG-TIP-002", "UFMG-TIP-003",
-                  "UFMG-TIP-004", "UFMG-TIP-005", "UFMG-TIT-003", "UFMG-CIT-001", "UFMG-CIT-002"]
+    assert len(on) == 22 and not {"UFMG-TIT-001", "UFMG-TIT-002", "UFMG-TIT-004", "UFMG-EST-002"} & set(on)

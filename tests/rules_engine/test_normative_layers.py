@@ -65,10 +65,10 @@ def test_each_rule_has_origin_and_force_as_separate_axes():
 
 def test_rules_with_unverified_origin_are_marked_undetermined():
     rules = _rules()
-    assert {rid for rid, r in rules.items() if r["normative_layer"] == "undetermined"} == {"UFMG-TIT-004", "UFMG-SUM-001"}
-    for rid in ("UFMG-TIT-004", "UFMG-SUM-001"):
+    assert {rid for rid, r in rules.items() if r["normative_layer"] == "undetermined"} == {"UFMG-TIT-004"}
+    for rid in ("UFMG-TIT-004",):
         assert rules[rid]["source"]["institution"] is None and rules[rid]["source"]["document"] is None
-        assert "não verificada" in rules[rid]["description"]
+        assert "sem fonte localizada" in rules[rid]["description"]
 
 
 # ------------------------------------------------- o carregador recusa suposições

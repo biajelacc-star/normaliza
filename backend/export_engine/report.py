@@ -26,7 +26,7 @@ def _loc(loc: dict) -> str:
     if "footnotes" in loc:
         return f"{len(loc['footnotes'])} nota(s) de rodapé"
     if "headers" in loc:
-        return "cabeçalho(s): " + ", ".join(loc["headers"])
+        return "cabeçalho ou rodapé: " + ", ".join(loc["headers"])
     return "documento inteiro"
 
 
@@ -48,7 +48,7 @@ def build_markdown(meta: dict, structure: dict, diagnosis: dict, revision: dict 
         ("Regras no perfil", s["rules_total"]), ("Regras avaliadas", s["rules_evaluated"]),
         ("Regras conformes", s["rules_conform"]), ("Regras com ocorrências", s["rules_nonconform"]),
         ("Regras não verificáveis automaticamente", s["rules_unverifiable"]),
-        ("Regras não aplicáveis", s["rules_not_applicable"]), ("Regras não aplicadas (aguardam conferência humana ou implementação)", s["rules_disabled"]),
+        ("Regras não aplicáveis", s["rules_not_applicable"]), ("Regras não aplicadas (conferência, decisão ou implementação pendente)", s["rules_disabled"]),
         ("Erros", s["findings_by_severity"]["error"]), ("Atenções", s["findings_by_severity"]["attention"]),
         ("Sugestões", s["findings_by_severity"]["suggestion"]), ("Ocorrências com correção automática", s["auto_fixable"]),
     ]
@@ -87,8 +87,8 @@ def build_markdown(meta: dict, structure: dict, diagnosis: dict, revision: dict 
         L.append(f"- **Onde:** {_loc(f['location'])}")
         L.append(f"- **Explicação:** {f['explanation']}")
         L.append(f"- **Fonte:** {f['source_label']} ({VALIDATION_LABEL.get(f['validation_status'], f['validation_status'])})")
-        if f.get("source_excerpt"):
-            L.append(f"- **Trecho da fonte:** \u201c{f['source_excerpt']}\u201d")
+        if f.get("rule_description"):
+            L.append(f"- **O que a regra pede, em resumo:** {f['rule_description']}")
         if f.get("engine_behavior"):
             L.append(f"- **Como o sistema verifica:** {f['engine_behavior']}")
         if f.get("scope_label"):

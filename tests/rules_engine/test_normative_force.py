@@ -92,4 +92,4 @@ def test_real_profile_warns_that_unverified_rules_are_not_conformity(problem_byt
 
     res = analyze_bytes("t.docx", problem_bytes)
     texts = " ".join(n["text"] for n in res["diagnosis"]["notices"])
-    assert "aguardam conferência humana" in texts and "não significa conformidade" in texts
+    assert "conferência, decisão ou implementação pendente" in texts and "não significa conformidade" in texts

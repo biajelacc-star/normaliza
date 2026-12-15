@@ -93,23 +93,24 @@ def test_real_profile_produces_normative_findings_only_from_conferred_rules(real
     c, _ = real_client
     body = c.post("/api/documents", files={"file": ("t.docx", problem_bytes, DOCX)}).json()
     normative = [f for f in body["diagnosis"]["findings"] if f["validation_status"] != "auxiliary_check"]
-    # as 14 normativas conferidas e ativas geram ocorrência no documento problema;
-    # nenhuma regra desligada ou incompleta gera
+    # regras normativas conferidas e ativas geram ocorrência no documento
+    # problema, exceto NUM-002 e EST-001, conformes nele; nenhuma desligada gera
     assert {f["rule_id"] for f in normative} == {
         "UFMG-PAG-001", "UFMG-PAG-002", "UFMG-PAG-003", "UFMG-PAG-004", "UFMG-PAG-005", "UFMG-PAG-006",
         "UFMG-TIP-001", "UFMG-TIP-002", "UFMG-TIP-003", "UFMG-TIP-004", "UFMG-TIP-005",
-        "UFMG-TIT-003", "UFMG-CIT-001", "UFMG-CIT-002"}
+        "UFMG-TIP-006", "UFMG-TIP-007", "UFMG-TIT-003", "UFMG-CIT-001", "UFMG-CIT-002",
+        "UFMG-NUM-001", "UFMG-SUM-001", "UFMG-REF-001"}
     statuses = {r["rule_id"]: r for r in body["diagnosis"]["rule_results"]}
     assert statuses["UFMG-PAG-002"]["status"] == "nonconform"
     assert statuses["UFMG-TIT-001"]["status"] == "disabled"  # divergência texto × modelo
     assert statuses["UFMG-TIT-002"]["status"] == "disabled"
-    # TIP-006: conteúdo conferido por Bianca, mas sem trecho literal e páginas
-    assert statuses["UFMG-TIP-006"]["status"] == "disabled"
-    assert "registro está incompleto" in statuses["UFMG-TIP-006"]["reason"]
-    assert "trecho literal" in statuses["UFMG-TIP-006"]["reason"]
-    assert "conferência humana" in statuses["UFMG-NUM-001"]["reason"]  # ainda só localizada
-    assert body["diagnosis"]["summary"]["rules_evaluated"] == 15
-    assert body["diagnosis"]["summary"]["rules_disabled"] == 11
+    # TIP-006 e NUM-001: evidência completa em 2026-12-15, ativas
+    assert statuses["UFMG-TIP-006"]["status"] == "nonconform"
+    assert statuses["UFMG-NUM-001"]["status"] == "nonconform"
+    assert statuses["UFMG-EST-002"]["status"] == "disabled"  # aviso condicional ao curso, não vira ocorrência
+    assert "decisão registrada" in statuses["UFMG-EST-002"]["reason"]
+    assert body["diagnosis"]["summary"]["rules_evaluated"] == 22
+    assert body["diagnosis"]["summary"]["rules_disabled"] == 4
     assert not body["meta"]["profile_id"].endswith("SIMULACAO_DE_TESTE")
 
 
@@ -166,3 +167,23 @@ def test_process_limits_are_read_from_environment(monkeypatch):
     monkeypatch.setenv("NORMALIZA_PROCESS_MEMORY_MB", "1234")
     monkeypatch.setenv("NORMALIZA_PROCESS_CPU_S", "33")
     assert Limits.from_env() == Limits(timeout_s=7.5, memory_mb=1234, cpu_s=33)
+
+
+def test_default_cors_allows_localhost_and_loopback_only(tmp_path, monkeypatch):
+    monkeypatch.delenv("NORMALIZA_CORS", raising=False)
+    c, _ = _client(tmp_path, monkeypatch, simulate_verification=False)
+    for origin in ("http://localhost:3000", "http://127.0.0.1:3000"):
+        r = c.get("/api/health", headers={"Origin": origin})
+        assert r.headers.get("access-control-allow-origin") == origin
+    r = c.get("/api/health", headers={"Origin": "https://exemplo.invalid"})
+    assert r.headers.get("access-control-allow-origin") is None
+
+
+def test_api_and_report_do_not_expose_literal_guideline_excerpts(real_client, problem_bytes):
+    c, _ = real_client
+    rules = c.get("/api/profiles/UFMG_TCC_GRADUACAO/rules").json()["rules"]
+    assert rules and all("excerpt" not in r["source"] for r in rules)
+    body = c.post("/api/documents", files={"file": ("t.docx", problem_bytes, DOCX)}).json()
+    assert all("source_excerpt" not in f and "excerpt" not in f["source"] for f in body["diagnosis"]["findings"])
+    report = c.get(f"/api/documents/{body['meta']['id']}/report").text
+    assert "Trecho da fonte" not in report and "O que a regra pede, em resumo" in report
