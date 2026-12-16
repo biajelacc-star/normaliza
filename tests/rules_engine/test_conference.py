@@ -40,15 +40,15 @@ def test_sheets_cover_conferred_and_implemented_rules_and_are_current():
     m = _mod()
     rules = m.conference_rules(load_profile("UFMG_TCC_GRADUACAO")["rules"])
     ids = {r["id"] for r in rules}
-    assert len(ids) == 24 and "UFMG-NUM-001" in ids and "UFMG-TIT-004" not in ids
-    # estado em 15/12/2026, depois dos títulos: 23 normativas ativas,
+    assert len(ids) == 25 and "UFMG-NUM-001" in ids and "UFMG-TIT-004" not in ids
+    # estado em 16/12/2026, depois da CIT-003: 24 normativas ativas,
     # EST-002 completa mas desligada por decisão registrada
-    assert len([r for r in rules if r["enabled"]]) == 23
+    assert len([r for r in rules if r["enabled"]]) == 24
     assert {r["id"] for r in rules if not r["enabled"] and not execution_gaps(r)} == {
         "UFMG-EST-002"}
     assert {r["id"] for r in rules if execution_gaps(r)} == set()
     sheet = m.sheet(rules)
-    assert "23 ativa(s)" in sheet and "Nenhuma está ativa" not in sheet
+    assert "24 ativa(s)" in sheet and "Nenhuma está ativa" not in sheet
     assert (ROOT / "documentation" / "CONFERENCIA_REGRAS.md").read_text(encoding="utf-8") == m.sheet(rules), \
         "rode scripts/conference.py ficha"
     tpl = json.loads((ROOT / "documentation" / "conferencia" / "evidencias_modelo.json").read_text(encoding="utf-8"))
@@ -85,7 +85,7 @@ def test_template_from_current_state_changes_nothing(tmp_path):
     f = tmp_path / "e.json"
     f.write_text(json.dumps(m.template(rules)), encoding="utf-8")
     report, ok = m.apply_file(f, write=False)
-    assert ok and len(report) == 24 and all("sem mudança" in line for line in report)
+    assert ok and len(report) == 25 and all("sem mudança" in line for line in report)
 
 
 def test_applying_already_registered_evidence_changes_nothing():

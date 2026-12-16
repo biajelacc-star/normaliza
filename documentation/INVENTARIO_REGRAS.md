@@ -4,9 +4,10 @@ Este documento registra quantas regras existem, de onde veio cada uma e o que mu
 
 ## Contagem atual
 
-- **26 regras cadastradas** no perfil.
-- **25 regras normativas** (fonte: Diretrizes UFMG ou ABNT), todas desligadas (`enabled: false`).
-- **1 verificação técnica** do NORMALIZA, sem força normativa (UFMG-PAG-007), a única ligada.
+- **27 regras cadastradas** no perfil.
+- **26 regras normativas** (fonte: Diretrizes UFMG ou ABNT), 24 ativas e 2 desligadas com motivo (EST-002 e TIT-004).
+- **1 verificação técnica** do NORMALIZA, sem força normativa (UFMG-PAG-007), ativa.
+- Total: **25 regras ativas** em 16/12/2026, com a entrada da CIT-003, sobrenome do autor com só a inicial maiúscula na chamada.
 
 A contagem anterior, "22 regras normativas", vem da versão v0.1 (commit `5de5d81`). Ela deixou de valer quando a conferência de Bianca (commit `26c2cfb`) acrescentou três regras. Nenhuma regra foi excluída ou renomeada desde a v0.1.
 
@@ -75,6 +76,7 @@ Origem: `v0.1` = cadastrada no commit `5de5d81`; `conferência` = criada no comm
 | UFMG-TIT-004 | Seções primárias em nova página | v0.1 | — | normativa |
 | UFMG-CIT-001 | Citação longa: fonte menor e espaço simples | v0.1 (reduzida na conferência) | grupo de fonte menor; dividida com CIT-002 | normativa |
 | UFMG-CIT-002 | Citação longa: recuo de 4 cm | conferência | subdivisão de CIT-001 | normativa |
+| UFMG-CIT-003 | Citação: sobrenome do autor com só a inicial maiúscula | informação de Bianca em 16/12/2026, conferida nas fontes | mesmo tema que CIT-001 e CIT-002, outro aspecto: caixa do sobrenome na chamada | normativa |
 | UFMG-NUM-001 | Paginação: exibição e posição do número | v0.1 (título revisto) | critérios normativos e técnico separados | normativa |
 | UFMG-NUM-002 | Número de página: fonte menor | conferência | grupo de fonte menor | normativa |
 | UFMG-EST-001 | Partes textual e pós-textual identificáveis | v0.1 | — | normativa |

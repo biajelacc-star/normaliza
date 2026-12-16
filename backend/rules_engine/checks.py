@@ -505,6 +505,100 @@ def check_long_quote_indent(rule, model):
     ]
 
 
+_CIT_YEAR = r"(?:19|20)\d{2}[a-z]?"
+_CIT_WORD = r"[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ'’-]*"
+_CIT_CAPS_WORD = r"[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ'’-]{1,}"
+_CIT_PARTICLES = {"de", "da", "do", "das", "dos", "e"}
+
+
+def _cit_display_text(p) -> str:
+    """Texto como aparece na folha: caixa alta por formatação (w:caps) conta."""
+    if p.runs:
+        return "".join(r.text.upper() if r.caps else r.text for r in p.runs)
+    return p.text
+
+
+def _cit_suggested(name: str) -> str:
+    parts = []
+    for i, token in enumerate(name.split()):
+        if i and token.lower() in _CIT_PARTICLES:
+            parts.append(token.lower())
+        else:
+            parts.append("-".join(part[:1].upper() + part[1:].lower() for part in token.split("-")))
+    return " ".join(parts)
+
+
+def check_citation_author_case(rule, model):
+    """CIT-003: sobrenome do autor em maiúsculas e minúsculas na chamada.
+
+    As Diretrizes UFMG 3. ed. adotam a NBR 10520/2023 para citações
+    (seção 2). Nessa edição, a chamada autor-data usa o sobrenome com só
+    a inicial maiúscula, também entre parênteses. Antes, entre parênteses,
+    o sobrenome ia todo em caixa alta. Na lista de referências o sobrenome
+    continua em caixa alta, por isso a região pós-textual fica fora.
+    Siglas de instituição podem ficar em caixa alta e são exceções
+    declaradas na regra. Sem correção automática: reescrever nome de
+    pessoa exige conferência de grafia interna, como Mc e apóstrofo.
+    """
+    exp = rule.get("expected_value") or {}
+    acronyms = {a.upper() for a in exp.get("acronym_exceptions", [])}
+    targets = _targets(model, rule)
+    pairs = []
+    found_citation = False
+    for p in targets:
+        text = _cit_display_text(p)
+        bad: list[str] = []
+
+        def consider(author_part: str) -> None:
+            nonlocal found_citation
+            tokens = re.findall(_CIT_WORD, author_part)
+            meaningful = [t for t in tokens if t.lower() not in ("et", "al", "apud")]
+            if meaningful:
+                found_citation = True
+            caps = [t for t in meaningful
+                    if len(t) >= 2 and t == t.upper() and t.upper() not in acronyms
+                    and t.lower() not in _CIT_PARTICLES]
+            for token in caps:
+                if token not in bad:
+                    bad.append(token)
+
+        # Chamada entre parênteses: (SILVA, 2020), (SILVA et al., 2020, p. 15),
+        # (SILVA apud SANTOS, 2020), várias obras separadas por ponto e vírgula.
+        for content in re.findall(r"\(([^()]*)\)", text):
+            for segment in content.split(";"):
+                m = re.search(rf"\b{_CIT_YEAR}\b", segment)
+                if not m:
+                    continue
+                author_part = segment[:m.start()]
+                if re.search(r"[A-Za-zÀ-ÖØ-öø-ÿ]", author_part):
+                    consider(author_part)
+        # Chamada narrativa: SILVA (2020), SILVA e SANTOS (2020), Silva (2020).
+        narrative = re.findall(
+            rf"\b((?:{_CIT_WORD}\s+){{0,3}}[A-ZÀ-ÖØ-Þ][A-Za-zÀ-ÖØ-öø-ÿ'’-]+(?:\s+et al\.)?)\s*\(\s*{_CIT_YEAR}\b", text)
+        for name in narrative:
+            if name.split()[-1].lower() in ("figura", "tabela", "quadro", "gráfico", "grafico"):
+                continue
+            consider(name)
+        if bad:
+            pairs.append((p, "sobrenome em caixa alta: " + ", ".join(bad)))
+    if not found_citation:
+        return [{"not_applicable": True}]
+    return [
+        {
+            "detected": det,
+            "expected": "sobrenome com só a inicial maiúscula, também entre parênteses, como em (Silva, 2020)",
+            "locations": {"paragraphs": [_ploc(p) for p in ps]},
+            "explanation": "Na chamada autor-data o sobrenome vai em maiúsculas e minúsculas, dentro e fora dos parênteses. "
+                           "A caixa alta integral era a forma anterior. Na lista de referências, no fim do trabalho, o sobrenome continua em caixa alta. "
+                           "Se o nome apontado for sigla de instituição, ele pode ficar em caixa alta e esta ocorrência pode ser ignorada.",
+            "suggested_action": "Reescrever o sobrenome com só a inicial maiúscula, conferindo grafia interna de nomes como Mc e apóstrofo. "
+                                "Forma sugerida: " + ", ".join(_cit_suggested(t) for t in det.split(": ", 1)[1].split(", ")) + ".",
+            "fix": None,
+        }
+        for det, ps in _group(pairs).items()
+    ]
+
+
 # ------------------------------------------------------------------ paginação
 def check_page_field(rule, model):
     """NUM-001, separada por critério (declarados na regra, em `criteria`).
@@ -828,6 +922,7 @@ CHECKS: dict[str, Callable] = {
     "long_quote.small_text": check_small_text,
     "small_text.captions": check_small_text,
     "long_quote.indent": check_long_quote_indent,
+    "citation.author_case": check_citation_author_case,
     "pagination.page_field": check_page_field,
     "pagination.number_size": check_page_number_size,
     "toc.consistency": check_toc,

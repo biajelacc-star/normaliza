@@ -21,7 +21,7 @@ UNIVERSIDADE FEDERAL DE MINAS GERAIS. Biblioteca Universitária. *Diretrizes par
 |---|---|---|
 | NBR 14724 | 2024 (quarta edição, 16/12/2024), versão corrigida publicada em 04/2025 com errata | Alguns manuais citam “14724/2025” referindo-se à versão corrigida. |
 | NBR 6023 | 2025 | Confirmada como citada pelas Diretrizes UFMG. |
-| NBR 10520 | 2023 | Sobrenomes em maiúsculas e minúsculas nas chamadas entre parênteses. |
+| NBR 10520 | 2023 | Sobrenomes em maiúsculas e minúsculas nas chamadas, também entre parênteses. Conferido em 16/12/2026 nos guias públicos do Sistema de Bibliotecas da UFJ, do IEL/Unicamp e da Revista do CAAP/UFMG. As Diretrizes UFMG 3. ed. adotam essa norma na seção 2, página impressa 7, página 8 do PDF. Regra CIT-003 ativa desde 16/12/2026. Na lista de referências o sobrenome continua em caixa alta. |
 | NBR 15287 | 2025 | Projeto de pesquisa (extensão futura). |
 | NBR 6024, 6027 | 2012 | Sem edição mais nova localizada. |
 | NBR 6028 | 2021 | |

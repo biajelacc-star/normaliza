@@ -2,7 +2,7 @@
 
 Gerado por `scripts/conference.py ficha` a partir dos arquivos de regra. Não edite à mão.
 
-24 regras com conteúdo conferido por pessoa (Diretrizes UFMG, 3. ed., 2025) e verificação implementada: 23 ativa(s) (UFMG-PAG-001, UFMG-PAG-002, UFMG-PAG-003, UFMG-PAG-004, UFMG-PAG-005, UFMG-PAG-006, UFMG-TIP-001, UFMG-TIP-002, UFMG-TIP-003, UFMG-TIP-004, UFMG-TIP-005, UFMG-TIP-006, UFMG-TIP-007, UFMG-TIT-001, UFMG-TIT-002, UFMG-TIT-003, UFMG-CIT-001, UFMG-CIT-002, UFMG-NUM-001, UFMG-NUM-002, UFMG-EST-001, UFMG-SUM-001, UFMG-REF-001), 1 com registro completo mas desligada(s) (UFMG-EST-002) e 0 com registro incompleto (nenhuma). O estado de cada uma está na ficha dela, abaixo.
+25 regras com conteúdo conferido por pessoa (Diretrizes UFMG, 3. ed., 2025) e verificação implementada: 24 ativa(s) (UFMG-PAG-001, UFMG-PAG-002, UFMG-PAG-003, UFMG-PAG-004, UFMG-PAG-005, UFMG-PAG-006, UFMG-TIP-001, UFMG-TIP-002, UFMG-TIP-003, UFMG-TIP-004, UFMG-TIP-005, UFMG-TIP-006, UFMG-TIP-007, UFMG-TIT-001, UFMG-TIT-002, UFMG-TIT-003, UFMG-CIT-001, UFMG-CIT-002, UFMG-CIT-003, UFMG-NUM-001, UFMG-NUM-002, UFMG-EST-001, UFMG-SUM-001, UFMG-REF-001), 1 com registro completo mas desligada(s) (UFMG-EST-002) e 0 com registro incompleto (nenhuma). O estado de cada uma está na ficha dela, abaixo.
 
 **Como aprovar:** preencha `documentation/conferencia/evidencias_modelo.json` (uma entrada por regra) copiando o trecho da fonte. Depois rode `python3 scripts/conference.py aplicar documentation/conferencia/evidencias_modelo.json` para ver o resultado e, se estiver certo, repita com `--gravar`. Aplicar evidência não liga nem desliga regra alguma; ligar cada uma é uma autorização separada.
 
@@ -30,6 +30,7 @@ Sobre o trecho literal: registre só a frase que fundamenta a regra, com a cita�
 | UFMG-TIT-003 | Títulos de seções secundárias a quinárias: só a primeira letra maiúscula | ativa | obrigatória | Atenção | none | 0 item(ns) |
 | UFMG-CIT-001 | Citação longa: fonte menor e espaço simples | ativa | condicional | Atenção | assisted | 0 item(ns) |
 | UFMG-CIT-002 | Citação longa: recuo de 4 cm (recomendação) | ativa | recomendada | Atenção | assisted | 0 item(ns) |
+| UFMG-CIT-003 | Citação: sobrenome do autor com só a inicial maiúscula | ativa | obrigatória | Atenção | none | 0 item(ns) |
 | UFMG-NUM-001 | Paginação: exibição e posição do número | ativa | obrigatória | Atenção | none | 0 item(ns) |
 | UFMG-NUM-002 | Número de página: fonte menor | ativa | obrigatória | Erro | none | 0 item(ns) |
 | UFMG-EST-001 | Partes textual e pós-textual identificáveis | ativa | informativa | Atenção | none | 0 item(ns) |
@@ -322,6 +323,23 @@ Sobre o trecho literal: registre só a frase que fundamenta a regra, com a cita�
 - **Riscos de falso positivo:**
   - Mesma detecção de CIT-001: parágrafos recuados que não são citação.
 - **Correção permitida:** Assistida: aplica recuo de 4 cm à esquerda.
+- **Estado:** ativa, com registro completo.
+
+## UFMG-CIT-003 — Citação: sobrenome do autor com só a inicial maiúscula
+
+- **Texto da regra cadastrada:** Na chamada autor-data, o sobrenome do autor vai em maiúsculas e minúsculas, com só a inicial maiúscula, também entre parênteses, como em (Silva, 2020). A forma anterior, sobrenome todo em caixa alta entre parênteses, não vale mais. Na lista de referências, no fim do trabalho, o sobrenome continua em caixa alta.
+- **Trecho literal da fonte:** “NBR 10520/2023 Informação e documentação – Citações em documentos – Apresentação;” (conferido)
+- **Página impressa:** 7
+- **Página do PDF:** 8 — Nota: Número impresso no topo da página da seção 2, que relaciona as normativas adotadas, entre elas a de citações de 2023. — Nota: Página 8 de 35 do PDF oficial.
+- **Seção:** 2 — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025
+- **Classificação proposta:** obrigatória (confirmada)
+- **Justificativa:** As Diretrizes adotam a normativa de citações de 2023 e os guias de biblioteca universitária conferidos descrevem a indicação do sobrenome em maiúsculas e minúsculas como a forma vigente, sem sugere-se ou recomenda-se. A ocorrência sai como Atenção, não Erro, porque sigla de instituição pode ficar em caixa alta e o motor não distingue pessoa de sigla com certeza.
+- **Comportamento esperado no sistema:** Nos parágrafos da parte textual, procura chamadas autor-data entre parênteses e narrativas e sinaliza sobrenome todo em caixa alta, inclusive caixa alta aplicada como formatação. Forma correta, como (Silva, 2020) e Silva (2020), não gera ocorrência. Sem chamada autor-data no documento, a regra consta como não aplicada. Nunca corrige sozinha, porque reescrever nome exige conferir grafia interna. Gravidade: Atenção.
+- **Riscos de falso positivo:**
+  - Sigla de instituição fora da lista de exceções pode ser apontada como sobrenome; por isso a ocorrência é Atenção e explica a exceção.
+  - Chamada entre parênteses que não é citação, mas traz palavra em caixa alta e ano, pode ser apontada.
+  - Sobrenome com grafia interna especial, como Mc ou apóstrofo, precisa de conferência manual da forma sugerida.
+- **Correção permitida:** Nenhuma correção automática: sinaliza e sugere a forma com só a inicial maiúscula para conferência manual.
 - **Estado:** ativa, com registro completo.
 
 ## UFMG-NUM-001 — Paginação: exibição e posição do número

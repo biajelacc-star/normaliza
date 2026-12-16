@@ -61,5 +61,5 @@ Não escreve, completa nem reescreve conteúdo; não inventa dados bibliográfic
 - `documentation/DECISAO_EST002_TIT004.md` — por que EST-002 e TIT-004 seguem desligadas e o que falta para ativar
 - `documentation/validacao/PROTOCOLO_USO_REAL.md` — como testar com trabalhos reais autorizados e transformar erros em testes
 - `documentation/COMUNIDADE_ESPECIFICACAO.md` — Comunidade (Feedbacks e Apoie o NORMALIZA): especificação, viabilidade e arquitetura; **não implementada**, prevista para depois do MVP
-- `documentation/INVENTARIO_REGRAS.md` — as 26 regras, origem e histórico
+- `documentation/INVENTARIO_REGRAS.md` — as 27 regras, origem e histórico
 - `documentation/AUDITORIA_TECNICA_2026-12-08.md` e `AUDITORIA_RESPOSTA_2026-12-08.md` — auditoria e andamento

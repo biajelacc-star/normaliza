@@ -2,7 +2,7 @@
 
 Gerado por `scripts/verification_checklist.py` a partir dos arquivos de regra. Não edite à mão.
 
-26 regras: 25 normativas e 1 técnica(s). 24 ativa(s) e 2 desligada(s). Ativas: UFMG-PAG-001, UFMG-PAG-002, UFMG-PAG-003, UFMG-PAG-004, UFMG-PAG-005, UFMG-PAG-006, UFMG-PAG-007, UFMG-TIP-001, UFMG-TIP-002, UFMG-TIP-003, UFMG-TIP-004, UFMG-TIP-005, UFMG-TIP-006, UFMG-TIP-007, UFMG-TIT-001, UFMG-TIT-002, UFMG-TIT-003, UFMG-CIT-001, UFMG-CIT-002, UFMG-NUM-001, UFMG-NUM-002, UFMG-EST-001, UFMG-SUM-001, UFMG-REF-001.
+27 regras: 26 normativas e 1 técnica(s). 25 ativa(s) e 2 desligada(s). Ativas: UFMG-PAG-001, UFMG-PAG-002, UFMG-PAG-003, UFMG-PAG-004, UFMG-PAG-005, UFMG-PAG-006, UFMG-PAG-007, UFMG-TIP-001, UFMG-TIP-002, UFMG-TIP-003, UFMG-TIP-004, UFMG-TIP-005, UFMG-TIP-006, UFMG-TIP-007, UFMG-TIT-001, UFMG-TIT-002, UFMG-TIT-003, UFMG-CIT-001, UFMG-CIT-002, UFMG-CIT-003, UFMG-NUM-001, UFMG-NUM-002, UFMG-EST-001, UFMG-SUM-001, UFMG-REF-001.
 
 Cada ficha separa cinco etapas, que não se confundem:
 
@@ -38,6 +38,7 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
 | UFMG-TIT-004 | não | não localizada | pendente | pendente | desligada |
 | UFMG-CIT-001 | sim | completa | conferida | conteúdo conferido | ativa |
 | UFMG-CIT-002 | sim | completa | conferida | conteúdo conferido | ativa |
+| UFMG-CIT-003 | sim | completa | conferida | conteúdo conferido | ativa |
 | UFMG-NUM-001 | sim | completa | conferida | conteúdo conferido | ativa |
 | UFMG-NUM-002 | sim | completa | conferida | conteúdo conferido | ativa |
 | UFMG-EST-001 | sim | completa | conferida | conteúdo conferido | ativa |
@@ -45,7 +46,7 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
 | UFMG-SUM-001 | sim | completa | conferida | conteúdo conferido | ativa |
 | UFMG-REF-001 | sim | completa | conferida | conteúdo conferido | ativa |
 
-## Conteúdo conferido por pessoa (registro completo ou incompleto, conforme cada ficha) (24)
+## Conteúdo conferido por pessoa (registro completo ou incompleto, conforme cada ficha) (25)
 
 ### UFMG-PAG-001 — Papel A4
 
@@ -316,6 +317,21 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Exceções e observações:** É recomendação: nunca gera Erro.
 - **Comportamento do motor:** Nos parágrafos reconhecidos como citação longa, verifica o recuo esquerdo de 4 cm. Ocorrência como Atenção; correção só se o usuário marcar. Gravidade: attention; correção: assisted.
+
+### UFMG-CIT-003 — Citação: sobrenome do autor com só a inicial maiúscula
+
+**O que verifica:** Na chamada autor-data, o sobrenome do autor vai em maiúsculas e minúsculas, com só a inicial maiúscula, também entre parênteses, como em (Silva, 2020). A forma anterior, sobrenome todo em caixa alta entre parênteses, não vale mais. Na lista de referências, no fim do trabalho, o sobrenome continua em caixa alta.
+
+1. **Validação técnica da implementação:** implementada. Testes: tests/formatting/test_citation_author_case.py.
+2. **Localização da fonte (completa):** UFMG — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025; seção 2; página impressa: 7; página do PDF: 8; local: relação de normativas adotadas para elaboração do texto Nota: Número impresso no topo da página da seção 2, que relaciona as normativas adotadas, entre elas a de citações de 2023. Nota: Página 8 de 35 do PDF oficial.
+3. **Conferência literal:** “NBR 10520/2023 Informação e documentação – Citações em documentos – Apresentação;” — conferido literalmente
+4. **Aprovação humana:** conteúdo conferido por Camille, agente da Bianca, a partir de informação trazida por Bianca em 2026-12-16 e conferida nas fontes em 2026-12-16; classificação obrigatória (confirmada). As Diretrizes adotam a normativa de citações de 2023 e os guias de biblioteca universitária conferidos descrevem a indicação do sobrenome em maiúsculas e minúsculas como a forma vigente, sem sugere-se ou recomenda-se. A ocorrência sai como Atenção, não Erro, porque sigla de instituição pode ficar em caixa alta e o motor não distingue pessoa de sigla com certeza.
+5. **Autorização para ativação:** ativa; registro completo.
+
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. A norma de citações é paga e não foi lida na íntegra. O conteúdo da regra foi conferido em guias públicos de bibliotecas universitárias sobre a edição de 2023, registrados na documentação de conferência, sem associar trecho literal da norma.
+- **Exceções e observações:** Sigla de instituição pode ser grafada em caixa alta, por isso siglas conhecidas ficam fora e a ocorrência pede conferência quando o nome puder ser sigla. A lista de referências não é avaliada por esta regra: nela o sobrenome continua em caixa alta. Nome de pessoa jurídica por extenso vai em maiúsculas e minúsculas, como o sobrenome de pessoa física.
+- **Comportamento do motor:** Nos parágrafos da parte textual, procura chamadas autor-data entre parênteses e narrativas e sinaliza sobrenome todo em caixa alta, inclusive caixa alta aplicada como formatação. Forma correta, como (Silva, 2020) e Silva (2020), não gera ocorrência. Sem chamada autor-data no documento, a regra consta como não aplicada. Nunca corrige sozinha, porque reescrever nome exige conferir grafia interna. Gravidade: attention; correção: none.
 
 ### UFMG-NUM-001 — Paginação: exibição e posição do número
 

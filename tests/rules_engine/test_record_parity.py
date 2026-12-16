@@ -181,4 +181,4 @@ def test_whole_shipped_profile_forced_on_in_memory_yields_only_complete_records(
 
 def test_enabled_rules_in_files_are_exactly_the_conferred_ones():
     on = [r["id"] for r in load_profile("UFMG_TCC_GRADUACAO")["rules"] if r["enabled"]]
-    assert len(on) == 24 and not {"UFMG-TIT-004", "UFMG-EST-002"} & set(on)
+    assert len(on) == 25 and not {"UFMG-TIT-004", "UFMG-EST-002"} & set(on)

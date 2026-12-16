@@ -183,6 +183,117 @@
         "Mesma detecção de CIT-001: parágrafos recuados que não são citação."
       ],
       "correction_scope": "Assistida: aplica recuo de 4 cm à esquerda."
+    },
+    {
+      "id": "UFMG-CIT-003",
+      "normative_force": "required",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "As Diretrizes adotam a normativa de citações de 2023 e os guias de biblioteca universitária conferidos descrevem a indicação do sobrenome em maiúsculas e minúsculas como a forma vigente, sem sugere-se ou recomenda-se. A ocorrência sai como Atenção, não Erro, porque sigla de instituição pode ficar em caixa alta e o motor não distingue pessoa de sigla com certeza.",
+      "normative_layer": "ufmg_guideline",
+      "title": "Citação: sobrenome do autor com só a inicial maiúscula",
+      "description": "Na chamada autor-data, o sobrenome do autor vai em maiúsculas e minúsculas, com só a inicial maiúscula, também entre parênteses, como em (Silva, 2020). A forma anterior, sobrenome todo em caixa alta entre parênteses, não vale mais. Na lista de referências, no fim do trabalho, o sobrenome continua em caixa alta.",
+      "check": "citation.author_case",
+      "expected_value": {
+        "case": "maiúsculas e minúsculas, só a inicial maiúscula",
+        "acronym_exceptions": [
+          "ABNT",
+          "UFMG",
+          "IBGE",
+          "APA",
+          "ISO",
+          "NLM",
+          "ICMJE",
+          "CAPES",
+          "CNPq",
+          "MEC",
+          "OMS",
+          "ONU",
+          "UNESCO",
+          "IBICT",
+          "RI-UFMG"
+        ]
+      },
+      "severity": "attention",
+      "automation": "none",
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ],
+        "paragraph_roles": [
+          "body",
+          "long_quote",
+          "list_item"
+        ],
+        "regions": [
+          "textual"
+        ]
+      },
+      "exceptions": [
+        "Sigla de instituição pode ser grafada em caixa alta, por isso siglas conhecidas ficam fora e a ocorrência pede conferência quando o nome puder ser sigla.",
+        "A lista de referências não é avaliada por esta regra: nela o sobrenome continua em caixa alta.",
+        "Nome de pessoa jurídica por extenso vai em maiúsculas e minúsculas, como o sobrenome de pessoa física."
+      ],
+      "engine_behavior": "Nos parágrafos da parte textual, procura chamadas autor-data entre parênteses e narrativas e sinaliza sobrenome todo em caixa alta, inclusive caixa alta aplicada como formatação. Forma correta, como (Silva, 2020) e Silva (2020), não gera ocorrência. Sem chamada autor-data no documento, a regra consta como não aplicada. Nunca corrige sozinha, porque reescrever nome exige conferir grafia interna.",
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "section": "2",
+        "page_printed": {
+          "status": "recorded",
+          "value": 7,
+          "note": "Número impresso no topo da página da seção 2, que relaciona as normativas adotadas, entre elas a de citações de 2023."
+        },
+        "page_pdf": {
+          "status": "recorded",
+          "value": 8,
+          "note": "Página 8 de 35 do PDF oficial."
+        },
+        "locator": "relação de normativas adotadas para elaboração do texto",
+        "excerpt": "NBR 10520/2023 Informação e documentação – Citações em documentos – Apresentação;",
+        "excerpt_verified": true
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "edition": null,
+        "section": null,
+        "page_printed": {
+          "status": "pending",
+          "value": null,
+          "note": null
+        },
+        "page_pdf": {
+          "status": "pending",
+          "value": null,
+          "note": null
+        },
+        "excerpt": null,
+        "excerpt_verified": false,
+        "verified_by": null,
+        "verified_at": null,
+        "note": "A norma de citações é paga e não foi lida na íntegra. O conteúdo da regra foi conferido em guias públicos de bibliotecas universitárias sobre a edição de 2023, registrados na documentação de conferência, sem associar trecho literal da norma."
+      },
+      "confidence": "high",
+      "validation": {
+        "status": "human_verified",
+        "verified_by": "Camille, agente da Bianca, a partir de informação trazida por Bianca em 2026-12-16 e conferida nas fontes",
+        "last_verified_at": "2026-12-16",
+        "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025, seção 2, página impressa 7, página 8 do PDF, que adota a normativa de citações de 2023, e conferência do conteúdo em guias públicos de bibliotecas universitárias: Sistema de Bibliotecas da UFJ, guia do IEL/Unicamp sobre a NBR 10520/2023 e Revista do CAAP da UFMG. SHA-256 do PDF das Diretrizes 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff",
+        "scope": "conteúdo conferido; trecho literal da norma de citações não lido, norma paga",
+        "tests": [
+          "tests/formatting/test_citation_author_case.py"
+        ]
+      },
+      "enabled": true,
+      "false_positive_risks": [
+        "Sigla de instituição fora da lista de exceções pode ser apontada como sobrenome; por isso a ocorrência é Atenção e explica a exceção.",
+        "Chamada entre parênteses que não é citação, mas traz palavra em caixa alta e ano, pode ser apontada.",
+        "Sobrenome com grafia interna especial, como Mc ou apóstrofo, precisa de conferência manual da forma sugerida."
+      ],
+      "correction_scope": "Nenhuma correção automática: sinaliza e sugere a forma com só a inicial maiúscula para conferência manual."
     }
   ]
 }

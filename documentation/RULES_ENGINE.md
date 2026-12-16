@@ -70,7 +70,7 @@ Proteção contra regressão (`tests/rules_engine/test_verification_contract.py`
 
 ## Estado atual das regras (08/12/2026)
 
-- **Inventário:** 26 regras cadastradas, 25 normativas e 1 técnica. Origem e histórico de cada uma: `documentation/INVENTARIO_REGRAS.md`.
+- **Inventário:** 27 regras cadastradas, 26 normativas e 1 técnica, 25 ativas em 16/12/2026. Origem e histórico de cada uma: `documentation/INVENTARIO_REGRAS.md`.
 - **Conferência de Bianca (seção 2.2; "página 8" sem indicar se impressa ou do PDF, por isso as duas páginas estão pendentes):** 19 regras com conteúdo conferido (`human_verified`, `verified_by: Bianca`), já com os ajustes dela:
   - retrato é o padrão; paisagem pode ser usada para qualquer informação impossível de representar em retrato;
   - fonte Arial ou Times New Roman, tamanho 12, entrelinha 1,5 e justificado são **sugestões** (`recommended`, confirmadas): nunca geram Erro nem correção automática sem escolha;

@@ -21,6 +21,15 @@ from rules_engine.engine import diagnose
 from rules_engine.verification import is_implemented
 
 
+def _citation_caps_doc() -> bytes:
+    doc = Document()
+    doc.add_heading("1 INTRODUÇÃO", level=1)
+    doc.add_paragraph("A moda é sistema de signos (SILVA, 2020, p. 15).")
+    buf = io.BytesIO()
+    doc.save(buf)
+    return buf.getvalue()
+
+
 def _no_landmarks_doc() -> bytes:
     doc = Document()
     for i in range(3):
@@ -37,7 +46,7 @@ PROBES = {
     "UFMG-TIP-001": "problem", "UFMG-TIP-002": "problem", "UFMG-TIP-003": "problem", "UFMG-TIP-004": "problem",
     "UFMG-TIP-005": "problem", "UFMG-TIP-006": "problem", "UFMG-TIP-007": "problem",
     "UFMG-TIT-001": "problem", "UFMG-TIT-002": "problem", "UFMG-TIT-003": "problem",
-    "UFMG-CIT-001": "problem", "UFMG-CIT-002": "problem",
+    "UFMG-CIT-001": "problem", "UFMG-CIT-002": "problem", "UFMG-CIT-003": "citation_caps",
     "UFMG-NUM-001": "problem", "UFMG-NUM-002": "layout12", "UFMG-EST-001": "no_landmarks", "UFMG-EST-002": "problem",
     "UFMG-REF-001": "problem", "UFMG-SUM-001": "problem",
 }
@@ -53,7 +62,8 @@ def profile():
 def models(problem_bytes, conform_bytes):
     return {name: analyze(DocxPackage.from_bytes(data))
             for name, data in (("problem", problem_bytes), ("conform", conform_bytes), ("no_landmarks", _no_landmarks_doc()),
-                               ("layout12", build_layout_doc(number_size=12)))}
+                               ("layout12", build_layout_doc(number_size=12)),
+                               ("citation_caps", _citation_caps_doc()))}
 
 
 @pytest.fixture(scope="module")

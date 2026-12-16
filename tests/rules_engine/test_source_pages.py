@@ -53,11 +53,11 @@ def test_no_rule_keeps_the_old_ambiguous_fields():
 
 
 def test_page_numbers_only_where_evidence_was_recorded():
-    """Página registrada nas 24 regras com evidência literal conferida, cada
+    """Página registrada nas 25 regras com evidência literal conferida, cada
     uma na sua seção; TIT-004 pendente e PAG-007 técnica, sem número inventado."""
     pages = {rid: (8, 9) for rid in _rules()}
     pages.update({"UFMG-EST-001": (10, 11), "UFMG-EST-002": (10, 11),
-                  "UFMG-SUM-001": (26, 27), "UFMG-REF-001": (29, 30)})
+                  "UFMG-SUM-001": (26, 27), "UFMG-REF-001": (29, 30), "UFMG-CIT-003": (7, 8)})
     for rid, r in _rules().items():
         if rid in ("UFMG-TIT-004", "UFMG-PAG-007"):
             for key in ("page_printed", "page_pdf"):
