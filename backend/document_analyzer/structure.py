@@ -507,14 +507,25 @@ def _is_long_quote(p: ParagraphInfo) -> bool:
     if indent >= 1417 or (indent >= 850 and small):  # 2,5 cm; ou 1,5 cm com fonte menor
         return True
     first_line = p.props.get("first_line_twips") or 0
-    return (
-        p.region == "textual"
-        and indent < 850
-        and first_line <= 113  # até 0,2 cm: sem recuo de primeira linha
-        and len(text.split()) >= 45
-        and '"' not in text and "“" not in text
-        and bool(_QUOTE_END_CITATION_RE.search(text))
-    )
+    if p.region != "textual" or first_line > 113 or len(text.split()) < 45:
+        return False
+    if not _QUOTE_END_CITATION_RE.search(text):
+        return False
+    # Rodada da tarde de 2026-12-16: citação longa entre aspas, com recuo
+    # parcial de 2 cm e fonte 12, escapava. Aspas cobrindo quase todo o
+    # parágrafo, fechando antes da chamada, são citação longa tentada com
+    # aspas, não citação curta dentro de parágrafo comum. O controle é a
+    # proporção: comentário longo com uma frase entre aspas não entra.
+    quoted = re.match(r'^[“"](.+)[”"]\s*\([^()]*\)\.?\s*$', text, re.DOTALL)
+    if quoted and len(quoted.group(1).split()) >= 0.8 * len(text.split()):
+        return True
+    if '"' in text or "“" in text:
+        return False
+    # Recuo parcial, de 1,5 a 2,5 cm, sem primeira linha e fechando com
+    # chamada: tentativa de citação longa com recuo errado, mesmo em fonte
+    # 12. Parágrafo comum recuado assim e terminando em citação é raro e a
+    # ocorrência pede confirmação de que é citação com mais de três linhas.
+    return indent < 1417
 
 
 _TOC_ENTRY_RE = re.compile(
