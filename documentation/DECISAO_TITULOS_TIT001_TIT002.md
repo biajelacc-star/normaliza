@@ -1,6 +1,6 @@
-# Decisão pendente, títulos TIT-001 e TIT-002
+# Decisão aplicada, títulos TIT-001 e TIT-002
 
-Data: 2026-12-15. Estado: evidência completa, regras desligadas de propósito. Nada aqui ativa regra alguma.
+Data: 2026-12-15. Estado: leitura combinada aplicada com autorização de Bianca. TIT-001 ativa só para título primário numerado da parte textual, como erro, título sem indicativo numérico fora. TIT-002 ativa como atenção no negrito secundário a quinário, explicando a divergência Figura 1 versus texto da seção 2.2 e orientando conferir o curso antes de remover, recuo como erro. TIT-003 continua ativa. Pesquisa completa em relatório de prontidão da melhoria de 2026-12-15, com Diretrizes UFMG 3. ed. 2025 e ABNT NBR 14724:2024 e NBR 6024:2012 consultadas por manuais universitários oficiais.
 
 ## O que está conferido
 
@@ -26,6 +26,6 @@ Opções de alcance, para decidir junto:
 2. Títulos primários numerados e também os pós-textuais sem número, como REFERÊNCIAS e APÊNDICE.
 3. Todos os títulos de nível 1, inclusive pré-textuais como RESUMO e SUMÁRIO, o que exige ampliar a implementação e aumenta falso positivo.
 
-## Proposta de decisão para Bianca
+## Decisão aplicada
 
-Proposta, sem ativar nada até ela responder: escolher a leitura A ou B, e o alcance 1, 2 ou 3. Se a escolha for A com alcance 1 ou 2, a ativação é só ligar as regras e ajustar o alcance de TIT-001 se for 1, com testes. Se a escolha for B, primeiro registrar a evidência do modelo, com seção e páginas, refazer a verificação e só depois ativar. Enquanto não houver resposta, TIT-001 e TIT-002 continuam desligadas e aparecem no diagnóstico como não aplicadas por decisão registrada, sem gerar ocorrência nem correção.
+Leitura combinada, alcance 1, aprovada por Bianca em 2026-12-15. Título sem número vira verificação separada futura, centralizado, caixa alta e negrito, sem reaproveitar TIT-001.

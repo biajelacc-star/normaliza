@@ -54,7 +54,7 @@ Auditoria de 08/12/2026, na branch `fix/inventario-e-coerencia-motor`.
    }
    ```
 3. **Variáveis:** copiar `deploy.env.example` para fora do repositório e ajustar o domínio. Rodar `python3 scripts/check_production.py`; tem de terminar com "Configuração pronta".
-4. **Retenção:** agendar `scripts/purge_storage.py` a cada hora. A API também limpa sozinha a cada envio.
+4. **Retenção:** a API limpa sozinha ao iniciar, a cada envio e de hora em hora (`NORMALIZA_PURGE_INTERVAL_S`, padrão 3600). Agendar `scripts/purge_storage.py` a cada hora continua recomendado como redundância.
 5. **Antes de liberar:**
    - rodar `NORMALIZA_E2E=1 scripts/run_tests.sh` no próprio servidor;
    - fazer um envio de ponta a ponta com um documento sintético, nunca um trabalho real;
@@ -72,7 +72,7 @@ O deploy só será feito com a sua autorização.
 
 **Para pessoas convidadas, depois do deploy da seção 3:**
 - envio de DOCX;
-- diagnóstico com a verificação técnica;
+- diagnóstico com 23 regras normativas ativas com evidência conferida e 1 verificação técnica, 2 regras não aplicadas com motivo;
 - lista das regras não aplicadas, com o motivo;
 - elementos não avaliados declarados;
 - relatório do diagnóstico;
@@ -84,7 +84,7 @@ O deploy só será feito com a sua autorização.
 
 ## 5. O que ainda não deve ser usado
 
-- **Diagnóstico como parecer normativo:** nenhuma regra normativa está conferida e ativa.
-- **Correções automáticas:** sem regra ativa, nenhuma é oferecida. Só passarão a existir depois da conferência e da autorização de cada regra.
+- **Diagnóstico como parecer normativo completo:** 23 regras estão ativas, mas EST-002 e TIT-004 seguem desligadas, exigências de curso e orientador estão fora do perfil e a leitura não foi validada com trabalhos reais. Ausência de ocorrência não significa conformidade.
+- **Correção sem autorização:** nenhuma. Correção só é aplicada na cópia, com autorização ocorrência a ocorrência, e cópia sem integridade ou PDF conferidos não é entregue.
 - **Acesso público aberto:** falta autenticação ou chave por documento.
 - **Comunidade e feedbacks:** não estão implementados (ver `COMUNIDADE_ESPECIFICACAO.md`). Não existe código de feedback no repositório, nem local nem remoto, até esta data.

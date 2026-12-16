@@ -110,8 +110,19 @@ def validate_upload(filename: str, data: bytes, content_type: str | None = None)
         ctypes = zf.read("[Content_Types].xml")
         if b"macroEnabled" in ctypes:
             raise UploadRejected("macro_enabled", "Documento com macros (.docm) não é aceito.")
-        if b"<!DOCTYPE" in ctypes.upper():
-            raise UploadRejected("dtd", "Pacote com DTD não é aceito.")
+        # DTD em qualquer parte XML ou de relações, em UTF-8 ou UTF-16, mesmo
+        # depois de comentário longo: varre a parte inteira, não só o começo.
+        for info in infos:
+            if not info.filename.lower().endswith((".xml", ".rels")):
+                continue
+            raw = zf.read(info.filename)
+            for enc in ("utf-8", "utf-16-le", "utf-16-be"):
+                try:
+                    text = raw.decode(enc, errors="ignore").upper()
+                except Exception:
+                    continue
+                if "<!DOCTYPE" in text:
+                    raise UploadRejected("dtd", "Pacote com DTD não é aceito.")
         try:
             zf.testzip()
         except Exception:

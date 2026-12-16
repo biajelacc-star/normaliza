@@ -42,6 +42,22 @@ app = FastAPI(title="NORMALIZA API", version="0.2.0-rc1")
 install_log_redaction()
 purge_expired(STORAGE)  # retenção: documentos vencidos saem ao iniciar
 
+# Limpeza periódica de retenção: de hora em hora, mesmo sem envio novo.
+# NORMALIZA_PURGE_INTERVAL_S=0 desliga (testes). Thread daemon, sem travar shutdown.
+_PURGE_STOP = threading.Event()
+
+def _purge_loop() -> None:
+    interval = float(os.environ.get("NORMALIZA_PURGE_INTERVAL_S", 3600))
+    if interval <= 0:
+        return
+    while not _PURGE_STOP.wait(interval):
+        try:
+            purge_expired(STORAGE)
+        except Exception:  # noqa: BLE001 - limpeza nunca derruba a API
+            pass
+
+threading.Thread(target=_purge_loop, name="normaliza-purge", daemon=True).start()
+
 
 @app.middleware("http")
 async def privacy_headers(request: Request, call_next):
@@ -246,7 +262,7 @@ def download(doc_id: str, rev_id: str, kind: str):
     rd = (d / "revisions" / rev_id).resolve()
     if rd.parent != (d / "revisions").resolve() or not rd.exists():
         raise HTTPException(404, "Revisão não encontrada.")
-    stem = Path(_read_json(d / "meta.json")["filename"]).stem
+    stem = _ascii_name(Path(_read_json(d / "meta.json")["filename"]).stem)
     files = {
         "docx": ("revisado.docx", f"{stem}_NORMALIZA.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"),
         "pdf": ("revisado.pdf", f"{stem}_NORMALIZA.pdf", "application/pdf"),

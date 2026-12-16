@@ -44,7 +44,7 @@ class OOXMLError(Exception):
 
 
 def parse_xml(data: bytes) -> etree._Element:
-    if b"<!DOCTYPE" in data[:2048].upper():
+    if b"<!DOCTYPE" in data.upper() or "<!DOCTYPE" in data.decode("utf-16", errors="ignore").upper():
         raise OOXMLError("Parte XML contém DOCTYPE; documentos Word legítimos não usam DTD.")
     try:
         return etree.fromstring(data, parser=_SAFE_PARSER)

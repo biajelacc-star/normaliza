@@ -18,14 +18,12 @@ def test_est001_classification_confirmed_and_active_as_informational():
     assert any("não é comprovada" in q for q in r["open_questions"])
 
 
-def test_tit001_scope_unchanged_and_blocked_with_pending_question():
+def test_tit001_scope_numbered_textual_only_and_active():
     r = _rules()["UFMG-TIT-001"]
-    assert r["conditions"]["regions"] == ["textual", "posttextual"] and r["conditions"]["heading_levels"] == [1]
-    # evidência literal registrada em 15/12/2026, mas a regra continua
-    # desligada: alcance pendente e divergência texto × modelo
-    assert r["enabled"] is False and r["source"]["excerpt"] and r["source"]["excerpt_verified"] is True
+    assert r["conditions"]["regions"] == ["textual"] and r["conditions"]["heading_levels"] == [1]
+    assert r["enabled"] is True and r["source"]["excerpt"] and r["source"]["excerpt_verified"] is True
     assert r["source"]["page_printed"]["value"] == 8 and r["source"]["page_pdf"]["value"] == 9
-    assert any("sem indicativo numérico" in q for q in r["open_questions"])
+    assert not r["open_questions"]
 
 
 def test_est002_conferred_but_disabled_by_decision(problem):
@@ -80,9 +78,10 @@ def test_no_rule_text_attributes_an_abnt_norm_without_verified_evidence():
         assert "NBR" not in text, rid
 
 
-def test_title_rules_preserve_the_text_versus_model_divergence():
-    for rid in ("UFMG-TIT-001", "UFMG-TIT-002"):
-        r = _rules()[rid]
-        assert any("representação gráfica" in q and "nenhuma solução normativa" in q for q in r["open_questions"]), rid
-        # registro completo não basta: a divergência mantém as duas desligadas
-        assert r["enabled"] is False and r["source"]["excerpt_verified"] is True
+def test_title_rules_applied_combined_reading():
+    # Leitura combinada 2026-12-15: TIT-001 só primária numerada textual,
+    # TIT-002 atenção no negrito pela divergência Figura 1 versus texto.
+    r1, r2 = _rules()["UFMG-TIT-001"], _rules()["UFMG-TIT-002"]
+    assert r1["enabled"] is True and r1["severity"] == "error"
+    assert r1["conditions"]["regions"] == ["textual"] and not r1["open_questions"]
+    assert r2["enabled"] is True and r2["severity"] == "attention" and not r2["open_questions"]

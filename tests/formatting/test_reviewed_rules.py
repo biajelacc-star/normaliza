@@ -18,7 +18,7 @@ def _rules():
 
 # ---------------------------------------------------- registro da conferência
 # Evidência literal da seção 2.2 registrada em 15/12/2026 (página impressa 8,
-# página do PDF 9). TIT-001 e TIT-002 têm evidência, mas seguem desligadas.
+# página do PDF 9). TIT-001 e TIT-002 ativadas em 2026-12-15, leitura combinada.
 WITH_EVIDENCE = {
     "UFMG-PAG-001", "UFMG-PAG-002", "UFMG-PAG-003", "UFMG-PAG-004", "UFMG-PAG-005", "UFMG-PAG-006",
     "UFMG-TIP-001", "UFMG-TIP-002", "UFMG-TIP-003", "UFMG-TIP-004", "UFMG-TIP-005",
@@ -30,7 +30,7 @@ WITH_EVIDENCE = {
 PAGES = {rid: ("2.2", 8, 9) for rid in WITH_EVIDENCE}
 PAGES.update({"UFMG-EST-001": ("3", 10, 11), "UFMG-EST-002": ("3", 10, 11),
               "UFMG-SUM-001": ("3.2.10", 26, 27), "UFMG-REF-001": ("3.4.1", 29, 30)})
-DISABLED = {"UFMG-TIT-001", "UFMG-TIT-002", "UFMG-EST-002"}
+DISABLED = {"UFMG-EST-002"}
 
 
 def test_reviewed_rules_record_who_where_and_behavior():
@@ -45,7 +45,7 @@ def test_reviewed_rules_record_who_where_and_behavior():
         assert r["source"]["page_pdf"]["status"] == "recorded" and r["source"]["page_pdf"]["value"] == pdf
         assert r["source"]["excerpt"] and r["source"]["excerpt_verified"] is True
         assert r["normative_force_confirmed"] is True
-        # TIT-001 e TIT-002 pela divergência texto e modelo; EST-002 porque
+        # EST-002 porque
         # aviso condicional ao curso não vira ocorrência permanente
         assert r["enabled"] is (r["id"] not in DISABLED)
 

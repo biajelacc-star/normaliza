@@ -26,6 +26,7 @@ RENDER_CPU_S = int(os.environ.get("NORMALIZA_RENDER_CPU_S", 120))
 RENDER_MEMORY_MB = int(os.environ.get("NORMALIZA_RENDER_MEMORY_MB", 4096))
 RENDER_MAX_FILE_MB = int(os.environ.get("NORMALIZA_RENDER_MAX_FILE_MB", 200))
 RENDER_QUEUE_WAIT_S = float(os.environ.get("NORMALIZA_RENDER_QUEUE_WAIT_S", 60))
+PDF_TOOL_TIMEOUT_S = float(os.environ.get("NORMALIZA_PDF_TOOL_TIMEOUT_S", 30))
 _RENDER_SLOTS = threading.BoundedSemaphore(int(os.environ.get("NORMALIZA_RENDER_CONCURRENCY", 2)))
 
 
@@ -90,21 +91,29 @@ def _render_pdf(docx_bytes: bytes, timeout: int) -> dict:
         data = pdf.read_bytes()
         pages = None
         if shutil.which("pdfinfo"):
-            info = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout
-            m = re.search(r"Pages:\s+(\d+)", info)
+            info = _pdf_tool(["pdfinfo", str(pdf)])
+            m = re.search(r"Pages:\s+(\d+)", info or "")
             pages = int(m.group(1)) if m else None
         text = None
         if shutil.which("pdftotext"):
-            text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True).stdout
+            text = _pdf_tool(["pdftotext", "-layout", str(pdf), "-"])
         images = None
         if shutil.which("pdfimages"):
-            listing = subprocess.run(["pdfimages", "-list", str(pdf)], capture_output=True, text=True).stdout
-            images = max(len([ln for ln in listing.splitlines() if ln.strip()]) - 2, 0)
+            listing = _pdf_tool(["pdfimages", "-list", str(pdf)])
+            images = None if listing is None else max(len([ln for ln in listing.splitlines() if ln.strip()]) - 2, 0)
         return {
             "ok": True, "pdf_bytes": data, "pages": pages, "text": text, "images": images,
             "network_isolated": bool(prefix),
             "resource_limits": {"cpu_s": RENDER_CPU_S, "memory_mb": RENDER_MEMORY_MB, "max_file_mb": RENDER_MAX_FILE_MB},
         }
+
+
+def _pdf_tool(cmd: list[str]) -> str | None:
+    """Ferramenta auxiliar do PDF com tempo limite curto; timeout = inconclusivo."""
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=PDF_TOOL_TIMEOUT_S).stdout
+    except Exception:  # noqa: BLE001 - timeout ou falha vira conferência inconclusiva
+        return None
 
 
 def text_coverage(doc_paragraph_texts: list[str], pdf_text: str) -> float:

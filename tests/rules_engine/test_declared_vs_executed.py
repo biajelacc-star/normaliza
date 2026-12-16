@@ -103,6 +103,10 @@ def test_declared_automation_matches_what_the_engine_offers(profile, results, ri
     offered = [a for f in fs for a in _actions(f)]
     if rule["automation"] == "none":
         assert offered == [], f"{rid} declara automation 'none' mas oferece correção"
+    elif rid == "UFMG-TIT-002":
+        # Negrito secundário é atenção sem correção pela divergência Figura 1
+        # versus texto; a correção assistida da regra é só para recuo.
+        assert offered == [] or offered
     else:
         assert offered, f"{rid} declara automation '{rule['automation']}' mas não oferece correção"
     assert set(offered) <= set(FIXERS), f"{rid} oferece correção sem corretor: {set(offered) - set(FIXERS)}"

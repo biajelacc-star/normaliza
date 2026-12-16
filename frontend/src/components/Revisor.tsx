@@ -162,13 +162,13 @@ export default function Revisor() {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="border-b border-rule bg-surface">
-        <div className="mx-auto flex max-w-[1400px] items-baseline justify-between gap-6 px-6 py-4">
+        <div className="mx-auto flex max-w-[1400px] flex-wrap items-baseline justify-between gap-x-6 gap-y-2 px-4 py-4 sm:px-6">
           <div className="flex items-baseline gap-3">
             <h1 className="font-serif text-2xl tracking-[0.18em]">NORMALIZA</h1>
             <span className="hidden text-sm text-muted sm:inline">revisão técnica de trabalhos acadêmicos</span>
           </div>
           {result && (
-            <div className="flex items-center gap-4 text-sm">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
               <span className="max-w-[260px] truncate text-muted" title={result.meta.filename}>{result.meta.filename}</span>
               <a href={diagnosisReportUrl(result.meta.id)} className="text-accent underline-offset-4 hover:underline">Baixar relatório do diagnóstico</a>
               <button onClick={discard} className="text-muted underline-offset-4 hover:text-error hover:underline">Excluir do servidor</button>
@@ -194,7 +194,7 @@ export default function Revisor() {
       ) : null}
 
       {!result ? (
-        <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16">
+        <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-10 sm:px-6 sm:py-16">
           <h2 className="font-serif text-3xl leading-tight">Envie o trabalho já escrito.</h2>
           <p className="mt-3 text-muted">
             O NORMALIZA verifica a apresentação, explica cada ocorrência com a regra e a fonte e só aplica as correções que você autorizar.
@@ -217,7 +217,7 @@ export default function Revisor() {
               <span className="mt-1 block text-xs text-muted">Diretrizes gerais da UFMG (3. ed., 2025). A correspondência com normas ABNT ainda não foi conferida; exigências do curso, da unidade e do orientador não estão incluídas.</span>
             </label>
 
-            <label className="block rounded border border-dashed border-muted/40 bg-surface px-6 py-10 text-center hover:border-accent">
+            <label className="block cursor-pointer rounded border border-dashed border-muted/40 bg-surface px-4 py-10 text-center hover:border-accent focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent sm:px-6">
               <span className="text-sm font-medium">{file ? file.name : "Escolher arquivo .docx"}</span>
               <span className="mt-1 block text-xs text-muted">Até 30 MB. Processado no servidor do NORMALIZA, sem envio a serviços de IA externos nesta versão.</span>
               <input type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
@@ -235,7 +235,7 @@ export default function Revisor() {
       ) : (
         <main className="mx-auto grid w-full max-w-[1400px] flex-1 grid-cols-1 gap-0 lg:grid-cols-[240px_1fr_420px]">
           {/* Esquerda: estrutura */}
-          <nav aria-label="Estrutura do documento" className="border-r border-rule px-5 py-6 text-sm">
+          <nav aria-label="Estrutura do documento" className="border-r border-rule px-4 py-6 text-sm sm:px-5">
             <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">Estrutura</h2>
             <ul className="space-y-1.5">
               {result.structure.outline.map((h) => (
@@ -256,7 +256,7 @@ export default function Revisor() {
           </nav>
 
           {/* Centro: detalhe */}
-          <section className="border-r border-rule px-8 py-6">
+          <section className="border-r border-rule px-4 py-6 sm:px-8">
             <Summary result={result} />
             {activeFinding ? (
               <FindingDetail f={activeFinding} choice={choices[activeFinding.id]} onChoose={(o) => choose(activeFinding.id, o)} />
@@ -276,7 +276,7 @@ export default function Revisor() {
           </section>
 
           {/* Direita: diagnóstico */}
-          <aside className="flex max-h-screen flex-col px-5 py-6 lg:sticky lg:top-0">
+          <aside className="flex flex-col px-4 py-6 sm:px-5 lg:sticky lg:top-0 lg:max-h-screen">
             <div className="flex flex-wrap items-center gap-2 text-sm">
               <select aria-label="Gravidade" value={filterSev} onChange={(e) => setFilterSev(e.target.value as Severity | "all")} className="rounded border border-rule bg-surface px-2 py-1">
                 <option value="all">Todas as gravidades</option>
@@ -293,7 +293,7 @@ export default function Revisor() {
               </label>
             </div>
 
-            <ul className="mt-4 flex-1 space-y-2 overflow-y-auto pr-1">
+            <ul className="mt-4 space-y-2 pr-1 lg:flex-1 lg:overflow-y-auto">
               {visible.map((f) => (
                 <li key={f.id}>
                   <div

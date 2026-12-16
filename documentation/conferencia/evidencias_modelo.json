@@ -337,7 +337,7 @@
   },
   {
     "id": "UFMG-TIT-002",
-    "titulo": "Títulos de seções secundárias a quinárias: sem negrito e sem recuo",
+    "titulo": "Títulos de seções secundárias a quinárias: negrito em divergência e recuo",
     "trecho_literal": "secundárias, terciárias, quaternárias e quinarias: mesma fonte e tamanho utilizado na seção primária, letras minúsculas, exceto a primeira, sem negrito e sem recuo;",
     "trecho_conferido": true,
     "secao": "2.2",

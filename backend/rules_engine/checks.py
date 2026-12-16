@@ -339,10 +339,19 @@ def check_footnotes(rule, model):
 
 
 # ------------------------------------------------------------------ títulos
+def _numbered_heading(p) -> bool:
+    return bool(re.match(r"^\s*\d+(?:\.\d+)*\s+\S", p.text or ""))
+
+
 def check_title_primary(rule, model):
     exp = rule["expected_value"]
     pairs = []
     for p in _targets(model, rule):
+        # Leitura combinada 2026-12-15: TIT-001 só vale para primária
+        # numerada da parte textual. Sem indicativo numérico (REFERÊNCIAS,
+        # RESUMO, SUMÁRIO, APÊNDICE, ANEXO) é categoria separada, centralizada.
+        if p.region != "textual" or not _numbered_heading(p):
+            continue
         issues = []
         runs = _run_filter(p.runs)
         if "size_pt" in exp and any(r.size_pt != exp["size_pt"] for r in runs):
@@ -372,30 +381,38 @@ def check_title_primary(rule, model):
 
 def check_title_secondary(rule, model):
     exp = rule["expected_value"]
-    pairs = []
+    bold_pairs, indent_pairs = [], []
     for p in _targets(model, rule):
-        issues = []
         runs = _run_filter(p.runs)
-        if "size_pt" in exp and any(r.size_pt != exp["size_pt"] for r in runs):
-            issues.append("tamanho " + "/".join(sorted({_fmt(r.size_pt) for r in runs})))
         if any(r.bold for r in runs):
-            issues.append("em negrito")
+            bold_pairs.append((p, "em negrito"))
         if p.props["left_indent_twips"] != 0 or p.props["first_line_twips"] != 0:
-            issues.append("com recuo")
-        if issues:
-            pairs.append((p, "; ".join(issues)))
-    expected = ", ".join(([f"{exp['size_pt']} pt"] if "size_pt" in exp else []) + ["sem negrito", "sem recuo"])
-    return [
-        {
+            indent_pairs.append((p, "com recuo"))
+    out = []
+    # Divergência real: texto da seção 2.2 pede sem negrito, Figura 1 mostra
+    # com negrito. Negrito vira atenção, nunca erro, e sem correção oferecida
+    # antes de conferir a exigência do curso.
+    for det, ps in _group(bold_pairs).items():
+        out.append({
             "detected": det,
-            "expected": expected,
+            "expected": "sem negrito pelo texto da seção 2.2; a Figura 1 das Diretrizes mostra com negrito",
             "locations": {"paragraphs": [_ploc(p) for p in ps]},
-            "explanation": "Título de seção secundária a quinária fora do padrão das Diretrizes.",
-            "suggested_action": "Remover negrito e recuo (o texto e o tamanho não mudam).",
-            "fix": {"action": "format_heading", "params": {"paragraphs": [p.index for p in ps], "size_pt": exp.get("size_pt"), "bold": False, "caps": None}},
-        }
-        for det, ps in _group(pairs).items()
-    ]
+            "explanation": "Divergência nas próprias Diretrizes UFMG: o texto da seção 2.2 pede títulos secundários a quinários sem negrito, mas o modelo gráfico da Figura 1 mostra com negrito. Por isso é atenção, não erro.",
+            "suggested_action": "Confira a exigência do seu curso, unidade ou orientador antes de remover o negrito. Se o curso segue o texto da seção 2.2, remova; se segue o modelo, mantenha.",
+            "severity": "attention",
+            "fix": None,
+        })
+    for det, ps in _group(indent_pairs).items():
+        out.append({
+            "detected": det,
+            "expected": "sem recuo, alinhado à esquerda",
+            "locations": {"paragraphs": [_ploc(p) for p in ps]},
+            "explanation": "Título de seção secundária a quinária com recuo. Texto e modelo das Diretrizes alinham o título à esquerda, sem recuo.",
+            "suggested_action": "Remover o recuo do título (o texto, o tamanho e o negrito não mudam).",
+            "severity": "error",
+            "fix": {"action": "format_heading", "params": {"paragraphs": [p.index for p in ps], "size_pt": None, "bold": None, "caps": None}},
+        })
+    return out
 
 
 def check_title_secondary_case(rule, model):

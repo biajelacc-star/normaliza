@@ -2,7 +2,7 @@
 envio → leitura → diagnóstico → revisão → correção autorizada → exportação.
 
 Dois cenários:
-- perfil real (como em produção): 21 regras normativas conferidas e ativas e
+- perfil real (como em produção): 23 regras normativas conferidas e ativas e
   1 verificação técnica, o diagnóstico diz o que foi e o que não foi aplicado,
   e o relatório pode ser baixado;
 - conferência SIMULADA (só em teste): correções escolhidas pelo usuário,
@@ -53,14 +53,14 @@ def test_real_profile_diagnosis_explains_what_was_and_was_not_applied(real, prob
     d = body["diagnosis"]
     applied = [r for r in d["rule_results"] if r["status"] not in ("disabled", "not_implemented")]
     not_applied = [r for r in d["rule_results"] if r["status"] == "disabled"]
-    # 22 aplicadas (21 normativas conferidas + técnica PAG-007), 4 não aplicadas
+    # 24 aplicadas (23 normativas conferidas + técnica PAG-007), 2 não aplicadas
     assert {r["rule_id"] for r in applied} == {
         "UFMG-PAG-001", "UFMG-PAG-002", "UFMG-PAG-003", "UFMG-PAG-004", "UFMG-PAG-005", "UFMG-PAG-006",
         "UFMG-PAG-007", "UFMG-TIP-001", "UFMG-TIP-002", "UFMG-TIP-003", "UFMG-TIP-004", "UFMG-TIP-005",
-        "UFMG-TIP-006", "UFMG-TIP-007", "UFMG-TIT-003", "UFMG-CIT-001", "UFMG-CIT-002",
+        "UFMG-TIP-006", "UFMG-TIP-007", "UFMG-TIT-001", "UFMG-TIT-002", "UFMG-TIT-003", "UFMG-CIT-001", "UFMG-CIT-002",
         "UFMG-NUM-001", "UFMG-NUM-002", "UFMG-EST-001", "UFMG-SUM-001", "UFMG-REF-001"}
-    assert len(not_applied) == 4 and all(r["reason"] for r in not_applied)
-    assert {r["rule_id"] for r in not_applied} == {"UFMG-TIT-001", "UFMG-TIT-002", "UFMG-TIT-004", "UFMG-EST-002"}
+    assert len(not_applied) == 2 and all(r["reason"] for r in not_applied)
+    assert {r["rule_id"] for r in not_applied} == {"UFMG-TIT-004", "UFMG-EST-002"}
     # ocorrências só das regras ativas; NUM-002 e EST-001 estão conformes neste documento
     assert {f["rule_id"] for f in d["findings"]} == {r["rule_id"] for r in applied} - {"UFMG-NUM-002", "UFMG-EST-001"}
     assert any(f["fix"] or f["fix_options"] for f in d["findings"])  # há correção segura disponível
@@ -68,7 +68,7 @@ def test_real_profile_diagnosis_explains_what_was_and_was_not_applied(real, prob
     rep = c.get(f"/api/documents/{body['meta']['id']}/report?download=1")
     assert rep.status_code == 200
     assert 'attachment; filename="Trabalho_Final_diagnostico_NORMALIZA.md"' == rep.headers["content-disposition"]
-    assert "## Limitações desta análise" in rep.text and "4 regra(s) do perfil não foram aplicadas" in rep.text
+    assert "## Limitações desta análise" in rep.text and "2 regra(s) do perfil não foram aplicadas" in rep.text
     for r in not_applied:
         assert f"| {r['rule_id']} |" in rep.text and r["reason"] in rep.text
     assert "parágrafo(s) dentro de tabelas" in rep.text  # elemento não avaliado, declarado
@@ -171,7 +171,7 @@ def test_cli_real_profile_diagnoses_and_corrects_the_safe_findings(tmp_path, pro
     src.write_bytes(problem_bytes)
     diag = subprocess.run([sys.executable, "cli.py", "diagnosticar", str(src)], cwd=backend, capture_output=True, text=True)
     assert diag.returncode == 0 and "## Limitações desta análise" in diag.stdout
-    assert "4 regra(s) do perfil não foram aplicadas" in diag.stdout
+    assert "2 regra(s) do perfil não foram aplicadas" in diag.stdout
     # com regras normativas conferidas e ativas, há correção segura: o CLI gera
     # a cópia corrigida e o relatório, sem tocar o original
     fix = subprocess.run([sys.executable, "cli.py", "corrigir", str(src), "--todas-seguras", "--sem-pdf"],

@@ -2,7 +2,7 @@
 
 Gerado por `scripts/conference.py ficha` a partir dos arquivos de regra. Não edite à mão.
 
-24 regras com conteúdo conferido por pessoa (Diretrizes UFMG, 3. ed., 2025) e verificação implementada: 21 ativa(s) (UFMG-PAG-001, UFMG-PAG-002, UFMG-PAG-003, UFMG-PAG-004, UFMG-PAG-005, UFMG-PAG-006, UFMG-TIP-001, UFMG-TIP-002, UFMG-TIP-003, UFMG-TIP-004, UFMG-TIP-005, UFMG-TIP-006, UFMG-TIP-007, UFMG-TIT-003, UFMG-CIT-001, UFMG-CIT-002, UFMG-NUM-001, UFMG-NUM-002, UFMG-EST-001, UFMG-SUM-001, UFMG-REF-001), 3 com registro completo mas desligada(s) (UFMG-TIT-001, UFMG-TIT-002, UFMG-EST-002) e 0 com registro incompleto (nenhuma). O estado de cada uma está na ficha dela, abaixo.
+24 regras com conteúdo conferido por pessoa (Diretrizes UFMG, 3. ed., 2025) e verificação implementada: 23 ativa(s) (UFMG-PAG-001, UFMG-PAG-002, UFMG-PAG-003, UFMG-PAG-004, UFMG-PAG-005, UFMG-PAG-006, UFMG-TIP-001, UFMG-TIP-002, UFMG-TIP-003, UFMG-TIP-004, UFMG-TIP-005, UFMG-TIP-006, UFMG-TIP-007, UFMG-TIT-001, UFMG-TIT-002, UFMG-TIT-003, UFMG-CIT-001, UFMG-CIT-002, UFMG-NUM-001, UFMG-NUM-002, UFMG-EST-001, UFMG-SUM-001, UFMG-REF-001), 1 com registro completo mas desligada(s) (UFMG-EST-002) e 0 com registro incompleto (nenhuma). O estado de cada uma está na ficha dela, abaixo.
 
 **Como aprovar:** preencha `documentation/conferencia/evidencias_modelo.json` (uma entrada por regra) copiando o trecho da fonte. Depois rode `python3 scripts/conference.py aplicar documentation/conferencia/evidencias_modelo.json` para ver o resultado e, se estiver certo, repita com `--gravar`. Aplicar evidência não liga nem desliga regra alguma; ligar cada uma é uma autorização separada.
 
@@ -25,8 +25,8 @@ Sobre o trecho literal: registre só a frase que fundamenta a regra, com a cita�
 | UFMG-TIP-005 | Separação de parágrafos | ativa | obrigatória | Erro | assisted | 0 item(ns) |
 | UFMG-TIP-006 | Notas de rodapé: fonte menor e espaço simples | ativa | obrigatória | Erro | none | 0 item(ns) |
 | UFMG-TIP-007 | Legendas e fontes de ilustrações e tabelas: fonte menor e espaço simples | ativa | obrigatória | Erro | assisted | 0 item(ns) |
-| UFMG-TIT-001 | Títulos de seções primárias | desligada | obrigatória | Erro | assisted | 0 item(ns) |
-| UFMG-TIT-002 | Títulos de seções secundárias a quinárias: sem negrito e sem recuo | desligada | obrigatória | Erro | assisted | 0 item(ns) |
+| UFMG-TIT-001 | Títulos de seções primárias | ativa | obrigatória | Erro | assisted | 0 item(ns) |
+| UFMG-TIT-002 | Títulos de seções secundárias a quinárias: negrito em divergência e recuo | ativa | obrigatória | Atenção | assisted | 0 item(ns) |
 | UFMG-TIT-003 | Títulos de seções secundárias a quinárias: só a primeira letra maiúscula | ativa | obrigatória | Atenção | none | 0 item(ns) |
 | UFMG-CIT-001 | Citação longa: fonte menor e espaço simples | ativa | condicional | Atenção | assisted | 0 item(ns) |
 | UFMG-CIT-002 | Citação longa: recuo de 4 cm (recomendação) | ativa | recomendada | Atenção | assisted | 0 item(ns) |
@@ -248,41 +248,35 @@ Sobre o trecho literal: registre só a frase que fundamenta a regra, com a cita�
 
 ## UFMG-TIT-001 — Títulos de seções primárias
 
-- **Texto da regra cadastrada:** Seções primárias em caixa alta, negrito e sem recuo.
+- **Texto da regra cadastrada:** Seções primárias numeradas da parte textual em caixa alta, negrito e sem recuo.
 - **Trecho literal da fonte:** “primárias: fonte Arial ou Times New Roman no tamanho 12, letras em caixa alta, negritado e sem recuo;” (conferido)
 - **Página impressa:** 8
 - **Página do PDF:** 9 — Nota: Número impresso no topo da página da seção 2.2. — Nota: Página 9 de 35 do PDF oficial.
 - **Seção:** 2.2 — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025
 - **Classificação proposta:** obrigatória (confirmada)
 - **Justificativa:** Trecho da seção 2.2 em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.
-- **Comportamento esperado no sistema:** Nos títulos de nível 1 das partes textual e pós-textual, verifica caixa alta, negrito e ausência de recuo. Correção só com autorização: aplica negrito e caixa alta como formatação e remove recuo; não muda o texto nem o tamanho. Gravidade: Erro.
+- **Comportamento esperado no sistema:** Nos títulos de nível 1 numerados da parte textual, verifica caixa alta, negrito e ausência de recuo. Título sem número fica fora. Correção só com autorização. Gravidade: Erro.
 - **Riscos de falso positivo:**
-  - Alcance em aberto: títulos pós-textuais sem indicativo numérico (REFERÊNCIAS, APÊNDICE) são avaliados hoje.
   - Títulos sem estilo de título não são reconhecidos (falso negativo).
+  - Exigência própria do curso pode divergir das Diretrizes gerais.
 - **Correção permitida:** Assistida: aplica negrito e caixa alta como formatação e remove recuo; não muda o texto nem o tamanho.
-- **Pendências registradas:**
-  - Alcance (pendência 5): a fonte, conferida na seção 2.2 em 2026-12-15, descreve o formato das seções primárias (caixa alta, negrito, sem recuo) e não diz se ele vale para títulos sem indicativo numérico (ex.: REFERÊNCIAS, APÊNDICE, ANEXO, RESUMO, SUMÁRIO).
-  - Comportamento atual a decidir: a regra avalia títulos de nível 1 das partes textual e pós-textual. Na pós-textual, os títulos costumam ser não numerados, o que pode estender a regra além do que a fonte diz. A regra segue desligada até a decisão de alcance e da divergência; o alcance não foi alterado.
-  - Divergência registrada por Bianca em 08/12/2026: o texto das Diretrizes e a representação gráfica (modelos) não coincidem quanto aos títulos. A divergência fica preservada; nenhuma solução normativa foi adotada, e a regra segue desligada até a decisão.
-- **Estado:** desligada, com registro completo; ativação depende de autorização separada e da resolução das pendências registradas acima.
+- **Estado:** ativa, com registro completo.
 
-## UFMG-TIT-002 — Títulos de seções secundárias a quinárias: sem negrito e sem recuo
+## UFMG-TIT-002 — Títulos de seções secundárias a quinárias: negrito em divergência e recuo
 
-- **Texto da regra cadastrada:** Seções secundárias, terciárias, quaternárias e quinárias sem negrito e sem recuo.
+- **Texto da regra cadastrada:** Negrito em título secundário a quinário é atenção, porque o texto da seção 2.2 pede sem negrito e a Figura 1 mostra com negrito. Recuo é erro.
 - **Trecho literal da fonte:** “secundárias, terciárias, quaternárias e quinarias: mesma fonte e tamanho utilizado na seção primária, letras minúsculas, exceto a primeira, sem negrito e sem recuo;” (conferido)
 - **Página impressa:** 8
 - **Página do PDF:** 9 — Nota: Número impresso no topo da página da seção 2.2. — Nota: Página 9 de 35 do PDF oficial.
 - **Seção:** 2.2 — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025
 - **Classificação proposta:** obrigatória (confirmada)
 - **Justificativa:** Trecho da seção 2.2 em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.
-- **Comportamento esperado no sistema:** Nos títulos de níveis 2 a 5, verifica ausência de negrito e de recuo. Correção só com autorização; não muda o texto nem o tamanho. Gravidade: Erro.
+- **Comportamento esperado no sistema:** Negrito gera atenção explicando a divergência Figura 1 versus texto, sem correção oferecida antes de conferir o curso. Recuo gera erro com correção assistida só do recuo. Gravidade: Atenção.
 - **Riscos de falso positivo:**
-  - Modelos de curso que pedem negrito nos títulos secundários serão apontados.
+  - Modelo de curso que pede negrito recebe atenção, não erro, justamente pela divergência.
   - Títulos sem estilo não são reconhecidos.
-- **Correção permitida:** Assistida: remove negrito e recuo; não muda texto nem tamanho.
-- **Pendências registradas:**
-  - Divergência registrada por Bianca em 08/12/2026: o texto das Diretrizes e a representação gráfica (modelos) não coincidem quanto aos títulos. A divergência fica preservada; nenhuma solução normativa foi adotada, e a regra segue desligada até a decisão.
-- **Estado:** desligada, com registro completo; ativação depende de autorização separada e da resolução das pendências registradas acima.
+- **Correção permitida:** Assistida só para recuo. Negrito não tem correção oferecida até conferir a exigência do curso.
+- **Estado:** ativa, com registro completo.
 
 ## UFMG-TIT-003 — Títulos de seções secundárias a quinárias: só a primeira letra maiúscula
 

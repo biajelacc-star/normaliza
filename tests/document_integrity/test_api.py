@@ -59,7 +59,7 @@ def test_full_vertical_flow(client, problem_bytes):
 
     d = c.get(f"/api/documents/{doc_id}/revisions/{rev_id}/docx")
     assert d.status_code == 200 and d.content[:2] == b"PK"
-    assert "meu%20tcc_NORMALIZA.docx" in d.headers["content-disposition"]
+    assert "meu_tcc_NORMALIZA.docx" in d.headers["content-disposition"]
     rep = c.get(f"/api/documents/{doc_id}/revisions/{rev_id}/report")
     assert "Correções aplicadas" in rep.text and "Pendências" in rep.text
     assert original.read_bytes() == problem_bytes  # continua intacto
@@ -98,19 +98,19 @@ def test_real_profile_produces_normative_findings_only_from_conferred_rules(real
     assert {f["rule_id"] for f in normative} == {
         "UFMG-PAG-001", "UFMG-PAG-002", "UFMG-PAG-003", "UFMG-PAG-004", "UFMG-PAG-005", "UFMG-PAG-006",
         "UFMG-TIP-001", "UFMG-TIP-002", "UFMG-TIP-003", "UFMG-TIP-004", "UFMG-TIP-005",
-        "UFMG-TIP-006", "UFMG-TIP-007", "UFMG-TIT-003", "UFMG-CIT-001", "UFMG-CIT-002",
+        "UFMG-TIP-006", "UFMG-TIP-007", "UFMG-TIT-001", "UFMG-TIT-002", "UFMG-TIT-003", "UFMG-CIT-001", "UFMG-CIT-002",
         "UFMG-NUM-001", "UFMG-SUM-001", "UFMG-REF-001"}
     statuses = {r["rule_id"]: r for r in body["diagnosis"]["rule_results"]}
     assert statuses["UFMG-PAG-002"]["status"] == "nonconform"
-    assert statuses["UFMG-TIT-001"]["status"] == "disabled"  # divergência texto × modelo
-    assert statuses["UFMG-TIT-002"]["status"] == "disabled"
+    assert statuses["UFMG-TIT-001"]["status"] != "disabled"  # leitura combinada 2026-12-15
+    assert statuses["UFMG-TIT-002"]["status"] != "disabled"
     # TIP-006 e NUM-001: evidência completa em 2026-12-15, ativas
     assert statuses["UFMG-TIP-006"]["status"] == "nonconform"
     assert statuses["UFMG-NUM-001"]["status"] == "nonconform"
     assert statuses["UFMG-EST-002"]["status"] == "disabled"  # aviso condicional ao curso, não vira ocorrência
     assert "decisão registrada" in statuses["UFMG-EST-002"]["reason"]
-    assert body["diagnosis"]["summary"]["rules_evaluated"] == 22
-    assert body["diagnosis"]["summary"]["rules_disabled"] == 4
+    assert body["diagnosis"]["summary"]["rules_evaluated"] == 24
+    assert body["diagnosis"]["summary"]["rules_disabled"] == 2
     assert not body["meta"]["profile_id"].endswith("SIMULACAO_DE_TESTE")
 
 

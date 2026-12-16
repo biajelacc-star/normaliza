@@ -117,12 +117,12 @@ def test_source_located_requires_location():
 def test_shipped_profile_active_rules_are_exactly_the_conferred_ones():
     rules = load_profile("UFMG_TCC_GRADUACAO")["rules"]
     active = [r for r in rules if r["enabled"]]
-    # 22 ativas: 21 normativas conferidas e a verificação técnica PAG-007
-    assert len(active) == 22
+    # 24 ativas: 23 normativas conferidas e a verificação técnica PAG-007
+    assert len(active) == 24
     assert {r["id"] for r in rules if not r["enabled"]} == {
-        "UFMG-TIT-001", "UFMG-TIT-002", "UFMG-TIT-004", "UFMG-EST-002"}
+        "UFMG-TIT-004", "UFMG-EST-002"}
     normative = [r for r in active if r["validation"]["status"] != "auxiliary_check"]
-    assert len(normative) == 21
+    assert len(normative) == 23
     for r in normative:
         assert r["validation"]["status"] == "human_verified"
         assert r["source"]["excerpt"] and r["source"]["excerpt_verified"] is True

@@ -41,14 +41,14 @@ def test_sheets_cover_conferred_and_implemented_rules_and_are_current():
     rules = m.conference_rules(load_profile("UFMG_TCC_GRADUACAO")["rules"])
     ids = {r["id"] for r in rules}
     assert len(ids) == 24 and "UFMG-NUM-001" in ids and "UFMG-TIT-004" not in ids
-    # estado em 15/12/2026, depois das regras restantes: 21 normativas ativas,
-    # TIT-001/002 e EST-002 completas mas desligadas por decisão registrada
-    assert len([r for r in rules if r["enabled"]]) == 21
+    # estado em 15/12/2026, depois dos títulos: 23 normativas ativas,
+    # EST-002 completa mas desligada por decisão registrada
+    assert len([r for r in rules if r["enabled"]]) == 23
     assert {r["id"] for r in rules if not r["enabled"] and not execution_gaps(r)} == {
-        "UFMG-TIT-001", "UFMG-TIT-002", "UFMG-EST-002"}
+        "UFMG-EST-002"}
     assert {r["id"] for r in rules if execution_gaps(r)} == set()
     sheet = m.sheet(rules)
-    assert "21 ativa(s)" in sheet and "Nenhuma está ativa" not in sheet
+    assert "23 ativa(s)" in sheet and "Nenhuma está ativa" not in sheet
     assert (ROOT / "documentation" / "CONFERENCIA_REGRAS.md").read_text(encoding="utf-8") == m.sheet(rules), \
         "rode scripts/conference.py ficha"
     tpl = json.loads((ROOT / "documentation" / "conferencia" / "evidencias_modelo.json").read_text(encoding="utf-8"))
@@ -67,6 +67,7 @@ def test_complete_evidence_completes_the_record_but_never_enables():
     # e evidência completa promove o status que estava só localizado
     from copy import deepcopy
     rule = deepcopy(_rules()["UFMG-TIT-001"])
+    rule["enabled"] = False
     rule["validation"].update(status="source_located", verified_by=None)
     rule["source"].update(excerpt=None, excerpt_verified=False,
                           page_printed={"status": "pending", "value": None, "note": None},
@@ -131,7 +132,7 @@ def test_invalid_page_is_refused_and_nothing_is_written(tmp_path):
     assert (root / "rules/institutions/ufmg/tcc_graduacao/pagina.json").read_text(encoding="utf-8") == before
 
 
-def test_written_evidence_round_trips_and_rule_stays_disabled(tmp_path):
+def test_written_evidence_round_trips_and_enabled_state_unchanged(tmp_path):
     m = _mod()
     root = tmp_path / "repo"
     shutil.copytree(ROOT / "rules", root / "rules")
@@ -141,7 +142,7 @@ def test_written_evidence_round_trips_and_rule_stays_disabled(tmp_path):
     assert ok and "Nenhuma regra foi ligada nem desligada" in report[-1]
     data = json.loads((root / "rules/institutions/ufmg/tcc_graduacao/titulos.json").read_text(encoding="utf-8"))
     rule = next(r for r in data["rules"] if r["id"] == "UFMG-TIT-001")
-    assert rule["enabled"] is False and rule["source"]["excerpt_verified"] is True
+    assert rule["enabled"] is True and rule["source"]["excerpt_verified"] is True
     assert rule["source"]["page_printed"]["value"] == 8 and rule["source"]["page_pdf"]["value"] == 10
     assert execution_gaps(rule) == []
 

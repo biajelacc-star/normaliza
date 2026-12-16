@@ -2,7 +2,7 @@
 
 Gerado por `scripts/verification_checklist.py` a partir dos arquivos de regra. Não edite à mão.
 
-26 regras: 25 normativas e 1 técnica(s). 22 ativa(s) e 4 desligada(s). Ativas: UFMG-PAG-001, UFMG-PAG-002, UFMG-PAG-003, UFMG-PAG-004, UFMG-PAG-005, UFMG-PAG-006, UFMG-PAG-007, UFMG-TIP-001, UFMG-TIP-002, UFMG-TIP-003, UFMG-TIP-004, UFMG-TIP-005, UFMG-TIP-006, UFMG-TIP-007, UFMG-TIT-003, UFMG-CIT-001, UFMG-CIT-002, UFMG-NUM-001, UFMG-NUM-002, UFMG-EST-001, UFMG-SUM-001, UFMG-REF-001.
+26 regras: 25 normativas e 1 técnica(s). 24 ativa(s) e 2 desligada(s). Ativas: UFMG-PAG-001, UFMG-PAG-002, UFMG-PAG-003, UFMG-PAG-004, UFMG-PAG-005, UFMG-PAG-006, UFMG-PAG-007, UFMG-TIP-001, UFMG-TIP-002, UFMG-TIP-003, UFMG-TIP-004, UFMG-TIP-005, UFMG-TIP-006, UFMG-TIP-007, UFMG-TIT-001, UFMG-TIT-002, UFMG-TIT-003, UFMG-CIT-001, UFMG-CIT-002, UFMG-NUM-001, UFMG-NUM-002, UFMG-EST-001, UFMG-SUM-001, UFMG-REF-001.
 
 Cada ficha separa cinco etapas, que não se confundem:
 
@@ -32,8 +32,8 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
 | UFMG-TIP-005 | sim | completa | conferida | conteúdo conferido | ativa |
 | UFMG-TIP-006 | sim | completa | conferida | conteúdo conferido | ativa |
 | UFMG-TIP-007 | sim | completa | conferida | conteúdo conferido | ativa |
-| UFMG-TIT-001 | sim | completa | conferida | conteúdo conferido | desligada |
-| UFMG-TIT-002 | sim | completa | conferida | conteúdo conferido | desligada |
+| UFMG-TIT-001 | sim | completa | conferida | conteúdo conferido | ativa |
+| UFMG-TIT-002 | sim | completa | conferida | conteúdo conferido | ativa |
 | UFMG-TIT-003 | sim | completa | conferida | conteúdo conferido | ativa |
 | UFMG-TIT-004 | não | não localizada | pendente | pendente | desligada |
 | UFMG-CIT-001 | sim | completa | conferida | conteúdo conferido | ativa |
@@ -244,39 +244,33 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
 
 ### UFMG-TIT-001 — Títulos de seções primárias
 
-**O que verifica:** Seções primárias em caixa alta, negrito e sem recuo.
+**O que verifica:** Seções primárias numeradas da parte textual em caixa alta, negrito e sem recuo.
 
 1. **Validação técnica da implementação:** implementada. Testes: tests/formatting/test_heading_rules.py.
 2. **Localização da fonte (completa):** UFMG — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025; seção 2.2; página impressa: 8; página do PDF: 9 Nota: Número impresso no topo da página da seção 2.2. Nota: Página 9 de 35 do PDF oficial.
 3. **Conferência literal:** “primárias: fonte Arial ou Times New Roman no tamanho 12, letras em caixa alta, negritado e sem recuo;” — conferido literalmente
 4. **Aprovação humana:** conteúdo conferido por Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08 em 2026-12-15; classificação obrigatória (confirmada). Trecho da seção 2.2 em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.
-5. **Autorização para ativação:** desligada; registro completo (ativação depende de autorização e das pendências registradas).
+5. **Autorização para ativação:** ativa; registro completo.
 
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
-- **Exceções e observações:** Títulos pré-textuais (RESUMO, SUMÁRIO, listas) não são avaliados por esta regra. A caixa alta é aplicada como formatação, sem reescrever o texto. O tamanho do título não foi confirmado na conferência e não é exigido por esta regra.
-- **Comportamento do motor:** Nos títulos de nível 1 das partes textual e pós-textual, verifica caixa alta, negrito e ausência de recuo. Correção só com autorização: aplica negrito e caixa alta como formatação e remove recuo; não muda o texto nem o tamanho. Gravidade: error; correção: assisted.
-- **Pendências documentais:**
-  - Alcance (pendência 5): a fonte, conferida na seção 2.2 em 2026-12-15, descreve o formato das seções primárias (caixa alta, negrito, sem recuo) e não diz se ele vale para títulos sem indicativo numérico (ex.: REFERÊNCIAS, APÊNDICE, ANEXO, RESUMO, SUMÁRIO).
-  - Comportamento atual a decidir: a regra avalia títulos de nível 1 das partes textual e pós-textual. Na pós-textual, os títulos costumam ser não numerados, o que pode estender a regra além do que a fonte diz. A regra segue desligada até a decisão de alcance e da divergência; o alcance não foi alterado.
-  - Divergência registrada por Bianca em 08/12/2026: o texto das Diretrizes e a representação gráfica (modelos) não coincidem quanto aos títulos. A divergência fica preservada; nenhuma solução normativa foi adotada, e a regra segue desligada até a decisão.
+- **Exceções e observações:** Títulos sem indicativo numérico (RESUMO, SUMÁRIO, REFERÊNCIAS, APÊNDICE, ANEXO) não são avaliados por esta regra: são categoria separada, centralizada. A caixa alta é aplicada como formatação, sem reescrever o texto. O tamanho do título não é exigido por esta regra.
+- **Comportamento do motor:** Nos títulos de nível 1 numerados da parte textual, verifica caixa alta, negrito e ausência de recuo. Título sem número fica fora. Correção só com autorização. Gravidade: error; correção: assisted.
 
-### UFMG-TIT-002 — Títulos de seções secundárias a quinárias: sem negrito e sem recuo
+### UFMG-TIT-002 — Títulos de seções secundárias a quinárias: negrito em divergência e recuo
 
-**O que verifica:** Seções secundárias, terciárias, quaternárias e quinárias sem negrito e sem recuo.
+**O que verifica:** Negrito em título secundário a quinário é atenção, porque o texto da seção 2.2 pede sem negrito e a Figura 1 mostra com negrito. Recuo é erro.
 
 1. **Validação técnica da implementação:** implementada. Testes: tests/formatting/test_heading_rules.py.
 2. **Localização da fonte (completa):** UFMG — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025; seção 2.2; página impressa: 8; página do PDF: 9 Nota: Número impresso no topo da página da seção 2.2. Nota: Página 9 de 35 do PDF oficial.
 3. **Conferência literal:** “secundárias, terciárias, quaternárias e quinarias: mesma fonte e tamanho utilizado na seção primária, letras minúsculas, exceto a primeira, sem negrito e sem recuo;” — conferido literalmente
 4. **Aprovação humana:** conteúdo conferido por Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08 em 2026-12-15; classificação obrigatória (confirmada). Trecho da seção 2.2 em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.
-5. **Autorização para ativação:** desligada; registro completo (ativação depende de autorização e das pendências registradas).
+5. **Autorização para ativação:** ativa; registro completo.
 
 - **Camada:** orientação institucional das Diretrizes UFMG
 - **Correspondência com norma ABNT:** não estabelecida. Sem evidência documental conferida de que esta orientação corresponda a uma exigência expressa em norma ABNT. Pendente de conferência na norma.
 - **Exceções e observações:** O tamanho do título não foi confirmado na conferência e não é exigido por esta regra.
-- **Comportamento do motor:** Nos títulos de níveis 2 a 5, verifica ausência de negrito e de recuo. Correção só com autorização; não muda o texto nem o tamanho. Gravidade: error; correção: assisted.
-- **Pendências documentais:**
-  - Divergência registrada por Bianca em 08/12/2026: o texto das Diretrizes e a representação gráfica (modelos) não coincidem quanto aos títulos. A divergência fica preservada; nenhuma solução normativa foi adotada, e a regra segue desligada até a decisão.
+- **Comportamento do motor:** Negrito gera atenção explicando a divergência Figura 1 versus texto, sem correção oferecida antes de conferir o curso. Recuo gera erro com correção assistida só do recuo. Gravidade: attention; correção: assisted.
 
 ### UFMG-TIT-003 — Títulos de seções secundárias a quinárias: só a primeira letra maiúscula
 

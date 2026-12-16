@@ -9,7 +9,7 @@
       "normative_force_basis": "Trecho da seção 2.2 em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
       "normative_layer": "ufmg_guideline",
       "title": "Títulos de seções primárias",
-      "description": "Seções primárias em caixa alta, negrito e sem recuo.",
+      "description": "Seções primárias numeradas da parte textual em caixa alta, negrito e sem recuo.",
       "check": "title.primary",
       "expected_value": {
         "bold": true,
@@ -30,16 +30,15 @@
           1
         ],
         "regions": [
-          "textual",
-          "posttextual"
+          "textual"
         ]
       },
       "exceptions": [
-        "Títulos pré-textuais (RESUMO, SUMÁRIO, listas) não são avaliados por esta regra.",
+        "Títulos sem indicativo numérico (RESUMO, SUMÁRIO, REFERÊNCIAS, APÊNDICE, ANEXO) não são avaliados por esta regra: são categoria separada, centralizada.",
         "A caixa alta é aplicada como formatação, sem reescrever o texto.",
-        "O tamanho do título não foi confirmado na conferência e não é exigido por esta regra."
+        "O tamanho do título não é exigido por esta regra."
       ],
-      "engine_behavior": "Nos títulos de nível 1 das partes textual e pós-textual, verifica caixa alta, negrito e ausência de recuo. Correção só com autorização: aplica negrito e caixa alta como formatação e remove recuo; não muda o texto nem o tamanho.",
+      "engine_behavior": "Nos títulos de nível 1 numerados da parte textual, verifica caixa alta, negrito e ausência de recuo. Título sem número fica fora. Correção só com autorização.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
@@ -87,20 +86,16 @@
         "verified_by": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
         "last_verified_at": "2026-12-15",
         "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff",
-        "scope": "conteúdo conferido; trecho literal pendente",
+        "scope": "conteúdo e alcance conferidos em 2026-12-15, leitura combinada Diretrizes UFMG e ABNT atual",
         "tests": [
           "tests/formatting/test_heading_rules.py"
         ]
       },
-      "enabled": false,
-      "open_questions": [
-        "Alcance (pendência 5): a fonte, conferida na seção 2.2 em 2026-12-15, descreve o formato das seções primárias (caixa alta, negrito, sem recuo) e não diz se ele vale para títulos sem indicativo numérico (ex.: REFERÊNCIAS, APÊNDICE, ANEXO, RESUMO, SUMÁRIO).",
-        "Comportamento atual a decidir: a regra avalia títulos de nível 1 das partes textual e pós-textual. Na pós-textual, os títulos costumam ser não numerados, o que pode estender a regra além do que a fonte diz. A regra segue desligada até a decisão de alcance e da divergência; o alcance não foi alterado.",
-        "Divergência registrada por Bianca em 08/12/2026: o texto das Diretrizes e a representação gráfica (modelos) não coincidem quanto aos títulos. A divergência fica preservada; nenhuma solução normativa foi adotada, e a regra segue desligada até a decisão."
-      ],
+      "enabled": true,
+      "open_questions": [],
       "false_positive_risks": [
-        "Alcance em aberto: títulos pós-textuais sem indicativo numérico (REFERÊNCIAS, APÊNDICE) são avaliados hoje.",
-        "Títulos sem estilo de título não são reconhecidos (falso negativo)."
+        "Títulos sem estilo de título não são reconhecidos (falso negativo).",
+        "Exigência própria do curso pode divergir das Diretrizes gerais."
       ],
       "correction_scope": "Assistida: aplica negrito e caixa alta como formatação e remove recuo; não muda o texto nem o tamanho."
     },
@@ -110,14 +105,14 @@
       "normative_force_confirmed": true,
       "normative_force_basis": "Trecho da seção 2.2 em enunciado direto, sem sugere-se ou recomenda-se, nas Diretrizes que a introdução apresenta como elementos obrigatórios para depósito no RI-UFMG.",
       "normative_layer": "ufmg_guideline",
-      "title": "Títulos de seções secundárias a quinárias: sem negrito e sem recuo",
-      "description": "Seções secundárias, terciárias, quaternárias e quinárias sem negrito e sem recuo.",
+      "title": "Títulos de seções secundárias a quinárias: negrito em divergência e recuo",
+      "description": "Negrito em título secundário a quinário é atenção, porque o texto da seção 2.2 pede sem negrito e a Figura 1 mostra com negrito. Recuo é erro.",
       "check": "title.secondary",
       "expected_value": {
         "bold": false,
         "indent_cm": 0
       },
-      "severity": "error",
+      "severity": "attention",
       "automation": "assisted",
       "conditions": {
         "document_types": [
@@ -141,7 +136,7 @@
       "exceptions": [
         "O tamanho do título não foi confirmado na conferência e não é exigido por esta regra."
       ],
-      "engine_behavior": "Nos títulos de níveis 2 a 5, verifica ausência de negrito e de recuo. Correção só com autorização; não muda o texto nem o tamanho.",
+      "engine_behavior": "Negrito gera atenção explicando a divergência Figura 1 versus texto, sem correção oferecida antes de conferir o curso. Recuo gera erro com correção assistida só do recuo.",
       "source": {
         "institution": "UFMG",
         "document": "Diretrizes para normalização de trabalhos acadêmicos",
@@ -189,20 +184,18 @@
         "verified_by": "Camille, agente da Bianca, com conteúdo já conferido por Bianca em 2026-12-08",
         "last_verified_at": "2026-12-15",
         "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025 em repositorio.ufmg.br, seção 2.2, página impressa 8, página 9 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff",
-        "scope": "conteúdo conferido; trecho literal pendente",
+        "scope": "conteúdo e divergência conferidos em 2026-12-15, leitura combinada Diretrizes UFMG e ABNT atual",
         "tests": [
           "tests/formatting/test_heading_rules.py"
         ]
       },
-      "enabled": false,
-      "open_questions": [
-        "Divergência registrada por Bianca em 08/12/2026: o texto das Diretrizes e a representação gráfica (modelos) não coincidem quanto aos títulos. A divergência fica preservada; nenhuma solução normativa foi adotada, e a regra segue desligada até a decisão."
-      ],
+      "enabled": true,
+      "open_questions": [],
       "false_positive_risks": [
-        "Modelos de curso que pedem negrito nos títulos secundários serão apontados.",
+        "Modelo de curso que pede negrito recebe atenção, não erro, justamente pela divergência.",
         "Títulos sem estilo não são reconhecidos."
       ],
-      "correction_scope": "Assistida: remove negrito e recuo; não muda texto nem tamanho."
+      "correction_scope": "Assistida só para recuo. Negrito não tem correção oferecida até conferir a exigência do curso."
     },
     {
       "id": "UFMG-TIT-003",
