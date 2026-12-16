@@ -13,6 +13,7 @@ import threading
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -160,6 +161,22 @@ class LoginRequest(BaseModel):
     password: str
 
 
+def feedback_url() -> str | None:
+    """Destino do botão Dar feedback, configurável por ambiente.
+
+    Sem NORMALIZA_FEEDBACK_URL, ou com valor que não seja um link https
+    sem credenciais embutidas, devolve None e o botão fica oculto na
+    interface. Nenhum formulário é inventado pelo app.
+    """
+    raw = os.environ.get("NORMALIZA_FEEDBACK_URL", "").strip()
+    if not raw:
+        return None
+    parsed = urlparse(raw)
+    if parsed.scheme != "https" or not parsed.netloc or parsed.username or parsed.password:
+        return None
+    return raw
+
+
 @app.get("/api/auth/status")
 def auth_status(request: Request):
     from security.privacy import retention_hours
@@ -169,6 +186,7 @@ def auth_status(request: Request):
         "ephemeral_storage": GUEST.ephemeral_storage,
         "retention_hours": retention_hours(),
         "session_hours": GUEST.session_hours if GUEST.enabled else None,
+        "feedback_url": feedback_url(),
     }
 
 

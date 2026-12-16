@@ -209,6 +209,7 @@ export interface AuthStatus {
   ephemeral_storage: boolean;
   retention_hours: number;
   session_hours: number | null;
+  feedback_url: string | null;
 }
 
 export async function getAuthStatus(): Promise<AuthStatus> {

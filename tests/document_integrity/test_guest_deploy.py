@@ -64,7 +64,7 @@ def test_guest_api_requires_session(guest_client):
     assert c.get("/docs").status_code == 401
     status = c.get("/api/auth/status").json()
     assert status == {"guest_mode": True, "authenticated": False, "ephemeral_storage": True,
-                      "retention_hours": 6.0, "session_hours": 2.0}
+                      "retention_hours": 6.0, "session_hours": 2.0, "feedback_url": None}
     wrong = c.post("/api/auth/login", json={"password": "errada-123456"})
     assert wrong.status_code == 401
     assert "Senha incorreta" in wrong.json()["detail"]["message"]

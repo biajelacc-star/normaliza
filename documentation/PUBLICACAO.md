@@ -89,4 +89,4 @@ O deploy só será feito com a sua autorização.
 - **Diagnóstico como parecer normativo completo:** 23 regras estão ativas, mas EST-002 e TIT-004 seguem desligadas, exigências de curso e orientador estão fora do perfil e a leitura não foi validada com trabalhos reais. Ausência de ocorrência não significa conformidade.
 - **Correção sem autorização:** nenhuma. Correção só é aplicada na cópia, com autorização ocorrência a ocorrência, e cópia sem integridade ou PDF conferidos não é entregue.
 - **Acesso público aberto:** falta autenticação ou chave por documento.
-- **Comunidade e feedbacks:** não estão implementados (ver `COMUNIDADE_ESPECIFICACAO.md`). Não existe código de feedback no repositório, nem local nem remoto, até esta data.
+- **Comunidade e feedbacks:** não estão implementados (ver `COMUNIDADE_ESPECIFICACAO.md`). O botão Dar feedback está ligado ao formulário aprovado por Bianca em 16/12/2026, ver FEEDBACK.md. A área Comunidade completa continua não implementada.

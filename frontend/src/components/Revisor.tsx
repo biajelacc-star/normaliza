@@ -213,13 +213,26 @@ export default function Revisor() {
             <h1 className="font-serif text-2xl tracking-[0.18em]">NORMALIZA</h1>
             <span className="hidden text-sm text-muted sm:inline">revisão técnica de trabalhos acadêmicos</span>
           </div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+            {auth?.feedback_url && (
+              <a
+                href={auth.feedback_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded border border-accent px-3 py-1.5 font-medium text-accent underline-offset-4 hover:underline"
+                title="Formulário curto e anônimo. Não cole trecho do seu trabalho."
+              >
+                Dar feedback
+              </a>
+            )}
           {result && (
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+            <>
               <span className="max-w-[260px] truncate text-muted" title={result.meta.filename}>{result.meta.filename}</span>
               <a href={diagnosisReportUrl(result.meta.id)} className="text-accent underline-offset-4 hover:underline">Baixar relatório do diagnóstico</a>
               <button onClick={discard} className="text-muted underline-offset-4 hover:text-error hover:underline">Excluir do servidor</button>
-            </div>
+            </>
           )}
+          </div>
         </div>
       </header>
 
