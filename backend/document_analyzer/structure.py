@@ -262,9 +262,18 @@ def _analyze_header(pkg: DocxPackage, resolver: StyleResolver, part: str, kind: 
             align = resolver.paragraph_props(p)["alignment"]
             m = _FORMAT_SWITCH.search(f"{instr} {simple}")
             fmt = fmt or (m.group(1) if m else None)
-            # tamanho do número exibido: trechos com texto do parágrafo do campo
+            # Tamanho do número exibido. O campo PAGE muitas vezes não tem
+            # w:t com o resultado (begin/instr/end no mesmo run, como no
+            # arquivo diferente de 2026-12-16): o tamanho está no run do
+            # campo. Runs de texto comum do mesmo parágrafo também contam,
+            # pois é a formatação que o número herda ao renderizar.
             for r in p.iter(w("r")):
-                if r.find(w("t")) is not None and (r.find(w("t")).text or "").strip():
+                has_text = r.find(w("t")) is not None and (r.find(w("t")).text or "").strip()
+                has_field = any(r.find(w(tag)) is not None for tag in ("fldChar", "instrText"))
+                # Run de campo sem tamanho próprio herdaria o padrão e
+                # poluiria a leitura; só conta com sz explícito no run.
+                explicit_size = r.find(f"{w('rPr')}/{w('sz')}") is not None
+                if has_text or (has_field and explicit_size):
                     sizes.add(resolver.run_props(r, p)["size_pt"])
         elif re.fullmatch(r"\s*\d{1,4}\s*", paragraph_text(p) or "x"):
             fixed = True
@@ -468,22 +477,58 @@ def _is_free_caption(p: ParagraphInfo, prev: Optional[ParagraphInfo], nxt: Optio
     return near_image or before_table
 
 
+_QUOTE_END_CITATION_RE = re.compile(
+    r"\([^()]*,\s*(?:19|20)\d{2}[a-z]?,\s*p\.\s*\d+[^()]*\)\.?\s*$", re.IGNORECASE)
+
+
 def _is_long_quote(p: ParagraphInfo) -> bool:
     """Citação longa pelo estilo, pelo recuo de 3 cm ou mais, ou pelo recuo
     errado mas reconhecível: parágrafo longo recuado com fonte menor, ou
     recuo de 2,5 cm ou mais. Recuo de 2 cm com fonte 10 escapava da regra
-    de citação e caía como corpo de texto."""
+    de citação e caía como corpo de texto.
+
+    Sem recuo nenhum (arquivo diferente de 2026-12-16): parágrafo textual
+    longo, sem aspas, sem recuo de primeira linha e fechando com chamada
+    autor-data-página. O recuo de primeira linha ausente separa a citação
+    solta do parágrafo comum do corpo, que o perfil manda recuar; parágrafo
+    comum longo terminando em citação, com recuo de primeira linha, não
+    entra. Abaixo de 45 palavras a citação cabe em três linhas e é curta."""
     style = (p.style_name or p.style_id or "")
     if QUOTE_STYLE_RE.search(style):
         return True
     indent = p.props["left_indent_twips"]
     if indent >= 1701:  # >= 3 cm
         return True
-    if len(p.text.strip()) < 200:
+    text = p.text.strip()
+    if len(text) < 200:
         return False
     sizes = [r.size_pt for r in p.runs if r.text.strip()]
     small = bool(sizes) and max(sizes) <= 11
-    return indent >= 1417 or (indent >= 850 and small)  # 2,5 cm; ou 1,5 cm com fonte menor
+    if indent >= 1417 or (indent >= 850 and small):  # 2,5 cm; ou 1,5 cm com fonte menor
+        return True
+    first_line = p.props.get("first_line_twips") or 0
+    return (
+        p.region == "textual"
+        and indent < 850
+        and first_line <= 113  # até 0,2 cm: sem recuo de primeira linha
+        and len(text.split()) >= 45
+        and '"' not in text and "“" not in text
+        and bool(_QUOTE_END_CITATION_RE.search(text))
+    )
+
+
+_TOC_ENTRY_RE = re.compile(
+    r"^(?:\d+(?:\.\d+)*\.?\s+\S.*|[A-ZÀ-Þ][A-ZÀ-Þ ]{2,})"
+    r"(?:[\s.·…_-]{2,}\d+|\s+\d+)?$")
+
+
+def _is_toc_entry(text: str) -> bool:
+    """Entrada de sumário digitado: título numerado ou em caixa alta, com ou
+    sem pontilhado e número de folha, logo depois do título SUMÁRIO. Texto
+    comum depois do sumário, frase com ponto final, não entra."""
+    if not text or len(text) > 120 or text.endswith((".", ";", ",")):
+        return False
+    return bool(_TOC_ENTRY_RE.match(text.strip()))
 
 
 def _classify(paragraphs: list[ParagraphInfo]) -> None:
@@ -506,6 +551,7 @@ def _classify(paragraphs: list[ParagraphInfo]) -> None:
     textual_start = intro if intro is not None else (first_h1 if first_h1 is not None else 0)
 
     current_heading_key = None
+    in_toc_section = False
     for i, p in enumerate(paragraphs):
         prev = paragraphs[i - 1] if i else None
         nxt = paragraphs[i + 1] if i + 1 < len(paragraphs) else None
@@ -517,6 +563,9 @@ def _classify(paragraphs: list[ParagraphInfo]) -> None:
             p.region = "textual"
         if p.role == "heading":
             current_heading_key = normalize_title(p.text)
+            # Sumário digitado sem estilo nem campo (arquivo diferente de
+            # 2026-12-16): as entradas vêm logo depois do título SUMÁRIO.
+            in_toc_section = current_heading_key == "SUMARIO"
             if p.region == "textual" and current_heading_key.startswith(POST_PREFIXES):
                 p.region = "posttextual"
             continue
@@ -527,7 +576,9 @@ def _classify(paragraphs: list[ParagraphInfo]) -> None:
             p.role = "textbox"
         elif p.in_table:
             p.role = "table_cell"
-        elif p.in_toc_field or TOC_STYLE_RE.match(style.strip()):
+        elif p.in_toc_field or TOC_STYLE_RE.match(style.strip()) or (
+            in_toc_section and _is_toc_entry(text)
+        ):
             p.role = "toc"
         elif not text:
             p.role = "image_holder" if p.has_drawing else "empty"
