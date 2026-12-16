@@ -140,8 +140,31 @@ export default function Revisor() {
   );
   const activeFinding = findings.find((f) => f.id === active) ?? null;
 
+  function chooseFile(f: File | null) {
+    // Usuário descuidado: barra aqui, com mensagem curta, antes de enviar
+    // arquivo gigante ou de outro formato e esperar o servidor recusar.
+    if (!f) { setFile(null); return; }
+    if (!f.name.toLowerCase().endsWith(".docx")) {
+      setFile(null);
+      setError("Esse arquivo não termina em .docx. Salve o trabalho como .docx no Word ou LibreOffice e escolha de novo.");
+      return;
+    }
+    if (f.size === 0) {
+      setFile(null);
+      setError("O arquivo está vazio, sem nada dentro. Confira se escolheu o arquivo certo.");
+      return;
+    }
+    if (f.size > 30 * 1024 * 1024) {
+      setFile(null);
+      setError(`O arquivo tem ${Math.round(f.size / 1024 / 1024)} MB e o limite é 30 MB. Comprima as imagens do documento e tente de novo.`);
+      return;
+    }
+    setError(null);
+    setFile(f);
+  }
+
   async function analyze() {
-    if (!file) return;
+    if (!file || busy) return;
     setBusy("Analisando o documento…");
     setError(null);
     setRevision(null);
@@ -337,7 +360,7 @@ export default function Revisor() {
             <label className="block cursor-pointer rounded border border-dashed border-muted/40 bg-surface px-4 py-10 text-center hover:border-accent focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent sm:px-6">
               <span className="text-sm font-medium">{file ? file.name : "Escolher arquivo .docx"}</span>
               <span className="mt-1 block text-xs text-muted">Até 30 MB. Processado no servidor do NORMALIZA, sem envio a serviços de IA externos nesta versão.</span>
-              <input type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+              <input type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="sr-only" onChange={(e) => chooseFile(e.target.files?.[0] ?? null)} />
             </label>
 
             <button

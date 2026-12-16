@@ -545,7 +545,7 @@ def _is_toc_entry(text: str) -> bool:
 LANDMARK_KEYS = INTRO_KEYS | REF_KEYS | {"RESUMO", "SUMARIO", "ABSTRACT"}
 
 
-def _manual_landmark_key(p: ParagraphInfo) -> Optional[str]:
+def _manual_landmark_key(p: ParagraphInfo, allow_plain: bool = True) -> Optional[str]:
     """Marco estrutural digitado na mão, sem estilo de título.
 
     Trabalho real de testadora raramente usa Título 1: RESUMO, SUMÁRIO,
@@ -555,7 +555,10 @@ def _manual_landmark_key(p: ParagraphInfo) -> Optional[str]:
     REF-001 e SUM-001 nem avaliavam (rodada da noite de 2026-12-16).
     Conservador: texto exatamente igual ao marco, sem pontilhado nem
     número de folha, em caixa alta com negrito ou fonte maior. Entrada de
-    sumário "REFERÊNCIAS ........ 10" não entra."""
+    sumário "REFERÊNCIAS ........ 10" não entra. Usuário descuidado digita
+    RESUMO, SUMÁRIO e REFERÊNCIAS em caixa alta sem negrito nenhum, então
+    marco exato em caixa alta também entra, menos dentro do bloco do
+    sumário, onde a mesma palavra é entrada, não marco (allow_plain)."""
     if p.in_table or p.in_textbox:
         return None
     key = normalize_title(p.text)
@@ -566,7 +569,7 @@ def _manual_landmark_key(p: ParagraphInfo) -> Optional[str]:
         return None
     bold = any(r.bold for r in p.runs if r.text.strip())
     big = max((r.size_pt for r in p.runs if r.text.strip()), default=0) >= 13
-    return key if (bold or big) else None
+    return key if (bold or big or allow_plain) else None
 
 
 def _classify(paragraphs: list[ParagraphInfo]) -> None:
@@ -576,6 +579,10 @@ def _classify(paragraphs: list[ParagraphInfo]) -> None:
             p.role = "heading"
 
     def is_landmark(p, keys):
+        # Entrada de sumário com estilo próprio não é marco, mesmo com o
+        # texto exato do título: "1 INTRODUÇÃO" no sumário não abre o texto.
+        if p.in_toc_field or TOC_STYLE_RE.match((p.style_name or p.style_id or "").strip()):
+            return False
         return normalize_title(p.text) in keys and (
             p.role == "heading" or _manual_landmark_key(p) in keys)
 
@@ -617,7 +624,16 @@ def _classify(paragraphs: list[ParagraphInfo]) -> None:
             if p.region == "textual" and current_heading_key.startswith(POST_PREFIXES):
                 p.region = "posttextual"
             continue
-        manual_key = _manual_landmark_key(p)
+        # O bloco do sumário digitado termina no marco real de introdução
+        # ou referências já localizado na pré-varredura. Sem isto, título
+        # digitado sem negrito depois do sumário caía como entrada dele e
+        # o documento inteiro continuava pré-textual.
+        if in_toc_section and p.index in (intro, refs):
+            in_toc_section = False
+            in_pretextual_section = False
+        manual_key = None if (p.in_toc_field or TOC_STYLE_RE.match(
+            (p.style_name or p.style_id or "").strip())) else _manual_landmark_key(
+            p, allow_plain=not in_toc_section)
         if manual_key:
             # Marco manual delimita região como o título com estilo:
             # RESUMO e SUMÁRIO pré-textuais, INTRODUÇÃO abre o textual,

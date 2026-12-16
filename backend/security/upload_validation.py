@@ -56,15 +56,15 @@ def validate_upload(filename: str, data: bytes, content_type: str | None = None)
                 "unsupported_format",
                 "Nesta versão o NORMALIZA aceita apenas .docx. Abra o arquivo no Word ou LibreOffice e salve como .docx.",
             )
-        raise UploadRejected("bad_extension", "Envie um arquivo com extensão .docx.")
+        raise UploadRejected("bad_extension", "Esse arquivo não termina em .docx. Confira se enviou o arquivo certo e salve o trabalho como .docx no Word ou LibreOffice.")
 
     if content_type and content_type.split(";")[0].strip() not in ACCEPTED_MIMES:
-        raise UploadRejected("bad_mime", f"Tipo de arquivo inesperado ({content_type}).")
+        raise UploadRejected("bad_mime", "Esse arquivo não parece um documento Word .docx, mesmo com esse nome. Confira se enviou o arquivo certo e salve o trabalho como .docx no Word ou LibreOffice.")
 
     if len(data) == 0:
-        raise UploadRejected("empty", "O arquivo está vazio.")
+        raise UploadRejected("empty", "O arquivo está vazio, sem nada dentro. Confira se enviou o arquivo certo.")
     if len(data) > MAX_UPLOAD_BYTES:
-        raise UploadRejected("too_large", "O arquivo ultrapassa o limite de 30 MB.")
+        raise UploadRejected("too_large", f"O arquivo tem {len(data) / 1024 / 1024:.1f} MB e o limite é 30 MB. Comprima as imagens do documento e tente de novo.")
 
     if data[:8] == OLE_MAGIC:
         raise UploadRejected(
@@ -72,12 +72,12 @@ def validate_upload(filename: str, data: bytes, content_type: str | None = None)
             "O arquivo está protegido por senha (criptografado) ou é um .doc antigo renomeado. Remova a senha e salve novamente como .docx.",
         )
     if data[:2] != b"PK":
-        raise UploadRejected("not_zip", "O arquivo não é um DOCX válido (assinatura ZIP ausente).")
+        raise UploadRejected("not_zip", "Esse arquivo não é um documento Word .docx de verdade, mesmo com esse nome. Pode ser PDF ou imagem renomeada. Salve o trabalho como .docx no Word ou LibreOffice.")
 
     try:
         zf = zipfile.ZipFile(io.BytesIO(data))
     except zipfile.BadZipFile:
-        raise UploadRejected("corrupted", "O arquivo está corrompido e não pôde ser aberto.")
+        raise UploadRejected("corrupted", "Não consegui abrir esse arquivo, ele pode estar corrompido ou incompleto. Abra no Word, salve uma cópia como .docx e envie a cópia.")
 
     with zf:
         infos = zf.infolist()
@@ -105,7 +105,7 @@ def validate_upload(filename: str, data: bytes, content_type: str | None = None)
 
         for part in REQUIRED_PARTS:
             if part not in names:
-                raise UploadRejected("not_docx", f"Pacote sem a parte obrigatória {part}; não é um documento Word.")
+                raise UploadRejected("not_docx", "Esse arquivo não é um documento Word .docx de verdade. Confira se enviou o arquivo certo e salve o trabalho como .docx.")
 
         ctypes = zf.read("[Content_Types].xml")
         if b"macroEnabled" in ctypes:
@@ -126,7 +126,7 @@ def validate_upload(filename: str, data: bytes, content_type: str | None = None)
         try:
             zf.testzip()
         except Exception:
-            raise UploadRejected("corrupted", "O arquivo está corrompido (falha de CRC).")
+            raise UploadRejected("corrupted", "Não consegui abrir esse arquivo inteiro, ele pode estar corrompido. Abra no Word, salve uma cópia como .docx e envie a cópia.")
 
         has_macros = any(n.lower().endswith("vbaproject.bin") for n in names)
         if has_macros:

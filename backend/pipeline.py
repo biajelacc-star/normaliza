@@ -11,7 +11,54 @@ from export_engine.render import compare_renders, render_pdf
 from rules_engine.engine import diagnose
 from rules_engine.loader import load_profile
 from security.limits import run_limited
-from security.upload_validation import validate_upload
+from security.upload_validation import UploadRejected, validate_upload
+
+import re
+
+_WORD_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ0-9]+")
+# Citação autor-data sem ano: (Silva), (Silva; Costa), Silva ( ) não entra.
+_CITATION_NO_YEAR_RE = re.compile(
+    r"\(\s*[A-ZÀ-Þ][\wÀ-ÿ'’.-]+(?:\s*;\s*[A-ZÀ-Þ][\wÀ-ÿ'’.-]+)*\s*\)")
+_YEAR_RE = re.compile(r"\b(19|20)\d{2}\b")
+
+
+def _careless_warnings(model, word_count: int) -> list[str]:
+    """Avisos de descuido que não são regra normativa nova.
+
+    Usuário confuso manda arquivo curto demais, citação sem ano, referência
+    copiada sem ano ou com acesso sem data e tabela sem legenda. Nada disso
+    vira ocorrência de regra sem evidência; vira aviso curto de conferência
+    manual no diagnóstico, para não passar calado."""
+    out: list[str] = []
+    if word_count < 50:
+        out.append(
+            f"Documento muito curto, só {word_count} palavra(s) de texto lido. "
+            "Confira se enviou o trabalho inteiro, e não um resumo ou arquivo errado.")
+    body = [p for p in model.paragraphs if not p.in_table and not p.in_textbox]
+    sem_ano = [p for p in body if p.region == "textual" and _CITATION_NO_YEAR_RE.search(p.text)]
+    if sem_ano:
+        out.append(
+            f"{len(sem_ano)} trecho(s) com citação entre parênteses sem ano, como (Silva). "
+            "Confira manualmente: citação autor-data precisa do ano da obra.")
+    refs = [p for p in body if p.role == "reference" and p.text.strip()]
+    ref_sem_ano = [p for p in refs if not _YEAR_RE.search(p.text) and "s.d" not in p.text.casefold()]
+    if ref_sem_ano:
+        out.append(
+            f"{len(ref_sem_ano)} referência(s) sem ano identificado na lista. "
+            "Confira manualmente, referência copiada da internet costuma vir incompleta.")
+    acesso = [p for p in refs if re.search(r"(?i)acesso em\s*:", p.text)
+              and not re.search(r"\d{1,2}\s+(?:de\s+)?[a-zç]{3,}", p.text.casefold())]
+    if acesso:
+        out.append(
+            f"{len(acesso)} referência(s) com \"Acesso em\" sem data completa. "
+            "Confira a data de acesso e se o link ainda abre, o NORMALIZA não abre links.")
+    tables = model.inventory.get("tables", 0) or 0
+    captions = sum(1 for p in model.paragraphs if p.role == "caption")
+    if tables and captions < tables:
+        out.append(
+            f"{tables} tabela(s) no documento e {captions} legenda(s) identificada(s). "
+            "Confira manualmente se cada tabela tem legenda acima e fonte abaixo.")
+    return out
 
 
 def analyze_bytes(
@@ -38,6 +85,18 @@ def _analyze_impl(filename: str, data: bytes, content_type: str | None, profile:
     info = validate_upload(filename, data, content_type)
     pkg = DocxPackage.from_bytes(data)
     model = analyze(pkg)
+    # Documento em branco, só com espaços ou só com imagem colada é aceito
+    # calado e ganha diagnóstico de margem que assusta e não ajuda: quem
+    # mandou provavelmente errou o arquivo. Sem texto lido, recusa clara.
+    # Texto só em caixa de texto também não é lido pelas regras de texto.
+    readable = [p for p in model.paragraphs if not p.in_textbox]
+    word_count = sum(len(_WORD_RE.findall(p.text)) for p in readable)
+    if word_count == 0:
+        raise UploadRejected(
+            "no_text",
+            "Não encontrei texto para analisar nesse arquivo. Ele pode estar em branco, "
+            "ser só imagem colada ou ter o texto em caixas de texto. Confira se enviou o "
+            "trabalho certo, com o texto digitado no documento.")
     structure = model.to_dict()
     profile_id = profile["id"]
     diagnosis = diagnose(model, profile)
@@ -47,7 +106,7 @@ def _analyze_impl(filename: str, data: bytes, content_type: str | None, profile:
         "filename": info.filename,
         "size_bytes": info.size_bytes,
         "sha256": digest,
-        "warnings": info.warnings,
+        "warnings": info.warnings + _careless_warnings(model, word_count),
         "limitations": coverage_notes(pkg, structure),
         "profile_id": profile_id,
     }

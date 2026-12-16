@@ -113,10 +113,10 @@ def _doc_dir(doc_id: str) -> Path:
     try:
         uuid.UUID(doc_id)
     except ValueError:
-        raise HTTPException(404, "Documento não encontrado.")
+        raise HTTPException(404, "Este documento não está mais no servidor. Ele pode ter sido excluído ou o prazo de retenção acabou. Envie o arquivo de novo para analisar.")
     d = STORAGE / doc_id
     if not d.exists():
-        raise HTTPException(404, "Documento não encontrado.")
+        raise HTTPException(404, "Este documento não está mais no servidor. Ele pode ter sido excluído ou o prazo de retenção acabou. Envie o arquivo de novo para analisar.")
     return d
 
 

@@ -68,10 +68,10 @@ class GuestConfig:
         )
 
     def check_password(self, candidate: str) -> bool:
-        if not self.enabled or not candidate:
+        if not self.enabled or not candidate.strip():  # espaço colado ao copiar a senha não reprova
             return False
         return hmac.compare_digest(
-            hashlib.sha256(candidate.encode("utf-8")).digest(),
+            hashlib.sha256(candidate.strip().encode("utf-8")).digest(),
             hashlib.sha256(self.password.encode("utf-8")).digest(),
         )
 

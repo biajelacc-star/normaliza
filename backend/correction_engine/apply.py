@@ -51,10 +51,10 @@ def apply_corrections(original: bytes, diagnosis: dict, finding_ids: list[str], 
     by_id = {f["id"]: f for f in diagnosis["findings"]}
     unknown = [i for i in finding_ids if i not in by_id]
     if unknown:
-        raise CorrectionRejected(f"Ocorrências inexistentes: {unknown}")
+        raise CorrectionRejected("Alguma ocorrência selecionada não existe mais neste diagnóstico. Analise o arquivo de novo e selecione outra vez.")
     not_fixable = [i for i in finding_ids if not by_id[i].get("fix") and not by_id[i].get("fix_options")]
     if not_fixable:
-        raise CorrectionRejected(f"Ocorrências sem correção automática (exigem ação manual): {not_fixable}")
+        raise CorrectionRejected(f"{len(not_fixable)} ocorrência(s) selecionada(s) não têm correção automática e exigem ação manual. Desmarque essas e gere a cópia só com as corrigíveis.")
     resolved: dict[str, tuple[dict, str | None, str | None]] = {}
     for fid in finding_ids:
         f = by_id[fid]
@@ -69,7 +69,7 @@ def apply_corrections(original: bytes, diagnosis: dict, finding_ids: list[str], 
         elif fid in finding_ids:
             resolved[fid] = (f["fix"], None, None)
     if not finding_ids:
-        raise CorrectionRejected("Nenhuma correção foi autorizada.")
+        raise CorrectionRejected("Nenhuma correção foi autorizada. Marque pelo menos uma ocorrência corrigível ou baixe o relatório do diagnóstico.")
 
     pkg = DocxPackage.from_bytes(original)
     doc = pkg.xml("word/document.xml")
