@@ -831,7 +831,7 @@ def check_landmarks(rule, model):
     return [{
         "criterion": "marcadores",
         "detected": "marcador não encontrado: " + ", ".join(missing),
-        "expected": "títulos INTRODUÇÃO e REFERÊNCIAS marcados com estilo de título (critério técnico)",
+        "expected": "títulos INTRODUÇÃO e REFERÊNCIAS identificáveis, com estilo de título ou em negrito e caixa alta (critério técnico)",
         "locations": {"document": True},
         "explanation": "Critério técnico do NORMALIZA, não exigência da fonte: sem esses marcadores, o sistema não delimita com segurança "
                        "a parte textual, e as regras do texto ficam com confiança baixa. Não encontrar os marcadores não prova que "

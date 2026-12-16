@@ -42,7 +42,9 @@ def test_references_region_works_without_introduction_heading_style():
     doc.add_paragraph("SOUZA, Ana. Obra. 2020.")
     buf = io.BytesIO(); doc.save(buf)
     res = analyze_simulated("sem-intro.docx", buf.getvalue())
-    assert res["structure"]["landmarks"]["introducao"] is None
+    # Desde a rodada da noite de 2026-12-16, introdução manual em negrito
+    # e caixa alta também é marco reconhecido.
+    assert res["structure"]["landmarks"]["introducao"] == 0
     assert res["structure"]["landmarks"]["referencias"] is not None
     status = {r["rule_id"]: r["status"] for r in res["diagnosis"]["rule_results"]}
     assert status["UFMG-REF-001"] != "not_applicable"

@@ -542,20 +542,51 @@ def _is_toc_entry(text: str) -> bool:
     return bool(_TOC_ENTRY_RE.match(text.strip()))
 
 
+LANDMARK_KEYS = INTRO_KEYS | REF_KEYS | {"RESUMO", "SUMARIO", "ABSTRACT"}
+
+
+def _manual_landmark_key(p: ParagraphInfo) -> Optional[str]:
+    """Marco estrutural digitado na mão, sem estilo de título.
+
+    Trabalho real de testadora raramente usa Título 1: RESUMO, SUMÁRIO,
+    1 INTRODUÇÃO e REFERÊNCIAS vêm em negrito e caixa alta. Sem reconhecer
+    esses marcos, resumo, entradas do sumário e referências caíam como
+    corpo de texto e recebiam ocorrência de parágrafo comum, enquanto
+    REF-001 e SUM-001 nem avaliavam (rodada da noite de 2026-12-16).
+    Conservador: texto exatamente igual ao marco, sem pontilhado nem
+    número de folha, em caixa alta com negrito ou fonte maior. Entrada de
+    sumário "REFERÊNCIAS ........ 10" não entra."""
+    if p.in_table or p.in_textbox:
+        return None
+    key = normalize_title(p.text)
+    if key not in LANDMARK_KEYS:
+        return None
+    letters = [c for c in p.text if c.isalpha()]
+    if not letters or sum(c.isupper() for c in letters) / len(letters) < 0.8:
+        return None
+    bold = any(r.bold for r in p.runs if r.text.strip())
+    big = max((r.size_pt for r in p.runs if r.text.strip()), default=0) >= 13
+    return key if (bold or big) else None
+
+
 def _classify(paragraphs: list[ParagraphInfo]) -> None:
     for p in paragraphs:
         p.heading_level = _heading_level(p) if p.text.strip() else None
         if p.heading_level:
             p.role = "heading"
 
-    intro = next((p.index for p in paragraphs if p.role == "heading" and normalize_title(p.text) in INTRO_KEYS), None)
+    def is_landmark(p, keys):
+        return normalize_title(p.text) in keys and (
+            p.role == "heading" or _manual_landmark_key(p) in keys)
+
+    intro = next((p.index for p in paragraphs if is_landmark(p, INTRO_KEYS)), None)
     # Referências delimitam o pós-textual mesmo sem INTRODUÇÃO marcada com
     # estilo. Antes, título de introdução sem estilo fazia a lista de
     # referências cair na região textual: REF-001 não avaliava e regras do
     # corpo apontavam as referências como parágrafo comum.
     refs = next(
         (p.index for p in paragraphs
-         if (intro is None or p.index > intro) and p.role == "heading" and normalize_title(p.text) in REF_KEYS),
+         if (intro is None or p.index > intro) and is_landmark(p, REF_KEYS)),
         None,
     )
     first_h1 = next((p.index for p in paragraphs if p.role == "heading" and p.heading_level == 1), None)
@@ -563,6 +594,7 @@ def _classify(paragraphs: list[ParagraphInfo]) -> None:
 
     current_heading_key = None
     in_toc_section = False
+    in_pretextual_section = False
     for i, p in enumerate(paragraphs):
         prev = paragraphs[i - 1] if i else None
         nxt = paragraphs[i + 1] if i + 1 < len(paragraphs) else None
@@ -572,13 +604,35 @@ def _classify(paragraphs: list[ParagraphInfo]) -> None:
             p.region = "posttextual"
         else:
             p.region = "textual"
+        if in_pretextual_section and p.role != "heading" and not _manual_landmark_key(p):
+            # Bloco do RESUMO ou do SUMÁRIO sem INTRODUÇÃO marcada depois:
+            # continua pré-textual, não vira corpo comum.
+            p.region = "pretextual"
         if p.role == "heading":
             current_heading_key = normalize_title(p.text)
+            in_pretextual_section = current_heading_key in ("RESUMO", "SUMARIO", "ABSTRACT")
             # Sumário digitado sem estilo nem campo (arquivo diferente de
             # 2026-12-16): as entradas vêm logo depois do título SUMÁRIO.
             in_toc_section = current_heading_key == "SUMARIO"
             if p.region == "textual" and current_heading_key.startswith(POST_PREFIXES):
                 p.region = "posttextual"
+            continue
+        manual_key = _manual_landmark_key(p)
+        if manual_key:
+            # Marco manual delimita região como o título com estilo:
+            # RESUMO e SUMÁRIO pré-textuais, INTRODUÇÃO abre o textual,
+            # REFERÊNCIAS abre o pós-textual e a lista vira referência.
+            p.role = "heading_like"
+            p.heading_level = 1
+            current_heading_key = manual_key
+            in_toc_section = manual_key == "SUMARIO"
+            in_pretextual_section = manual_key in ("RESUMO", "SUMARIO", "ABSTRACT")
+            if manual_key in REF_KEYS:
+                p.region = "posttextual"
+            elif manual_key in INTRO_KEYS:
+                p.region = "textual"
+            elif intro is None or p.index < intro:
+                p.region = "pretextual"
             continue
 
         style = (p.style_name or p.style_id or "")
@@ -619,7 +673,7 @@ def _classify(paragraphs: list[ParagraphInfo]) -> None:
 def _landmarks(paragraphs: list[ParagraphInfo]) -> dict:
     found = {"introducao": None, "referencias": None}
     for p in paragraphs:
-        if p.role != "heading":
+        if p.role not in ("heading", "heading_like"):
             continue
         key = normalize_title(p.text)
         if key in INTRO_KEYS and found["introducao"] is None:
