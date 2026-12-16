@@ -4,10 +4,10 @@ Este documento registra quantas regras existem, de onde veio cada uma e o que mu
 
 ## Contagem atual
 
-- **27 regras cadastradas** no perfil.
-- **26 regras normativas** (fonte: Diretrizes UFMG ou ABNT), 24 ativas e 2 desligadas com motivo (EST-002 e TIT-004).
+- **28 regras cadastradas** no perfil.
+- **27 regras normativas** (fonte: Diretrizes UFMG ou ABNT), 25 ativas e 2 desligadas com motivo (EST-002 e TIT-004).
 - **1 verificação técnica** do NORMALIZA, sem força normativa (UFMG-PAG-007), ativa.
-- Total: **25 regras ativas** em 16/12/2026, com a entrada da CIT-003, sobrenome do autor com só a inicial maiúscula na chamada.
+- Total: **26 regras ativas** em 16/12/2026, com a entrada da CIT-003, sobrenome do autor com só a inicial maiúscula na chamada, e da RES-001, resumo de 150 a 500 palavras com palavras-chave formatadas, achada na conferência de normas na internet.
 
 A contagem anterior, "22 regras normativas", vem da versão v0.1 (commit `5de5d81`). Ela deixou de valer quando a conferência de Bianca (commit `26c2cfb`) acrescentou três regras. Nenhuma regra foi excluída ou renomeada desde a v0.1.
 
@@ -83,4 +83,5 @@ Origem: `v0.1` = cadastrada no commit `5de5d81`; `conferência` = criada no comm
 | UFMG-EST-002 | Ficha catalográfica em TCC | v0.1 | — | normativa |
 | UFMG-SUM-001 | Sumário correspondente aos títulos | v0.1 (título revisto) | critérios normativo e técnicos separados | normativa |
 | UFMG-REF-001 | Apresentação da lista de referências | v0.1 | — | normativa |
+| UFMG-RES-001 | Resumo: extensão e palavras-chave | normas na internet em 16/12/2026 | elemento pré-textual, sem sobreposição com EST-001 | normativa |
 <!-- inventario:fim -->

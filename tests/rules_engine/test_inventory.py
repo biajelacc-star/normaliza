@@ -78,7 +78,7 @@ def test_rules_sharing_a_check_do_not_duplicate_each_other():
 
 def test_rule_ids_follow_the_documented_pattern():
     for r in _rules():
-        assert re.fullmatch(r"UFMG-(PAG|TIP|TIT|CIT|NUM|EST|SUM|REF)-\d{3}", r["id"]), r["id"]
+        assert re.fullmatch(r"UFMG-(PAG|TIP|TIT|CIT|NUM|EST|SUM|REF|RES)-\d{3}", r["id"]), r["id"]
 
 
 def test_verification_record_is_regenerated_from_current_rules():

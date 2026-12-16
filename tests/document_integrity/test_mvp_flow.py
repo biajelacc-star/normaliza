@@ -58,7 +58,7 @@ def test_real_profile_diagnosis_explains_what_was_and_was_not_applied(real, prob
         "UFMG-PAG-001", "UFMG-PAG-002", "UFMG-PAG-003", "UFMG-PAG-004", "UFMG-PAG-005", "UFMG-PAG-006",
         "UFMG-PAG-007", "UFMG-TIP-001", "UFMG-TIP-002", "UFMG-TIP-003", "UFMG-TIP-004", "UFMG-TIP-005",
         "UFMG-TIP-006", "UFMG-TIP-007", "UFMG-TIT-001", "UFMG-TIT-002", "UFMG-TIT-003", "UFMG-CIT-001", "UFMG-CIT-002", "UFMG-CIT-003",
-        "UFMG-NUM-001", "UFMG-NUM-002", "UFMG-EST-001", "UFMG-SUM-001", "UFMG-REF-001"}
+        "UFMG-NUM-001", "UFMG-NUM-002", "UFMG-EST-001", "UFMG-SUM-001", "UFMG-RES-001", "UFMG-REF-001"}
     assert len(not_applied) == 2 and all(r["reason"] for r in not_applied)
     assert {r["rule_id"] for r in not_applied} == {"UFMG-TIT-004", "UFMG-EST-002"}
     # ocorrências só das regras ativas; NUM-002 e EST-001 conformes e CIT-003 não aplicada neste documento, sem chamada autor-data

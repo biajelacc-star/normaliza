@@ -576,6 +576,30 @@
     "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025, seção 3.2.10, página impressa 26, página 27 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff, conferida em 2026-12-15 a pedido de Bianca (melhorar e corrigir falhas)."
   },
   {
+    "id": "UFMG-RES-001",
+    "titulo": "Resumo: extensão e palavras-chave",
+    "trecho_literal": "O RESUMO é elemento obrigatório e consiste em um texto conciso que representa os pontos relevantes do texto, devendo conter de 150 a 500 palavras.",
+    "trecho_conferido": true,
+    "secao": "3.2.8",
+    "pagina_impressa": {
+      "status": "recorded",
+      "value": 22,
+      "note": "Número impresso no topo da página da seção 3.2.8."
+    },
+    "pagina_pdf": {
+      "status": "recorded",
+      "value": 23,
+      "note": "Página 23 de 35 do PDF oficial."
+    },
+    "classificacao": "required",
+    "classificacao_confirmada": true,
+    "mudanca_classificacao_autorizada": false,
+    "justificativa_classificacao": "As Diretrizes dizem resumo obrigatório e faixa de 150 a 500 palavras, com palavras-chave abaixo separadas por ponto e vírgula e fechadas por ponto. A ocorrência sai como Atenção porque o bloco é identificado pelo título RESUMO e pode estar em caixa de texto ou sem estilo.",
+    "conferido_por": "Camille, agente da Bianca, conferência de normas na internet em 2026-12-16",
+    "data": "2026-12-16",
+    "metodo": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025, seção 3.2.8, página impressa 22, página 23 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff, e conferência em guias públicos de bibliotecas universitárias sobre a normativa de resumo de 2021: parágrafo único, 150 a 500 palavras em trabalhos acadêmicos e palavras-chave separadas por ponto e vírgula com ponto final."
+  },
+  {
     "id": "UFMG-REF-001",
     "titulo": "Apresentação da lista de referências",
     "trecho_literal": "Para a elaboração da lista, recomenda-se que as referências estejam alinhadas à esquerda, elencadas em ordem alfabética e separadas por espaço simples (1,0) entre linhas.",

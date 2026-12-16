@@ -299,6 +299,97 @@
         "Sumário digitado sem estilo de sumário pode não ser identificado."
       ],
       "correction_scope": "Nenhuma: só diagnostica; atualizar o sumário é ação manual no editor."
+    },
+    {
+      "id": "UFMG-RES-001",
+      "normative_force": "required",
+      "normative_force_confirmed": true,
+      "normative_force_basis": "As Diretrizes dizem resumo obrigatório e faixa de 150 a 500 palavras, com palavras-chave abaixo separadas por ponto e vírgula e fechadas por ponto. A ocorrência sai como Atenção porque o bloco é identificado pelo título RESUMO e pode estar em caixa de texto ou sem estilo.",
+      "normative_layer": "ufmg_guideline",
+      "title": "Resumo: extensão e palavras-chave",
+      "description": "Resumo em língua vernácula obrigatório, de 150 a 500 palavras, com palavras-chave logo abaixo, precedidas da expressão Palavras-chave, separadas por ponto e vírgula e finalizadas por ponto. Para mais detalhes, as Diretrizes mandam consultar a normativa de resumo de 2021.",
+      "check": "abstract.format",
+      "expected_value": {
+        "min_words": 150,
+        "max_words": 500,
+        "keywords_expression": "Palavras-chave",
+        "keywords_separator": ";",
+        "keywords_final_period": true
+      },
+      "severity": "attention",
+      "automation": "none",
+      "conditions": {
+        "document_types": [
+          "tcc",
+          "monograph"
+        ],
+        "regions": [
+          "pretextual"
+        ]
+      },
+      "exceptions": [
+        "Resumo em outro idioma não é avaliado por esta regra, porque a expressão das palavras-chave muda de língua.",
+        "Iniciais maiúsculas nas palavras-chave não são apontadas, porque nomes próprios e científicos levam maiúscula."
+      ],
+      "engine_behavior": "Localiza o título RESUMO, soma as palavras dos parágrafos até as palavras-chave ou o próximo título e confere a faixa de 150 a 500. Confere a linha de palavras-chave: dois-pontos, separação por ponto e vírgula e ponto final. Sem título RESUMO, declara não verificável. Nunca corrige sozinha, porque reescrever resumo é escrita da autora.",
+      "source": {
+        "institution": "UFMG",
+        "document": "Diretrizes para normalização de trabalhos acadêmicos",
+        "edition": "3",
+        "year": 2025,
+        "section": "3.2.8",
+        "page_printed": {
+          "status": "recorded",
+          "value": 22,
+          "note": "Número impresso no topo da página da seção 3.2.8."
+        },
+        "page_pdf": {
+          "status": "recorded",
+          "value": 23,
+          "note": "Página 23 de 35 do PDF oficial."
+        },
+        "locator": "resumo em língua vernácula e estrangeira",
+        "excerpt": "O RESUMO é elemento obrigatório e consiste em um texto conciso que representa os pontos relevantes do texto, devendo conter de 150 a 500 palavras.",
+        "excerpt_verified": true
+      },
+      "abnt_basis": {
+        "status": "not_established",
+        "norm": null,
+        "edition": null,
+        "section": null,
+        "page_printed": {
+          "status": "pending",
+          "value": null,
+          "note": null
+        },
+        "page_pdf": {
+          "status": "pending",
+          "value": null,
+          "note": null
+        },
+        "excerpt": null,
+        "excerpt_verified": false,
+        "verified_by": null,
+        "verified_at": null,
+        "note": "A normativa de resumo é paga e não foi lida na íntegra. Faixa de palavras e formato das palavras-chave conferidos em guias públicos de bibliotecas universitárias sobre a edição de 2021, sem trecho literal da norma."
+      },
+      "confidence": "high",
+      "validation": {
+        "status": "human_verified",
+        "verified_by": "Camille, agente da Bianca, conferência de normas na internet em 2026-12-16",
+        "last_verified_at": "2026-12-16",
+        "method": "Leitura direta do PDF oficial das Diretrizes UFMG 3. ed. 2025, seção 3.2.8, página impressa 22, página 23 do PDF, SHA-256 53d09ac1dfcebb4d8f7b9b8b743f0fb48a1eba28d5bd136d90a3a68f90a79dff, e conferência em guias públicos de bibliotecas universitárias sobre a normativa de resumo de 2021: parágrafo único, 150 a 500 palavras em trabalhos acadêmicos e palavras-chave separadas por ponto e vírgula com ponto final.",
+        "scope": "conteúdo conferido; trecho literal da normativa de resumo não lido, norma paga",
+        "tests": [
+          "tests/formatting/test_abstract_rule.py"
+        ]
+      },
+      "enabled": true,
+      "false_positive_risks": [
+        "Resumo em caixa de texto ou sem título RESUMO não é localizado e a regra declara não verificável.",
+        "Parágrafo de outro elemento colado ao resumo, sem título entre eles, entra na contagem."
+      ],
+      "correction_scope": "Nenhuma correção automática: sinaliza extensão e formato para reescrita manual."
     }
   ]
 }

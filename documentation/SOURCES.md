@@ -24,6 +24,9 @@ UNIVERSIDADE FEDERAL DE MINAS GERAIS. Biblioteca Universitária. *Diretrizes par
 | NBR 10520 | 2023 | Sobrenomes em maiúsculas e minúsculas nas chamadas, também entre parênteses. Conferido em 16/12/2026 nos guias públicos do Sistema de Bibliotecas da UFJ, do IEL/Unicamp e da Revista do CAAP/UFMG. As Diretrizes UFMG 3. ed. adotam essa norma na seção 2, página impressa 7, página 8 do PDF. Regra CIT-003 ativa desde 16/12/2026. Na lista de referências o sobrenome continua em caixa alta. |
 | NBR 15287 | 2025 | Projeto de pesquisa (extensão futura). |
 | NBR 6024, 6027 | 2012 | Sem edição mais nova localizada. |
-| NBR 6028 | 2021 | |
+| NBR 6028 | 2021 | Resumo em parágrafo único, 150 a 500 palavras em trabalhos acadêmicos, palavras-chave separadas por ponto e vírgula com ponto final. Conferido em 16/12/2026 em guias de bibliotecas universitárias e nas Diretrizes UFMG seção 3.2.8. Regra RES-001 ativa desde 16/12/2026. |
+| NBR 6022 | 2018 | Artigo em publicação periódica. Fora do perfil atual, que é TCC e monografia. |
+| NBR 12225 | 2023 | Lombada, elemento opcional e físico. Fora do diagnóstico de DOCX. |
+| NBR 6034 | 2004 | Índice, elemento opcional pós-textual. Sem regra nesta versão. |
 
-Antes de cada nova regra entrar em produção, repetir a conferência no catálogo oficial da ABNT.
+Conferência de normas na internet em 16/12/2026, a pedido de Bianca, porque o acesso público da ABNT Coleção da UFMG não funciona mais: guias oficiais do Sistema de Bibliotecas da UFES, atualizado em 28/10/2026, da UFABC, revisão 2026, da UFRGS, da UFJ, da UFRB e da PUC Minas confirmam as edições acima. Nenhuma norma foi baixada de fonte pirata e nenhum trecho de norma foi copiado. Antes de cada nova regra entrar em produção, repetir a conferência no catálogo oficial da ABNT.

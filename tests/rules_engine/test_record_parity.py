@@ -167,7 +167,7 @@ def test_source_located_rule_forced_on_in_memory_is_blocked(model):
 
 def test_whole_shipped_profile_forced_on_in_memory_yields_only_complete_records(model):
     """Forçar enabled em tudo não fura a trava: só executa quem tem registro
-    completo (24 regras com evidência e a técnica PAG-007). TIT-004, sem fonte
+    completo (25 regras com evidência e a técnica PAG-007). TIT-004, sem fonte
     e sem implementação, não gera ocorrência nem correção."""
     complete = {r["id"] for r in load_profile("UFMG_TCC_GRADUACAO")["rules"]} - {"UFMG-TIT-004"}
     profile = deepcopy(load_profile("UFMG_TCC_GRADUACAO"))
@@ -181,4 +181,4 @@ def test_whole_shipped_profile_forced_on_in_memory_yields_only_complete_records(
 
 def test_enabled_rules_in_files_are_exactly_the_conferred_ones():
     on = [r["id"] for r in load_profile("UFMG_TCC_GRADUACAO")["rules"] if r["enabled"]]
-    assert len(on) == 25 and not {"UFMG-TIT-004", "UFMG-EST-002"} & set(on)
+    assert len(on) == 26 and not {"UFMG-TIT-004", "UFMG-EST-002"} & set(on)

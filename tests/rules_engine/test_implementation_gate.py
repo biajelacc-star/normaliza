@@ -129,7 +129,7 @@ def test_stages_are_nested_in_the_real_profile(model):
         "UFMG-PAG-001", "UFMG-PAG-002", "UFMG-PAG-003", "UFMG-PAG-004", "UFMG-PAG-005", "UFMG-PAG-006",
         "UFMG-PAG-007", "UFMG-TIP-001", "UFMG-TIP-002", "UFMG-TIP-003", "UFMG-TIP-004", "UFMG-TIP-005",
         "UFMG-TIP-006", "UFMG-TIP-007", "UFMG-TIT-001", "UFMG-TIT-002", "UFMG-TIT-003", "UFMG-CIT-001", "UFMG-CIT-002", "UFMG-CIT-003",
-        "UFMG-NUM-001", "UFMG-NUM-002", "UFMG-EST-001", "UFMG-SUM-001", "UFMG-REF-001"}
+        "UFMG-NUM-001", "UFMG-NUM-002", "UFMG-EST-001", "UFMG-SUM-001", "UFMG-RES-001", "UFMG-REF-001"}
     assert {s["rule_id"] for s in stages if not s["implemented"]} == NOT_IMPLEMENTED
 
 

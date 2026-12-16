@@ -856,6 +856,97 @@ def check_catalog_card(rule, model):
     }]
 
 
+def check_abstract(rule, model):
+    """RES-001: resumo em língua vernácula, extensão e palavras-chave.
+
+    Diretrizes UFMG 3. ed., seção 3.2.8: resumo obrigatório, de 150 a 500
+    palavras, com palavras-chave abaixo, iniciais minúsculas salvo nomes
+    próprios e científicos, separadas por ponto e vírgula e fechadas por
+    ponto. A faixa e o formato conferem com os guias de biblioteca sobre a
+    NBR 6028:2021, que as Diretrizes mandam consultar para mais detalhes.
+    Só o resumo em português é avaliado: o título RESUMO identifica o bloco,
+    que termina no próximo título ou nas palavras-chave. Resumo em outro
+    idioma, com título ABSTRACT ou equivalente, fica fora porque a contagem
+    e a expressão das palavras-chave mudam de língua. Sem correção
+    automática: encurtar ou alongar resumo é escrita da autora.
+    """
+    exp = rule["expected_value"]
+    paras = model.paragraphs
+    start = next((i for i, p in enumerate(paras)
+                  if p.role in ("heading", "heading_like")
+                  and re.sub(r"[^A-ZÀ-Þ]", "", p.text.upper()) == "RESUMO"), None)
+    if start is None:
+        return [{
+            "detected": "resumo não identificado",
+            "expected": "elemento RESUMO antes da parte textual",
+            "locations": {"document": True},
+            "explanation": "O analisador não encontrou título RESUMO. O resumo é elemento obrigatório, mas não "
+                           "encontrar o título não prova que ele falta, pode estar sem estilo de título.",
+            "suggested_action": "Se o resumo existe, aplicar o estilo de título ao título RESUMO e analisar de novo. "
+                                "Se não existe, incluí-lo antes do sumário.",
+            "fix": None,
+            "unverifiable": True,
+        }]
+    body, keywords = [], None
+    for p in paras[start + 1:]:
+        if p.role in ("heading", "heading_like") and p.text.strip():
+            break
+        text = p.text.strip()
+        if not text:
+            continue
+        if re.match(r"(?i)palavras[-\s]?chave\b", text):
+            keywords = p
+            break
+        body.append(p)
+    out = []
+    words = sum(len(re.findall(r"[A-Za-zÀ-ÖØ-öø-ÿ0-9]+(?:[-'][A-Za-zÀ-ÖØ-öø-ÿ0-9]+)*", p.text)) for p in body)
+    lo, hi = exp["min_words"], exp["max_words"]
+    if body and not lo <= words <= hi:
+        out.append({
+            "detected": f"resumo com {words} palavras",
+            "expected": f"resumo de {lo} a {hi} palavras",
+            "locations": {"paragraphs": [_ploc(p) for p in body]},
+            "explanation": "A extensão do resumo em língua vernácula está fora da faixa prevista nas Diretrizes. "
+                           "A contagem soma os parágrafos entre o título RESUMO e as palavras-chave.",
+            "suggested_action": "Reescrever o resumo para ficar entre "
+                                f"{lo} e {hi} palavras, mantendo objeto, objetivos, metodologia, resultados e conclusão.",
+            "fix": None,
+        })
+    if keywords is None:
+        out.append({
+            "detected": "palavras-chave não encontradas abaixo do resumo",
+            "expected": "linha Palavras-chave logo abaixo do resumo",
+            "locations": {"paragraphs": [_ploc(paras[start])]},
+            "explanation": "As palavras-chave ficam abaixo do resumo, precedidas da expressão Palavras-chave. "
+                           "Elas podem estar em caixa de texto, que o analisador não lê como parágrafo.",
+            "suggested_action": "Incluir as palavras-chave logo abaixo do resumo, separadas por ponto e vírgula "
+                                "e fechadas por ponto final.",
+            "fix": None,
+        })
+    else:
+        text = keywords.text.strip()
+        rest = re.sub(r"(?i)^palavras[-\s]?chave\s*:?\s*", "", text)
+        issues = []
+        if ":" not in text.split(";")[0]:
+            issues.append("sem dois-pontos depois de Palavras-chave")
+        if ";" not in rest and "," in rest:
+            issues.append("separadas por vírgula, não por ponto e vírgula")
+        if not rest.rstrip().endswith("."):
+            issues.append("sem ponto final")
+        if issues:
+            out.append({
+                "detected": "palavras-chave " + "; ".join(issues),
+                "expected": "Palavras-chave: termo; termo; termo.",
+                "locations": {"paragraphs": [_ploc(keywords)]},
+                "explanation": "O formato das palavras-chave difere do previsto: expressão Palavras-chave, termos "
+                               "separados por ponto e vírgula e ponto final. Iniciais minúsculas não são apontadas, "
+                               "porque nomes próprios e científicos levam maiúscula.",
+                "suggested_action": "Ajustar a linha para o formato Palavras-chave: termo; termo; termo.",
+                "fix": None,
+            })
+    return out
+
+
 # --------------------------------------------------------------- referências
 def _ref_key(text: str) -> str:
     """Primeira palavra da referência, sem acento, para comparar ordem alfabética."""
@@ -929,4 +1020,5 @@ CHECKS: dict[str, Callable] = {
     "structure.landmarks": check_landmarks,
     "structure.catalog_card_notice": check_catalog_card,
     "references.layout": check_references_layout,
+    "abstract.format": check_abstract,
 }

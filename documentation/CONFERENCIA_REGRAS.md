@@ -2,7 +2,7 @@
 
 Gerado por `scripts/conference.py ficha` a partir dos arquivos de regra. Não edite à mão.
 
-25 regras com conteúdo conferido por pessoa (Diretrizes UFMG, 3. ed., 2025) e verificação implementada: 24 ativa(s) (UFMG-PAG-001, UFMG-PAG-002, UFMG-PAG-003, UFMG-PAG-004, UFMG-PAG-005, UFMG-PAG-006, UFMG-TIP-001, UFMG-TIP-002, UFMG-TIP-003, UFMG-TIP-004, UFMG-TIP-005, UFMG-TIP-006, UFMG-TIP-007, UFMG-TIT-001, UFMG-TIT-002, UFMG-TIT-003, UFMG-CIT-001, UFMG-CIT-002, UFMG-CIT-003, UFMG-NUM-001, UFMG-NUM-002, UFMG-EST-001, UFMG-SUM-001, UFMG-REF-001), 1 com registro completo mas desligada(s) (UFMG-EST-002) e 0 com registro incompleto (nenhuma). O estado de cada uma está na ficha dela, abaixo.
+26 regras com conteúdo conferido por pessoa (Diretrizes UFMG, 3. ed., 2025) e verificação implementada: 25 ativa(s) (UFMG-PAG-001, UFMG-PAG-002, UFMG-PAG-003, UFMG-PAG-004, UFMG-PAG-005, UFMG-PAG-006, UFMG-TIP-001, UFMG-TIP-002, UFMG-TIP-003, UFMG-TIP-004, UFMG-TIP-005, UFMG-TIP-006, UFMG-TIP-007, UFMG-TIT-001, UFMG-TIT-002, UFMG-TIT-003, UFMG-CIT-001, UFMG-CIT-002, UFMG-CIT-003, UFMG-NUM-001, UFMG-NUM-002, UFMG-EST-001, UFMG-SUM-001, UFMG-RES-001, UFMG-REF-001), 1 com registro completo mas desligada(s) (UFMG-EST-002) e 0 com registro incompleto (nenhuma). O estado de cada uma está na ficha dela, abaixo.
 
 **Como aprovar:** preencha `documentation/conferencia/evidencias_modelo.json` (uma entrada por regra) copiando o trecho da fonte. Depois rode `python3 scripts/conference.py aplicar documentation/conferencia/evidencias_modelo.json` para ver o resultado e, se estiver certo, repita com `--gravar`. Aplicar evidência não liga nem desliga regra alguma; ligar cada uma é uma autorização separada.
 
@@ -36,6 +36,7 @@ Sobre o trecho literal: registre só a frase que fundamenta a regra, com a cita�
 | UFMG-EST-001 | Partes textual e pós-textual identificáveis | ativa | informativa | Atenção | none | 0 item(ns) |
 | UFMG-EST-002 | Ficha catalográfica em TCC | desligada | condicional | Atenção | none | 0 item(ns) |
 | UFMG-SUM-001 | Sumário correspondente aos títulos | ativa | obrigatória | Atenção | none | 0 item(ns) |
+| UFMG-RES-001 | Resumo: extensão e palavras-chave | ativa | obrigatória | Atenção | none | 0 item(ns) |
 | UFMG-REF-001 | Apresentação da lista de referências | ativa | recomendada | Atenção | assisted | 0 item(ns) |
 
 ## UFMG-PAG-001 — Papel A4
@@ -427,6 +428,22 @@ Sobre o trecho literal: registre só a frase que fundamenta a regra, com a cita�
 - **Pendências registradas:**
   - Grafia é comparada sem distinguir maiúsculas, porque caixa alta pode ser formatação; diferença só de caixa não é apontada.
   - Entradas de elementos pré-textuais no sumário podem aparecer como sem título correspondente.
+- **Estado:** ativa, com registro completo.
+
+## UFMG-RES-001 — Resumo: extensão e palavras-chave
+
+- **Texto da regra cadastrada:** Resumo em língua vernácula obrigatório, de 150 a 500 palavras, com palavras-chave logo abaixo, precedidas da expressão Palavras-chave, separadas por ponto e vírgula e finalizadas por ponto. Para mais detalhes, as Diretrizes mandam consultar a normativa de resumo de 2021.
+- **Trecho literal da fonte:** “O RESUMO é elemento obrigatório e consiste em um texto conciso que representa os pontos relevantes do texto, devendo conter de 150 a 500 palavras.” (conferido)
+- **Página impressa:** 22
+- **Página do PDF:** 23 — Nota: Número impresso no topo da página da seção 3.2.8. — Nota: Página 23 de 35 do PDF oficial.
+- **Seção:** 3.2.8 — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025
+- **Classificação proposta:** obrigatória (confirmada)
+- **Justificativa:** As Diretrizes dizem resumo obrigatório e faixa de 150 a 500 palavras, com palavras-chave abaixo separadas por ponto e vírgula e fechadas por ponto. A ocorrência sai como Atenção porque o bloco é identificado pelo título RESUMO e pode estar em caixa de texto ou sem estilo.
+- **Comportamento esperado no sistema:** Localiza o título RESUMO, soma as palavras dos parágrafos até as palavras-chave ou o próximo título e confere a faixa de 150 a 500. Confere a linha de palavras-chave: dois-pontos, separação por ponto e vírgula e ponto final. Sem título RESUMO, declara não verificável. Nunca corrige sozinha, porque reescrever resumo é escrita da autora. Gravidade: Atenção.
+- **Riscos de falso positivo:**
+  - Resumo em caixa de texto ou sem título RESUMO não é localizado e a regra declara não verificável.
+  - Parágrafo de outro elemento colado ao resumo, sem título entre eles, entra na contagem.
+- **Correção permitida:** Nenhuma correção automática: sinaliza extensão e formato para reescrita manual.
 - **Estado:** ativa, com registro completo.
 
 ## UFMG-REF-001 — Apresentação da lista de referências

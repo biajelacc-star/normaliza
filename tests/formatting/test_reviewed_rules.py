@@ -24,13 +24,13 @@ WITH_EVIDENCE = {
     "UFMG-TIP-001", "UFMG-TIP-002", "UFMG-TIP-003", "UFMG-TIP-004", "UFMG-TIP-005",
     "UFMG-TIP-006", "UFMG-TIP-007", "UFMG-TIT-001", "UFMG-TIT-002", "UFMG-TIT-003",
     "UFMG-CIT-001", "UFMG-CIT-002", "UFMG-CIT-003", "UFMG-NUM-001", "UFMG-NUM-002",
-    "UFMG-EST-001", "UFMG-EST-002", "UFMG-SUM-001", "UFMG-REF-001",
+    "UFMG-EST-001", "UFMG-EST-002", "UFMG-SUM-001", "UFMG-RES-001", "UFMG-REF-001",
 }
 # seção, página impressa e página do PDF conferidas em 2026-12-15
 PAGES = {rid: ("2.2", 8, 9) for rid in WITH_EVIDENCE}
 PAGES.update({"UFMG-EST-001": ("3", 10, 11), "UFMG-EST-002": ("3", 10, 11),
               "UFMG-SUM-001": ("3.2.10", 26, 27), "UFMG-REF-001": ("3.4.1", 29, 30),
-              "UFMG-CIT-003": ("2", 7, 8)})
+              "UFMG-CIT-003": ("2", 7, 8), "UFMG-RES-001": ("3.2.8", 22, 23)})
 DISABLED = {"UFMG-EST-002"}
 
 

@@ -48,7 +48,7 @@ PROBES = {
     "UFMG-TIT-001": "problem", "UFMG-TIT-002": "problem", "UFMG-TIT-003": "problem",
     "UFMG-CIT-001": "problem", "UFMG-CIT-002": "problem", "UFMG-CIT-003": "citation_caps",
     "UFMG-NUM-001": "problem", "UFMG-NUM-002": "layout12", "UFMG-EST-001": "no_landmarks", "UFMG-EST-002": "problem",
-    "UFMG-REF-001": "problem", "UFMG-SUM-001": "problem",
+    "UFMG-REF-001": "problem", "UFMG-SUM-001": "problem", "UFMG-RES-001": "problem",
 }
 OBLIGATION = re.compile(r"\b(deve|devem|obrigat\w*|exige|exigem|precisa|precisam)\b", re.IGNORECASE)
 

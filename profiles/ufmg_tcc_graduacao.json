@@ -39,7 +39,7 @@
       "description": "Sem instruções de professor cadastradas."
     }
   ],
-  "scope_notice": "Este perfil aplica as Diretrizes gerais da UFMG. A correspondência de cada regra com normas ABNT ainda não foi conferida e não é presumida. O perfil não inclui exigências do seu curso, da sua unidade nem do seu orientador, que podem ser diferentes ou adicionais. Confirme essas exigências antes de entregar.",
+  "scope_notice": "Este perfil aplica as Diretrizes gerais da UFMG. As edições das normas ABNT foram conferidas em guias públicos de bibliotecas universitárias em 16/12/2026, sem leitura da norma completa, que é paga, e a correspondência de cada regra não é presumida além do registrado. O perfil não inclui exigências do seu curso, da sua unidade nem do seu orientador, que podem ser diferentes ou adicionais. Confirme essas exigências antes de entregar.",
   "notes": [
     "Curso e unidade não informados: o perfil aplica apenas regras gerais com fonte conferida.",
     "Ficha catalográfica: obrigatória para teses e dissertações nas Diretrizes UFMG conferidas; para monografias e TCC, segue a norma do curso, por isso não vira ocorrência sem essa informação.",

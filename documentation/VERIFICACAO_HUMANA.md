@@ -2,7 +2,7 @@
 
 Gerado por `scripts/verification_checklist.py` a partir dos arquivos de regra. Não edite à mão.
 
-27 regras: 26 normativas e 1 técnica(s). 25 ativa(s) e 2 desligada(s). Ativas: UFMG-PAG-001, UFMG-PAG-002, UFMG-PAG-003, UFMG-PAG-004, UFMG-PAG-005, UFMG-PAG-006, UFMG-PAG-007, UFMG-TIP-001, UFMG-TIP-002, UFMG-TIP-003, UFMG-TIP-004, UFMG-TIP-005, UFMG-TIP-006, UFMG-TIP-007, UFMG-TIT-001, UFMG-TIT-002, UFMG-TIT-003, UFMG-CIT-001, UFMG-CIT-002, UFMG-CIT-003, UFMG-NUM-001, UFMG-NUM-002, UFMG-EST-001, UFMG-SUM-001, UFMG-REF-001.
+28 regras: 27 normativas e 1 técnica(s). 26 ativa(s) e 2 desligada(s). Ativas: UFMG-PAG-001, UFMG-PAG-002, UFMG-PAG-003, UFMG-PAG-004, UFMG-PAG-005, UFMG-PAG-006, UFMG-PAG-007, UFMG-TIP-001, UFMG-TIP-002, UFMG-TIP-003, UFMG-TIP-004, UFMG-TIP-005, UFMG-TIP-006, UFMG-TIP-007, UFMG-TIT-001, UFMG-TIT-002, UFMG-TIT-003, UFMG-CIT-001, UFMG-CIT-002, UFMG-CIT-003, UFMG-NUM-001, UFMG-NUM-002, UFMG-EST-001, UFMG-SUM-001, UFMG-RES-001, UFMG-REF-001.
 
 Cada ficha separa cinco etapas, que não se confundem:
 
@@ -44,9 +44,10 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
 | UFMG-EST-001 | sim | completa | conferida | conteúdo conferido | ativa |
 | UFMG-EST-002 | sim | completa | conferida | conteúdo conferido | desligada |
 | UFMG-SUM-001 | sim | completa | conferida | conteúdo conferido | ativa |
+| UFMG-RES-001 | sim | completa | conferida | conteúdo conferido | ativa |
 | UFMG-REF-001 | sim | completa | conferida | conteúdo conferido | ativa |
 
-## Conteúdo conferido por pessoa (registro completo ou incompleto, conforme cada ficha) (25)
+## Conteúdo conferido por pessoa (registro completo ou incompleto, conforme cada ficha) (26)
 
 ### UFMG-PAG-001 — Papel A4
 
@@ -416,6 +417,21 @@ A conferência de 08/12/2026 (Bianca, PDF oficial, 3. ed., 2025, seção 2.2) re
 - **Pendências documentais:**
   - Grafia é comparada sem distinguir maiúsculas, porque caixa alta pode ser formatação; diferença só de caixa não é apontada.
   - Entradas de elementos pré-textuais no sumário podem aparecer como sem título correspondente.
+
+### UFMG-RES-001 — Resumo: extensão e palavras-chave
+
+**O que verifica:** Resumo em língua vernácula obrigatório, de 150 a 500 palavras, com palavras-chave logo abaixo, precedidas da expressão Palavras-chave, separadas por ponto e vírgula e finalizadas por ponto. Para mais detalhes, as Diretrizes mandam consultar a normativa de resumo de 2021.
+
+1. **Validação técnica da implementação:** implementada. Testes: tests/formatting/test_abstract_rule.py.
+2. **Localização da fonte (completa):** UFMG — Diretrizes para normalização de trabalhos acadêmicos, 3. ed., 2025; seção 3.2.8; página impressa: 22; página do PDF: 23; local: resumo em língua vernácula e estrangeira Nota: Número impresso no topo da página da seção 3.2.8. Nota: Página 23 de 35 do PDF oficial.
+3. **Conferência literal:** “O RESUMO é elemento obrigatório e consiste em um texto conciso que representa os pontos relevantes do texto, devendo conter de 150 a 500 palavras.” — conferido literalmente
+4. **Aprovação humana:** conteúdo conferido por Camille, agente da Bianca, conferência de normas na internet em 2026-12-16 em 2026-12-16; classificação obrigatória (confirmada). As Diretrizes dizem resumo obrigatório e faixa de 150 a 500 palavras, com palavras-chave abaixo separadas por ponto e vírgula e fechadas por ponto. A ocorrência sai como Atenção porque o bloco é identificado pelo título RESUMO e pode estar em caixa de texto ou sem estilo.
+5. **Autorização para ativação:** ativa; registro completo.
+
+- **Camada:** orientação institucional das Diretrizes UFMG
+- **Correspondência com norma ABNT:** não estabelecida. A normativa de resumo é paga e não foi lida na íntegra. Faixa de palavras e formato das palavras-chave conferidos em guias públicos de bibliotecas universitárias sobre a edição de 2021, sem trecho literal da norma.
+- **Exceções e observações:** Resumo em outro idioma não é avaliado por esta regra, porque a expressão das palavras-chave muda de língua. Iniciais maiúsculas nas palavras-chave não são apontadas, porque nomes próprios e científicos levam maiúscula.
+- **Comportamento do motor:** Localiza o título RESUMO, soma as palavras dos parágrafos até as palavras-chave ou o próximo título e confere a faixa de 150 a 500. Confere a linha de palavras-chave: dois-pontos, separação por ponto e vírgula e ponto final. Sem título RESUMO, declara não verificável. Nunca corrige sozinha, porque reescrever resumo é escrita da autora. Gravidade: attention; correção: none.
 
 ### UFMG-REF-001 — Apresentação da lista de referências
 
