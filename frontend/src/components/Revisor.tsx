@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   AnalysisResult,
+  AuthStatus,
   Finding,
   ProfileSummary,
   Revision,
@@ -15,7 +16,10 @@ import {
   getProfileDetail,
   diagnosisReportUrl,
   downloadUrl,
+  getAuthStatus,
   getProfiles,
+  loginGuest,
+  logoutGuest,
   uploadDocument,
 } from "../lib/api";
 
@@ -67,22 +71,64 @@ export default function Revisor() {
   const [choices, setChoices] = useState<Record<string, string>>({});
   const [profileDetail, setProfileDetail] = useState<ProfileDetail | null>(null);
   const [retention, setRetention] = useState<number | null>(null);
+  const [auth, setAuth] = useState<AuthStatus | null>(null);
+  const [authChecked, setAuthChecked] = useState(false);
+  const [password, setPassword] = useState("");
+  const [loginError, setLoginError] = useState<string | null>(null);
+  const [loggingIn, setLoggingIn] = useState(false);
+  const authenticated = auth?.authenticated ?? false;
 
   useEffect(() => {
+    getAuthStatus()
+      .then((a) => {
+        setAuth(a);
+        setRetention(a.retention_hours ?? null);
+      })
+      .catch(() => setAuth(null))
+      .finally(() => setAuthChecked(true));
+  }, []);
+
+  useEffect(() => {
+    if (!authenticated) return;
     getProfileDetail(profileId).then(setProfileDetail).catch(() => setProfileDetail(null));
-  }, [profileId]);
+  }, [profileId, authenticated]);
 
   useEffect(() => {
+    if (!authenticated) return;
     getHealth()
       .then((h) => setRetention(h.retention_hours ?? null))
       .catch(() => setRetention(null));
-  }, []);
+  }, [authenticated]);
 
   useEffect(() => {
+    if (!authenticated) return;
     getProfiles()
       .then(setProfiles)
       .catch(() => setError("Não foi possível conectar ao servidor do NORMALIZA. Verifique se a API está em execução."));
-  }, []);
+  }, [authenticated]);
+
+  async function login(e: React.FormEvent) {
+    e.preventDefault();
+    setLoggingIn(true);
+    setLoginError(null);
+    try {
+      await loginGuest(password);
+      setPassword("");
+      setAuth(await getAuthStatus());
+    } catch (err) {
+      setLoginError((err as Error).message);
+    } finally {
+      setLoggingIn(false);
+    }
+  }
+
+  async function logout() {
+    await logoutGuest();
+    setResult(null);
+    setRevision(null);
+    setFile(null);
+    setAuth(await getAuthStatus().catch(() => null));
+  }
 
   const findings = useMemo(() => result?.diagnosis.findings ?? [], [result]);
   const categories = useMemo(() => Array.from(new Set(findings.map((f) => f.category_label))), [findings]);
@@ -114,7 +160,7 @@ export default function Revisor() {
 
   async function apply() {
     if (!result || selected.size === 0) return;
-    setBusy("Gerando cópia corrigida e conferindo integridade…");
+    setBusy("Gerando cópia corrigida e conferindo integridade e PDF. Pode levar alguns minutos no servidor gratuito…");
     setError(null);
     try {
       setRevision(await createRevision(result.meta.id, Array.from(selected), choices));
@@ -177,7 +223,19 @@ export default function Revisor() {
         </div>
       </header>
 
-      {error && (
+      {auth?.guest_mode && authenticated && (
+        <div className="border-b border-attention/20 bg-attention-soft">
+          <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 text-xs text-attention sm:px-6" role="note">
+            <p>
+              Acesso de convidados em servidor gratuito: o disco é temporário e o documento some se o servidor
+              reiniciar ou pausar, além de ser apagado em {auth.retention_hours} h. Baixe o resultado assim que ficar pronto.
+            </p>
+            <button onClick={logout} className="font-medium underline-offset-4 hover:underline">Sair</button>
+          </div>
+        </div>
+      )}
+
+      {error && authenticated && (
         <div role="alert" className="mx-auto mt-4 w-full max-w-[1400px] px-6">
           <p className="rounded border border-error/30 bg-error-soft px-4 py-3 text-sm text-error">{error}</p>
         </div>
@@ -193,7 +251,53 @@ export default function Revisor() {
         </div>
       ) : null}
 
-      {!result ? (
+      {!authChecked ? (
+        <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-10 sm:px-6 sm:py-16" aria-busy="true">
+          <p className="text-muted">Conectando ao servidor do NORMALIZA…</p>
+        </main>
+      ) : !auth ? (
+        <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-10 sm:px-6 sm:py-16">
+          <p role="alert" className="rounded border border-error/30 bg-error-soft px-4 py-3 text-sm text-error">
+            Não foi possível conectar ao servidor do NORMALIZA. Se o servidor gratuito estava pausado, ele pode
+            levar cerca de um minuto para acordar. Aguarde e recarregue a página.
+          </p>
+        </main>
+      ) : auth.guest_mode && !authenticated ? (
+        <main className="mx-auto w-full max-w-md flex-1 px-4 py-10 sm:px-6 sm:py-16">
+          <h2 className="font-serif text-3xl leading-tight">Acesso de convidados</h2>
+          <p className="mt-3 text-sm text-muted">
+            Esta versão está aberta só para pessoas convidadas. Informe a senha que você recebeu para continuar.
+            A sessão dura {auth.session_hours ?? 2} h neste navegador.
+          </p>
+          <form onSubmit={login} className="mt-8 space-y-4">
+            <label className="block">
+              <span className="text-sm font-medium">Senha de convidados</span>
+              <input
+                type="password"
+                autoComplete="current-password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                aria-invalid={!!loginError}
+                aria-describedby={loginError ? "login-error" : undefined}
+                className="mt-2 block w-full rounded border border-rule bg-surface px-3 py-2"
+              />
+            </label>
+            {loginError && (
+              <p id="login-error" role="alert" className="rounded border border-error/30 bg-error-soft px-3 py-2 text-sm text-error">
+                {loginError}
+              </p>
+            )}
+            <button type="submit" disabled={loggingIn || !password} className="w-full rounded bg-accent px-4 py-3 font-medium text-white disabled:opacity-40">
+              {loggingIn ? "Conferindo a senha…" : "Entrar"}
+            </button>
+          </form>
+          <p className="mt-6 text-xs leading-snug text-muted">
+            Servidor gratuito com disco temporário: o documento enviado some se o servidor reiniciar ou pausar e é
+            apagado automaticamente em {auth.retention_hours} h. Baixe o resultado assim que ficar pronto.
+          </p>
+        </main>
+      ) : !result ? (
         <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-10 sm:px-6 sm:py-16">
           <h2 className="font-serif text-3xl leading-tight">Envie o trabalho já escrito.</h2>
           <p className="mt-3 text-muted">
@@ -563,6 +667,11 @@ function RevisionPanel({ docId, rev }: { docId: string; rev: Revision }) {
           </li>
         ))}
       </ul>
+      {rev.render?.degraded && rev.render.note && (
+        <p className="mt-4 rounded bg-attention-soft px-3 py-2 text-sm text-attention" role="alert">
+          {rev.render.note}
+        </p>
+      )}
       {rev.changelog.some((c) => c.skipped?.length) && (
         <div className="mt-4 rounded bg-attention-soft px-3 py-2 text-xs text-attention">
           <p className="font-medium">Correções não aplicadas em alguns trechos:</p>

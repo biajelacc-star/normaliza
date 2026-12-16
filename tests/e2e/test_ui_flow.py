@@ -139,7 +139,12 @@ def test_user_reviews_chooses_and_exports_corrected_copy(servers, storage, probl
         data = json.loads(urllib.request.urlopen(req).read())
         (storage / data["meta"]["id"] / "diagnosis.json").write_text(json.dumps(simulated["diagnosis"]), encoding="utf-8")
         data["diagnosis"] = simulated["diagnosis"]
-        route.fulfill(status=200, json=data, headers={"Access-Control-Allow-Origin": "*"})
+        # a interface envia o cookie de sessão (credentials: include), então a
+        # resposta simulada precisa ecoar a origem, "*" não serve com credenciais
+        route.fulfill(status=200, json=data, headers={
+            "Access-Control-Allow-Origin": route.request.headers.get("origin", "*"),
+            "Access-Control-Allow-Credentials": "true",
+        })
 
     findings = simulated["diagnosis"]["findings"]
     margin = next(f for f in findings if f["rule_id"] == "UFMG-PAG-002")

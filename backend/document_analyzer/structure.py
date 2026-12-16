@@ -130,9 +130,10 @@ class DocumentModel:
             "landmarks": self.landmarks,
             "styles_used": self.styles_used,
             "outline": [
-                {"index": p.index, "level": p.heading_level, "text": p.excerpt(90), "region": p.region}
+                {"index": p.index, "level": p.heading_level, "text": p.excerpt(90), "region": p.region,
+                 "styled": p.role == "heading"}
                 for p in self.paragraphs
-                if p.role == "heading"
+                if p.role in ("heading", "heading_like")
             ],
             "roles": _count([p.role for p in self.paragraphs]),
         }
@@ -424,6 +425,67 @@ def _heading_level(p: ParagraphInfo) -> Optional[int]:
     return None
 
 
+NUMBERED_HEADING_RE = re.compile(r"^\s*(\d+(?:\.\d+)*)\.?\s+\S")
+
+
+def _heading_like_level(p: ParagraphInfo) -> Optional[int]:
+    """Título provável formatado na mão, sem estilo de título.
+
+    Sem isto, um "2 METODOLOGIA" em negrito e fonte maior cai como corpo de
+    texto e recebe ocorrência (e até correção) de parágrafo comum, o que
+    destruiria o título. A detecção é conservadora: texto curto, sem ponto
+    final, numerado ou em caixa alta, com negrito, caixa alta ou fonte maior.
+    Não vira título de verdade: as regras de título continuam só nos estilos,
+    e a limitação é declarada na análise (coverage.py)."""
+    text = p.text.strip()
+    if not 3 <= len(text) <= 90 or text[-1] in ".;:,":
+        return None
+    if p.region not in ("textual", "posttextual"):
+        return None
+    letters = [c for c in text if c.isalpha()]
+    if len(letters) < 3:
+        return None
+    caps = sum(c.isupper() for c in letters) / len(letters) >= 0.8
+    bold = any(r.bold for r in p.runs if r.text.strip())
+    big = max((r.size_pt for r in p.runs if r.text.strip()), default=0) >= 13
+    numbered = NUMBERED_HEADING_RE.match(text)
+    if numbered and (bold or caps or big):
+        return numbered.group(1).count(".") + 1
+    if caps and (bold or big):
+        return 1
+    return None
+
+
+def _is_free_caption(p: ParagraphInfo, prev: Optional[ParagraphInfo], nxt: Optional[ParagraphInfo]) -> bool:
+    """Legenda livre, sem "Figura N": texto curto e centralizado colado numa
+    imagem ou logo antes de uma tabela. Sem isto ela cai como corpo de texto
+    e a fonte menor correta da legenda vira ocorrência de parágrafo comum."""
+    text = p.text.strip()
+    if not text or len(text) > 180 or p.props.get("alignment") != "center":
+        return False
+    near_image = any(q is not None and q.has_drawing for q in (prev, nxt))
+    before_table = nxt is not None and nxt.in_table
+    return near_image or before_table
+
+
+def _is_long_quote(p: ParagraphInfo) -> bool:
+    """Citação longa pelo estilo, pelo recuo de 3 cm ou mais, ou pelo recuo
+    errado mas reconhecível: parágrafo longo recuado com fonte menor, ou
+    recuo de 2,5 cm ou mais. Recuo de 2 cm com fonte 10 escapava da regra
+    de citação e caía como corpo de texto."""
+    style = (p.style_name or p.style_id or "")
+    if QUOTE_STYLE_RE.search(style):
+        return True
+    indent = p.props["left_indent_twips"]
+    if indent >= 1701:  # >= 3 cm
+        return True
+    if len(p.text.strip()) < 200:
+        return False
+    sizes = [r.size_pt for r in p.runs if r.text.strip()]
+    small = bool(sizes) and max(sizes) <= 11
+    return indent >= 1417 or (indent >= 850 and small)  # 2,5 cm; ou 1,5 cm com fonte menor
+
+
 def _classify(paragraphs: list[ParagraphInfo]) -> None:
     for p in paragraphs:
         p.heading_level = _heading_level(p) if p.text.strip() else None
@@ -444,7 +506,9 @@ def _classify(paragraphs: list[ParagraphInfo]) -> None:
     textual_start = intro if intro is not None else (first_h1 if first_h1 is not None else 0)
 
     current_heading_key = None
-    for p in paragraphs:
+    for i, p in enumerate(paragraphs):
+        prev = paragraphs[i - 1] if i else None
+        nxt = paragraphs[i + 1] if i + 1 < len(paragraphs) else None
         if p.index < textual_start:
             p.region = "pretextual"
         elif refs is not None and p.index >= refs:
@@ -471,13 +535,18 @@ def _classify(paragraphs: list[ParagraphInfo]) -> None:
             p.role = "caption"
         elif SOURCE_RE.match(text):
             p.role = "source_note"
+        elif (level := _heading_like_level(p)) is not None:
+            p.role = "heading_like"
+            p.heading_level = level
+        elif _is_free_caption(p, prev, nxt):
+            p.role = "caption"
         elif p.region == "posttextual" and current_heading_key in REF_KEYS:
             p.role = "reference"
         elif p.region == "posttextual":
             p.role = "posttextual"
         elif p.region == "pretextual":
             p.role = "pretextual"
-        elif QUOTE_STYLE_RE.search(style) or p.props["left_indent_twips"] >= 1701:  # >= 3 cm
+        elif _is_long_quote(p):
             p.role = "long_quote"
         elif p.props["numbered"]:
             p.role = "list_item"

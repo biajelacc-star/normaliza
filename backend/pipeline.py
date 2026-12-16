@@ -61,6 +61,7 @@ def correct_bytes(
     render: bool = True,
     choices: dict[str, str] | None = None,
     sandbox: bool = False,
+    pdf_degradation: bool = False,
 ) -> dict:
     """Aplica as correções autorizadas e confere o resultado.
 
@@ -69,7 +70,14 @@ def correct_bytes(
     inconclusiva, a cópia NÃO é entregue (CorrectionRejected). render=False
     existe só para a linha de comando (--sem-pdf) e marca a revisão como não
     conferida visualmente. Com sandbox=True (API), a aplicação das correções roda
-    num processo limitado; a renderização tem limites próprios (render.py)."""
+    num processo limitado; a renderização tem limites próprios (render.py).
+
+    pdf_degradation=True (só no deploy gratuito, por ambiente) entrega o DOCX
+    corrigido e o relatório quando o PDF não coube no ambiente (tempo limite,
+    memória, servidor ocupado, LibreOffice ausente), declarando que a
+    conferência visual ficou pendente. Se os dois PDFs foram gerados e a
+    comparação falhou (texto ou imagens), a cópia continua bloqueada: isso é
+    sinal de integridade, não de recurso."""
     if sandbox:
         result = run_limited(apply_corrections, original, diagnosis, finding_ids, choices)
     else:
@@ -82,6 +90,23 @@ def correct_bytes(
     texts = [paragraph_text(p) for p in iter_body_paragraphs(body)]
     ro, rr = render_pdf(original), render_pdf(result["revised_bytes"])
     cmp = compare_renders(ro, rr, texts)
+    if not cmp["ok"] and pdf_degradation and not (ro.get("ok") and rr.get("ok")):
+        # Falha de recurso na geração do PDF: degrada com honestidade.
+        reasons = [r.get("error") for r in (ro, rr) if not r.get("ok") and r.get("error")]
+        cmp = {
+            **cmp,
+            "ok": None,
+            "degraded": True,
+            "note": (
+                "O PDF de conferência não foi gerado neste ambiente ("
+                + "; ".join(dict.fromkeys(reasons))
+                + "). O DOCX corrigido e o relatório foram entregues, mas a "
+                "conferência visual continua pendente: abra o DOCX e confira "
+                "páginas, quebras e imagens antes de entregar o trabalho."
+            ),
+        }
+        result["render"] = cmp
+        return result
     if not cmp["ok"]:
         raise CorrectionRejected(
             "A conferência do PDF da cópia falhou ou ficou inconclusiva; a cópia não foi entregue.",

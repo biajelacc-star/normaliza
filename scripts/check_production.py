@@ -36,6 +36,18 @@ def checks(env: dict) -> list[tuple[str, bool, str]]:
     out.append(("Limite de requisições ligado", rate not in ("0", "", "off"), rate))
     api = env.get("NEXT_PUBLIC_API_URL", "")
     out.append(("Frontend aponta para a API em https", urlparse(api).scheme == "https", api or "não definida"))
+    guest = env.get("NORMALIZA_GUEST_MODE", "0") == "1"
+    if guest:
+        pw = env.get("NORMALIZA_GUEST_PASSWORD", "")
+        out.append(("Modo convidado com senha no ambiente (nunca no código)", len(pw) >= 8,
+                    "senha definida" if len(pw) >= 8 else "NORMALIZA_GUEST_PASSWORD ausente ou curta"))
+        try:
+            session_ok = 0 < float(env.get("NORMALIZA_SESSION_HOURS", "2")) <= 12
+        except ValueError:
+            session_ok = False
+        out.append(("Sessão de convidados curta (até 12 h)", session_ok,
+                    f"NORMALIZA_SESSION_HOURS = {env.get('NORMALIZA_SESSION_HOURS', '2')}"))
+        out.append(("Cookie de sessão só em https", env.get("NORMALIZA_COOKIE_SECURE", "1") != "0", ""))
     out.append(("LibreOffice instalado (PDF de conferência)", bool(shutil.which("soffice")), ""))
     out.append(("pdftotext e pdfimages instalados", bool(shutil.which("pdftotext") and shutil.which("pdfimages")), ""))
     return out

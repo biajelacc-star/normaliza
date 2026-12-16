@@ -16,7 +16,8 @@ from pathlib import Path
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, PlainTextResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from starlette.concurrency import run_in_threadpool
 
@@ -24,6 +25,7 @@ from correction_engine.apply import CorrectionRejected
 from export_engine.report import build_markdown
 from pipeline import analyze_bytes, correct_bytes
 from rules_engine.loader import RuleConfigError, list_profiles, load_profile
+from security.guest_auth import COOKIE_NAME, GuestConfig
 from security.limits import ProcessingLimitExceeded
 from security.privacy import PRIVACY_HEADERS, install_log_redaction, purge_expired, remove_document_tree
 from security.rate_limit import RateLimiter, client_key
@@ -37,6 +39,11 @@ SANDBOX = os.environ.get("NORMALIZA_SANDBOX", "1") != "0"
 RATE_LIMITER = RateLimiter.from_env()
 _PROCESSING_SLOTS = threading.BoundedSemaphore(int(os.environ.get("NORMALIZA_PROCESSING_CONCURRENCY", 4)))
 PROCESSING_QUEUE_WAIT_S = float(os.environ.get("NORMALIZA_PROCESSING_QUEUE_WAIT_S", 30))
+# Acesso de convidados (deploy gratuito): sem senha no ambiente, recusa subir.
+GUEST = GuestConfig.from_env()
+LOGIN_LIMITER = RateLimiter(10, 600)
+# Degradação honesta do PDF só quando o ambiente liga (plano gratuito).
+PDF_DEGRADATION = os.environ.get("NORMALIZA_PDF_DEGRADATION", "0") == "1"
 
 app = FastAPI(title="NORMALIZA API", version="0.2.0-rc1")
 install_log_redaction()
@@ -59,6 +66,29 @@ def _purge_loop() -> None:
 threading.Thread(target=_purge_loop, name="normaliza-purge", daemon=True).start()
 
 
+_PUBLIC_API = {"/api/health", "/api/auth/status", "/api/auth/login", "/api/auth/logout"}
+
+
+@app.middleware("http")
+async def guest_guard(request: Request, call_next):
+    """Em modo convidado, a API inteira exige sessão, menos saúde e login.
+
+    A interface estática é pública (é a tela de senha); documento, diagnóstico
+    e downloads só com o cookie de sessão válido."""
+    if (
+        GUEST.enabled
+        and (request.url.path.startswith("/api/") or request.url.path in {"/docs", "/redoc", "/openapi.json"})
+        and request.url.path not in _PUBLIC_API
+        and not GUEST.valid_token(request.cookies.get(COOKIE_NAME))
+    ):
+        return JSONResponse(
+            status_code=401,
+            content={"detail": {"code": "guest_auth_required",
+                                "message": "Acesso de convidados: informe a senha para continuar."}},
+        )
+    return await call_next(request)
+
+
 @app.middleware("http")
 async def privacy_headers(request: Request, call_next):
     response = await call_next(request)
@@ -74,6 +104,7 @@ app.add_middleware(
         "NORMALIZA_CORS", "http://localhost:3000,http://127.0.0.1:3000").split(",") if o.strip()],
     allow_methods=["*"],
     allow_headers=["*"],
+    allow_credentials=True,  # cookie de sessão; origens continuam explícitas, nunca *
 )
 
 
@@ -121,7 +152,51 @@ def _write_json(path: Path, data) -> None:
 @app.get("/api/health")
 def health():
     from security.privacy import retention_hours
-    return {"status": "ok", "external_processing": False, "retention_hours": retention_hours()}
+    return {"status": "ok", "external_processing": False, "retention_hours": retention_hours(),
+            "guest_mode": GUEST.enabled, "ephemeral_storage": GUEST.ephemeral_storage}
+
+
+class LoginRequest(BaseModel):
+    password: str
+
+
+@app.get("/api/auth/status")
+def auth_status(request: Request):
+    from security.privacy import retention_hours
+    return {
+        "guest_mode": GUEST.enabled,
+        "authenticated": (not GUEST.enabled) or GUEST.valid_token(request.cookies.get(COOKIE_NAME)),
+        "ephemeral_storage": GUEST.ephemeral_storage,
+        "retention_hours": retention_hours(),
+        "session_hours": GUEST.session_hours if GUEST.enabled else None,
+    }
+
+
+@app.post("/api/auth/login")
+def auth_login(req: LoginRequest, request: Request):
+    if not GUEST.enabled:
+        return {"guest_mode": False, "authenticated": True}
+    wait = LOGIN_LIMITER.check(client_key(request))
+    if wait:
+        raise HTTPException(429, {"code": "rate_limited",
+                                  "message": f"Muitas tentativas. Tente de novo em {int(wait)} s."},
+                            headers={"Retry-After": str(int(wait))})
+    if not GUEST.check_password(req.password):
+        raise HTTPException(401, {"code": "wrong_password", "message": "Senha incorreta. Confira e tente de novo."})
+    response = JSONResponse({"guest_mode": True, "authenticated": True})
+    response.set_cookie(
+        COOKIE_NAME, GUEST.issue_token(),
+        max_age=int(GUEST.session_hours * 3600), path="/",
+        httponly=True, secure=GUEST.cookie_secure, samesite="lax",
+    )
+    return response
+
+
+@app.post("/api/auth/logout")
+def auth_logout():
+    response = JSONResponse({"guest_mode": GUEST.enabled, "authenticated": not GUEST.enabled})
+    response.delete_cookie(COOKIE_NAME, path="/", httponly=True, secure=GUEST.cookie_secure, samesite="lax")
+    return response
 
 
 @app.get("/api/profiles")
@@ -228,7 +303,7 @@ def create_revision(doc_id: str, req: CorrectionRequest):
     diagnosis = _read_json(d / "diagnosis.json")
     try:
         # conferência do PDF é obrigatória
-        result = _limited(correct_bytes, original, diagnosis, req.finding_ids, render=True, choices=req.choices, sandbox=SANDBOX)
+        result = _limited(correct_bytes, original, diagnosis, req.finding_ids, render=True, choices=req.choices, sandbox=SANDBOX, pdf_degradation=PDF_DEGRADATION)
     except CorrectionRejected as exc:
         raise HTTPException(422, {"code": "correction_rejected", "message": exc.message, "details": exc.details})
 
@@ -280,3 +355,17 @@ def delete(doc_id: str):
     d = _doc_dir(doc_id)
     remove_document_tree(d)
     return {"deleted": doc_id}
+
+
+# Serviço único (deploy gratuito): a interface exportada estática é servida
+# pela própria API, na mesma origem do cookie de sessão. Sem a variável, o
+# desenvolvimento continua com Next.js separado na porta 3000.
+_FRONTEND_DIR = os.environ.get("NORMALIZA_FRONTEND_DIR", "")
+if _FRONTEND_DIR:
+    _frontend_path = Path(_FRONTEND_DIR)
+    if not (_frontend_path / "index.html").exists():
+        raise RuntimeError(
+            f"NORMALIZA_FRONTEND_DIR={_FRONTEND_DIR} não contém index.html; "
+            "gere a exportação estática do frontend ou remova a variável."
+        )
+    app.mount("/", StaticFiles(directory=_frontend_path, html=True), name="frontend")

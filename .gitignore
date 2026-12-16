@@ -7,3 +7,5 @@ frontend/.next/
 frontend/next-env.d.ts
 .env*
 reports/
+.venv/
+frontend/out/

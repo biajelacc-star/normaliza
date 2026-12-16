@@ -1,0 +1,59 @@
+# NORMALIZA no plano gratuito do Render: um serviço web só, sem custo.
+# Preparação apenas. Criar o serviço e fazer o primeiro deploy depende de
+# autorização nova de Bianca, e a senha de convidados é definida por ela no
+# painel do Render (sync: false, nunca neste arquivo).
+# Limites assumidos do plano gratuito: 512 MB de memória, disco efêmero
+# (some em reinício, novo deploy ou pausa por inatividade), pausa depois de
+# cerca de 15 minutos sem tráfego e volta em cerca de um minuto.
+services:
+  - type: web
+    name: normaliza-convidados
+    runtime: docker
+    plan: free
+    region: virginia
+    branch: feat/pacote-minimo-regras-e-ux
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off"
+    envVars:
+      # Acesso de convidados: sem a senha, a API recusa subir neste modo.
+      - key: NORMALIZA_GUEST_MODE
+        value: "1"
+      - key: NORMALIZA_GUEST_PASSWORD
+        sync: false
+      - key: NORMALIZA_SESSION_HOURS
+        value: "2"
+      - key: NORMALIZA_COOKIE_SECURE
+        value: "1"
+      # Disco efêmero assumido e avisado na tela; retenção curta.
+      - key: NORMALIZA_EPHEMERAL_STORAGE
+        value: "1"
+      - key: NORMALIZA_STORAGE
+        value: /tmp/normaliza-documents
+      - key: NORMALIZA_RETENTION_HOURS
+        value: "6"
+      # 512 MB: um processamento e uma renderização por vez.
+      - key: NORMALIZA_PROCESSING_CONCURRENCY
+        value: "1"
+      - key: NORMALIZA_RENDER_CONCURRENCY
+        value: "1"
+      - key: NORMALIZA_SANDBOX
+        value: "1"
+      - key: NORMALIZA_PROCESS_TIMEOUT_S
+        value: "120"
+      - key: NORMALIZA_PROCESS_MEMORY_MB
+        value: "1024"
+      # PDF com tempo limite explícito e degradação honesta: se não couber,
+      # entrega DOCX e relatório dizendo que a conferência visual ficou pendente.
+      - key: NORMALIZA_PDF_TIMEOUT_S
+        value: "120"
+      - key: NORMALIZA_PDF_DEGRADATION
+        value: "1"
+      - key: NORMALIZA_RATE_LIMIT
+        value: 20/600
+      - key: NORMALIZA_TRUST_PROXY
+        value: "1"
+      # Interface e API na mesma origem: CORS não precisa abrir.
+      - key: NORMALIZA_CORS
+        value: https://normaliza-convidados.onrender.com

@@ -1,8 +1,14 @@
 // Sem NEXT_PUBLIC_API_URL, a API acompanha o host da página: abrir em
 // 127.0.0.1:3000 chama 127.0.0.1:8000, e localhost chama localhost.
+// Com NEXT_PUBLIC_API_URL="" (serviço único do deploy gratuito), a API é a
+// mesma origem da página e o cookie de sessão de convidados acompanha.
 export const API_URL =
   process.env.NEXT_PUBLIC_API_URL ??
   (typeof window !== "undefined" ? `http://${window.location.hostname}:8000` : "http://localhost:8000");
+
+// Cookie de sessão de convidados precisa ir junto, inclusive no
+// desenvolvimento com interface e API em portas diferentes.
+const CREDS: RequestInit = { credentials: "include" };
 
 export type Severity = "critical" | "error" | "attention" | "suggestion";
 
@@ -113,7 +119,7 @@ export interface Revision {
     skipped?: { paragraph: number; reason: string }[];
   }[];
   integrity: { ok: boolean; checks: { name: string; ok: boolean; detail: string }[] };
-  render: { ok: boolean | null; pages?: number; text_coverage?: number | null; checks?: { name: string; ok: boolean; detail: string }[]; network_isolated?: boolean } | null;
+  render: { ok: boolean | null; degraded?: boolean; note?: string; pages?: number; text_coverage?: number | null; checks?: { name: string; ok: boolean; detail: string }[]; network_isolated?: boolean } | null;
   files: { docx: string; pdf: string | null; report: string };
 }
 
@@ -136,7 +142,7 @@ async function parseError(res: Response): Promise<never> {
 }
 
 export async function getProfiles(): Promise<ProfileSummary[]> {
-  const res = await fetch(`${API_URL}/api/profiles`);
+  const res = await fetch(`${API_URL}/api/profiles`, CREDS);
   if (!res.ok) return parseError(res);
   return res.json();
 }
@@ -153,13 +159,13 @@ export interface ProfileDetail extends ProfileSummary {
 }
 
 export async function getProfileDetail(profileId: string): Promise<ProfileDetail> {
-  const res = await fetch(`${API_URL}/api/profiles/${encodeURIComponent(profileId)}/rules`);
+  const res = await fetch(`${API_URL}/api/profiles/${encodeURIComponent(profileId)}/rules`, CREDS);
   if (!res.ok) return parseError(res);
   return res.json();
 }
 
 export async function getHealth(): Promise<{ status: string; retention_hours?: number }> {
-  const res = await fetch(`${API_URL}/api/health`);
+  const res = await fetch(`${API_URL}/api/health`, CREDS);
   if (!res.ok) return parseError(res);
   return res.json();
 }
@@ -168,7 +174,7 @@ export async function uploadDocument(file: File, profileId: string): Promise<Ana
   const form = new FormData();
   form.append("file", file);
   form.append("profile_id", profileId);
-  const res = await fetch(`${API_URL}/api/documents`, { method: "POST", body: form });
+  const res = await fetch(`${API_URL}/api/documents`, { method: "POST", body: form, credentials: "include" });
   if (!res.ok) return parseError(res);
   return res.json();
 }
@@ -177,6 +183,7 @@ export async function createRevision(docId: string, findingIds: string[], choice
   const res = await fetch(`${API_URL}/api/documents/${docId}/revisions`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
+    credentials: "include",
     body: JSON.stringify({ finding_ids: findingIds, choices }),
   });
   if (!res.ok) return parseError(res);
@@ -184,7 +191,7 @@ export async function createRevision(docId: string, findingIds: string[], choice
 }
 
 export async function deleteDocument(docId: string): Promise<void> {
-  const res = await fetch(`${API_URL}/api/documents/${docId}`, { method: "DELETE" });
+  const res = await fetch(`${API_URL}/api/documents/${docId}`, { method: "DELETE", credentials: "include" });
   if (!res.ok) return parseError(res);
 }
 
@@ -194,4 +201,32 @@ export function diagnosisReportUrl(docId: string) {
 
 export function downloadUrl(docId: string, revId: string, kind: "docx" | "pdf" | "report" | "changelog") {
   return `${API_URL}/api/documents/${docId}/revisions/${revId}/${kind}`;
+}
+
+export interface AuthStatus {
+  guest_mode: boolean;
+  authenticated: boolean;
+  ephemeral_storage: boolean;
+  retention_hours: number;
+  session_hours: number | null;
+}
+
+export async function getAuthStatus(): Promise<AuthStatus> {
+  const res = await fetch(`${API_URL}/api/auth/status`, CREDS);
+  if (!res.ok) return parseError(res);
+  return res.json();
+}
+
+export async function loginGuest(password: string): Promise<void> {
+  const res = await fetch(`${API_URL}/api/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify({ password }),
+  });
+  if (!res.ok) return parseError(res);
+}
+
+export async function logoutGuest(): Promise<void> {
+  await fetch(`${API_URL}/api/auth/logout`, { method: "POST", credentials: "include" }).catch(() => undefined);
 }

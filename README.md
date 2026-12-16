@@ -4,7 +4,9 @@ Plataforma de revisão técnica e normalização de trabalhos acadêmicos. O est
 
 **Versão 0.1 + auditoria** — primeiro fluxo vertical, perfil `UFMG_TCC_GRADUACAO` (ABNT + Diretrizes UFMG, 3. ed., 2025).
 
-> **Estado atual (branch de melhoria sobre a versão candidata 0.2.0-rc1):** o fluxo completo funciona e está testado, incluindo interface: envio, leitura, diagnóstico, revisão, correção autorizada e exportação. **Ainda não está normativamente concluída:** 23 regras normativas estão ativas com evidência conferida no PDF oficial das Diretrizes UFMG, 2 seguem desligadas, EST-002 por decisão registrada e TIT-004 sem fonte localizada e sem implementação, e a leitura não foi validada com trabalhos reais (`documentation/VALIDACAO_DOCUMENTOS.md`). Estado, limitações e o que falta: `documentation/ESTADO_MVP.md`.
+> **Estado atual (branch de melhoria sobre a versão candidata 0.2.0-rc1):** o fluxo completo funciona e está testado, incluindo interface: envio, leitura, diagnóstico, revisão, correção autorizada e exportação. **Ainda não está normativamente concluída:** 23 regras normativas estão ativas com evidência conferida no PDF oficial das Diretrizes UFMG, 2 seguem desligadas, EST-002 porque a ficha catalográfica depende do curso e TIT-004 sem evidência completa no perfil UFMG, decisão em `documentation/DECISAO_EST002_TIT004.md`, e a leitura não foi validada com trabalhos reais (`documentation/VALIDACAO_DOCUMENTOS.md`). Estado, limitações e o que falta: `documentation/ESTADO_MVP.md`.
+>
+> **Vitrine e próximo passo:** a página de apresentação está publicada no Canva, https://pbodesign.my.canva.site/normaliza, com o botão de acesso para convidados ainda desabilitado. O deploy gratuito de convidados está preparado, sem ter sido feito: `render.yaml` e `Dockerfile` sobem um serviço único no plano gratuito do Render, interface estática servida pela própria API, senha de convidados só por variável de ambiente e sessão de 2 h. Criar o serviço, definir a senha e fazer o primeiro deploy depende de autorização nova de Bianca. Depois do deploy, o botão da página do Canva passa a apontar para o endereço real.
 
 ## Rodar
 
@@ -55,7 +57,8 @@ Não escreve, completa nem reescreve conteúdo; não inventa dados bibliográfic
 - `documentation/ESTADO_MVP.md` — versão candidata: como foi testada, estado de cada componente, limitações e o que falta
 - `documentation/CONFERENCIA_REGRAS.md` — fichas para aprovar as regras conferidas (gerado por `scripts/conference.py`)
 - `documentation/VALIDACAO_DOCUMENTOS.md` — bateria com documentos reais (`scripts/validate_documents.py`) e o que ainda não foi validado
-- `documentation/PUBLICACAO.md` — auditoria de produção, segurança e plano de disponibilização controlada (`deploy.env.example`, `scripts/check_production.py`, `scripts/purge_storage.py`)
+- `documentation/PUBLICACAO.md` — auditoria de produção, segurança e plano de disponibilização controlada (`deploy.env.example`, `scripts/check_production.py`, `scripts/purge_storage.py`, `render.yaml`, `Dockerfile`, `scripts/simulate_512mb.py`)
+- `documentation/DECISAO_EST002_TIT004.md` — por que EST-002 e TIT-004 seguem desligadas e o que falta para ativar
 - `documentation/validacao/PROTOCOLO_USO_REAL.md` — como testar com trabalhos reais autorizados e transformar erros em testes
 - `documentation/COMUNIDADE_ESPECIFICACAO.md` — Comunidade (Feedbacks e Apoie o NORMALIZA): especificação, viabilidade e arquitetura; **não implementada**, prevista para depois do MVP
 - `documentation/INVENTARIO_REGRAS.md` — as 26 regras, origem e histórico

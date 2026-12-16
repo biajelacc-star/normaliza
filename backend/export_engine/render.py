@@ -27,6 +27,10 @@ RENDER_MEMORY_MB = int(os.environ.get("NORMALIZA_RENDER_MEMORY_MB", 4096))
 RENDER_MAX_FILE_MB = int(os.environ.get("NORMALIZA_RENDER_MAX_FILE_MB", 200))
 RENDER_QUEUE_WAIT_S = float(os.environ.get("NORMALIZA_RENDER_QUEUE_WAIT_S", 60))
 PDF_TOOL_TIMEOUT_S = float(os.environ.get("NORMALIZA_PDF_TOOL_TIMEOUT_S", 30))
+# Tempo limite explícito da geração do PDF (por documento). No plano gratuito
+# (512 MB, CPU fracionada) o valor vem do ambiente; estourar é falha de
+# recurso, não de integridade, e a API pode degradar com honestidade.
+RENDER_TIMEOUT_S = int(os.environ.get("NORMALIZA_PDF_TIMEOUT_S", 180))
 _RENDER_SLOTS = threading.BoundedSemaphore(int(os.environ.get("NORMALIZA_RENDER_CONCURRENCY", 2)))
 
 
@@ -58,12 +62,13 @@ def _netns_prefix() -> tuple[str, ...]:
     return ()
 
 
-def render_pdf(docx_bytes: bytes, timeout: int = 180) -> dict:
+def render_pdf(docx_bytes: bytes, timeout: int | None = None) -> dict:
+    timeout = RENDER_TIMEOUT_S if timeout is None else timeout
     if not libreoffice_available():
-        return {"ok": False, "error": "LibreOffice não está instalado no servidor."}
+        return {"ok": False, "error_code": "unavailable", "error": "LibreOffice não está instalado no servidor."}
     # Concorrência limitada: servidor ocupado = renderização inconclusiva (fail-closed)
     if not _RENDER_SLOTS.acquire(timeout=RENDER_QUEUE_WAIT_S):
-        return {"ok": False, "error": "Servidor ocupado com outras renderizações; tente de novo em alguns minutos."}
+        return {"ok": False, "error_code": "busy", "error": "Servidor ocupado com outras renderizações; tente de novo em alguns minutos."}
     try:
         return _render_pdf(docx_bytes, timeout)
     finally:
@@ -84,10 +89,10 @@ def _render_pdf(docx_bytes: bytes, timeout: int) -> dict:
         try:
             subprocess.run(cmd, capture_output=True, timeout=timeout, check=False, preexec_fn=_render_rlimits)
         except subprocess.TimeoutExpired:
-            return {"ok": False, "error": "Tempo de renderização esgotado."}
+            return {"ok": False, "error_code": "timeout", "error": f"Tempo limite de geração do PDF esgotado ({timeout} s)."}
         pdf = tmpdir / "documento.pdf"
         if not pdf.exists():
-            return {"ok": False, "error": "O LibreOffice não gerou o PDF."}
+            return {"ok": False, "error_code": "no_pdf", "error": "O LibreOffice não gerou o PDF (pode ter faltado memória neste ambiente)."}
         data = pdf.read_bytes()
         pages = None
         if shutil.which("pdfinfo"):

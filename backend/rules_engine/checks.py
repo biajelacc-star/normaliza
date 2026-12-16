@@ -668,7 +668,7 @@ def check_toc(rule, model):
             "fix": None,
             "severity": "suggestion",
         })
-    headings = [p for p in model.paragraphs if p.role == "heading" and p.heading_level in levels
+    headings = [p for p in model.paragraphs if p.role in ("heading", "heading_like") and p.heading_level in levels
                 and p.region in ("textual", "posttextual")]
     titles = [_toc_entry_title(p.text) for p in entries]
     orphan = [p for p, title in zip(entries, titles) if not any(_same_title(title, h.text) for h in headings)]

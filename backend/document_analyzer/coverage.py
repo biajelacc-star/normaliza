@@ -24,6 +24,8 @@ def coverage_notes(pkg: DocxPackage, structure: dict) -> list[dict]:
     roles = structure.get("roles", {})
     inv = structure.get("inventory", {})
     items = [
+        ("heading_like", roles.get("heading_like", 0), "título(s) provável(is) sem estilo de título",
+         "não são avaliados pelas regras de título nem entram no sumário automático; aplique o estilo Título 1 ou Título 2 e analise de novo"),
         ("textbox", roles.get("textbox", 0), "parágrafo(s) em caixas de texto", "não são avaliados pelas regras de texto"),
         ("table_cell", roles.get("table_cell", 0), "parágrafo(s) dentro de tabelas", "a formatação interna das tabelas não é avaliada"),
         ("equation", _count(doc, "//m:oMath[not(ancestor::m:oMath)]"), "equação(ões)", "não são avaliadas"),

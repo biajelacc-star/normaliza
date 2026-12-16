@@ -43,6 +43,6 @@
   "notes": [
     "Curso e unidade não informados: o perfil aplica apenas regras gerais com fonte conferida.",
     "Ficha catalográfica: obrigatória para teses e dissertações nas Diretrizes UFMG conferidas; para monografias e TCC, segue a norma do curso, por isso não vira ocorrência sem essa informação.",
-    "TIT-001 e TIT-002 têm evidência completa e seguem desligadas pela divergência entre texto e modelos e pelo alcance pendente. TIT-004 segue sem fonte localizada e sem implementação."
+    "TIT-001 ativa só para título primário numerado da parte textual e TIT-002 como atenção no negrito secundário, pela divergência entre texto e Figura 1 das Diretrizes. EST-002 desligada porque a ficha depende do curso e TIT-004 desligada sem evidência completa no perfil UFMG, decisão em documentation/DECISAO_EST002_TIT004.md."
   ]
 }
